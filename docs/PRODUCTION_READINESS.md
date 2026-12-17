@@ -16,9 +16,9 @@ Brutal honesty: adapter presence ≠ working inference; missing GT ≠ PASS.
 | GLB/BVH/preview on demand | PASS | Regenerated on community install from motion.json |
 | No raw video in git library | PASS | source scrubbed; `.gitignore` blocks `library/assets/**/source.*` |
 | `library/index.json` agent catalog | PASS | `motionlib catalog build\|search\|show`; `docs/CI.md` |
-| GH Actions validate-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50168206871 |
-| GH Actions test.yml (Ubuntu) | PASS* | Tests OK then job canceled when macOS matrix mate failed (*see below) |
-| GH Actions test.yml (macOS) | FAIL → fix | `pip check` rejects mediapipe platform tag on macos-15; install itself works — softened in follow-up commit |
+| GH Actions validate-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444516 |
+| GH Actions test.yml (Ubuntu) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 |
+| GH Actions test.yml (macOS) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 (after mediapipe pip-check soften) |
 | GH Actions process/publish | NOT_TESTED | `workflow_dispatch` only; needs signed URL / artifact input |
 | Real video automated ingest | PASS | `golden/wave-input.mp4` → `library/assets/3bd5bb81adca` (fast/planar) |
 | Re-download + lossless re-import | PASS | community pack/install of `3bd5bb81adca` motion.json identical |
