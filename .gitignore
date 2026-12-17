@@ -36,6 +36,14 @@ exports/
 library/assets/**/source.*
 library/_inbox/
 library/_tmp/
+library/reports/*
+!library/reports/.gitkeep
+!library/reports/README.md
+private/mixamo/
+*.asf
+*.amc
+*.c3d
+!golden/bootstrap/**
 .venv-benchmark/
 benchmarks/results/
 benchmarks/categories/**/*.mp4

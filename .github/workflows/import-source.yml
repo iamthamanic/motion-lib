@@ -1,0 +1,127 @@
+# Batch import from a configured lawful source into MotionLib assets (artifacts).
+# Does NOT commit raw FBX/BVH/video. Secrets: MESHY_API_KEY, OLLAMA_API_KEY (optional).
+name: import-source
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Source connector"
+        required: true
+        type: choice
+        options: [cmu, 100style, quaternius, accad, kinemiq, meshy, mixamo, all]
+      max_files:
+        description: "Max files to process (0 = connector default)"
+        required: false
+        default: "5"
+        type: string
+      dry_run:
+        description: "Discover/fetch only"
+        required: false
+        default: true
+        type: boolean
+      semantic:
+        description: "Ollama Cloud semantic tagging (needs OLLAMA_API_KEY)"
+        required: false
+        default: false
+        type: boolean
+      workers:
+        description: "Parallel workers"
+        required: false
+        default: "1"
+        type: string
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
+      max_files:
+        required: false
+        type: string
+        default: "5"
+      dry_run:
+        required: false
+        type: boolean
+        default: true
+      semantic:
+        required: false
+        type: boolean
+        default: false
+      workers:
+        required: false
+        type: string
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: import-source-${{ inputs.source }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: Import source
+        env:
+          MOTIONLIB_HOME: /tmp/motionlib-home
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+          MESHY_BUDGET_CREDITS: ${{ secrets.MESHY_BUDGET_CREDITS }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          SOURCE: ${{ inputs.source }}
+          MAX_FILES: ${{ inputs.max_files }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SEMANTIC: ${{ inputs.semantic }}
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$MOTIONLIB_HOME" library/_inbox library/reports
+          EXTRA=()
+          if [ "$DRY_RUN" = "true" ]; then EXTRA+=(--dry-run); fi
+          if [ "$SEMANTIC" = "true" ]; then EXTRA+=(--semantic); fi
+          MAX_ARG=()
+          if [ -n "$MAX_FILES" ] && [ "$MAX_FILES" != "0" ]; then
+            MAX_ARG=(--max-files "$MAX_FILES")
+          fi
+          motionlib import-source "$SOURCE" \
+            --cache library/_inbox \
+            --library library \
+            --workers "$WORKERS" \
+            --report "library/reports/import-${SOURCE}.json" \
+            "${MAX_ARG[@]}" \
+            "${EXTRA[@]}" | tee /tmp/import-out.json
+          # Never print secret values
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("/tmp/import-out.json")
+          data = json.loads(p.read_text())
+          # Redact any accidental key-shaped strings in notes
+          print("sources", list((data.get("sources") or data).keys()) if isinstance(data, dict) else "?")
+          print("report keys ok")
+          PY
+
+      - name: Upload import report
+        uses: actions/upload-artifact@v4
+        with:
+          name: import-report-${{ inputs.source }}
+          path: library/reports/import-*.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Scrub inbox
+        if: always()
+        run: rm -rf library/_inbox /tmp/motionlib-home

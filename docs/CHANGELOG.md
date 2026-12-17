@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — library bootstrap
+
+- Multi-source import: CMU, 100STYLE, Quaternius, ACCAD, KinemIQ, Meshy API, Mixamo (local FBX).
+- Universal importers: BVH (native), FBX/GLB/BLEND (multi-clip Blender), ASF/AMC, C3D, video fallback.
+- License quarantine, dedup families, Ollama Cloud semantic (`OLLAMA_API_KEY`, glm-5.3-flash).
+- Workflows: `import-source.yml`, `update-library-index.yml`. CLI: `import-source`, `extract-clips`, `dedup-scan`, `license-gate`.
+- Docs: [LIBRARY_BOOTSTRAP.md](LIBRARY_BOOTSTRAP.md). Issues #6 #7 #8.
+
+
 ## 1.0.1
 
 - P0: manifest checksum never self-hashes; acceptance fail-closed with PASS/FAIL/NOT_TESTED/NOT_APPLICABLE; CLI non-zero exit.
