@@ -83,17 +83,34 @@ def get_backend(name: str) -> PoseBackend:
     return _REGISTRY[name]()
 
 
+# Adapter presence ≠ working inference. Explicit maturity for honesty in CI/docs.
+BACKEND_STATUS = {
+    "mediapipe": "supported",
+    "spatial": "supported",
+    "rtmw3d": "experimental",  # needs ONNX weights; 3D lift approximate
+    "tram": "experimental",  # optional; SMPL weights not bundled
+    "coreml": "experimental",  # Apple Silicon path when mlpackage present
+}
+
+
 def available_backends() -> list[dict[str, Any]]:
     _load_builtins()
     rows = []
     for name, factory in sorted(_REGISTRY.items()):
         b = factory()
+        status = BACKEND_STATUS.get(name, "experimental" if b.optional else "supported")
         rows.append(
             dict(
                 name=name,
                 license=b.license,
                 optional=b.optional,
                 available=bool(b.available()),
+                status=status,
+                note=(
+                    "available=True means deps/weights detected — not a quality PASS"
+                    if status == "experimental"
+                    else None
+                ),
             )
         )
     return rows

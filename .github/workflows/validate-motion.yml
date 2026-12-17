@@ -1,0 +1,144 @@
+# Validate motion assets (schemas, checksums, anatomical plausibility).
+# Marks non-measurable metrics explicitly; fails closed on acceptance FAIL.
+name: validate-motion
+on:
+  workflow_dispatch:
+    inputs:
+      asset_artifact:
+        description: "Artifact name motion-asset-<id> to validate"
+        required: false
+        type: string
+      asset_id:
+        description: "Existing library/assets/<id> to validate"
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - "library/assets/**"
+      - "motionlib/**"
+      - "golden/**"
+  push:
+    paths:
+      - "library/assets/**"
+      - "motionlib/acceptance.py"
+      - "motionlib/core.py"
+      - "motionlib/community.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-motion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: Download asset artifact
+        if: ${{ inputs.asset_artifact != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.asset_artifact }}
+          path: /tmp/validate-asset
+
+      - name: Run validation + acceptance
+        env:
+          ASSET_ID: ${{ inputs.asset_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, sys
+          from motionlib.acceptance import (
+              FAIL, NOT_APPLICABLE, applicability_from_validation, evaluate, from_validation
+          )
+          from motionlib.core import validate, read
+          from motionlib.quality import audit
+          from motionlib.rig import fk
+          import numpy as np
+
+          roots = []
+          art = pathlib.Path("/tmp/validate-asset")
+          if art.is_dir():
+              roots.extend([p for p in art.iterdir() if (p / "manifest.json").exists()])
+          aid = os.environ.get("ASSET_ID") or ""
+          if aid:
+              roots.append(pathlib.Path("library/assets") / aid)
+          # Always validate golden + any library assets on PR/push
+          roots.extend(sorted(pathlib.Path("golden").glob("00000000000*")))
+          roots.extend(sorted(pathlib.Path("library/assets").glob("*")))
+          seen = set()
+          reports = []
+          failed = False
+          for path in roots:
+              path = path.resolve()
+              if path in seen or not (path / "manifest.json").exists():
+                  continue
+              seen.add(path)
+              # Reject raw video in package
+              if any(path.glob("source.*")):
+                  reports.append({"id": path.name, "error": "source video must not ship in library asset"})
+                  failed = True
+                  continue
+              try:
+                  q = validate(path)
+              except Exception as e:
+                  reports.append({"id": path.name, "error": str(e), "status": FAIL})
+                  failed = True
+                  continue
+              motion = read(path / "motion.json")
+              root = np.asarray(motion["root"])
+              rot = np.asarray(motion["rotations"])
+              pts = fk(root, rot)
+              anatomical = audit(pts, motion["fps"], None)
+              measured = from_validation(q if isinstance(q, dict) else read(path / "validation.json"))
+              # Package-local quality without external GT → declare GT N/A for library smoke
+              app = applicability_from_validation(q if isinstance(q, dict) else {})
+              for k in ("synthetic_3d_mpjpe_mm", "real_mono_mpjpe_mm", "real_multicam_mpjpe_mm"):
+                  app.setdefault(k, "NOT_APPLICABLE")
+              # Required contact metrics: if unmeasured, mark NOT_APPLICABLE for synthetic demos
+              for k in ("hand_object_contact_mm", "unintended_penetration_mm", "person_id_swaps"):
+                  if measured.get(k) is None:
+                      app.setdefault(k, "NOT_APPLICABLE")
+              if measured.get("implausible_joint_jumps") is None and "jump_count" not in (q or {}):
+                  measured["implausible_joint_jumps"] = int(len(anatomical.get("jump_frames") or []))
+              acc = evaluate({"package_valid": True}, measured, applicability=app)
+              row = {
+                  "id": path.name,
+                  "acceptance": acc,
+                  "anatomical": {
+                      "jump_frames": anatomical.get("jump_frames"),
+                      "below_floor": anatomical.get("below_floor"),
+                  },
+                  "releasable": acc["status"] != FAIL and not anatomical.get("jump_frames"),
+              }
+              if acc["status"] == FAIL:
+                  failed = True
+              reports.append(row)
+          pathlib.Path("/tmp/validation-report.json").write_text(json.dumps(reports, indent=2))
+          print(json.dumps(reports, indent=2)[:8000])
+          if failed:
+              sys.exit(1)
+          PY
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: /tmp/validation-report.json
+          if-no-files-found: warn

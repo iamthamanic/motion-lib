@@ -35,6 +35,66 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# Files that may appear in a package but must never be checksummed into manifest.files
+# (manifest cannot include its own digest without a circular update).
+MANIFEST_EXCLUDE = frozenset({"manifest.json"})
+
+# Canonical package payloads (derived previews may be regenerated on demand).
+CANONICAL_FILES = frozenset(
+    {
+        "motion.json",
+        "hands.json",
+        "face.json",
+        "contacts.json",
+        "reference.json",
+        "validation.json",
+        "observations.json",
+        "storypipe-hook.json",
+    }
+)
+
+# Derived interchange (rebuildable from motion.json + optional tracks).
+DERIVED_FILES = frozenset({"motion.glb", "motion.bvh", "preview.mp4"})
+
+# Community ZIP: numerical + quality payloads (no source video / private observations).
+COMMUNITY_FILES = frozenset(
+    {
+        "motion.json",
+        "motion.glb",
+        "motion.bvh",
+        "preview.mp4",
+        "contacts.json",
+        "validation.json",
+        "hands.json",
+        "face.json",
+        "reference.json",
+        "storypipe-hook.json",
+    }
+)
+
+# Minimum set required for any valid package (backward compatible with 0.1).
+REQUIRED_PACKAGE_FILES = frozenset(
+    {
+        "motion.json",
+        "motion.glb",
+        "motion.bvh",
+        "validation.json",
+        "contacts.json",
+        "preview.mp4",
+    }
+)
+
+
+def file_digests(path: Path, *, exclude: set[str] | frozenset[str] | None = None) -> dict[str, str]:
+    """SHA-256 digests for package files. Never includes manifest.json."""
+    skip = set(exclude or ()) | set(MANIFEST_EXCLUDE)
+    return {
+        f.name: digest(f)
+        for f in sorted(path.iterdir(), key=lambda p: p.name)
+        if f.is_file() and f.name not in skip and not f.name.startswith(".")
+    }
+
+
 def get(key):
     if (
         not re.fullmatch("[a-f0-9]{12}", key)
@@ -236,6 +296,9 @@ def write_motion(
     save(path / "contacts.json", contacts)
     if tracks:
         save(path / "observations.json", tracks)
+        from .asset import write_reference
+
+        write_reference(path, tracks, fps=fps, image_size=image_size)
     motion = dict(
         version="0.1",
         names=N,
@@ -273,7 +336,8 @@ def write_motion(
         frames=n,
         quality=report,
         license="unreviewed",
-        files={f.name: digest(f) for f in path.iterdir() if f.is_file()},
+        # manifest.json must never appear in files digests (circular checksum).
+        files=file_digests(path),
     )
     if features.get("mode"):
         m["mode"] = features["mode"]
@@ -284,17 +348,24 @@ def write_motion(
 
 def validate(path):
     m = read(path / "manifest.json")
-    if not {
-        "motion.json",
-        "motion.glb",
-        "motion.bvh",
-        "validation.json",
-        "contacts.json",
-        "preview.mp4",
-    } <= set(m["files"]):
+    if "manifest.json" in m.get("files", {}):
+        raise ValueError("manifest.json darf keine eigene Prüfsumme enthalten")
+    top_files = {k for k in m["files"] if "/" not in k}
+    if not REQUIRED_PACKAGE_FILES <= top_files:
         raise ValueError("Paket unvollständig")
     for k, h in m["files"].items():
-        if Path(k).name != k or digest(path / k) != h:
+        if k == "manifest.json":
+            raise ValueError("Prüfsumme falsch " + k)
+        if "/" in k:
+            # Only keyframes/<name> nested paths are allowed in packages.
+            if not k.startswith("keyframes/") or ".." in k or k.count("/") != 1:
+                raise ValueError("Prüfsumme falsch " + k)
+            fp = path / k
+        else:
+            if Path(k).name != k:
+                raise ValueError("Prüfsumme falsch " + k)
+            fp = path / k
+        if not fp.is_file() or digest(fp) != h:
             raise ValueError("Prüfsumme falsch " + k)
     a = read(path / "motion.json")
     q = np.array(a["rotations"])
@@ -391,7 +462,8 @@ def ingest(src, features=None, progress=lambda _: None):
 
             save(path / "storypipe-hook.json", render_hook_manifest(path=path))
             m = read(path / "manifest.json")
-            m["files"] = {f.name: digest(f) for f in path.iterdir() if f.is_file()}
+            # Re-hash payloads only — never include manifest.json itself.
+            m["files"] = file_digests(path)
             save(path / "manifest.json", m)
             validate(path)
         path.rename(LIB / path.name)
@@ -403,7 +475,10 @@ def story(key, actor, line, value, channel="pose"):
         channel == "hand" and not re.fullmatch(r"(left|right|both):.+", value)
     ):
         raise ValueError("Line-ID oder Handwert ungültig")
-    if channel not in ["pose", "body", "hand"] or not all([actor, line, value]):
+    # Align with StoryPipe episode_plan.v3 event channels (subset used by MotionLib story()).
+    if channel not in ["pose", "body", "hand", "clip", "expression"] or not all(
+        [actor, line, value]
+    ):
         raise ValueError("Zuordnung fehlt")
     m = read(get(key) / "manifest.json")
     return dict(
@@ -428,26 +503,27 @@ def story(key, actor, line, value, channel="pose"):
 
 
 def pack(key, dest, lic=None, credit=""):
+    """Export package ZIP. Community packs exclude source video and observations."""
     path = get(key)
     validate(path)
     m = read(path / "manifest.json")
     if lic and (lic not in ("CC0-1.0", "CC-BY-4.0") or not credit.strip()):
         raise ValueError("Lizenz und Urheber erforderlich")
+    allowed = set(COMMUNITY_FILES)
+    if not lic:
+        allowed = allowed | {"observations.json"}
     files = {
         k: v
         for k, v in m["files"].items()
-        if k
-        in [
-            "motion.glb",
-            "motion.bvh",
-            "preview.mp4",
-            "motion.json",
-            "contacts.json",
-            "validation.json",
-        ]
-        or (not lic and k == "observations.json")
+        if k in allowed and (path / k).is_file() and k != "manifest.json"
     }
-    m.update(files=files)
+    # Ensure every community-relevant present file is listed with a fresh digest
+    for name in sorted(allowed):
+        fp = path / name
+        if fp.is_file() and name not in files:
+            files[name] = digest(fp)
+    m = dict(m)
+    m["files"] = files
     if lic:
         m.update(
             license=lic,

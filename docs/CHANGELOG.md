@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- P0: manifest checksum never self-hashes; acceptance fail-closed with PASS/FAIL/NOT_TESTED/NOT_APPLICABLE; CLI non-zero exit.
+- Community export/import preserves hands/face/reference/canonical JSON (lossless motion.json roundtrip).
+- GitHub library layout `library/assets/` + `library/index.json`; `motionlib catalog`.
+- Workflows: `process-motion.yml`, `validate-motion.yml`, `publish-motion.yml` (no raw video in git).
+- StoryPipe channel/kind enums aligned to episode_plan.v3; production readiness matrix in `docs/PRODUCTION_READINESS.md`.
+- Adapters RTMW3D/TRAM/CoreML marked experimental (available ≠ quality PASS).
+
 ## 1.0.0
 
 - Production acceptance gate (`motionlib acceptance ID`) with documented targets.

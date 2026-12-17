@@ -1,0 +1,84 @@
+{
+  "schema": "motionlib.library.index/1",
+  "count": 2,
+  "assets": [
+    {
+      "id": "00000000000a",
+      "description": "Winken",
+      "category": "Demo",
+      "tags": [
+        "Demo",
+        "humanoid",
+        "Hand oben links"
+      ],
+      "duration_s": 2.0,
+      "fps": 24,
+      "frames": 48,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": null,
+        "mode": null,
+        "estimator": null
+      },
+      "license": "unreviewed",
+      "credit": null,
+      "path": "assets/00000000000a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "3bd5bb81adca",
+      "description": "wave-input",
+      "category": "humanoid",
+      "tags": [
+        "humanoid",
+        "Hand oben links"
+      ],
+      "duration_s": 2.0,
+      "fps": 24.0,
+      "frames": 48,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [
+        "reference.json"
+      ],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "mediapipe-0.10.21",
+        "mode": "fast",
+        "estimator": "2D"
+      },
+      "license": "unreviewed",
+      "credit": null,
+      "path": "assets/3bd5bb81adca",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "reference.json",
+        "validation.json"
+      ]
+    }
+  ]
+}

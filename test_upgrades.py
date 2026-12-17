@@ -86,10 +86,15 @@ class Upgrades(unittest.TestCase):
 
     def test_acceptance_targets(self):
         self.assertEqual(TARGETS["implausible_joint_jumps"], 0)
-        r = evaluate({}, {"implausible_joint_jumps": 0, "hand_object_contact_mm": 1.5})
-        self.assertTrue(r["passed"])
+        # Fail-closed: partial measured set must NEVER PASS
+        partial = evaluate(
+            {}, {"implausible_joint_jumps": 0, "hand_object_contact_mm": 1.5}
+        )
+        self.assertFalse(partial["passed"])
+        self.assertIn(partial["status"], ("FAIL", "NOT_TESTED"))
         r2 = evaluate({}, {"implausible_joint_jumps": 2})
         self.assertFalse(r2["passed"])
+        self.assertEqual(r2["status"], "FAIL")
         self.assertEqual(from_validation({"jump_count": 0})["implausible_joint_jumps"], 0)
 
     def test_anime_score_range(self):
