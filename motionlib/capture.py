@@ -1,0 +1,369 @@
+"""Video pose capture — MediaPipe default with pluggable backends and 3D root motion."""
+
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import os
+import ssl
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from .rig import solve
+
+HOME = (
+    Path(os.environ.get("MOTIONLIB_HOME", Path.home() / ".motionlib"))
+    .expanduser()
+    .resolve()
+)
+HASH = {
+    "heavy": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b",
+    "pose": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+    "hand": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "face": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+}
+
+
+def model(k):
+    import certifi
+
+    path = HOME / "models" / f"{k}.task"
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if not path.exists():
+        name = (
+            "pose_landmarker_heavy"
+            if k == "heavy"
+            else k + "_landmarker" + ("_full" if k == "pose" else "")
+        )
+        folder = "pose" if k == "heavy" else k
+        url = f"https://storage.googleapis.com/mediapipe-models/{folder}_landmarker/{name}/float16/1/{name}.task"
+        with urllib.request.urlopen(
+            url, timeout=90, context=ssl.create_default_context(cafile=certifi.where())
+        ) as r:
+            raw = r.read()
+        if hashlib.sha256(raw).hexdigest() != HASH[k]:
+            raise ValueError("Modell-Prüfsumme falsch")
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as t:
+            t.write(raw)
+        os.replace(t.name, path)
+    if hashlib.sha256(path.read_bytes()).hexdigest() != HASH[k]:
+        raise ValueError("Modell beschädigt " + str(path))
+    return str(path)
+
+
+def joints(a):
+    hip = (a[23] + a[24]) / 2
+    neck = (a[11] + a[12]) / 2
+    return np.array(
+        [
+            hip,
+            (hip + neck) / 2,
+            neck,
+            (a[7] + a[8]) / 2,
+            *[
+                v
+                for i in [0, 1]
+                for v in [neck * 0.7 + 0.3 * a[11 + i], a[11 + i], a[13 + i], a[15 + i]]
+            ],
+            *a[[23, 25, 27, 31, 24, 26, 28, 32]],
+        ]
+    )
+
+
+def estimate_shift(old, new):
+    pts = cv2.goodFeaturesToTrack(old, 140, 0.01, 12)
+    if pts is None or len(pts) < 8:
+        return None
+    cur, good, _ = cv2.calcOpticalFlowPyrLK(old, new, pts, None)
+    ok = good.ravel() == 1
+    if ok.sum() < 8:
+        return None
+    m, mask = cv2.estimateAffinePartial2D(pts[ok], cur[ok])
+    return None if m is None else dict(affine=m.tolist(), inliers=float(mask.mean()))
+
+
+def _select_backend_name(features: dict) -> str:
+    if features.get("backend"):
+        return features["backend"]
+    if features.get("fast") or features.get("planar"):
+        return "mediapipe"
+    if features.get("mode") == "fast":
+        return "mediapipe"
+    return "spatial"
+
+
+def analyze(src, features, progress):
+    """Analyse video → root, rotations, fps, observation frames.
+
+    Modes:
+      fast / planar → MediaPipe Full (+ planar option)
+      quality/production / default → spatial backend with non-zero root Z,
+        optional temporal stabilization, hands/face/camera.
+    """
+    import mediapipe as mp
+
+    from .depth import apply_root_motion, fuse
+    from .modes import resolve_mode
+    from .stabilize import stabilize
+
+    features = dict(features or {})
+    mode = resolve_mode(features.get("mode"), features)
+    # Apply mode defaults without clobbering explicit CLI flags
+    for k, v in mode.features().items():
+        features.setdefault(k, v)
+
+    v = mp.tasks.vision
+    cap = cv2.VideoCapture(str(src))
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    if not cap.isOpened() or not 1 <= fps <= 240:
+        raise ValueError("Ungültige Bildrate oder Datei")
+    step = max(1, int(np.ceil(fps / 30)))
+    frames = []
+    thumb = None
+    observed = []
+    indices = []
+    previous = None
+    tracker = None
+    count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    backend_name = _select_backend_name(features)
+    compare_rows = []
+
+    # Optional secondary backends for Quality/Production comparison harness
+    compare_backends = []
+    if features.get("compare_backends") and not features.get("fast"):
+        from .adapters import get_backend
+
+        for name in features["compare_backends"]:
+            if name == backend_name:
+                continue
+            try:
+                b = get_backend(name)
+                if b.available():
+                    b.open(features)
+                    compare_backends.append(b)
+            except Exception:
+                continue
+
+    with contextlib.ExitStack() as stack:
+        stack.callback(cap.release)
+
+        def task(k, cls, opt, **kwargs):
+            options = opt(
+                base_options=mp.tasks.BaseOptions(model_asset_path=model(k)),
+                running_mode=v.RunningMode.VIDEO,
+                **kwargs,
+            )
+            return stack.enter_context(cls.create_from_options(options))
+
+        # Primary path still uses MediaPipe landmarker for hands/face + landmarks33
+        body = task(
+            "pose" if features.get("fast") or features.get("planar") else "heavy",
+            v.PoseLandmarker,
+            v.PoseLandmarkerOptions,
+        )
+        # Spatial / RTMW overlay
+        pose_backend = None
+        if backend_name not in ("mediapipe",) or features.get("backend") == "spatial":
+            try:
+                from .adapters import get_backend
+
+                pose_backend = get_backend(
+                    "spatial" if backend_name == "auto" else backend_name
+                )
+                if pose_backend.available() and backend_name != "mediapipe":
+                    pose_backend.open(features)
+                    stack.callback(pose_backend.close)
+                else:
+                    pose_backend = None
+            except Exception:
+                pose_backend = None
+
+        need_hands = features.get("hands") or features.get("fingers")
+        hands = (
+            task("hand", v.HandLandmarker, v.HandLandmarkerOptions, num_hands=2)
+            if need_hands
+            else None
+        )
+        face = (
+            task(
+                "face",
+                v.FaceLandmarker,
+                v.FaceLandmarkerOptions,
+                output_face_blendshapes=True,
+            )
+            if features.get("face")
+            else None
+        )
+        for i in range(round(60 * fps) + 1):
+            ok, img = cap.read()
+            if not ok:
+                break
+            if i >= round(60 * fps):
+                raise ValueError("Clip länger als 60 Sekunden. Bitte kürzen.")
+            if i % step:
+                continue
+            if max(img.shape) > 960:
+                scale = 960 / max(img.shape)
+                img = cv2.resize(img, None, fx=scale, fy=scale)
+            h, w = img.shape[:2]
+            stamp = round(i * 1000 / fps)
+            mi = mp.Image(
+                image_format=mp.ImageFormat.SRGB,
+                data=cv2.cvtColor(img, cv2.COLOR_BGR2RGB),
+            )
+            res = body.detect_for_video(mi, stamp)
+            f = {"ms": stamp, "visibility": 0.0}
+            small = cv2.resize(img, (48, 32), interpolation=cv2.INTER_AREA)
+            if thumb is not None and cv2.absdiff(thumb, small).mean() > 48:
+                f["cut"] = True
+            thumb = small
+            if res.pose_landmarks:
+                lm = res.pose_landmarks[0]
+                f["pose"] = [[p.x, p.y, p.z, p.visibility] for p in lm]
+                f["visibility"] = float(
+                    np.mean(
+                        [
+                            lm[j].visibility
+                            for j in [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]
+                        ]
+                    )
+                )
+                world = joints(
+                    np.array([[p.x, -p.y, -p.z] for p in res.pose_world_landmarks[0]])
+                )
+                xy = joints(np.array([[p.x * w, p.y * h] for p in lm]))
+                if features.get("planar"):
+                    scale = 0.54 / max(12, np.linalg.norm(xy[2] - xy[0]))
+                    a = (
+                        np.column_stack([xy[:, 0], -xy[:, 1], np.zeros(len(xy))])
+                        * scale
+                    )
+                    for ankle in [14, 18]:
+                        a[ankle + 1] = a[ankle] + [0, -0.07, 0.15]
+                    a = a - a[0] + [
+                        (xy[0, 0] - w / 2) * scale,
+                        (h / 2 - xy[0, 1]) * scale,
+                        0,
+                    ]
+                elif features.get("fast"):
+                    # Legacy Full estimator: image-plane hip, keep relative limb Z
+                    scale = 0.54 / max(12, np.linalg.norm(xy[2] - xy[0]))
+                    a = world - world[0] + [
+                        (xy[0, 0] - w / 2) * scale,
+                        (h / 2 - xy[0, 1]) * scale,
+                        0,
+                    ]
+                else:
+                    # Quality/Production: fuse limbs + non-zero root depth (P0)
+                    if pose_backend is not None:
+                        alt = pose_backend.estimate(img, stamp, features)
+                        if alt is not None:
+                            a = alt.points
+                            f["backend"] = alt.meta.get("engine", backend_name)
+                        else:
+                            fused, scale = fuse(world, xy)
+                            a, scale = apply_root_motion(fused, xy, w, h, world_hint=world)
+                            f["backend"] = "spatial"
+                    else:
+                        fused, scale = fuse(world, xy)
+                        a, scale = apply_root_motion(fused, xy, w, h, world_hint=world)
+                        f["backend"] = "spatial"
+                    f["root_z"] = float(a[0, 2])
+                observed.append(a)
+                indices.append(len(frames))
+
+                # Side-by-side backend samples for comparison harness (subsample)
+                if compare_backends and len(indices) % 5 == 1:
+                    row = {"frame": len(frames), "primary": a.tolist()}
+                    for b in compare_backends:
+                        try:
+                            r = b.estimate(img, stamp, features)
+                            if r is not None:
+                                row[b.name] = r.points.tolist()
+                        except Exception as e:
+                            row[b.name + "_error"] = str(e)
+                    compare_rows.append(row)
+            if hands:
+                r = hands.detect_for_video(mi, stamp)
+                f["hands"] = [
+                    dict(
+                        side=c[0].category_name,
+                        score=c[0].score,
+                        xyz=[[p.x, p.y, p.z] for p in pts],
+                    )
+                    for c, pts in zip(r.handedness, r.hand_landmarks)
+                ]
+            if face:
+                r = face.detect_for_video(mi, stamp)
+                f["face"] = (
+                    {c.category_name: c.score for c in r.face_blendshapes[0]}
+                    if r.face_blendshapes
+                    else {}
+                )
+            if features.get("camera"):
+                gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+                f["camera"] = estimate_shift(previous, gray) if i else None
+                previous = gray
+            if features.get("roi"):
+                if not i:
+                    a, b, c, d = features["roi"]
+                    if not (
+                        0 <= a < a + c <= 1
+                        and 0 <= b < b + d <= 1
+                        and c * w >= 5
+                        and d * h >= 5
+                    ):
+                        raise ValueError("ROI außerhalb des Bildes")
+                    box = (int(a * w), int(b * h), int(c * w), int(d * h))
+                    tracker = cv2.TrackerCSRT_create()
+                    tracker.init(img, box)
+                    found = True
+                else:
+                    found, box = tracker.update(img)
+                f["object"] = (np.array(box) / [w, h, w, h]).tolist() if found else None
+            frames.append(f)
+            if len(frames) % 4 == 1:
+                progress(min(0.91, (i + 1) / max(1, count)) if count > 0 else 0.1)
+
+    for b in compare_backends:
+        with contextlib.suppress(Exception):
+            b.close()
+
+    if len(indices) < 2:
+        raise ValueError(
+            "Keine durchgehende Person erkannt. Ganzkörperaufnahme verwenden."
+        )
+    flat = np.array(observed).reshape(len(indices), -1)
+    pts = np.array(
+        [np.interp(np.arange(len(frames)), indices, col) for col in flat.T]
+    ).T.reshape(len(frames), -1, 3)
+    boundaries = [0] + [j for j, f in enumerate(frames) if f.get("cut")] + [len(frames)]
+    out_fps = fps / step
+    if features.get("temporal_stabilize") and not features.get("planar"):
+        pts = stabilize(
+            pts,
+            out_fps,
+            cut_frames=[j for j, f in enumerate(frames) if f.get("cut")],
+            max_mps=features.get("jump_clamp_mps") or 8.0,
+        )
+    else:
+        from scipy.ndimage import gaussian_filter1d
+
+        for start, stop in zip(boundaries, boundaries[1:]):
+            pts[start:stop] = gaussian_filter1d(pts[start:stop], 0.85, axis=0)
+
+    # Root: keep XYZ including depth; normalize start to origin on XZ, preserve Y floor
+    root = pts[:, 0].copy()
+    root[:, [0, 2]] -= root[0, [0, 2]]
+    # Ensure standing height baseline
+    if root[0, 1] < 0.5:
+        root[:, 1] += 0.93 - root[0, 1]
+
+    if compare_rows:
+        frames[0]["compare_sample"] = compare_rows[:20]
+
+    return root, solve(pts), out_fps, frames

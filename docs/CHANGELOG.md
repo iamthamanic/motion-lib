@@ -1,0 +1,51 @@
+# Changelog
+
+## 1.0.0
+
+- Production acceptance gate (`motionlib acceptance ID`) with documented targets.
+- Benchmark library scaffolding for ~100 sequences (`benchmarks/`).
+- Modes Fast / Quality / Production wired end-to-end through ingest + CLI.
+- StoryPipe Katulu-ready bundle + render hook manifests.
+- Cloud tagging first-class: `motionlib tag` uses OpenRouter when `OPENROUTER_API_KEY` is set (no local Ollama required). Env: `MOTIONLIB_CLOUD_MODEL`, `MOTIONLIB_OPENROUTER_BASE_URL`, `MOTIONLIB_TAG_BACKEND`, `--local` / `--send-six-frames-to-openrouter`. `motionlib doctor` reports tagging status.
+
+## 0.9.0
+
+- Community Library workflow docs and index helpers.
+- Install / Apple Silicon (M4 Pro) probe scripts.
+- Hardware test script `scripts/hw_m4_probe.py`.
+
+## 0.8.0
+
+- Anime/cartoon heuristic detection harness (`motionlib anime-check`).
+- AI tagging live hooks remain explicit (`motionlib tag`); semantic search unchanged.
+- Optional auto-tag routing notes in INSTALL.md.
+
+## 0.7.0
+
+- Universal retargeting with axis alignment maps in rig profiles.
+- StoryPipe end-render hooks (`storypipe-hook.json`, `motionlib storypipe-bundle`).
+
+## 0.6.0
+
+- IK / collision correction (`--ik`, Production mode) via scipy fallback; Mink optional.
+- Physical stabilization integrated with temporal clamp.
+
+## 0.5.0
+
+- Finger chains mapped to export (`hands.json`).
+- Object geometry + real 3D contact checks (`contact_3d`), not only 2D overlap.
+
+## 0.4.0
+
+- ByteTrack multi-person IDs (`motionlib people`, Production).
+- Occlusion-tolerant association; camera motion path helper (`camera_recon`).
+
+## 0.3.0
+
+- RTMW3D / RTMPose ONNX adapter (optional weights).
+- Model comparison harness: MediaPipe vs RTMW3D vs spatial (`motionlib compare-models`).
+- Monocular depth: root Z no longer zeroed; forward/back motion preserved.
+
+## 0.2.0
+
+- MediaPipe Heavy + perspective limb fusion, multiview, people, StoryPipe clip mapping.

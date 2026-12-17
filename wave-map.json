@@ -1,0 +1,9 @@
+{
+  "fps": 24,
+  "joints": ["LeftForeArm", "LeftHand"],
+  "poses": {
+    "wave_center": {"id": "00000000000a", "frame": 0},
+    "wave_in": {"id": "00000000000a", "frame": 6},
+    "wave_out": {"id": "00000000000a", "frame": 18}
+  }
+}

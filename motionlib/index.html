@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>MotionLib · Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #111416;
+      color: #f1f3f5;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      --mint: #acf2d0;
+      --line: #34393e;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      height: 66px;
+      padding: 0 3%;
+      border-bottom: 1px solid var(--line);
+      font-size: 20px;
+      letter-spacing: -0.8px;
+    }
+    header svg {
+      width: 32px;
+    }
+    header span,
+    small,
+    .muted {
+      color: #a7afb8;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    header span {
+      margin-left: auto;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      max-width: 1500px;
+      margin: auto;
+    }
+    aside {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      min-height: calc(100vh - 66px);
+    }
+    section {
+      padding: 26px 4%;
+      min-width: 0;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+      background: #23282c;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 13px;
+      max-width: 100%;
+      text-decoration: none;
+    }
+    button,
+    select,
+    a,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    a:hover,
+    button.active {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    input {
+      min-width: 0;
+      background: #161a1c;
+    }
+    input[type="checkbox"],
+    input[type="range"],
+    progress {
+      accent-color: var(--mint);
+    }
+    input[type="checkbox"] {
+      margin: 0 6px 0 0;
+    }
+    label {
+      display: block;
+      color: #cad0d5;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    .primary {
+      background: var(--mint);
+      color: #11251e;
+      font-weight: 650;
+      border: 0;
+    }
+    .primary:hover {
+      color: #11251e;
+      background: #d3ffe8;
+    }
+    #drop {
+      border: 1px dashed #618779;
+      border-radius: 12px;
+      padding: 22px 4px;
+      text-align: center;
+      background: #182723;
+      color: var(--mint);
+      cursor: pointer;
+    }
+    #drop:hover,
+    #drop.over {
+      border-color: var(--mint);
+      background: #223a31;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 3px 0 14px;
+      letter-spacing: -0.8px;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 24px 0 10px;
+    }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+    }
+    summary {
+      font-weight: 550;
+    }
+    #list {
+      max-height: 54vh;
+      overflow: auto;
+    }
+    #list button {
+      display: block;
+      width: 100%;
+      margin: 4px 0;
+      text-align: left;
+      background: transparent;
+      border-color: transparent;
+      overflow-wrap: anywhere;
+    }
+    #list .active {
+      background: #20332d;
+    }
+    #list small {
+      display: block;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    aside input:not([type="checkbox"]),
+    aside button,
+    progress {
+      width: 100%;
+    }
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #191e23;
+      position: relative;
+    }
+    .stage.compare {
+      grid-template-columns: 1fr 1fr;
+    }
+    canvas,
+    video {
+      width: 100%;
+      height: clamp(300px, 47vh, 560px);
+      object-fit: contain;
+      min-width: 0;
+      touch-action: none;
+    }
+    canvas {
+      cursor: grab;
+    }
+    video {
+      background: #090c0d;
+    }
+    nav {
+      background: #1b2024;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      grid-column: 1/-1;
+    }
+    #seek,
+    #tags,
+    #title {
+      flex: 1;
+    }
+    #msg {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #f1c187;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+    #quality {
+      margin: 12px 0 20px;
+      font-variant-numeric: tabular-nums;
+      color: #c6cbd0;
+    }
+    code,
+    .kicker {
+      color: var(--mint);
+      font: 11px monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    #empty {
+      margin: 10vh auto;
+      max-width: 540px;
+    }
+    #empty p {
+      color: #b4bdc6;
+      font-size: 16px;
+    }
+    #empty h1 {
+      font-size: 38px;
+      line-height: 1.14;
+      letter-spacing: -1.6px;
+      margin: 14px 0;
+    }
+    #empty button {
+      margin-top: 12px;
+    }
+    #delete {
+      color: #f29591;
+    }
+    #time {
+      font: 12px monospace;
+    }
+    #files {
+      margin-top: 12px;
+    }
+    #files a {
+      font-size: 13px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 820px) {
+      main {
+        display: flex;
+        flex-direction: column;
+      }
+      aside {
+        min-height: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 16px;
+      }
+      #list {
+        max-height: 150px;
+      }
+      section {
+        padding: 16px;
+      }
+      #empty {
+        margin: 20px 0;
+      }
+      #drop {
+        padding: 12px;
+      }
+      #seek {
+        min-width: 90px;
+      }
+      canvas,
+      video {
+        height: 310px;
+      }
+    }
+  </style>
+  <header>
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      stroke="#acf2d0"
+      stroke-width="4"
+      stroke-linecap="round"
+    >
+      <path d="M3 25V12m7 19V5m8 20V11m8 20V5m7 19V12" /></svg
+    ><strong>MotionLib</strong><small>Studio</small
+    ><span>Lokale Bibliothek</span>
+  </header>
+  <main>
+    <aside>
+      <input
+        type="file"
+        hidden
+        id="file"
+        accept=".mov,.mp4,.webm,.mkv,.avi,.glb,.bvh,.fbx"
+      />
+      <button id="drop">
+        <b>+ Datei wählen oder ablegen</b><br /><small
+          >Video · GLB · BVH · FBX</small
+        >
+      </button>
+      <details>
+        <summary>Analyse einstellen</summary>
+        <label>Personen pro Aufnahme</label
+        ><select id="people">
+          <option value="1">Einzelperson</option>
+          <option value="2">Bis zu 2 · nur Körper</option>
+          <option value="3">Bis zu 3 · nur Körper</option>
+          <option value="4">Bis zu 4 · nur Körper</option>
+        </select>
+        <label
+          ><input checked disabled type="checkbox" />Körper und
+          Bewegungstags</label
+        >
+        <label><input id="hands" type="checkbox" checked />Hände</label
+        ><label><input id="face" type="checkbox" checked />Gesicht</label
+        ><label
+          ><input id="camera" type="checkbox" checked />Bildbewegung</label
+        >
+        <label
+          ><input id="planar" type="checkbox" />Frontale 2D-Bewegung (ohne
+          Tiefe)</label
+        ><label
+          ><input id="fast" type="checkbox" />Schnellmodus (kleineres
+          Modell)</label
+        ><label>Objektbereich im ersten Bild</label
+        ><input id="roi" placeholder="x, y, Breite, Höhe (0–1)" /><small
+          >Optional, z. B. 0.4,0.5,0.1,0.2</small
+        >
+        <p class="muted">
+          Max. 60 s und 256 MiB. Beim ersten Video werden die benötigten Modelle
+          geladen.
+        </p>
+      </details>
+      <details>
+        <summary>Mehrere Kameras</summary>
+        <p class="muted">
+          Synchronisierte Einzelaufnahmen in der Reihenfolge der aktiven
+          QCA-Kameras. Motion-IDs durch Leerzeichen trennen.
+        </p>
+        <input id="camids" placeholder="IDs der Aufnahmen" /><label
+          >QCA-Kalibrierung<input type="file" id="qca" /></label
+        ><button id="combine">3D kombinieren</button>
+      </details>
+      <div id="msg" role="status"></div>
+      <progress hidden id="progress" max="1"></progress>
+      <h2>Bibliothek <small id="count"></small></h2>
+      <input
+        type="search"
+        id="search"
+        placeholder="Titel oder Tags suchen"
+        aria-label="Suche"
+      />
+      <div id="list"></div>
+      <button id="demos">10 Testbewegungen laden</button>
+    </aside>
+    <section>
+      <div id="empty">
+        <div class="kicker">Motion Capture / 01</div>
+        <h1>Vom Video zum beweglichen Skelett</h1>
+        <p>
+          Lege einen kurzen Clip mit einer sichtbaren Person ab. Vergleiche die
+          Aufnahme mit der berechneten Bewegung und exportiere sie für Blender
+          oder StoryPipe.
+        </p>
+        <button class="primary" id="open">Aufnahme auswählen</button>
+      </div>
+      <div id="panel" hidden>
+        <div class="kicker" id="meta"></div>
+        <h1 id="name"></h1>
+        <div class="stage" id="stage">
+          <video muted playsinline hidden id="video"></video
+          ><canvas
+            width="960"
+            height="800"
+            id="canvas"
+            aria-label="3D-Skelett, ziehen zum Drehen"
+          ></canvas>
+          <nav>
+            <button id="play">Start</button
+            ><input
+              id="seek"
+              aria-label="Frame"
+              type="range"
+              value="0"
+              min="0"
+            /><span id="time"></span>
+            <select id="speed" aria-label="Geschwindigkeit">
+              <option>0.25</option>
+              <option>0.5</option>
+              <option selected>1</option>
+              <option>2</option>
+            </select>
+            <button id="front">Front</button><button id="side">Profil</button
+            ><button id="source" hidden>Original</button>
+          </nav>
+        </div>
+        <div id="quality"></div>
+        <div class="row" id="files"></div>
+        <details open>
+          <summary>Beschreibung und Tags</summary>
+          <p class="row">
+            <input id="title" aria-label="Titel" /><input
+              id="tags"
+              aria-label="Tags"
+            /><button id="save" class="primary">Speichern</button>
+          </p>
+          <div class="row">
+            <button id="local">Ollama</button
+            ><button id="cloud">OpenRouter …</button
+            ><small>KI-Tags aus sechs Bildern</small>
+          </div>
+        </details>
+        <details>
+          <summary>StoryPipe-Zuordnung</summary>
+          <p class="muted">
+            Erzeugt einen Ausschnitt für Block und Shot. Namen aus dem
+            Zielprojekt verwenden.
+          </p>
+          <div class="row">
+            <input id="actor" placeholder="Actor-ID" /><input
+              id="line"
+              placeholder="Line-ID"
+            /><select id="channel">
+              <option>pose</option>
+              <option>body</option>
+              <option>hand</option></select
+            ><input id="value" placeholder="Rig-Wert" /><button id="story">
+              JSON laden
+            </button>
+          </div>
+        </details>
+        <details>
+          <summary>Community-Beitrag vorbereiten</summary>
+          <p class="muted">
+            Nur lokaler ZIP-Export. Titel, Tags, Bewegung und Skelettvorschau
+            werden übernommen. Quelldatei und Beobachtungsdaten bleiben privat.
+          </p>
+          <div class="row">
+            <input id="credit" placeholder="Urheber und Quelle" /><select
+              id="license"
+            >
+              <option>CC-BY-4.0</option>
+              <option>CC0-1.0</option>
+            </select>
+          </div>
+          <label
+            ><input id="rights" type="checkbox" />Ich darf diese Daten unter der
+            gewählten Lizenz veröffentlichen.</label
+          ><button id="community">Beitrag als ZIP speichern</button>
+        </details>
+        <p><button id="delete">Lokal löschen</button></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      msg = (t) => ($("msg").textContent = t);
+    let zoom = 320,
+      center = 0.96,
+      m,
+      pts,
+      parents,
+      angle = 0,
+      frame = 0,
+      playing = false,
+      stamp = 0,
+      drag = null,
+      items = [],
+      seq = 0;
+    const canvas = $("canvas"),
+      ctx = canvas.getContext("2d"),
+      vid = $("video");
+    async function api(url, body, blob = false) {
+      let opt =
+        body === undefined
+          ? {}
+          : { method: "POST", headers: { "X-Motion": "__TOKEN__" }, body };
+      if (body !== undefined && !(body instanceof FormData)) {
+        opt.headers["Content-Type"] = "application/json";
+        opt.body = JSON.stringify(body);
+      }
+      const r = await fetch(url, opt);
+      if (!r.ok)
+        throw Error(
+          (await r.json().catch(() => ({}))).detail || "Fehler " + r.status,
+        );
+      return blob ? r.blob() : r.json();
+    }
+    window.onunhandledrejection = (e) => msg(e.reason.message);
+    function draw() {
+      if (!pts) return;
+      const p = pts[frame],
+        x = Math.cos(angle),
+        z = Math.sin(angle);
+      ctx.fillStyle = "#191e23";
+      ctx.fillRect(0, 0, 960, 800);
+      function project([a, b, c]) {
+        return [
+          480 + zoom * (a * x + c * z),
+          400 - zoom * (b - center) + zoom * 0.13 * (c * x - a * z),
+          c * x - a * z,
+        ];
+      }
+      function line(a, b, w, col) {
+        ctx.beginPath();
+        ctx.moveTo(...a.slice(0, 2));
+        ctx.lineTo(...b.slice(0, 2));
+        ctx.strokeStyle = col;
+        ctx.lineWidth = w;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      for (let i = -10; i <= 10; i++)
+        for (let j of [-2, 2])
+          line(project([i / 5, 0, j]), project([i / 5, 0, -j]), 2, "#30383e");
+      for (let i = -10; i <= 10; i++)
+        line(project([2, 0, i / 5]), project([-2, 0, i / 5]), 2, "#30383e");
+      let a = p.map(project);
+      for (let j of parents
+        .map((_, j) => j)
+        .slice(1)
+        .sort((j, k) => a[j][2] - a[k][2])) {
+        let b = a[parents[j]],
+          c = a[j],
+          col =
+            j < 4
+              ? "#e1e6eb"
+              : j < 8 || (j >= 12 && j < 16)
+                ? "#a4eccd"
+                : "#ffaf7a";
+        line(b, c, j < 4 ? 38 : 25, "#101416");
+        line(b, c, j < 4 ? 31 : 18, col);
+        if (j === 3) {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(c[0], c[1], 36, 0, Math.PI * 2);
+          ctx.fill();
+        } else line(c, c, 22, col);
+        if (j !== 3) line(c, c, 8, "#243038");
+      }
+      $("time").textContent = frame + 1 + " / " + pts.length;
+      $("seek").value = frame;
+      if (!vid.hidden && Math.abs(vid.currentTime - frame / m.fps) > 0.045)
+        vid.currentTime = frame / m.fps;
+    }
+    function tick(t) {
+      if (playing && pts && t - stamp >= 1000 / m.fps / +$("speed").value) {
+        frame = (frame + 1) % pts.length;
+        stamp = t;
+        draw();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    function play(b) {
+      playing = b;
+      $("play").textContent = b ? "Pause" : "Start";
+    }
+    $("play").onclick = () => play(!playing);
+    $("seek").oninput = (e) => {
+      play(false);
+      frame = +e.target.value;
+      draw();
+    };
+    canvas.onpointerdown = (e) => {
+      drag = e.clientX;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove = (e) => {
+      if (drag !== null) {
+        angle += (e.clientX - drag) / 100;
+        drag = e.clientX;
+        draw();
+      }
+    };
+    canvas.onlostpointercapture = () => (drag = null);
+    $("front").onclick = () => {
+      angle = 0;
+      draw();
+    };
+    $("side").onclick = () => {
+      angle = Math.PI / 2;
+      draw();
+    };
+    function source(show) {
+      vid.hidden = !show;
+      $("stage").classList.toggle("compare", show);
+      draw();
+    }
+    $("source").onclick = () => source(vid.hidden);
+    function list() {
+      const words = $("search").value.toLowerCase().split(/\s+/);
+      const all = items.filter((i) =>
+        words.every((w) =>
+          (i.title + " " + i.tags.join(" ")).toLowerCase().includes(w),
+        ),
+      );
+      $("count").textContent = all.length;
+      $("list").replaceChildren();
+      for (let i of all) {
+        let b = document.createElement("button"),
+          s = document.createElement("small");
+        b.textContent = i.title;
+        s.textContent =
+          (i.frames / i.fps).toFixed(1) +
+          " s · " +
+          i.tags.slice(0, 3).join(" · ");
+        b.append(s);
+        b.onclick = () => select(i);
+        b.classList.toggle("active", i.id === m?.id);
+        $("list").append(b);
+      }
+    }
+    $("search").oninput = list;
+    const url = (k) => "/items/" + m.id + "/" + k;
+    async function select(item) {
+      const n = ++seq;
+      play(false);
+      m = item;
+      $("rights").checked = false;
+      list();
+      pts = null;
+      const a = await api(url("points"));
+      if (n !== seq) return;
+      pts = a.points;
+      let ymin = 0,
+        ymax = 1.95,
+        radius = 1.1;
+      for (let pose of pts)
+        for (let [x, y, z] of pose) {
+          ymin = Math.min(ymin, y);
+          ymax = Math.max(ymax, y);
+          radius = Math.max(radius, Math.hypot(x, z));
+        }
+      center = (ymin + ymax) / 2;
+      zoom = Math.min(415 / radius, 690 / (ymax - ymin + 0.26 * radius));
+      parents = a.parents;
+      frame = 0;
+      angle = 0;
+      $("seek").max = pts.length - 1;
+      $("panel").hidden = false;
+      $("empty").hidden = true;
+      $("name").textContent = $("title").value = m.title;
+      $("tags").value = m.tags.join(", ");
+      $("meta").textContent =
+        m.source.kind + " / " + m.fps.toFixed(2) + " FPS / " + m.id;
+      const q = m.quality;
+      $("quality").textContent =
+        "Prüfung offen · " +
+        q.missing.length +
+        " Frames ergänzt · " +
+        q.low_visibility.length +
+        " mit geringer Sichtbarkeit · größte Gelenkänderung " +
+        (q.peak_joint_step_m * 100).toFixed(1) +
+        " cm";
+      if (q.jump_frames)
+        $("quality").textContent +=
+          " · " +
+          q.jump_frames.length +
+          " Sprünge · " +
+          q.cut_frames.length +
+          " Schnittverdachte";
+      if (m.source.metrics)
+        $("quality").textContent +=
+          " · Fehler der Rückprojektion (Median) " +
+          m.source.metrics.median_reprojection_px.toFixed(1) +
+          " px";
+      const src = Object.keys(m.files).find((k) => k.startsWith("source."));
+      $("source").hidden = !src;
+      vid.removeAttribute("src");
+      if (src) vid.src = url(src);
+      source(!!src);
+      $("files").replaceChildren();
+      for (let k of [
+        "package.zip",
+        "motion.glb",
+        "motion.bvh",
+        "motion.json",
+        "preview.mp4",
+        "validation.json",
+      ]) {
+        const a = document.createElement("a");
+        a.textContent = k;
+        a.href = url(k);
+        a.download = m.id + "-" + k;
+        $("files").append(a);
+      }
+      draw();
+    }
+    async function refresh(id) {
+      items = await api("/items");
+      list();
+      if (items.length)
+        await select(items.find((i) => i.id === id) || items[0]);
+      else {
+        $("panel").hidden = true;
+        $("empty").hidden = false;
+        play(false);
+        m = null;
+      }
+    }
+    async function job(path, body) {
+      $("progress").hidden = false;
+      $("progress").value = 0;
+      msg("Verarbeitung läuft …");
+      try {
+        let key = await api(path, body);
+        while (true) {
+          await new Promise((r) => setTimeout(r, 450));
+          const j = await api("/jobs/" + key);
+          $("progress").value = j.progress;
+          if (j.status === "error") throw Error(j.detail);
+          if (j.status === "done") {
+            msg("Lokal gespeichert");
+            $("search").value = "";
+            await refresh(j.item?.id);
+            break;
+          }
+        }
+      } finally {
+        $("progress").hidden = true;
+      }
+    }
+    function upload(f) {
+      if (!f) return;
+      let data = new FormData(),
+        o = {};
+      for (let k of ["hands", "face", "camera", "planar", "fast"])
+        if ($(k).checked) o[k] = true;
+      if ($("roi").value) o.roi = $("roi").value.split(",").map(Number);
+      if (+$("people").value > 1) o.people = +$("people").value;
+      data.append("file", f);
+      data.append("options", JSON.stringify(o));
+      job("/upload", data);
+    }
+    $("drop").onclick = $("open").onclick = () => $("file").click();
+    $("file").onchange = (e) => {
+      upload(e.target.files[0]);
+      e.target.value = "";
+    };
+    $("drop").ondragover = (e) => {
+      e.preventDefault();
+      $("drop").classList.add("over");
+    };
+    $("drop").ondragleave = () => $("drop").classList.remove("over");
+    $("drop").ondrop = (e) => {
+      e.preventDefault();
+      $("drop").ondragleave();
+      upload(e.dataTransfer.files[0]);
+    };
+    $("combine").onclick = () => {
+      const f = $("qca").files[0];
+      if (!f) return msg("Kalibrierung fehlt");
+      const data = new FormData();
+      data.append("ids", $("camids").value);
+      data.append("file", f);
+      job("/multiview", data);
+    };
+    $("demos").onclick = () => job("/demo", {});
+    $("save").onclick = async () => {
+      await api(url("edit"), {
+        title: $("title").value,
+        tags: $("tags").value,
+      });
+      await refresh(m.id);
+      msg("Gespeichert");
+    };
+    $("delete").onclick = async () => {
+      if (confirm("Aufnahme und Bewegung unwiderruflich löschen?")) {
+        await api(url("delete"), {});
+        await refresh();
+      }
+    };
+    $("local").onclick = () => job(url("vision"), {});
+    $("cloud").onclick = () => {
+      if (
+        confirm(
+          "Sechs Bilder an OpenRouter und den Modellanbieter senden? Es können Kosten entstehen.",
+        )
+      )
+        job(url("vision?remote=true"), {});
+    };
+    for (let [id, keys, ext] of [
+      ["story", ["actor", "line", "value", "channel"], "json"],
+      ["community", ["credit", "license"], "zip"],
+    ]) {
+      $(id).onclick = async () => {
+        let data = Object.fromEntries(keys.map((k) => [k, $(k).value]));
+        if (id === "community") data.rights = $("rights").checked;
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(await api(url(id), data, true));
+        a.download = m.id + "-" + id + "." + ext;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      };
+    }
+    refresh();
+  </script>
+</html>

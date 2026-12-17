@@ -1,0 +1,71 @@
+{
+  "clips": {
+    "motion_00000000000a": {
+      "keys": [
+        {
+          "pose": "wave_center",
+          "frames": 3
+        },
+        {
+          "pose": "wave_in",
+          "frames": 8
+        },
+        {
+          "pose": "wave_center",
+          "frames": 4
+        },
+        {
+          "pose": "wave_out",
+          "frames": 8
+        },
+        {
+          "pose": "wave_center",
+          "frames": 4
+        },
+        {
+          "pose": "wave_in",
+          "frames": 8
+        },
+        {
+          "pose": "wave_center",
+          "frames": 4
+        },
+        {
+          "pose": "wave_out",
+          "frames": 8
+        },
+        {
+          "pose": "wave_center",
+          "frames": 1
+        }
+      ],
+      "loop": false
+    }
+  },
+  "actions": [
+    {
+      "id": "motion_00000000000a",
+      "text": "Winken",
+      "kind": "movement",
+      "required": true
+    }
+  ],
+  "events": [
+    {
+      "at": {
+        "line_id": "L01",
+        "edge": "start"
+      },
+      "channel": "clip",
+      "target": "hero",
+      "value": "motion_00000000000a",
+      "action": "motion_00000000000a"
+    }
+  ],
+  "review": {
+    "mean_distance_m": 0.010599024510003987,
+    "max_distance_m": 0.02604889947353067,
+    "fps": 24,
+    "status": "needs_review"
+  }
+}

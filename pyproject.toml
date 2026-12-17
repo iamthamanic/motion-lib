@@ -1,0 +1,33 @@
+[build-system]
+requires=["setuptools>=69"]
+build-backend="setuptools.build_meta"
+[project]
+name="motionlib-studio"
+version="1.0.0"
+description="Local motion capture, interchange and review"
+requires-python=">=3.11,<3.13"
+dependencies=[
+  "mediapipe==0.10.21",
+  "opencv-contrib-python==4.11.0.86",
+  "numpy==1.26.4",
+  "scipy>=1.13,<2",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "certifi",
+  "python-multipart>=0.0.20",
+  "pillow>=10",
+]
+[project.optional-dependencies]
+rtm=["onnxruntime>=1.16,<2"]
+mink=["mink>=0.0.5"]
+coreml=["coremltools>=7"]
+all=["onnxruntime>=1.16,<2","mink>=0.0.5"]
+[project.scripts]
+motionlib="motionlib.cli:main"
+[tool.setuptools]
+packages=["motionlib", "motionlib.adapters"]
+[tool.setuptools.package-data]
+motionlib=["*.html","*.json"]
+
+[tool.ruff.lint]
+select=["F","I","E9","E741","B023"]

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionLib 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "names",
+    "parents",
+    "offsets",
+    "fps",
+    "root",
+    "rotations"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "names": {
+      "const": [
+        "Hips",
+        "Spine",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase"
+      ]
+    },
+    "parents": {
+      "const": [
+        -1,
+        0,
+        1,
+        2,
+        2,
+        4,
+        5,
+        6,
+        2,
+        8,
+        9,
+        10,
+        0,
+        12,
+        13,
+        14,
+        0,
+        16,
+        17,
+        18
+      ]
+    },
+    "offsets": {
+      "const": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.26,
+          0.0
+        ],
+        [
+          0.0,
+          0.28,
+          0.0
+        ],
+        [
+          0.0,
+          0.2,
+          0.0
+        ],
+        [
+          0.06,
+          0.0,
+          0.0
+        ],
+        [
+          0.14,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.26,
+          0.0,
+          0.0
+        ],
+        [
+          -0.06,
+          0.0,
+          0.0
+        ],
+        [
+          -0.14,
+          0.0,
+          0.0
+        ],
+        [
+          -0.3,
+          0.0,
+          0.0
+        ],
+        [
+          -0.26,
+          0.0,
+          0.0
+        ],
+        [
+          0.105,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.43,
+          0.0
+        ],
+        [
+          0.0,
+          -0.43,
+          0.0
+        ],
+        [
+          0.0,
+          -0.07,
+          0.15
+        ],
+        [
+          -0.105,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.43,
+          0.0
+        ],
+        [
+          0.0,
+          -0.43,
+          0.0
+        ],
+        [
+          0.0,
+          -0.07,
+          0.15
+        ]
+      ]
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "root": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1801,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "rotations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1801,
+      "items": {
+        "type": "array",
+        "minItems": 20,
+        "maxItems": 20,
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
