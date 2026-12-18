@@ -1,4 +1,4 @@
-"""Public catalog validation. Only canonical movement data is accepted."""
+"""Public catalog validation. Canonical movement data is accepted and preserved."""
 
 import hashlib
 import json
@@ -9,28 +9,44 @@ from pathlib import Path
 
 import numpy as np
 
-from .core import LIB, save, write_motion
-from .rig import OFFSETS, N, P
+from .core import COMMUNITY_FILES, LIB, file_digests, save
+from .rig import OFFSETS, N, P, bvh, fk, glb
+
+# Optional canonical extras preserved on roundtrip when present.
+OPTIONAL_CANONICAL = frozenset(
+    {
+        "hands.json",
+        "face.json",
+        "reference.json",
+        "storypipe-hook.json",
+    }
+)
 
 
 def check(file):
     with zipfile.ZipFile(file) as z:
-        allowed = {
-            "manifest.json",
+        names = set(z.namelist())
+        if any("/" in n or n.startswith(".") for n in names):
+            raise ValueError("Community-Paket ungültig")
+        if "manifest.json" not in names or "motion.json" not in names:
+            raise ValueError("Community-Paket ungültig")
+        # Backward compatible: exact legacy set OR subset of COMMUNITY_FILES + manifest
+        allowed = {"manifest.json"} | set(COMMUNITY_FILES)
+        if not names <= allowed:
+            raise ValueError("Community-Paket ungültig")
+        if sum(f.file_size for f in z.infolist()) > 48 * 1024**2:
+            raise ValueError("Community-Paket ungültig")
+        # Require core numerical + quality files
+        core_need = {
             "motion.json",
-            "motion.bvh",
-            "motion.glb",
             "validation.json",
             "contacts.json",
-            "preview.mp4",
         }
-        if (
-            set(z.namelist()) != allowed
-            or len(z.infolist()) != len(allowed)
-            or sum(f.file_size for f in z.infolist()) > 48 * 1024**2
-        ):
+        if not core_need <= names:
             raise ValueError("Community-Paket ungültig")
         m = json.loads(z.read("manifest.json"))
+        if "manifest.json" in m.get("files", {}):
+            raise ValueError("manifest.json darf keine eigene Prüfsumme enthalten")
         if (
             m["license"] not in ["CC0-1.0", "CC-BY-4.0"]
             or not m["credit"].strip()
@@ -43,8 +59,12 @@ def check(file):
             or not all(isinstance(t, str) for t in m["tags"])
         ):
             raise ValueError("Metadaten")
-        for k in allowed - {"manifest.json"}:
-            if hashlib.sha256(z.read(k)).hexdigest() != m["files"][k]:
+        for k, expected in m["files"].items():
+            if k == "manifest.json":
+                raise ValueError("Beschädigte Datei " + k)
+            if k not in names:
+                raise ValueError("Beschädigte Datei " + k)
+            if hashlib.sha256(z.read(k)).hexdigest() != expected:
                 raise ValueError("Beschädigte Datei " + k)
         a = json.loads(z.read("motion.json"))
         n = m["frames"]
@@ -66,11 +86,29 @@ def check(file):
             or not np.allclose(np.linalg.norm(q, axis=2), 1, atol=0.0001)
         ):
             raise ValueError("Daten ungültig")
-        return m, root, q, a["fps"]
+        extras = {
+            name: json.loads(z.read(name))
+            for name in OPTIONAL_CANONICAL
+            if name in names
+        }
+        contacts = json.loads(z.read("contacts.json"))
+        validation = json.loads(z.read("validation.json"))
+        return m, root, q, a["fps"], extras, contacts, validation, names
+
+
+def _rebuild_derived(path: Path, root, q, fps):
+    """Regenerate GLB/BVH/preview from canonical motion (lossy media OK to rebuild)."""
+    pts = fk(root, q)
+    glb(path / "motion.glb", root, q, fps)
+    bvh(path / "motion.bvh", root, q, fps)
+    from .core import frames_video
+
+    frames_video(path / "preview.mp4", pts, fps)
 
 
 def install(file):
-    m, root, q, fps = check(file)
+    """Import community ZIP preserving all canonical numerical payloads."""
+    m, root, q, fps, extras, contacts, validation, names = check(file)
     LIB.mkdir(parents=True, exist_ok=True)
     dest = LIB / m["id"]
     if dest.exists():
@@ -78,18 +116,42 @@ def install(file):
     with tempfile.TemporaryDirectory(dir=LIB.parent) as tmp:
         p = Path(tmp) / m["id"]
         p.mkdir()
-        item = write_motion(
-            p, m["title"], root, q, fps, dict(kind="community"), tags=m["tags"]
+        # Preserve motion.json bytes for lossless numerical roundtrip
+        with zipfile.ZipFile(file) as z:
+            motion_raw = z.read("motion.json")
+            (p / "motion.json").write_bytes(motion_raw)
+            for name in OPTIONAL_CANONICAL:
+                if name in names:
+                    (p / name).write_bytes(z.read(name))
+            (p / "contacts.json").write_bytes(z.read("contacts.json"))
+            (p / "validation.json").write_bytes(z.read("validation.json"))
+        _rebuild_derived(p, root, q, fps)
+        item = dict(
+            id=m["id"],
+            title=m["title"],
+            tags=list(m["tags"]),
+            source=dict(kind="community", from_zip=True),
+            version=m.get("version", "0.1"),
+            fps=fps,
+            frames=m["frames"],
+            quality=validation if isinstance(validation, dict) else dict(status="needs_review"),
+            license=m["license"],
+            credit=m["credit"],
+            files=file_digests(p),
         )
-        item.update(license=m["license"], credit=m["credit"])
+        if m.get("mode"):
+            item["mode"] = m["mode"]
         save(p / "manifest.json", item)
+        from .core import validate
+
+        validate(p)
         p.rename(dest)
     return item
 
 
 def index(base):
     entries = []
-    for file in sorted(base.glob("*.zip")):
+    for file in sorted(Path(base).glob("*.zip")):
         m, *_ = check(file)
         if file.stem != m["id"]:
             raise ValueError("Dateiname muss ID sein")
@@ -97,6 +159,7 @@ def index(base):
             {
                 k: m[k]
                 for k in ("id", "title", "tags", "credit", "license", "frames", "fps")
+                if k in m
             }
         )
     return entries
@@ -111,7 +174,7 @@ def write_catalog(base, out=None):
 
 
 def workflow_checklist():
-    """Community Library contribution steps (0.9.0)."""
+    """Community Library contribution steps."""
     return [
         "Validate locally: motionlib validate ID",
         "Export community ZIP: motionlib community ID out.zip --license … --credit … --rights-confirmed",
@@ -120,3 +183,10 @@ def workflow_checklist():
         "motionlib index folder > community/index.json",
         "Open a pull request per CONTRIBUTING.md — do not commit source video",
     ]
+
+
+def roundtrip_canonical_keys():
+    """Keys that must survive community export → install (numerical fidelity)."""
+    return sorted(
+        {"motion.json", "contacts.json", "validation.json"} | OPTIONAL_CANONICAL
+    )

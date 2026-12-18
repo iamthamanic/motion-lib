@@ -28,6 +28,14 @@ exports/
 !golden/**/*.glb
 !golden/**/*.bvh
 !community/*.zip
+!library/assets/**/*.mp4
+!library/assets/**/*.glb
+!library/assets/**/*.bvh
+!library/assets/**/*.webp
+# Never commit raw source videos into the versioned library
+library/assets/**/source.*
+library/_inbox/
+library/_tmp/
 .venv-benchmark/
 benchmarks/results/
 benchmarks/categories/**/*.mp4

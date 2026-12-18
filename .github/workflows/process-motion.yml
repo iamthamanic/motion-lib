@@ -1,0 +1,162 @@
+# Ingest a motion job without committing raw video into git history.
+# Input: signed HTTPS URL and/or a workflow artifact with input.mp4.
+# Output: artifact motion-asset-<id> (package without source.*).
+name: process-motion
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "HTTPS URL to raw video (temp; not committed)"
+        required: false
+        type: string
+      artifact_name:
+        description: "Optional artifact containing input.mp4"
+        required: false
+        type: string
+      mode:
+        description: "Pipeline mode"
+        required: true
+        default: quality
+        type: choice
+        options: [fast, quality, production]
+      title:
+        description: "Motion title override"
+        required: false
+        default: ""
+        type: string
+  workflow_call:
+    inputs:
+      video_url:
+        required: false
+        type: string
+      artifact_name:
+        required: false
+        type: string
+      mode:
+        required: true
+        type: string
+        default: quality
+      title:
+        required: false
+        type: string
+        default: ""
+    outputs:
+      asset_id:
+        description: "Created motion id"
+        value: ${{ jobs.process.outputs.asset_id }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: process-motion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-24.04
+    outputs:
+      asset_id: ${{ steps.ingest.outputs.asset_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: Stage inbox
+        run: mkdir -p /tmp/motionlib-inbox
+
+      - name: Download input artifact
+        if: ${{ inputs.artifact_name != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: /tmp/motionlib-inbox
+
+      - name: Fetch video URL
+        if: ${{ inputs.video_url != '' }}
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+        run: |
+          set -euo pipefail
+          case "$VIDEO_URL" in
+            https://*) ;;
+            *) echo "Only https:// video_url allowed"; exit 1 ;;
+          esac
+          curl -fsSL --max-filesize 268435456 -o /tmp/motionlib-inbox/input.mp4 "$VIDEO_URL"
+
+      - name: Validate input
+        run: |
+          set -euo pipefail
+          test -f /tmp/motionlib-inbox/input.mp4
+          python - <<'PY'
+          import hashlib, pathlib
+          p = pathlib.Path("/tmp/motionlib-inbox/input.mp4")
+          assert p.stat().st_size <= 256 * 1024**2, "too large"
+          print("sha256", hashlib.sha256(p.read_bytes()).hexdigest())
+          print("bytes", p.stat().st_size)
+          PY
+
+      - name: Ingest (no git write)
+        id: ingest
+        env:
+          MOTIONLIB_HOME: /tmp/motionlib-home
+          MODE: ${{ inputs.mode }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$MOTIONLIB_HOME"
+          motionlib import /tmp/motionlib-inbox/input.mp4 --mode "$MODE" | tee /tmp/ingest.json
+          python - <<'PY'
+          import json, os, pathlib, shutil
+          from motionlib.core import file_digests, read, save, validate
+          m = json.loads(pathlib.Path("/tmp/ingest.json").read_text())
+          mid = m["id"]
+          src = pathlib.Path(os.environ["MOTIONLIB_HOME"]) / "library" / mid
+          for p in src.glob("source.*"):
+              p.unlink()
+          out = pathlib.Path("/tmp/motion-asset") / mid
+          if out.exists():
+              shutil.rmtree(out)
+          shutil.copytree(src, out)
+          man = read(out / "manifest.json")
+          man["files"] = file_digests(out)
+          if os.environ.get("TITLE"):
+              man["title"] = os.environ["TITLE"]
+          # Duplicate detect vs repo library index when present
+          idx = pathlib.Path("library/index.json")
+          if idx.exists():
+              data = json.loads(idx.read_text())
+              src_sha = (man.get("source") or {}).get("sha256")
+              for a in data.get("assets") or []:
+                  if a.get("id") == mid:
+                      raise SystemExit(f"duplicate id {mid}")
+                  if src_sha and a.get("source_sha256") == src_sha:
+                      raise SystemExit(f"duplicate source sha256 {src_sha}")
+          save(out / "manifest.json", man)
+          validate(out)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"asset_id={mid}\n")
+          print("asset_id", mid)
+          PY
+
+      - name: Upload motion asset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-asset-${{ steps.ingest.outputs.asset_id }}
+          path: /tmp/motion-asset/${{ steps.ingest.outputs.asset_id }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Scrub temp raws
+        if: always()
+        run: rm -rf /tmp/motionlib-inbox /tmp/motionlib-home /tmp/ingest.json

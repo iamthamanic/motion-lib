@@ -1,8 +1,8 @@
-# MotionLib Studio 1.0.0
+# MotionLib Studio 1.0.1
 
 Lokale Bewegungsanalyse für Blender und StoryPipe. Die [Messwerte und Grenzen](VERIFICATION.md) stammen aus synthetischen und realen Aufnahmen. Browser, CLI und REST-Endpunkte verwenden denselben Python-Kern. Die private Bibliothek liegt außerhalb des Repositories. Für Videoanalyse und Export wird kein KI-Konto benötigt.
 
-**Modes** (CLI `--mode`): **fast** = MediaPipe Full preview; **quality** = spatial 3D depth + temporal stabilization (default); **production** = hands/fingers, 3D contacts, IK, StoryPipe hooks. Backends: `motionlib backends`. Model compare: `motionlib compare-models video.mp4`. Install extras: [docs/INSTALL.md](docs/INSTALL.md). Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+**Modes** (CLI `--mode`): **fast** = MediaPipe Full preview; **quality** = spatial 3D depth + temporal stabilization (default); **production** = hands/fingers, 3D contacts, IK, StoryPipe hooks. Backends: `motionlib backends` (experimental adapters are labeled). Model compare: `motionlib compare-models video.mp4`. GitHub library: `library/index.json` + [docs/CI.md](docs/CI.md). DoD matrix: [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md). Install: [docs/INSTALL.md](docs/INSTALL.md). Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ![Studio mit synthetischem Winktest](studio.png)
 
@@ -80,6 +80,9 @@ motionlib people gruppe.mp4 --limit 2
 motionlib multiview Calib.qca.txt ID1 ID2 ID3 ID4
 motionlib storypipe-bundle ID hero L01 --mapping wave-map.json --out /tmp/sp
 motionlib acceptance ID
+motionlib catalog build
+motionlib catalog search winken
+motionlib backends
 ```
 
 Der [Realvideotest](VERIFICATION.md) lädt die verwendeten Beispieldateien nur nach ausdrücklichem CLI-Aufruf. Die fremden Aufnahmen und Modellgewichte sind nicht Teil dieses Repositories.
@@ -96,6 +99,7 @@ Siehe [Prüfbericht](VERIFICATION.md) und [Datenvertrag](FORMAT.md). Code und mi
 
 ## Recent changes
 
+- **2026-12-17** — 1.0.1 production readiness: P0 checksum/acceptance, lossless community roundtrip, GitHub library + Actions (`docs/PRODUCTION_READINESS.md`, `docs/CI.md`)
 - **2026-12-17** — MotionLib Studio 1.0.0: Modes/adapters, StoryPipe, OpenRouter cloud tagging (`docs/INSTALL.md`, `docs/CHANGELOG.md`)
 
 ## Auf GitHub stellen

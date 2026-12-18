@@ -28,6 +28,17 @@ def run():
     sub.add_parser("doctor")
     sub.add_parser("modes")
     sub.add_parser("backends")
+    a = sub.add_parser("catalog")
+    cat = a.add_subparsers(dest="catalog_cmd", required=True)
+    cat.add_parser("build").add_argument(
+        "root", type=Path, nargs="?", default=Path("library")
+    )
+    a = cat.add_parser("search")
+    a.add_argument("query", nargs="?", default="")
+    a.add_argument("--index", type=Path, default=Path("library/index.json"))
+    a = cat.add_parser("show")
+    a.add_argument("id")
+    a.add_argument("--index", type=Path, default=Path("library/index.json"))
     a = sub.add_parser("people")
     a.add_argument("file", type=Path)
     a.add_argument("--limit", type=int, default=3)
@@ -111,6 +122,18 @@ def run():
         from .adapters import available_backends
 
         return available_backends()
+    if cmd == "catalog":
+        from .catalog import build_index, search_index, write_index
+
+        if args.catalog_cmd == "build":
+            return write_index(args.root)
+        idx = json.loads(Path(args.index).read_text(encoding="utf8"))
+        if args.catalog_cmd == "search":
+            return search_index(idx, args.query)
+        hits = [a for a in idx.get("assets") or [] if a.get("id") == args.id]
+        if not hits:
+            raise ValueError("Unbekannte Motion im Katalog")
+        return hits[0]
     if cmd == "models":
         from .adapters.rtmw3d_adapter import download_rtmpose
 
@@ -125,12 +148,30 @@ def run():
 
         return detect_anime_style(args.file)
     if cmd == "acceptance":
-        from .acceptance import evaluate, from_validation
+        from .acceptance import (
+            FAIL,
+            NOT_TESTED,
+            applicability_from_validation,
+            evaluate,
+            from_validation,
+        )
         from .core import read
 
         path = get(args.id)
         q = read(path / "validation.json")
-        return evaluate({"package_valid": True}, from_validation(q))
+        result = evaluate(
+            {"package_valid": True},
+            from_validation(q),
+            applicability=applicability_from_validation(q),
+        )
+        # Fail-closed CLI: FAIL → exit 1; NOT_TESTED → exit 2 (incomplete, not PASS)
+        if result.get("status") == FAIL:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            sys.exit(1)
+        if result.get("status") == NOT_TESTED:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            sys.exit(2)
+        return result
     if cmd == "storypipe-bundle":
         from .storypipe import export_katulu_bundle
 

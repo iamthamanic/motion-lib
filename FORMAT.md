@@ -37,7 +37,14 @@ Der motion.json-Vertrag bleibt bei Version 0.1 (20 Körpergelenke). Zusätzliche
 | Datei | Bedeutung |
 |---|---|
 | hands.json | Fingerketten (21 Landmarks/Seite) in Weltmetern, an LeftHand/RightHand gebunden |
+| face.json | Optional: Blendshapes pro Frame (MediaPipe → Retarget-Mapping) |
+| reference.json | Charakterunabhängige Referenzgelenke mit confidence + t_ms |
 | storypipe-hook.json | Render-/Preflight-Hinweise für StoryPipe/Katulu |
+| keyframes/NNN.webp | Optionale Original-Stills (nur bei geklärten Rechten) |
 | contacts.json | Zusätzlich `contact_3d` mit distance_m / penetration_m (echte 3D-Nähe) |
+
+**Prüfsummen:** `manifest.json` enthält **niemals** eine Prüfsumme von sich selbst. `motionlib.core.file_digests()` schließt `manifest.json` aus.
+
+**GitHub-Bibliothek:** versionierte Pakete unter `library/assets/<id>/`, Katalog `library/index.json` (`motionlib.library.index/1`). Agenten: `motionlib catalog search|show` bzw. Raw-URLs — siehe [docs/CI.md](docs/CI.md). Rohvideos gehören nicht ins Repo.
 
 validation.json ergänzt jump_count, root_z_range_m, contact_error_m, max_penetration_m. Die absolute Hüfttiefe (Root-Z) ist bei monokularer Qualitätsschätzung nicht mehr fest null — siehe depth.apply_root_motion. Retarget-Profile dürfen `axes` / `axis_map` für Achsenausrichtung enthalten.

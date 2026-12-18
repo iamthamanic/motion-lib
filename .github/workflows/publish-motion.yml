@@ -1,0 +1,140 @@
+# Publish a validated motion-asset artifact into library/assets and refresh index.json.
+# Idempotent: skips if id already present with identical motion.json digest.
+# Prevents recursive workflow loops via [skip publish] commit trailers / path filters.
+name: publish-motion
+on:
+  workflow_dispatch:
+    inputs:
+      asset_artifact:
+        description: "Artifact name (motion-asset-<id>)"
+        required: true
+        type: string
+      asset_id:
+        description: "Motion id (must match artifact folder)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-motion-library
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Need write for library commit; token is GITHUB_TOKEN
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: Download asset artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.asset_artifact }}
+          path: /tmp/publish-asset
+
+      - name: Validate then publish
+        env:
+          ASSET_ID: ${{ inputs.asset_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, shutil, subprocess, sys
+          from motionlib.core import digest, file_digests, read, save, validate
+          from motionlib.catalog import write_index
+          from motionlib.acceptance import FAIL, applicability_from_validation, evaluate, from_validation
+
+          mid = os.environ["ASSET_ID"]
+          src = pathlib.Path("/tmp/publish-asset") / mid
+          if not src.is_dir():
+              # artifact may be flat
+              cand = list(pathlib.Path("/tmp/publish-asset").glob("*/manifest.json"))
+              if len(cand) == 1:
+                  src = cand[0].parent
+                  mid = src.name
+              else:
+                  raise SystemExit("asset folder not found in artifact")
+          if any(src.glob("source.*")):
+              raise SystemExit("refusing to publish asset that contains source video")
+          validate(src)
+          q = read(src / "validation.json")
+          measured = from_validation(q)
+          app = applicability_from_validation(q)
+          for k in ("synthetic_3d_mpjpe_mm", "real_mono_mpjpe_mm", "real_multicam_mpjpe_mm"):
+              app.setdefault(k, "NOT_APPLICABLE")
+          for k in ("hand_object_contact_mm", "unintended_penetration_mm", "person_id_swaps"):
+              if measured.get(k) is None:
+                  app.setdefault(k, "NOT_APPLICABLE")
+          if measured.get("implausible_joint_jumps") is None:
+              measured["implausible_joint_jumps"] = int(q.get("jump_count") or 0)
+          acc = evaluate({"package_valid": True}, measured, applicability=app)
+          if acc["status"] == FAIL:
+              print(json.dumps(acc, indent=2))
+              raise SystemExit("acceptance FAIL — not publishing")
+
+          dest_root = pathlib.Path("library/assets")
+          dest_root.mkdir(parents=True, exist_ok=True)
+          dest = dest_root / mid
+          motion_sha = digest(src / "motion.json")
+          if dest.exists():
+              existing = digest(dest / "motion.json")
+              if existing == motion_sha:
+                  print("idempotent skip: identical motion.json already published")
+                  write_index(pathlib.Path("library"))
+                  sys.exit(0)
+              raise SystemExit(f"asset {mid} exists with different motion.json — refuse overwrite")
+
+          shutil.copytree(src, dest)
+          man = read(dest / "manifest.json")
+          man["files"] = file_digests(dest)
+          man["publication"] = {
+              "status": "published",
+              "acceptance": acc["status"],
+          }
+          save(dest / "manifest.json", man)
+          validate(dest)
+          write_index(pathlib.Path("library"))
+          print("published", mid)
+          PY
+
+      - name: Commit library update
+        run: |
+          set -euo pipefail
+          git config user.name "motionlib-ci"
+          git config user.email "motionlib-ci[bot]@users.noreply.github.com"
+          git add library/assets library/index.json
+          if git diff --cached --quiet; then
+            echo "No library changes to commit"
+            exit 0
+          fi
+          git commit -m "$(cat <<'EOF'
+          Publish motion asset ${{ inputs.asset_id }}
+
+          [skip publish]
+          EOF
+          )"
+          git push
+
+      - name: Tag versioned publication
+        run: |
+          set -euo pipefail
+          TAG="motion-${{ inputs.asset_id }}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "tag exists: $TAG"
+          else
+            git tag -a "$TAG" -m "Published motion ${{ inputs.asset_id }}"
+            git push origin "$TAG"
+          fi
