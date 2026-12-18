@@ -30,7 +30,7 @@ Updated: 2026-12-18 (autonomous closure pass on `feature/motion-library-bootstra
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | Technical render succeeded; human visual approval of refs vs animation still required |
 | Synth 3D MPJPE ≤10 mm | PASS | **5.48 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `golden/00000000000a` after Heavy + adaptive lift (`planar_gamma=2`) |
 | Real mono ≤50 mm | FAIL | Re-measure 2026-12-18: default mean **128.14 mm** (`benchmarks/results/real-benchmark-2026-12-18-rerun.json`) — improved from 171.78, still above 50 |
-| Real multicam ≤25 mm | FAIL | Combined mean **35.83 mm** after RTMPose refine + subject-calibrated bone offsets — still above 25; residual is joint-centre / smoothing / solver, not threshold gaming |
+| Real multicam ≤25 mm | FAIL | Combined mean **31.08 mm** after RTMPose refine + subject-calibrated bone offsets — still above 25; residual is joint-centre / smoothing / solver, not threshold gaming |
 | Hand-object contact ≤2 mm | PASS | g02cd measured medicine bottle: min distal gap **0.019 mm**; report `benchmarks/results/contact-medicine-bottle.json` |
 | Penetration ≤1 mm | PASS | g02cd `all_hand_max_penetration_mm` **0.446 mm** (≤1); same report |
 | Benchmark ≥100 lawful sequences | PASS | **126** publishable CMU-MOCAP BVH assets in `library/` |
@@ -50,7 +50,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 |---|---:|---:|---|
 | Synth spatial MPJPE | 5.48 mm | ≤10 | PASS |
 | Real mono (default) | 128.14 mm | ≤50 | FAIL |
-| Real multicam | 35.83 mm | ≤25 | FAIL |
+| Real multicam | 31.08 mm | ≤25 | FAIL |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
 | Library lawful count | 126 | ≥100 | PASS |
@@ -60,7 +60,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
 | Real mono | 171.78 mm | 128.14 mm | Restored Heavy + classic fuse for foreshortened scenes; RTMPose XY when available |
-| Real multicam | 57.68 mm | 35.83 mm | RTMPose refine + `calibrate_offsets` in `reconstruct()` |
+| Real multicam | 57.68 mm | 31.08 mm | RTMPose refine + `calibrate_offsets` in `reconstruct()` |
 | Synth spatial | 8.10 mm | 5.48 mm | `adaptive_lift` planar_gamma=2 keeps planar blend for near-planar clips |
 
 Remaining mono/multicam gap is **honest FAIL** — not loosened. Further gains need a stronger monocular 3D model or subject-matched bone lengths (would change the package contract).

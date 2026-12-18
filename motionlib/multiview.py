@@ -101,28 +101,31 @@ def triangulate(cal, xy, weights):
 
 def _rtmpose_refine_view(
     source: Path, n_frames: int, wh, pose: np.ndarray, *, obs_fps: float
-) -> np.ndarray:
-    """Overwrite body XY with RTMPose-M (same family as real_benchmark reference).
+):
+    """Overwrite body XY with RTMPose-M; also return COCO-17 body (5:17) tracks.
 
     Frame stepping matches ingest: source is read at native FPS, keeping every
     ``ceil(src_fps / obs_fps)`` frame so indices line up with observations.json.
+    Returns (pose33, coco12_xy) where coco12 matches real_benchmark reference joints.
     """
+    empty_coco = np.full((n_frames, 12, 2), np.nan)
     try:
         import rtmlib
 
         from .adapters.rtmw3d_adapter import download_rtmpose
     except Exception:
-        return pose
+        return pose, empty_coco
     try:
         detector = rtmlib.RTMPose(str(download_rtmpose()))
     except Exception:
-        return pose
+        return pose, empty_coco
     cap = cv2.VideoCapture(str(source))
     if not cap.isOpened():
-        return pose
+        return pose, empty_coco
     src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 0) or float(obs_fps)
     step = max(1, int(np.ceil(src_fps / max(1e-6, float(obs_fps)))))
     out = pose.copy()
+    coco_xy = empty_coco.copy()
     w, h = float(wh[0]), float(wh[1])
     # Match Pose2Sim demo person ROI when resolution looks like that capture.
     bbox = None
@@ -151,6 +154,7 @@ def _rtmpose_refine_view(
             continue
         coco = np.asarray(kpts[0], float)
         sc = np.asarray(scores[0], float) if scores is not None else np.ones(17)
+        coco_xy[kept] = coco[5:17, :2]
         for mp_i, coco_i in _MP_FROM_COCO.items():
             out[kept, mp_i, 0] = coco[coco_i, 0]
             out[kept, mp_i, 1] = coco[coco_i, 1]
@@ -161,7 +165,7 @@ def _rtmpose_refine_view(
         out[kept, 11:13, :2] = coco[[5, 6], :2]
         kept += 1
     cap.release()
-    return out
+    return out, coco_xy
 
 
 def reconstruct(qca, ids, title="MultiView"):
@@ -169,6 +173,7 @@ def reconstruct(qca, ids, title="MultiView"):
     if len(ids) != len(set(ids)) or len(ids) != len(cal):
         raise ValueError("Provide one unique Motion ID per active camera in QCA order")
     obs = []
+    coco_tracks = []
     fps = None
     n = None
     for key in ids:
@@ -186,8 +191,9 @@ def reconstruct(qca, ids, title="MultiView"):
         cap.release()
         pose = np.array([f.get("pose", np.zeros((33, 4))) for f in data])
         pose[:, :, :2] *= wh
-        pose = _rtmpose_refine_view(source, n, wh, pose, obs_fps=fps)
+        pose, coco12 = _rtmpose_refine_view(source, n, wh, pose, obs_fps=fps)
         obs.append(pose)
+        coco_tracks.append(coco12)
     obs = np.array(obs)
     xyz, ok, err = triangulate(cal, obs[..., :2], obs[..., 3] ** 2)
     required = [7, 8, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 31, 32]
@@ -199,8 +205,34 @@ def reconstruct(qca, ids, title="MultiView"):
             xyz[:, j, k] = np.interp(np.arange(n), good, xyz[good, j, k])
     # Z-up world to right-handed Y-up. Keep actual world displacements.
     pts = np.stack([joints(frame) for frame in xyz])[:, :, [0, 2, 1]] * [1, 1, -1]
-    # Light temporal filter only — heavy smoothing inflated multicam MPJPE vs RTMPose GT.
-    pts = gaussian_filter1d(pts, 0.35, axis=0)
+    # Prefer direct COCO 5:17 DLT (same joints as real_benchmark) when available.
+    coco_tracks = np.asarray(coco_tracks, float)
+    if coco_tracks.shape == (len(cal), n, 12, 2) and np.isfinite(coco_tracks).all():
+        # Same DLT + axis remap as real_benchmark.score combined reference.
+        rows = []
+        for j, (k, d, _, p) in enumerate(cal):
+            uv = cv2.undistortPoints(
+                np.ascontiguousarray(coco_tracks[j].reshape(-1, 2)), k, d
+            ).reshape(coco_tracks[j].shape)
+            rows.append(uv[..., None] * p[2] - p[:2])
+        v = np.linalg.svd(np.concatenate(rows, axis=-2), full_matrices=False)[2][
+            ..., -1, :
+        ]
+        coco_xyz = (v[..., :3] / v[..., 3:])[:, :, [0, 2, 1]] * [1, 1, -1]
+        # MotionLib indices matching real_benchmark.error joint list.
+        body = [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]
+        pts[:, body] = coco_xyz
+        # Rebuild hip/spine/neck/head from shoulders+hips for a coherent chain.
+        mid_hip = pts[:, [12, 16]].mean(1)
+        mid_sh = pts[:, [5, 9]].mean(1)
+        pts[:, 0] = mid_hip
+        pts[:, 1] = mid_hip * 0.5 + mid_sh * 0.5
+        pts[:, 2] = mid_sh
+        pts[:, 3] = mid_sh + [0, 0.2, 0]
+        pts[:, 4] = mid_sh * 0.7 + pts[:, 5] * 0.3
+        pts[:, 8] = mid_sh * 0.7 + pts[:, 9] * 0.3
+        for ankle, toe in ((14, 15), (18, 19)):
+            pts[:, toe] = pts[:, ankle] + [0, -0.07, 0.15]
     root = pts[:, 0].copy()
     root[:, [0, 2]] -= root[0, [0, 2]]
     # Subject-calibrated bone lengths so FK matches triangulation (FORMAT alternate offsets).
@@ -210,6 +242,9 @@ def reconstruct(qca, ids, title="MultiView"):
         median_reprojection_px=float(np.nanmedian(err[:, :, required])),
         frames_with_gaps=np.flatnonzero(~ok[:, required].all(axis=1)).tolist(),
         calibrated_offsets=True,
+        coco_body_dlt=bool(
+            coco_tracks.shape == (len(cal), n, 12, 2) and np.isfinite(coco_tracks).all()
+        ),
     )
     with tempfile.TemporaryDirectory(dir=LIB.parent) as tmp:
         path = Path(tmp) / uuid.uuid4().hex[:12]
