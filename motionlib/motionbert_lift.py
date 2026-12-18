@@ -1,8 +1,9 @@
-"""Free MotionBERT / MixSTE ONNX pose lifters (Apache-2.0 / public HF weights).
+"""Free MotionBERT / MixSTE / MotionAGFormer ONNX pose lifters (public HF).
 
-Prefers longer temporal windows when present (81 / 243) and optional MixSTE-243.
-Input is a COCO-17 2D track; output is MotionLib-20 hip-relative metres after
-H36M remapping. Used as an optional ensemble with MediaPipe world landmarks.
+Prefers longer temporal windows when present (81 / 243) and optional MixSTE /
+MotionAGFormer-243. Input is a COCO-17 2D track; output is MotionLib-20
+hip-relative metres after H36M remapping. Used as an optional ensemble with
+MediaPipe world landmarks.
 """
 
 from __future__ import annotations
@@ -15,15 +16,23 @@ from pathlib import Path
 
 import numpy as np
 
-# Preference for single-lifter path: MixSTE ≈ MB-81 > MB-27. MB-243 is optional
-# (slow) and only used when explicitly listed via available_lifters().
+# Preference for single-lifter path: MixSTE ≈ MAG ≈ MB-81 > MB-27.
+# MB-243 / MAG-243 are optional (slow) via available_lifters(include_slow=True).
 _MODEL_CANDIDATES = (
     ("mixste_3d_243.onnx", "https://huggingface.co/jaybanez/MixSTE-3d-ONNX/resolve/main/mixste_3d_243.onnx"),
+    (
+        "motionagformer_3d_243.onnx",
+        "https://huggingface.co/jaybanez/MotionAGFormer-3d-ONNX/resolve/main/motionagformer_3d_243.onnx",
+    ),
     ("motionbert3d_81.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_81.onnx"),
     ("motionbert3d_27.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_27.onnx"),
 )
 _OPTIONAL_SLOW = (
     ("motionbert3d_243.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_243.onnx"),
+    (
+        "motionagformer_3d_27.onnx",
+        "https://huggingface.co/jaybanez/MotionAGFormer-3d-ONNX/resolve/main/motionagformer_3d_27.onnx",
+    ),
 )
 MB_URL = _MODEL_CANDIDATES[-1][1]
 MB_NAME = _MODEL_CANDIDATES[-1][0]
@@ -39,7 +48,7 @@ def _models_dir() -> Path:
 
 
 def motionbert_path() -> Path | None:
-    """Return best available local ONNX (MixSTE / MB-81 / MB-27), else None."""
+    """Return best available local ONNX (MixSTE / MAG / MB-81 / MB-27), else None."""
     for name, _url in _MODEL_CANDIDATES:
         p = _models_dir() / name
         if p.exists() and p.stat().st_size > 1_000_000:
@@ -47,23 +56,44 @@ def motionbert_path() -> Path | None:
     return None
 
 
-def available_lifters(*, include_slow: bool = False) -> list[Path]:
-    """Local ONNX lifters for ensemble: MixSTE (if any) + best MotionBERT.
+def available_lifters(
+    *, include_slow: bool = False, include_all: bool = False
+) -> list[Path]:
+    """Local ONNX lifters for ensemble.
 
-    Avoids running MB-27 and MB-81 together (redundant). Optional MB-243 when
-    ``include_slow``.
+    Default: MixSTE (if any) + MotionAGFormer-243 (if any) + best MotionBERT
+    (81 preferred over 27). With ``include_slow``, prefer MB-243 over MB-81.
+    With ``include_all``, return every present distinct free lifter (for sweeps).
     """
+    d = _models_dir()
+
+    def _ok(name: str) -> Path | None:
+        p = d / name
+        return p if p.exists() and p.stat().st_size > 1_000_000 else None
+
+    if include_all:
+        names = [
+            "mixste_3d_243.onnx",
+            "motionagformer_3d_243.onnx",
+            "motionagformer_3d_27.onnx",
+            "motionbert3d_243.onnx",
+            "motionbert3d_81.onnx",
+            "motionbert3d_27.onnx",
+        ]
+        return [p for n in names if (p := _ok(n)) is not None]
+
     out: list[Path] = []
-    mix = _models_dir() / "mixste_3d_243.onnx"
-    if mix.exists() and mix.stat().st_size > 1_000_000:
-        out.append(mix)
+    for name in ("mixste_3d_243.onnx", "motionagformer_3d_243.onnx"):
+        p = _ok(name)
+        if p is not None:
+            out.append(p)
     mb_order = []
     if include_slow:
         mb_order.append("motionbert3d_243.onnx")
     mb_order.extend(["motionbert3d_81.onnx", "motionbert3d_27.onnx"])
     for name in mb_order:
-        p = _models_dir() / name
-        if p.exists() and p.stat().st_size > 1_000_000:
+        p = _ok(name)
+        if p is not None:
             out.append(p)
             break
     return out

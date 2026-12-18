@@ -6,24 +6,24 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:47:37Z |
+| Updated (UTC) | 2026-12-18T23:50:00Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `960e68eaaca71bca6056f164f8c2a78341c22196` |
+| HEAD | `a3cd1c94f7bdf77e2d5d93846af855bead7b5a16` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | committing mono + persistence results |
+| Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-Idle after persistence bootstrap + mono weight 0.35 iteration. Resume from blockers if continuing mono.
+Cut real mono MPJPE from 95.52 mm toward ≤50 mm with free tools. Trying MotionAGFormer-243/27 ONNX + MixSTE+MB81+MB243 multi-ensemble + axis/joint sweeps. Thresholds unchanged.
+
 ## Progress
 
-- [x] Pull/rebase feature branch (up to date at `387cde4`)
-- [x] `STATE.md` + `docs/GIT_PERSISTENCE.md` + `scripts/update_state.py` + `.cursor/rules/git-persistence.mdc`
-- [x] Persistence commit `be8d0fa` pushed
-- [x] Offline ensemble weight sweep
-- [x] Default `motionbert_mp_weight` 0.45→0.35
-- [x] Full `real_benchmark` verification
-- [x] Update PRODUCTION_READINESS / CHANGELOG
+- [x] Resume from STATE (mono 95.52 FAIL; multicam 21.27 PASS)
+- [x] Identified unused local MB-243 + new HF MotionAGFormer-3d-ONNX
+- [ ] Download MotionAGFormer ONNX
+- [ ] Offline multi-lifter / axis / per-joint sweep
+- [ ] Wire best free lever into capture + full real_benchmark
+- [ ] Keep multicam/synth green; docs/STATE cadence
 
 ## Quality matrix
 
@@ -41,9 +41,7 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Test results
 
-- `unittest test_motionbert_lift`: 4 OK
-- real_benchmark (M4 Pro): default avg **95.5158 mm**; combined multicam **21.2737 mm**
-- Delta vs prior MixSTE ensemble (95.86): **−0.34 mm** mono
+- Prior: real_benchmark default avg **95.5158 mm**; multicam **21.2737 mm**
 - Thresholds unchanged (`real_mono_mpjpe_mm` = 50)
 
 ## Errors
@@ -52,15 +50,17 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Blockers
 
-- **Real mono ≤50 mm:** free stack ~95.5 mm hip-relative (PA floor ~76 mm). Weight tuning is sub-mm only. Need multi-view at ingest or registered/paid 3D model. Do **not** loosen threshold. Mixamo/Meshy SKIPPED.
+- **Real mono ≤50 mm:** free stack ~95.5 mm hip-relative (PA floor ~76 mm). Weight tuning alone is sub-mm. Exploring MotionAGFormer + triple/quad ensembles. Do **not** loosen threshold.
 
 ## Next step
 
-Only pursue mono if a new free lever appears; otherwise await Katulu visual approval / other PR work.
+Finish MotionAGFormer download; run offline multi-lifter sweep; implement winner; rebench.
+
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:50:00Z | WIP resume: MotionAGFormer + multi-lifter mono attack |
 | 2026-12-18T23:47:37Z | results commit 960e68e pushed; mono 95.52 FAIL held threshold |
 | 2026-12-18T23:39:17Z | STATE.md created; HEAD verified `387cde4` |
 | 2026-12-18T23:39:39Z | Persistence commit `be8d0fa` pushed |
