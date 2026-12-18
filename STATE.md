@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:43:36Z |
+| Updated (UTC) | 2026-12-18T23:43:58Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `237c1a5e417ed4ccaf9a92594cf100b74028a0dd` |
+| HEAD | `9d3ae5c74d5163a426bfdde43b5f89383a71b2de` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | clean (pre-persistence commit) |
 
 ## Current task
 
-Mono: applied MP weight default 0.45→0.35 from offline sweep (−0.4 mm proxy); full real_benchmark running to verify.
+Full real_benchmark after MP weight 0.35 default change.
 ## Progress
 
 - [x] Persistence protocol pushed (be8d0fa)
@@ -50,11 +50,12 @@ None. Offline proxy avg 97.99 vs baseline 98.40 (not FK-pipeline 95.86).
 Real mono ≤50 still structurally blocked (PA floor ~76 mm). Mixamo/Meshy SKIPPED.
 ## Next step
 
-Complete real_benchmark; record mono mean; WIP commit results; do not loosen ≤50 mm.
+Await benchmark JSON; STATE+commit results ≤15 min cadence.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:43:58Z | WIP 9d3ae5c pushed; real_benchmark starting |
 | 2026-12-18T23:43:36Z | sweep done best w_mp=0.35 delta≈-0.4mm; starting full real_benchmark |
 | 2026-12-18T23:40:02Z | starting offline mono weight sweep |
 | 2026-12-18T23:39:43Z | persistence push OK be8d0fa; mono iteration started |
