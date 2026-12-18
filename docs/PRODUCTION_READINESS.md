@@ -2,7 +2,7 @@
 
 Statuses: **PASS** / **FAIL** / **NOT_TESTED** / **NOT_APPLICABLE** / **SKIPPED** / **PENDING_VISUAL_APPROVAL**.
 Brutal honesty: adapter presence ≠ working inference; missing GT ≠ PASS; no threshold gaming.
-Updated: 2026-12-18 (autonomous closure pass on `feature/motion-library-bootstrap`).
+Updated: 2026-12-18 (spine/neck `solve()` basis fix — multicam PASS; mono still FAIL).
 
 | Criterion | Status | Evidence / notes |
 |---|---|---|
@@ -26,11 +26,11 @@ Updated: 2026-12-18 (autonomous closure pass on `feature/motion-library-bootstra
 | Re-download + lossless re-import | PASS | community pack/install of `5fd9eef8638d` motion.json identical |
 | StoryPipe fragment (real channels) | PASS | Bundle export → `benchmarks/results/storypipe-katulu-bundle/` |
 | StoryPipe full project validate | PASS | `storypipe validate episodes/001r4.plan.json --project katulu-series` → ok |
-| Katulu end render (technical) | PASS | preflight `render_ready=true`; preview storyboard OK; render OK → `benchmarks/results/storypipe-katulu/render_candidate.mp4` (run `R20261218T183744Z-711595`) |
+| Katulu end render (technical) | PASS | preflight `render_ready=true`; preview/render OK → `benchmarks/results/storypipe-katulu/render_candidate.mp4` (run `R20261218T183927Z-2ab537`); see `HUMAN_APPROVAL_PENDING.md` |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | Technical render succeeded; human visual approval of refs vs animation still required |
-| Synth 3D MPJPE ≤10 mm | PASS | **5.48 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `golden/00000000000a` after Heavy + adaptive lift (`planar_gamma=2`) |
-| Real mono ≤50 mm | FAIL | Re-measure 2026-12-18: default mean **128.14 mm** (`benchmarks/results/real-benchmark-2026-12-18-rerun.json`) — improved from 171.78, still above 50 |
-| Real multicam ≤25 mm | FAIL | Combined mean **31.08 mm** after RTMPose refine + subject-calibrated bone offsets — still above 25; residual is joint-centre / smoothing / solver, not threshold gaming |
+| Synth 3D MPJPE ≤10 mm | PASS | **6.60 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `golden/00000000000a` after spine-basis fix (still ≤10) |
+| Real mono ≤50 mm | FAIL | Re-measure 2026-12-18 evening: default mean **127.45 mm** (`benchmarks/results/real-benchmark-2026-12-18-spine-basis.json`) — MediaPipe+lift floor; still above 50 |
+| Real multicam ≤25 mm | PASS | Combined mean **21.27 mm** after exact local-Y spine/neck basis in `solve()` + COCO DLT + calibrated offsets (`real-benchmark-2026-12-18-spine-basis.json`) |
 | Hand-object contact ≤2 mm | PASS | g02cd measured medicine bottle: min distal gap **0.019 mm**; report `benchmarks/results/contact-medicine-bottle.json` |
 | Penetration ≤1 mm | PASS | g02cd `all_hand_max_penetration_mm` **0.446 mm** (≤1); same report |
 | Benchmark ≥100 lawful sequences | PASS | **126** publishable CMU-MOCAP BVH assets in `library/` |
@@ -48,9 +48,9 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
-| Synth spatial MPJPE | 5.48 mm | ≤10 | PASS |
-| Real mono (default) | 128.14 mm | ≤50 | FAIL |
-| Real multicam | 31.08 mm | ≤25 | FAIL |
+| Synth spatial MPJPE | 6.60 mm | ≤10 | PASS |
+| Real mono (default) | 127.45 mm | ≤50 | FAIL |
+| Real multicam | 21.27 mm | ≤25 | PASS |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
 | Library lawful count | 126 | ≥100 | PASS |
@@ -59,11 +59,11 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 mm | 128.14 mm | Restored Heavy + classic fuse for foreshortened scenes; RTMPose XY when available |
-| Real multicam | 57.68 mm | 31.08 mm | RTMPose refine + `calibrate_offsets` in `reconstruct()` |
-| Synth spatial | 8.10 mm | 5.48 mm | `adaptive_lift` planar_gamma=2 keeps planar blend for near-planar clips |
+| Real mono | 171.78 mm | 127.45 mm | Heavy + classic fuse + RTMPose XY; still monocular depth floor |
+| Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + `solve()` exact local-Y for Hips/Neck |
+| Synth spatial | 8.10 mm | 6.60 mm | Still ≤10 after spine-basis change |
 
-Remaining mono/multicam gap is **honest FAIL** — not loosened. Further gains need a stronger monocular 3D model or subject-matched bone lengths (would change the package contract).
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Needs a stronger monocular 3D model (true RTMW3D / MotionBERT-class), not FK tweaks.
 
 ## Example assets
 
@@ -92,7 +92,8 @@ Technical path (completed 2026-12-18):
 | Meshy | SKIPPED | No free key; paid |
 | Ollama Cloud | SKIPPED | No key |
 | CoreML | SKIPPED | Converter API gone |
-| Real mono ≤50 / multicam ≤25 | FAIL | Measured; thresholds unchanged |
+| Real mono ≤50 | FAIL | Measured 127.45 mm; thresholds unchanged |
+| Real multicam ≤25 | PASS | Measured 21.27 mm |
 
 ## Open PRs
 

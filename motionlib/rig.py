@@ -69,11 +69,16 @@ def solve(points, offsets=None):
     for j, p in enumerate(P):
         parent = world[p] if p >= 0 else R.identity(len(a))
         if j in (0, 2):
+            # Bone offsets for Spine/Head sit on local Y. Build the basis so Y is
+            # exactly the observed child direction — Gram-Schmidt from the hip /
+            # shoulder axis alone leaves a ~10° residual (~35–40 mm on the torso).
             left, right = (12, 16) if j == 0 else (5, 9)
+            y = unit(a[:, j + 1] - a[:, j])
             x = unit(a[:, left] - a[:, right])
-            z = unit(np.cross(x, a[:, j + 1] - a[:, j]))
-            bad = np.linalg.norm(z, axis=1) < 0.9
-            mat = np.stack([x, np.cross(z, x), z], axis=-1)
+            x = unit(x - y * np.sum(x * y, axis=-1, keepdims=True))
+            z = unit(np.cross(x, y))
+            bad = (np.linalg.norm(x, axis=1) < 0.5) | (np.linalg.norm(z, axis=1) < 0.5)
+            mat = np.stack([x, y, z], axis=-1)
             mat[bad] = np.eye(3)
             rot = parent.inv() * R.from_matrix(mat)
         elif children[j]:
