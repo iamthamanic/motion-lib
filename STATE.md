@@ -6,23 +6,22 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:51:09Z |
+| Updated (UTC) | 2026-12-18T23:52:19Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `411c65c531aac1542cc5f92b0f52f8f00a880609` |
+| HEAD | `ede5ac71a3df5e102cd4694c603db9b5b09393d1` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono: MotionAGFormer default ensemble + batched lift + hypothesis select; multilifter sweep running
+mono: TT refine + MAG flag; multilifter sweep in progress (cam1 lifts)
 ## Progress
 
-- [x] Resume from STATE (mono 95.52 FAIL)
-- [x] Download MotionAGFormer-243/27 ONNX
-- [x] Wire MAG into available_lifters (default MixSTE+MAG+MB81)
-- [x] Batched ONNX lift + hypothesis select helpers
-- [ ] Offline multi-lifter sweep (running)
-- [ ] Full real_benchmark with MAG ensemble
+- [x] MotionAGFormer ONNX downloaded
+- [x] Multilifter sweep running (MixSTE/MAG/MB on cam1+)
+- [x] Test-time depth-sign + scale refine vs 2D (no GT)
+- [ ] Sweep JSON results
+- [ ] Full real_benchmark
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -52,11 +51,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Next step
 
-finish multilifter sweep; enable best combo; full real_benchmark
+consume sweep results; full real_benchmark with MAG+TT refine
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:52:19Z | WIP: TT 2D refine default on; MAG via motionbert_mag |
 | 2026-12-18T23:51:09Z | WIP: MAG+batch lift+hypothesis; sweep PID active |
 | 2026-12-18T23:50:00Z | WIP resume: MotionAGFormer + multi-lifter mono attack |
 | 2026-12-18T23:47:37Z | results commit 960e68e pushed; mono 95.52 FAIL held threshold |

@@ -383,12 +383,15 @@ def analyze(src, features, progress):
                 ensemble_with_mediapipe,
                 lift_coco17_sequence,
                 motionbert_path,
+                refine_depth_sign_to_2d,
+                refine_scale_to_2d,
                 select_hypothesis,
             )
 
             lifters = available_lifters(
                 include_slow=bool(features.get("motionbert_slow")),
                 include_all=bool(features.get("motionbert_all_lifters")),
+                include_mag=bool(features.get("motionbert_mag", True)),
             )
             if (
                 lifters
@@ -462,6 +465,16 @@ def analyze(src, features, progress):
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
+                        if features.get("motionbert_tt_refine", True):
+                            # Free test-time refine: depth-sign + scale vs 2D (no GT).
+                            coco_arr = np.asarray(coco_track, float)
+                            blended = refine_depth_sign_to_2d(
+                                blended, coco_arr, float(wh[0]), float(wh[1])
+                            )
+                            blended = refine_scale_to_2d(
+                                blended, coco_arr, float(wh[0]), float(wh[1])
+                            )
+                            frames[0]["motionbert_tt_refine"] = True
                         flat = blended.reshape(len(indices), -1)
                         pts = np.array(
                             [

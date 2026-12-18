@@ -11,6 +11,8 @@ from motionlib.motionbert_lift import (
     ensemble_multi,
     ensemble_with_mediapipe,
     h36m17_to_motionlib20,
+    refine_depth_sign_to_2d,
+    refine_scale_to_2d,
     select_hypothesis,
 )
 
@@ -56,6 +58,14 @@ class MotionBertMapping(unittest.TestCase):
         coco = np.random.rand(4, 17, 2) * 100
         out = select_hypothesis([a], coco, 100.0, 100.0)
         np.testing.assert_allclose(out, a)
+
+    def test_tt_refine_shapes(self):
+        a = np.random.randn(3, 20, 3)
+        coco = np.random.rand(3, 17, 2) * 200 + 50
+        s = refine_scale_to_2d(a, coco, 640.0, 480.0, scales=(1.0,))
+        d = refine_depth_sign_to_2d(a, coco, 640.0, 480.0)
+        self.assertEqual(s.shape, a.shape)
+        self.assertEqual(d.shape, a.shape)
 
 
 if __name__ == "__main__":

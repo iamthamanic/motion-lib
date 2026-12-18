@@ -57,13 +57,17 @@ def motionbert_path() -> Path | None:
 
 
 def available_lifters(
-    *, include_slow: bool = False, include_all: bool = False
+    *,
+    include_slow: bool = False,
+    include_all: bool = False,
+    include_mag: bool = False,
 ) -> list[Path]:
     """Local ONNX lifters for ensemble.
 
-    Default: MixSTE (if any) + MotionAGFormer-243 (if any) + best MotionBERT
-    (81 preferred over 27). With ``include_slow``, prefer MB-243 over MB-81.
-    With ``include_all``, return every present distinct free lifter (for sweeps).
+    Default: MixSTE (if any) + best MotionBERT (81 preferred over 27).
+    ``include_mag`` adds MotionAGFormer-243 when present.
+    ``include_slow`` prefers MB-243 over MB-81.
+    ``include_all`` returns every present distinct free lifter (for sweeps).
     """
     d = _models_dir()
 
@@ -83,10 +87,13 @@ def available_lifters(
         return [p for n in names if (p := _ok(n)) is not None]
 
     out: list[Path] = []
-    for name in ("mixste_3d_243.onnx", "motionagformer_3d_243.onnx"):
-        p = _ok(name)
-        if p is not None:
-            out.append(p)
+    mix = _ok("mixste_3d_243.onnx")
+    if mix is not None:
+        out.append(mix)
+    if include_mag:
+        mag = _ok("motionagformer_3d_243.onnx")
+        if mag is not None:
+            out.append(mag)
     mb_order = []
     if include_slow:
         mb_order.append("motionbert3d_243.onnx")
@@ -371,6 +378,68 @@ def select_hypothesis(
     out = np.empty_like(hypotheses[0])
     for i in range(len(out)):
         out[i] = hypotheses[int(pick[i])][i]
+    return out
+
+
+def refine_scale_to_2d(
+    world20: np.ndarray,
+    coco_xy: np.ndarray,
+    width: float,
+    height: float,
+    *,
+    scales: tuple[float, ...] = (0.85, 0.92, 1.0, 1.08, 1.15, 1.25),
+) -> np.ndarray:
+    """Test-time uniform XY-plane scale search minimizing weak-perspective 2D error.
+
+    Does not use GT — only COCO-17 pixels. Preserves hip translation.
+    """
+    w = np.asarray(world20, float)
+    out = np.empty_like(w)
+    for i in range(len(w)):
+        hip = w[i, 0].copy()
+        rel = w[i] - hip
+        best = rel
+        best_e = float("inf")
+        for s in scales:
+            cand = rel * float(s)
+            frame = (cand + hip)[None]
+            e = float(
+                weak_perspective_reproj_err(
+                    frame, coco_xy[i : i + 1], width, height
+                )[0]
+            )
+            if e < best_e:
+                best_e = e
+                best = cand
+        out[i] = best + hip
+    return out
+
+
+def refine_depth_sign_to_2d(
+    world20: np.ndarray,
+    coco_xy: np.ndarray,
+    width: float,
+    height: float,
+) -> np.ndarray:
+    """Per-frame choose Z or -Z (hip-relative) by weak-perspective 2D error."""
+    w = np.asarray(world20, float)
+    out = np.empty_like(w)
+    for i in range(len(w)):
+        hip = w[i, 0].copy()
+        rel = w[i] - hip
+        flipped = rel.copy()
+        flipped[:, 2] *= -1
+        e0 = float(
+            weak_perspective_reproj_err(
+                (rel + hip)[None], coco_xy[i : i + 1], width, height
+            )[0]
+        )
+        e1 = float(
+            weak_perspective_reproj_err(
+                (flipped + hip)[None], coco_xy[i : i + 1], width, height
+            )[0]
+        )
+        out[i] = (flipped if e1 < e0 else rel) + hip
     return out
 
 
