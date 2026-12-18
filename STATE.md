@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:52:19Z |
+| Updated (UTC) | 2026-12-18T23:52:27Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ede5ac71a3df5e102cd4694c603db9b5b09393d1` |
+| HEAD | `d2d2c9ff154046da7673cb74b34541f73f06de27` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono: TT refine + MAG flag; multilifter sweep in progress (cam1 lifts)
+mono: full real_benchmark with MAG+TT refine (sweep paused)
 ## Progress
 
 - [x] MotionAGFormer ONNX downloaded
@@ -51,11 +51,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Next step
 
-consume sweep results; full real_benchmark with MAG+TT refine
+record mono/multicam numbers; iterate if still FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:52:27Z | WIP: starting full real_benchmark MAG+TT |
 | 2026-12-18T23:52:19Z | WIP: TT 2D refine default on; MAG via motionbert_mag |
 | 2026-12-18T23:51:09Z | WIP: MAG+batch lift+hypothesis; sweep PID active |
 | 2026-12-18T23:50:00Z | WIP resume: MotionAGFormer + multi-lifter mono attack |
