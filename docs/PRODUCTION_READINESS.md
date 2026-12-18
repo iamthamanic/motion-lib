@@ -17,9 +17,9 @@ Updated: 2026-12-18 (autonomous closure pass on `feature/motion-library-bootstra
 | GLB/BVH/preview on demand | PASS | Regenerated on community install from motion.json |
 | No raw video in git library | PASS | source scrubbed; `.gitignore` blocks `library/assets/**/source.*` |
 | `library/index.json` agent catalog | PASS | **126** assets; `motionlib catalog build` |
-| GH Actions validate-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444516 |
-| GH Actions test.yml (Ubuntu) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 |
-| GH Actions test.yml (macOS) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 |
+| GH Actions validate-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50363466494 |
+| GH Actions test.yml (Ubuntu) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50363466448 |
+| GH Actions test.yml (macOS) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50363466448 |
 | GH Actions process-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50332288419 — asset `5fd9eef8638d`, no source video |
 | GH Actions publish-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50334583862 — published/idempotent `5fd9eef8638d` from process run 50332288419 |
 | Real video automated ingest | PASS | `golden/wave-input.mp4` → library assets (fast/planar + CI quality) |

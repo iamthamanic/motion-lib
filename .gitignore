@@ -65,3 +65,7 @@ library/assets/**/source.*
 library/reports/*
 private/
 private/mixamo/
+.motionlib-bench-fix4/
+.motionlib-bench-fix5/
+.motionlib-bench-fix6/
+.motionlib-bench-fix7/

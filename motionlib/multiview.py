@@ -229,14 +229,22 @@ def reconstruct(qca, ids, title="MultiView"):
         pts[:, 1] = mid_hip * 0.5 + mid_sh * 0.5
         pts[:, 2] = mid_sh
         pts[:, 3] = mid_sh + [0, 0.2, 0]
-        pts[:, 4] = mid_sh * 0.7 + pts[:, 5] * 0.3
-        pts[:, 8] = mid_sh * 0.7 + pts[:, 9] * 0.3
+        # Collapse clavicles onto the neck so LeftArm/RightArm are reached in one
+        # bone from Neck — solve() can then hit COCO shoulders exactly.
+        pts[:, 4] = mid_sh
+        pts[:, 8] = mid_sh
         for ankle, toe in ((14, 15), (18, 19)):
             pts[:, toe] = pts[:, ankle] + [0, -0.07, 0.15]
+    # Align world XZ origin before solve so rotations match FK root placement.
+    pts = pts.copy()
+    pts[:, :, [0, 2]] -= pts[0, 0, [0, 2]]
     root = pts[:, 0].copy()
-    root[:, [0, 2]] -= root[0, [0, 2]]
     # Subject-calibrated bone lengths so FK matches triangulation (FORMAT alternate offsets).
     bone_offsets = calibrate_offsets(pts)
+    # Near-zero clavicle lengths (targets sit on the neck).
+    for clav in (4, 8):
+        tlen = float(np.linalg.norm(bone_offsets[clav])) or 0.06
+        bone_offsets[clav] = bone_offsets[clav] * (1e-3 / tlen)
     quality = dict(
         interpolated_joints=int((~ok[:, required]).sum()),
         median_reprojection_px=float(np.nanmedian(err[:, :, required])),
