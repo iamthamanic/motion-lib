@@ -416,7 +416,12 @@ def ingest(src, features=None, progress=lambda _: None):
                 from .anime import detect_anime_style
 
                 features["anime_hint"] = detect_anime_style(src)
-            root, q, fps, tracks = analyze(src, features, progress)
+            analyzed = analyze(src, features, progress)
+            if len(analyzed) == 5:
+                root, q, fps, tracks, bone_offsets = analyzed
+            else:
+                root, q, fps, tracks = analyzed
+                bone_offsets = None
             estimator = (
                 "2D"
                 if features.get("planar")
@@ -452,6 +457,7 @@ def ingest(src, features=None, progress=lambda _: None):
             q = solve(pts)
             fps = d["fps"]
             tracks = None
+            bone_offsets = None
             source.update(engine="blender")
         progress(0.94)
         m = write_motion(
@@ -464,6 +470,7 @@ def ingest(src, features=None, progress=lambda _: None):
             tracks,
             features=features,
             image_size=image_size,
+            offsets=bone_offsets,
         )
         if features.get("storypipe_hooks"):
             from .storypipe import render_hook_manifest

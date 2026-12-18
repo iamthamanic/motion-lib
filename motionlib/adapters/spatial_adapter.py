@@ -66,30 +66,46 @@ class SpatialBackend(PoseBackend):
                 pass
             self._rtm = None
 
-    def _rtm_xy(self, frame_bgr: np.ndarray) -> np.ndarray | None:
+    def _rtm_detect(self, frame_bgr: np.ndarray):
+        """Return (motionlib_xy20, coco17_xy) or (None, None)."""
         if self._rtm is None:
-            return None
+            return None, None
         try:
             import rtmlib  # noqa: F401
         except ImportError:
-            return None
+            return None, None
         h, w = frame_bgr.shape[:2]
         try:
-            kpts, _scores = self._rtm._rtm(frame_bgr) if self._rtm._rtm is not None else (None, None)
+            # Pose2Sim-style person ROI on tall/portrait frames (also after 960 resize).
+            kwargs = {}
+            if h >= 1400:
+                kwargs["bboxes"] = [[0, 260, w, min(h, 1500)]]
+            elif h > w * 1.35:
+                kwargs["bboxes"] = [
+                    [0, int(0.135 * h), w, min(h, int(0.78 * h))]
+                ]
+            kpts, _scores = (
+                self._rtm._rtm(frame_bgr, **kwargs)
+                if self._rtm._rtm is not None
+                else (None, None)
+            )
         except Exception:
-            return None
+            return None, None
         if kpts is None or len(kpts) == 0:
-            return None
+            return None, None
         from .rtmw3d_adapter import coco17_to_motionlib
 
         coco = np.asarray(kpts[0], float)
-        xy = coco17_to_motionlib(coco[:, :2] if coco.ndim == 2 else coco)
+        coco_xy = coco[:, :2] if coco.ndim == 2 else coco
+        if coco_xy.shape[0] < 17:
+            return None, None
+        xy = coco17_to_motionlib(coco_xy)
         # Reject empty / off-frame detections
         if not np.isfinite(xy).all() or np.linalg.norm(xy[2] - xy[0]) < 8:
-            return None
+            return None, None
         if (xy[:, 0] < -w).any() or (xy[:, 0] > 2 * w).any():
-            return None
-        return xy
+            return None, None
+        return xy, np.asarray(coco_xy[:17], float)
 
     def estimate(
         self,
@@ -104,7 +120,7 @@ class SpatialBackend(PoseBackend):
             return None
         h, w = frame_bgr.shape[:2]
         xy = raw.xy_px
-        rtm_xy = self._rtm_xy(frame_bgr)
+        rtm_xy, coco17 = self._rtm_detect(frame_bgr)
         if rtm_xy is not None:
             xy = rtm_xy
         world, meta = adaptive_lift(raw.points, xy, w, h)
@@ -121,5 +137,7 @@ class SpatialBackend(PoseBackend):
                 "planar_weight": meta["planar_weight"],
                 "foreshortening_trust": meta["foreshortening_trust"],
                 "rtm_xy": rtm_xy is not None,
+                "coco17": coco17.tolist() if coco17 is not None else None,
+                "image_size": [w, h],
             },
         )

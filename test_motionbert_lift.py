@@ -1,0 +1,44 @@
+"""Unit tests for free MotionBERT COCO↔H36M mapping helpers."""
+
+from __future__ import annotations
+
+import unittest
+
+import numpy as np
+
+from motionlib.motionbert_lift import (
+    coco17_to_h36m17,
+    ensemble_with_mediapipe,
+    h36m17_to_motionlib20,
+)
+
+
+class MotionBertMapping(unittest.TestCase):
+    def test_coco_h36m_round_trip_body(self):
+        coco = np.arange(17 * 2, dtype=float).reshape(17, 2)
+        h36 = coco17_to_h36m17(coco[None])[0]
+        self.assertEqual(h36.shape, (17, 2))
+        # Mid-hip is mean of COCO 11/12
+        np.testing.assert_allclose(h36[0], (coco[11] + coco[12]) / 2)
+
+    def test_h36m_to_motionlib_hip_centred(self):
+        h = np.random.randn(4, 17, 3)
+        ml = h36m17_to_motionlib20(h)
+        self.assertEqual(ml.shape, (4, 20, 3))
+        np.testing.assert_allclose(ml[:, 0], 0, atol=1e-8)
+
+    def test_ensemble_shapes(self):
+        mp = np.random.randn(5, 20, 3)
+        mb = np.random.randn(5, 20, 3)
+        out = ensemble_with_mediapipe(mp, mb, alpha=0.5)
+        self.assertEqual(out.shape, mp.shape)
+        # alpha=0 returns MP hip-relative structure translated to MP hips
+        out0 = ensemble_with_mediapipe(mp, mb, alpha=0.0)
+        for i in range(5):
+            np.testing.assert_allclose(
+                out0[i] - out0[i, 0], mp[i] - mp[i, 0], atol=1e-6
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

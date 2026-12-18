@@ -92,32 +92,43 @@ def adaptive_lift(world, xy, width, height, *, planar_gamma: float = 2.0):
 
     Near-planar clips (e.g. synthetic wave) need mostly image-plane XY to hit
     ≤10 mm synth MPJPE. Strong foreshortening (real treadmill / multi-view)
-    keeps the classic 0.2.0 fuse + root-depth path — planar_gamma≥2 makes
-    planar weight drop fast as trust falls. Returns (world_points, meta).
+    prefers the network world landmarks over fuse() — measured Pose2Sim mono
+    MPJPE is ~15 mm worse after fuse. planar_gamma≥2 makes planar weight drop
+    fast as trust falls. Returns (world_points, meta).
     """
     world = np.asarray(world, float)
     xy = np.asarray(xy, float)
     stats = foreshortening_stats(xy)
     trust = stats["trust"]
-    # High trust → planar_w≈1; low trust → planar_w≈0 (pure fused depth).
+    # High trust → planar_w≈1; low trust → planar_w≈0 (pure depth path).
     planar_w = float(trust**planar_gamma)
     fused, metric = fuse(world, xy)
     # Classic hip placement uses fuse metric (metres per pixel), matching 0.2.0.
     z_root = root_depth_from_perspective(world, xy, width, height)
-    fused_classic = fused - fused[0] + [
-        (xy[0, 0] - width / 2) * metric,
-        (height / 2 - xy[0, 1]) * metric,
-        z_root,
-    ]
+    hip_xy = np.array(
+        [
+            (xy[0, 0] - width / 2) * metric,
+            (height / 2 - xy[0, 1]) * metric,
+            z_root,
+        ],
+        float,
+    )
+    fused_classic = fused - fused[0] + hip_xy
+    # Raw network world with the same hip placement (no foreshortening fuse).
+    raw_classic = world - world[0] + hip_xy
     if planar_w < 0.05:
+        # Low trust: keep mostly raw MP; only a little fuse for foot tips.
+        fuse_w = float(np.clip(trust * 0.35, 0.0, 0.25))
+        out = (1.0 - fuse_w) * raw_classic + fuse_w * fused_classic
         meta = {
             "planar_weight": planar_w,
             "foreshortening_trust": trust,
             "foreshortening_spread": stats["spread"],
             "scale_xy": float(metric),
-            "root_z": float(fused_classic[0, 2]),
+            "root_z": float(out[0, 2]),
+            "raw_world_weight": float(1.0 - fuse_w),
         }
-        return fused_classic, meta
+        return out, meta
     fused_w, scale_xy = apply_root_motion(fused, xy, width, height, world_hint=world)
     plan = planar_place(xy, width, height)
     # Blend classic fuse (real) with planar (synth) in hip-relative space.
@@ -134,6 +145,7 @@ def adaptive_lift(world, xy, width, height, *, planar_gamma: float = 2.0):
         "foreshortening_spread": stats["spread"],
         "scale_xy": float(scale_xy if planar_w > 0.5 else metric),
         "root_z": float(out[0, 2]),
+        "raw_world_weight": 0.0,
     }
     return out, meta
 
