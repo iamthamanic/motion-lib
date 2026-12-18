@@ -6,25 +6,23 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:50:00Z |
+| Updated (UTC) | 2026-12-18T23:51:09Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a3cd1c94f7bdf77e2d5d93846af855bead7b5a16` |
+| HEAD | `411c65c531aac1542cc5f92b0f52f8f00a880609` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-Cut real mono MPJPE from 95.52 mm toward ≤50 mm with free tools. Trying MotionAGFormer-243/27 ONNX + MixSTE+MB81+MB243 multi-ensemble + axis/joint sweeps. Thresholds unchanged.
-
+mono: MotionAGFormer default ensemble + batched lift + hypothesis select; multilifter sweep running
 ## Progress
 
-- [x] Resume from STATE (mono 95.52 FAIL; multicam 21.27 PASS)
-- [x] Identified unused local MB-243 + new HF MotionAGFormer-3d-ONNX
-- [ ] Download MotionAGFormer ONNX
-- [ ] Offline multi-lifter / axis / per-joint sweep
-- [ ] Wire best free lever into capture + full real_benchmark
-- [ ] Keep multicam/synth green; docs/STATE cadence
-
+- [x] Resume from STATE (mono 95.52 FAIL)
+- [x] Download MotionAGFormer-243/27 ONNX
+- [x] Wire MAG into available_lifters (default MixSTE+MAG+MB81)
+- [x] Batched ONNX lift + hypothesis select helpers
+- [ ] Offline multi-lifter sweep (running)
+- [ ] Full real_benchmark with MAG ensemble
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -54,12 +52,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Next step
 
-Finish MotionAGFormer download; run offline multi-lifter sweep; implement winner; rebench.
-
+finish multilifter sweep; enable best combo; full real_benchmark
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:51:09Z | WIP: MAG+batch lift+hypothesis; sweep PID active |
 | 2026-12-18T23:50:00Z | WIP resume: MotionAGFormer + multi-lifter mono attack |
 | 2026-12-18T23:47:37Z | results commit 960e68e pushed; mono 95.52 FAIL held threshold |
 | 2026-12-18T23:39:17Z | STATE.md created; HEAD verified `387cde4` |

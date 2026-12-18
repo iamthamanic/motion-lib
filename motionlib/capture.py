@@ -383,10 +383,12 @@ def analyze(src, features, progress):
                 ensemble_with_mediapipe,
                 lift_coco17_sequence,
                 motionbert_path,
+                select_hypothesis,
             )
 
             lifters = available_lifters(
-                include_slow=bool(features.get("motionbert_slow"))
+                include_slow=bool(features.get("motionbert_slow")),
+                include_all=bool(features.get("motionbert_all_lifters")),
             )
             if (
                 lifters
@@ -432,14 +434,25 @@ def analyze(src, features, progress):
                         placed.append(mb - mb[:, 0:1] + observed_arr[:, 0:1])
                         used_names.append(path.name)
                     if placed:
-                        if len(placed) == 1:
+                        if features.get("motionbert_hypothesis_select"):
+                            # Per-frame pick by weak-perspective 2D fit (no GT).
+                            hyps = [observed_arr] + placed
+                            picked = select_hypothesis(
+                                hyps,
+                                np.asarray(coco_track, float),
+                                float(wh[0]),
+                                float(wh[1]),
+                            )
+                            blended = picked - picked[:, 0:1] + observed_arr[:, 0:1]
+                            frames[0]["motionbert_hypothesis_select"] = True
+                        elif len(placed) == 1:
                             alpha = float(features.get("motionbert_alpha", 0.5))
                             blended = ensemble_with_mediapipe(
                                 observed_arr, placed[0], alpha=alpha
                             )
                             frames[0]["motionbert_alpha"] = alpha
                         else:
-                            # MP ~0.35 + equal share of free lifters (MixSTE/MB).
+                            # MP ~0.35 + equal share of free lifters (MixSTE/MAG/MB).
                             # Offline weight sweep (benchmarks/runners/sweep_mono_ensemble_weights.py)
                             # preferred 0.35 over 0.45 (~0.4 mm relative gain; thresholds unchanged).
                             w_mp = float(features.get("motionbert_mp_weight", 0.35))

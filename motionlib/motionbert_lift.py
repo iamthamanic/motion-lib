@@ -256,12 +256,109 @@ def lift_coco17_sequence(
     out = np.zeros((F, 17, 3), np.float32)
     half = win // 2
     in_name = sess.get_inputs()[0].name
-    for i in range(F):
-        idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
-        pred = sess.run(None, {in_name: inp[idxs][None]})[0][0]
-        out[i] = pred[half]
+    # Batched sliding windows (same math as per-frame); much faster on CPU.
+    batch = 8
+    for start in range(0, F, batch):
+        end = min(F, start + batch)
+        windows = []
+        for i in range(start, end):
+            idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
+            windows.append(inp[idxs])
+        pred = sess.run(None, {in_name: np.stack(windows, axis=0)})[0]
+        for j, i in enumerate(range(start, end)):
+            out[i] = pred[j, half]
     # Y-up + Z flip matches measured Pose2Sim alignment.
     return h36m17_to_motionlib20(out * np.array([1.0, -1.0, -1.0], float))
+
+
+def weak_perspective_reproj_err(
+    world20: np.ndarray,
+    coco_xy: np.ndarray,
+    width: float,
+    height: float,
+    *,
+    focal_px: float | None = None,
+) -> np.ndarray:
+    """Per-frame mean pixel error of hip-relative 3D vs COCO-17 (weak perspective).
+
+    Used for multi-hypothesis selection without GT. ``world20`` is (F,20,3),
+    ``coco_xy`` is (F,17,2) in pixels. Returns (F,) errors.
+    """
+    # MotionLib indices approximating COCO body: nose≈3, shoulders 5/9, elbows 6/10,
+    # wrists 7/11, hips 12/16, knees 13/17, ankles 14/18. COCO uses mid-hip as 0 in H36M
+    # mapping — compare the 12 BODY-like COCO joints via H36M remap.
+    w = np.asarray(world20, float)
+    c = np.asarray(coco_xy, float)
+    if focal_px is None:
+        focal_px = 0.9 * max(float(width), float(height))
+    # Build H36M-17 approx from MotionLib-20 for projection comparison.
+    h = np.zeros(w.shape[:-2] + (17, 3), dtype=float)
+    h[..., 0, :] = w[..., 0, :]
+    h[..., 1, :] = w[..., 16, :]
+    h[..., 2, :] = w[..., 17, :]
+    h[..., 3, :] = w[..., 18, :]
+    h[..., 4, :] = w[..., 12, :]
+    h[..., 5, :] = w[..., 13, :]
+    h[..., 6, :] = w[..., 14, :]
+    h[..., 7, :] = w[..., 1, :]
+    h[..., 8, :] = w[..., 2, :]
+    h[..., 9, :] = w[..., 3, :]
+    h[..., 10, :] = w[..., 3, :]
+    h[..., 11, :] = w[..., 5, :]
+    h[..., 12, :] = w[..., 6, :]
+    h[..., 13, :] = w[..., 7, :]
+    h[..., 14, :] = w[..., 9, :]
+    h[..., 15, :] = w[..., 10, :]
+    h[..., 16, :] = w[..., 11, :]
+    # Weak-perspective: place hip at image mid-hip, scale by focal/depth.
+    use = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    errs = []
+    for i in range(len(w)):
+        mid_uv = (c[i, 11] + c[i, 12]) / 2.0
+        X = h[i] - h[i, 0]
+        # depth proxy: push skeleton to z≈focal so scale≈1 in normalized space
+        z = max(0.5, float(np.std(X[:, 2])) * 4.0 + 2.0)
+        scale = focal_px / z
+        proj = mid_uv + X[:, :2] * scale
+        # Remap proj H36M → COCO approx for used joints
+        pred_c = np.zeros((17, 2))
+        pred_c[5] = proj[11, :2]
+        pred_c[6] = proj[14, :2]
+        pred_c[7] = proj[12, :2]
+        pred_c[8] = proj[15, :2]
+        pred_c[9] = proj[13, :2]
+        pred_c[10] = proj[16, :2]
+        pred_c[11] = proj[4, :2]
+        pred_c[12] = proj[1, :2]
+        pred_c[13] = proj[5, :2]
+        pred_c[14] = proj[2, :2]
+        pred_c[15] = proj[6, :2]
+        pred_c[16] = proj[3, :2]
+        e = np.linalg.norm(pred_c[use] - c[i, use], axis=-1).mean()
+        errs.append(float(e))
+    return np.asarray(errs, float)
+
+
+def select_hypothesis(
+    hypotheses: list[np.ndarray],
+    coco_xy: np.ndarray,
+    width: float,
+    height: float,
+) -> np.ndarray:
+    """Pick per-frame the hypothesis with lowest weak-perspective reprojection error."""
+    if not hypotheses:
+        raise ValueError("no hypotheses")
+    if len(hypotheses) == 1:
+        return hypotheses[0].copy()
+    errs = [
+        weak_perspective_reproj_err(h, coco_xy, width, height) for h in hypotheses
+    ]
+    stack = np.stack(errs, axis=0)  # (H, F)
+    pick = np.argmin(stack, axis=0)
+    out = np.empty_like(hypotheses[0])
+    for i in range(len(out)):
+        out[i] = hypotheses[int(pick[i])][i]
+    return out
 
 
 def ensemble_with_mediapipe(

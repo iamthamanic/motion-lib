@@ -11,6 +11,7 @@ from motionlib.motionbert_lift import (
     ensemble_multi,
     ensemble_with_mediapipe,
     h36m17_to_motionlib20,
+    select_hypothesis,
 )
 
 
@@ -49,6 +50,12 @@ class MotionBertMapping(unittest.TestCase):
             np.testing.assert_allclose(
                 out[i] - out[i, 0], mp[i] - mp[i, 0], atol=1e-6
             )
+
+    def test_select_hypothesis_picks_single(self):
+        a = np.random.randn(4, 20, 3)
+        coco = np.random.rand(4, 17, 2) * 100
+        out = select_hypothesis([a], coco, 100.0, 100.0)
+        np.testing.assert_allclose(out, a)
 
 
 if __name__ == "__main__":
