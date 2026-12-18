@@ -256,15 +256,28 @@ def lift_coco17_sequence(
     out = np.zeros((F, 17, 3), np.float32)
     half = win // 2
     in_name = sess.get_inputs()[0].name
-    # Batched sliding windows (same math as per-frame); much faster on CPU.
-    batch = 8
+    # Prefer batched windows when the ONNX graph allows dynamic batch; many
+    # exported MixSTE/MotionBERT graphs fix batch=1 — fall back per-frame.
+    batch_dim = shape[0]
+    can_batch = not isinstance(batch_dim, int) or batch_dim != 1
+    batch = 8 if can_batch else 1
     for start in range(0, F, batch):
         end = min(F, start + batch)
         windows = []
         for i in range(start, end):
             idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
             windows.append(inp[idxs])
-        pred = sess.run(None, {in_name: np.stack(windows, axis=0)})[0]
+        feed = np.stack(windows, axis=0)
+        try:
+            pred = sess.run(None, {in_name: feed})[0]
+        except Exception:
+            if feed.shape[0] == 1:
+                raise
+            # Fixed-batch export: run one window at a time.
+            pred = np.stack(
+                [sess.run(None, {in_name: w[None]})[0][0] for w in windows],
+                axis=0,
+            )
         for j, i in enumerate(range(start, end)):
             out[i] = pred[j, half]
     # Y-up + Z flip matches measured Pose2Sim alignment.
