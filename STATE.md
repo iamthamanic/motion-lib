@@ -6,21 +6,21 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:39:43Z |
+| Updated (UTC) | 2026-12-18T23:40:02Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `be8d0fac1a04278d4bfcb518c0c0534d1fcee403` |
+| HEAD | `ae4971f0581dd6b4072da8fc63a0f85434d1baf2` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | clean (pre-persistence commit) |
 
 ## Current task
 
-Mono FAIL next iteration: inventory free levers beyond MixSTE+MB-81 ensemble (95.86 mm).
+Mono free lever: offline ensemble weight sweep (MP vs MixSTE vs MB-81) vs LOO DLT; thresholds unchanged.
 ## Progress
 
-- [x] Persistence commit be8d0fa pushed
-- [ ] Mono free-lever inventory
-- [ ] Optional code change + WIP commit
-- [ ] Re-benchmark if code changes
+- [x] Persistence be8d0fa + STATE WIP ae4971f pushed
+- [ ] Offline weight sweep
+- [ ] Apply best weights if improved
+- [ ] Full real_benchmark if code changes
 ## Quality matrix (verified from repo docs + benchmark JSON)
 
 | Metric | Status | Value | Target |
@@ -51,11 +51,12 @@ Evidence: `docs/PRODUCTION_READINESS.md`, `benchmarks/results/real-benchmark-202
 
 ## Next step
 
-Inspect lift/ensemble code; try one bounded free change if promising; WIP+STATE cadence.
+Run sweep; if better weights found, wire defaults + WIP commit + re-benchmark.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:40:02Z | starting offline mono weight sweep |
 | 2026-12-18T23:39:43Z | persistence push OK be8d0fa; mono iteration started |
 | 2026-12-18T23:39:39Z | staging persistence commit |
 | 2026-12-18T23:39:34Z | pre-commit persistence bootstrap |
