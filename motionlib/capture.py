@@ -439,8 +439,10 @@ def analyze(src, features, progress):
                             )
                             frames[0]["motionbert_alpha"] = alpha
                         else:
-                            # MP ~0.45 + equal share of free lifters (MixSTE/MB).
-                            w_mp = float(features.get("motionbert_mp_weight", 0.45))
+                            # MP ~0.35 + equal share of free lifters (MixSTE/MB).
+                            # Offline weight sweep (benchmarks/runners/sweep_mono_ensemble_weights.py)
+                            # preferred 0.35 over 0.45 (~0.4 mm relative gain; thresholds unchanged).
+                            w_mp = float(features.get("motionbert_mp_weight", 0.35))
                             rest = (1.0 - w_mp) / len(placed)
                             weights = [w_mp] + [rest] * len(placed)
                             blended = ensemble_multi(

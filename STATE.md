@@ -6,21 +6,22 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:40:02Z |
+| Updated (UTC) | 2026-12-18T23:43:36Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ae4971f0581dd6b4072da8fc63a0f85434d1baf2` |
+| HEAD | `237c1a5e417ed4ccaf9a92594cf100b74028a0dd` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | clean (pre-persistence commit) |
 
 ## Current task
 
-Mono free lever: offline ensemble weight sweep (MP vs MixSTE vs MB-81) vs LOO DLT; thresholds unchanged.
+Mono: applied MP weight default 0.45→0.35 from offline sweep (−0.4 mm proxy); full real_benchmark running to verify.
 ## Progress
 
-- [x] Persistence be8d0fa + STATE WIP ae4971f pushed
-- [ ] Offline weight sweep
-- [ ] Apply best weights if improved
-- [ ] Full real_benchmark if code changes
+- [x] Persistence protocol pushed (be8d0fa)
+- [x] Offline ensemble weight sweep
+- [x] Default motionbert_mp_weight 0.35
+- [ ] Full real_benchmark verification
+- [ ] Update PRODUCTION_READINESS if improved
 ## Quality matrix (verified from repo docs + benchmark JSON)
 
 | Metric | Status | Value | Target |
@@ -43,19 +44,18 @@ Evidence: `docs/PRODUCTION_READINESS.md`, `benchmarks/results/real-benchmark-202
 
 ## Errors
 
-- None in this session (persistence bootstrap).
-
+None. Offline proxy avg 97.99 vs baseline 98.40 (not FK-pipeline 95.86).
 ## Blockers
 
-- **Real mono ≤50 mm:** free ONNX / MediaPipe / geometric stack bottoms out ~95.86 mm hip-relative (PA floor ~76 mm) vs Pose2Sim LOO DLT. Closing gap likely needs multi-view at ingest or registered/paid 3D model. Do **not** loosen threshold. Do **not** use Mixamo/Meshy.
-
+Real mono ≤50 still structurally blocked (PA floor ~76 mm). Mixamo/Meshy SKIPPED.
 ## Next step
 
-Run sweep; if better weights found, wire defaults + WIP commit + re-benchmark.
+Complete real_benchmark; record mono mean; WIP commit results; do not loosen ≤50 mm.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:43:36Z | sweep done best w_mp=0.35 delta≈-0.4mm; starting full real_benchmark |
 | 2026-12-18T23:40:02Z | starting offline mono weight sweep |
 | 2026-12-18T23:39:43Z | persistence push OK be8d0fa; mono iteration started |
 | 2026-12-18T23:39:39Z | staging persistence commit |
