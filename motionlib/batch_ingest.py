@@ -59,6 +59,12 @@ def run_source(
     report = SourceReport(source=source)
     state_file = _state_path(cache_dir, source)
     state = _load_state(state_file) if resume else {"done": {}, "failed": {}}
+    library_root = Path(library_root)
+    # Publishable packages land under library/assets (git catalog), not MOTIONLIB_HOME.
+    if dest_lib is None:
+        dest_lib = library_root / "assets"
+    dest_lib = Path(dest_lib)
+    dest_lib.mkdir(parents=True, exist_ok=True)
 
     items = list(connector.discover(cache_dir))
     report.available = len(items)

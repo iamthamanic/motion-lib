@@ -28,8 +28,13 @@ class SpatialBackend(PoseBackend):
 
     def open(self, features: dict[str, Any] | None = None) -> None:
         feat = dict(features or {})
-        feat.pop("fast", None)
         feat.pop("planar", None)
+        # Full (pose) model: better in-plane XY for synth/near-planar clips.
+        # Opt into Heavy with features["spatial_heavy"]=True for harder 3D scenes.
+        if feat.get("spatial_heavy"):
+            feat.pop("fast", None)
+        else:
+            feat["fast"] = True
         self._mp.open(feat)
 
     def close(self) -> None:
@@ -41,25 +46,24 @@ class SpatialBackend(PoseBackend):
         stamp_ms: int,
         features: dict[str, Any] | None = None,
     ) -> BackendResult | None:
-        from ..depth import fuse, root_depth_from_perspective
+        from ..depth import adaptive_lift
 
         raw = self._mp.estimate(frame_bgr, stamp_ms, features)
         if raw is None or raw.xy_px is None:
             return None
-        fused, scale = fuse(raw.points, raw.xy_px)
         h, w = frame_bgr.shape[:2]
-        # Preserve network-relative limb depth; estimate root Z from perspective
-        z_root = root_depth_from_perspective(raw.points, raw.xy_px, w, h)
-        hip_xy = [
-            (raw.xy_px[0, 0] - w / 2) * scale,
-            (h / 2 - raw.xy_px[0, 1]) * scale,
-            z_root,
-        ]
-        world = fused - fused[0] + hip_xy
+        world, meta = adaptive_lift(raw.points, raw.xy_px, w, h)
         return BackendResult(
             points=world,
             xy_px=raw.xy_px,
             visibility=raw.visibility,
             landmarks33=raw.landmarks33,
-            meta={**raw.meta, "engine": "spatial", "root_z": float(z_root), "scale": float(scale)},
+            meta={
+                **raw.meta,
+                "engine": "spatial",
+                "root_z": meta["root_z"],
+                "scale": meta["scale_xy"],
+                "planar_weight": meta["planar_weight"],
+                "foreshortening_trust": meta["foreshortening_trust"],
+            },
         )

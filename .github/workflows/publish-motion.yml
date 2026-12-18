@@ -13,6 +13,11 @@ on:
         description: "Motion id (must match artifact folder)"
         required: true
         type: string
+      source_run_id:
+        description: "Optional prior workflow run id that uploaded the artifact (process-motion)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +50,9 @@ jobs:
         with:
           name: ${{ inputs.asset_artifact }}
           path: /tmp/publish-asset
+          # Cross-run download when publishing after a separate process-motion dispatch
+          run-id: ${{ inputs.source_run_id != '' && inputs.source_run_id || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Validate then publish
         env:

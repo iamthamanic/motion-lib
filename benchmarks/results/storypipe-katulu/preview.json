@@ -1,0 +1,26 @@
+warning: `VIRTUAL_ENV=/Users/halteverbotsocialmacpro/Desktop/arsvivai/2-DEV-PROJEKTE/motion-lib/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+{
+  "ok": false,
+  "command": "preview",
+  "engine_version": "0.8.1",
+  "status": "failed",
+  "run": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99",
+  "run_id": "R20261218T160457Z-a96c99",
+  "production_id": "001.en.7c42622c",
+  "language": "en",
+  "trace": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99/trace.jsonl",
+  "production_log": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99/production_log.md",
+  "production_report": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99/production_report.md",
+  "bundle": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99/deliver/001_en_R20261218T160457Z-a96c99_production_bundle.zip",
+  "run_manifest": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T160457Z-a96c99/run_manifest.json",
+  "until": "storyboard",
+  "error": {
+    "status": "error",
+    "code": "MISSING_VIEW",
+    "stage": "",
+    "message": "B06_S01: rig katulu_rig2 has no view three_quarter_left",
+    "details": [],
+    "retryable": false
+  },
+  "lineage": null
+}

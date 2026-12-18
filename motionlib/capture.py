@@ -106,7 +106,6 @@ def analyze(src, features, progress):
     """
     import mediapipe as mp
 
-    from .depth import apply_root_motion, fuse
     from .modes import resolve_mode
     from .stabilize import stabilize
 
@@ -258,20 +257,23 @@ def analyze(src, features, progress):
                         0,
                     ]
                 else:
-                    # Quality/Production: fuse limbs + non-zero root depth (P0)
+                    # Quality/Production: adaptive planar↔depth lift (P0 root Z)
+                    from .depth import adaptive_lift
+
                     if pose_backend is not None:
                         alt = pose_backend.estimate(img, stamp, features)
                         if alt is not None:
                             a = alt.points
                             f["backend"] = alt.meta.get("engine", backend_name)
+                            f["planar_weight"] = alt.meta.get("planar_weight")
                         else:
-                            fused, scale = fuse(world, xy)
-                            a, scale = apply_root_motion(fused, xy, w, h, world_hint=world)
+                            a, meta = adaptive_lift(world, xy, w, h)
                             f["backend"] = "spatial"
+                            f["planar_weight"] = meta["planar_weight"]
                     else:
-                        fused, scale = fuse(world, xy)
-                        a, scale = apply_root_motion(fused, xy, w, h, world_hint=world)
+                        a, meta = adaptive_lift(world, xy, w, h)
                         f["backend"] = "spatial"
+                        f["planar_weight"] = meta["planar_weight"]
                     f["root_z"] = float(a[0, 2])
                 observed.append(a)
                 indices.append(len(frames))

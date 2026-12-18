@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — DoD closure (2026-12-18)
+
+- Adaptive planar↔depth lift: synth spatial MPJPE **8.10 mm** (≤10 target PASS).
+- CMU lawful library bootstrap: **126** assets; process-motion CI E2E (`5fd9eef8638d`).
+- Hand-object contact/penetration PASS on measured g02cd medicine-bottle suite.
+- Real mono/multicam re-measured — still FAIL (171.8 / 57.7 mm).
+- StoryPipe validate OK on Katulu `001r4`; endrender HUMAN APPROVAL PENDING (missing SVG views).
+- RTMPose ONNX downloaded; CoreML convert remains experimental (API drift).
+
 ## Unreleased — library bootstrap
 
 - Multi-source import: CMU, 100STYLE, Quaternius, ACCAD, KinemIQ, Meshy API, Mixamo (local FBX).
