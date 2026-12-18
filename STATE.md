@@ -6,22 +6,21 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:56:05Z |
+| Updated (UTC) | 2026-12-18T23:57:00Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1a61d137c1ceaed6afd8d7b70454fc694861d9fe` |
+| HEAD | `e2b2dbf9a7226aed0945b33dabdb82e229627377` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono: full real_benchmark with MAG+TT refine (sweep paused)
+mono: MAG+TT REGRESSED to 127.17 — defaults off; running ablation cache sweep
 ## Progress
 
-- [x] MotionAGFormer ONNX downloaded
-- [x] Multilifter sweep running (MixSTE/MAG/MB on cam1+)
-- [x] Test-time depth-sign + scale refine vs 2D (no GT)
-- [ ] Sweep JSON results
-- [ ] Full real_benchmark
+- [x] MAG+TT full bench → **127.17 mm** REGRESSION (prior 95.52)
+- [x] Defaults: motionbert_mag=False, motionbert_tt_refine=False
+- [ ] Ablation sweep with lift cache
+- [ ] Next free lever + rebench
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -47,15 +46,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Blockers
 
-- **Real mono ≤50 mm:** free stack ~95.5 mm hip-relative (PA floor ~76 mm). Weight tuning alone is sub-mm. Exploring MotionAGFormer + triple/quad ensembles. Do **not** loosen threshold.
-
+**Real mono ≤50:** 95.52 baseline; MAG+TT hurt (+32 mm). Exploring ablations. Do not loosen threshold.
 ## Next step
 
-record mono/multicam numbers; iterate if still FAIL
+pick best ablation; full rebench; keep searching free levers
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-18T23:57:00Z | MAG+TT mono 127.17 FAIL regression; multicam 21.27 held; defaults reverted |
 | 2026-12-18T23:56:05Z | heartbeat: real_benchmark MAG+TT still running |
 | 2026-12-18T23:52:27Z | WIP: starting full real_benchmark MAG+TT |
 | 2026-12-18T23:52:19Z | WIP: TT 2D refine default on; MAG via motionbert_mag |

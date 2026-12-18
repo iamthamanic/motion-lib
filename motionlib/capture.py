@@ -391,7 +391,7 @@ def analyze(src, features, progress):
             lifters = available_lifters(
                 include_slow=bool(features.get("motionbert_slow")),
                 include_all=bool(features.get("motionbert_all_lifters")),
-                include_mag=bool(features.get("motionbert_mag", True)),
+                include_mag=bool(features.get("motionbert_mag", False)),
             )
             if (
                 lifters
@@ -465,8 +465,10 @@ def analyze(src, features, progress):
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
-                        if features.get("motionbert_tt_refine", True):
-                            # Free test-time refine: depth-sign + scale vs 2D (no GT).
+                        if features.get("motionbert_tt_refine", False):
+                            # Optional free test-time refine vs 2D (no GT).
+                            # Measured 2026-12-18: MAG+TT default regresses mono
+                            # 95.52→127.17 mm — keep off unless explicitly enabled.
                             coco_arr = np.asarray(coco_track, float)
                             blended = refine_depth_sign_to_2d(
                                 blended, coco_arr, float(wh[0]), float(wh[1])
