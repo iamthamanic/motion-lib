@@ -50,6 +50,9 @@ benchmarks/results/*
 !benchmarks/results/**/
 !benchmarks/results/**/*.json
 !benchmarks/results/**/*.md
+!benchmarks/results/storypipe-katulu/*.mp4
+!benchmarks/results/storypipe-katulu/*.png
+!benchmarks/results/storypipe-katulu-bundle/**
 benchmarks/categories/**/*.mp4
 benchmarks/categories/**/*.mov
 benchmarks/categories/**/*.avi
@@ -57,3 +60,7 @@ benchmarks/categories/**/*.avi
 .motionlib-local/
 .motionlib-sp/
 .motionlib-benchmark/
+.motionlib-bench-fix/
+.motionlib-bench-fix2/
+.motionlib-bench-diag/
+.motionlib-synth-check/

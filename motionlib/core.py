@@ -234,11 +234,15 @@ def write_motion(
     *,
     features=None,
     image_size=None,
+    offsets=None,
 ):
     if len(root) < 2 or len(root) > 1801 or not 1 <= fps <= 240:
         raise ValueError("Zeitachse ungültig")
     features = features or {}
-    pts = fk(root, q)
+    bone_offsets = OFFSETS if offsets is None else np.asarray(offsets, float)
+    if bone_offsets.shape != OFFSETS.shape or not np.isfinite(bone_offsets).all():
+        raise ValueError("Offsets ungültig")
+    pts = fk(root, q, bone_offsets)
     n = len(root)
     missing = [i for i, f in enumerate(tracks or []) if "pose" not in f]
     low = [i for i, f in enumerate(tracks or []) if f["visibility"] < 0.6]
@@ -289,7 +293,7 @@ def write_motion(
         from .ik import correct_contacts
 
         q, ik_meta = correct_contacts(root, q, contacts, pts)
-        pts = fk(root, q)
+        pts = fk(root, q, bone_offsets)
         source = dict(source)
         source["ik"] = ik_meta
 
@@ -303,7 +307,7 @@ def write_motion(
         version="0.1",
         names=N,
         parents=P,
-        offsets=OFFSETS.tolist(),
+        offsets=np.asarray(bone_offsets).round(7).tolist(),
         fps=fps,
         root=np.asarray(root).round(7).tolist(),
         rotations=np.asarray(q).round(7).tolist(),
@@ -370,11 +374,15 @@ def validate(path):
     a = read(path / "motion.json")
     q = np.array(a["rotations"])
     root = np.array(a["root"])
+    offsets = np.array(a["offsets"], float)
     n = m["frames"]
+    # FORMAT: fixed hierarchy; offsets may be subject-calibrated (multiview).
     if (
         a["names"] != N
         or a["parents"] != P
-        or a["offsets"] != OFFSETS.tolist()
+        or offsets.shape != OFFSETS.shape
+        or not np.isfinite(offsets).all()
+        or not np.allclose(offsets[0], 0, atol=1e-6)
         or a["version"] != "0.1"
         or not 1 <= a["fps"] == m["fps"] <= 240
         or n < 2

@@ -77,9 +77,12 @@ def dlt(cal, xy, views):
 
 def error(key, ref):
     m = read(get(key) / "motion.json")
-    x = fk(np.array(m["root"]), np.array(m["rotations"]))[
-        :, [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]
-    ]
+    # Use package offsets (may be subject-calibrated on multiview) — FORMAT.md.
+    x = fk(
+        np.array(m["root"]),
+        np.array(m["rotations"]),
+        np.array(m["offsets"]),
+    )[:, [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]]
 
     def center(a):
         return a - a[:, 6:8].mean(1, keepdims=True)

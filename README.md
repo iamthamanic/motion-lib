@@ -98,7 +98,8 @@ Der [Beispielexport](storypipe-example.json) ordnet 48 Frames anhand der räumli
 Siehe [Prüfbericht](VERIFICATION.md) und [Datenvertrag](FORMAT.md). Code und mitgelieferte eigene synthetische Beispiele unter Apache-2.0. Externe Modelle, Bibliotheken und importierte Medien behalten ihre jeweiligen Bedingungen. Keine fremden Filme oder Modellgewichte im Repository.
 
 ## Recent changes
-- **2026-12-18** — DoD pass: synth MPJPE 8.10 mm (adaptive lift), 126 CMU library assets, process-motion E2E, contact gates PASS; real mono/multicam still FAIL (`docs/PRODUCTION_READINESS.md`)
+- **2026-12-18** — DoD: synth MPJPE 5.48 mm, Katulu technical render PASS, real mono/multicam improved but still FAIL (128.1 / 35.8 mm); Mixamo/Meshy SKIPPED (`docs/PRODUCTION_READINESS.md`)
+- **2026-12-18** — Earlier: synth 8.10 mm, 126 CMU assets, process-motion E2E, contact gates PASS
 - 2026-12-17: Motion library bootstrap — multi-source importers + `import-source` CI ([docs/LIBRARY_BOOTSTRAP.md](docs/LIBRARY_BOOTSTRAP.md)).
 - **2026-12-17** — 1.0.1 production readiness: P0 checksum/acceptance, lossless community roundtrip, GitHub library + Actions (`docs/PRODUCTION_READINESS.md`, `docs/CI.md`)
 - **2026-12-17** — MotionLib Studio 1.0.0: Modes/adapters, StoryPipe, OpenRouter cloud tagging (`docs/INSTALL.md`, `docs/CHANGELOG.md`)

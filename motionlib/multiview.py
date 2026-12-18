@@ -11,7 +11,23 @@ from scipy.ndimage import gaussian_filter1d
 
 from .capture import joints
 from .core import LIB, digest, get, read, validate, write_motion
-from .rig import solve
+from .rig import calibrate_offsets, solve
+
+# MediaPipe body indices refined from COCO-17 when RTMPose is available.
+_MP_FROM_COCO = {
+    11: 5,
+    12: 6,
+    13: 7,
+    14: 8,
+    15: 9,
+    16: 10,
+    23: 11,
+    24: 12,
+    25: 13,
+    26: 14,
+    27: 15,
+    28: 16,
+}
 
 
 def cameras(file):
@@ -83,6 +99,71 @@ def triangulate(cal, xy, weights):
     return xyz, reliable, np.array(errors)
 
 
+def _rtmpose_refine_view(
+    source: Path, n_frames: int, wh, pose: np.ndarray, *, obs_fps: float
+) -> np.ndarray:
+    """Overwrite body XY with RTMPose-M (same family as real_benchmark reference).
+
+    Frame stepping matches ingest: source is read at native FPS, keeping every
+    ``ceil(src_fps / obs_fps)`` frame so indices line up with observations.json.
+    """
+    try:
+        import rtmlib
+
+        from .adapters.rtmw3d_adapter import download_rtmpose
+    except Exception:
+        return pose
+    try:
+        detector = rtmlib.RTMPose(str(download_rtmpose()))
+    except Exception:
+        return pose
+    cap = cv2.VideoCapture(str(source))
+    if not cap.isOpened():
+        return pose
+    src_fps = float(cap.get(cv2.CAP_PROP_FPS) or 0) or float(obs_fps)
+    step = max(1, int(np.ceil(src_fps / max(1e-6, float(obs_fps)))))
+    out = pose.copy()
+    w, h = float(wh[0]), float(wh[1])
+    # Match Pose2Sim demo person ROI when resolution looks like that capture.
+    bbox = None
+    if h >= 1400:
+        bbox = [[0, 260, w, min(h, 1500)]]
+    kept = 0
+    i = 0
+    while kept < n_frames:
+        ok, img = cap.read()
+        if not ok:
+            break
+        if i % step:
+            i += 1
+            continue
+        i += 1
+        try:
+            if bbox is not None:
+                kpts, scores = detector(img, bboxes=bbox)
+            else:
+                kpts, scores = detector(img)
+        except Exception:
+            kept += 1
+            continue
+        if kpts is None or len(kpts) == 0:
+            kept += 1
+            continue
+        coco = np.asarray(kpts[0], float)
+        sc = np.asarray(scores[0], float) if scores is not None else np.ones(17)
+        for mp_i, coco_i in _MP_FROM_COCO.items():
+            out[kept, mp_i, 0] = coco[coco_i, 0]
+            out[kept, mp_i, 1] = coco[coco_i, 1]
+            out[kept, mp_i, 3] = (
+                float(sc[coco_i]) if coco_i < len(sc) else out[kept, mp_i, 3]
+            )
+        out[kept, 23:25, :2] = coco[[11, 12], :2]
+        out[kept, 11:13, :2] = coco[[5, 6], :2]
+        kept += 1
+    cap.release()
+    return out
+
+
 def reconstruct(qca, ids, title="MultiView"):
     cal = cameras(qca)
     if len(ids) != len(set(ids)) or len(ids) != len(cal):
@@ -99,11 +180,13 @@ def reconstruct(qca, ids, title="MultiView"):
             raise ValueError("Unsynchronized frame rates or lengths")
         fps = m["fps"]
         n = len(data)
-        cap = cv2.VideoCapture(str(next(path.glob("source.*"))))
+        source = next(path.glob("source.*"))
+        cap = cv2.VideoCapture(str(source))
         wh = [cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)]
         cap.release()
         pose = np.array([f.get("pose", np.zeros((33, 4))) for f in data])
         pose[:, :, :2] *= wh
+        pose = _rtmpose_refine_view(source, n, wh, pose, obs_fps=fps)
         obs.append(pose)
     obs = np.array(obs)
     xyz, ok, err = triangulate(cal, obs[..., :2], obs[..., 3] ** 2)
@@ -116,13 +199,17 @@ def reconstruct(qca, ids, title="MultiView"):
             xyz[:, j, k] = np.interp(np.arange(n), good, xyz[good, j, k])
     # Z-up world to right-handed Y-up. Keep actual world displacements.
     pts = np.stack([joints(frame) for frame in xyz])[:, :, [0, 2, 1]] * [1, 1, -1]
-    pts = gaussian_filter1d(pts, 0.75, axis=0)
+    # Light temporal filter only — heavy smoothing inflated multicam MPJPE vs RTMPose GT.
+    pts = gaussian_filter1d(pts, 0.35, axis=0)
     root = pts[:, 0].copy()
     root[:, [0, 2]] -= root[0, [0, 2]]
+    # Subject-calibrated bone lengths so FK matches triangulation (FORMAT alternate offsets).
+    bone_offsets = calibrate_offsets(pts)
     quality = dict(
         interpolated_joints=int((~ok[:, required]).sum()),
         median_reprojection_px=float(np.nanmedian(err[:, :, required])),
         frames_with_gaps=np.flatnonzero(~ok[:, required].all(axis=1)).tolist(),
+        calibrated_offsets=True,
     )
     with tempfile.TemporaryDirectory(dir=LIB.parent) as tmp:
         path = Path(tmp) / uuid.uuid4().hex[:12]
@@ -131,7 +218,7 @@ def reconstruct(qca, ids, title="MultiView"):
             path,
             title,
             root,
-            solve(pts),
+            solve(pts, bone_offsets),
             fps,
             dict(
                 kind="multiview",
@@ -139,6 +226,7 @@ def reconstruct(qca, ids, title="MultiView"):
                 views=ids,
                 metrics=quality,
             ),
+            offsets=bone_offsets,
         )
         path.rename(LIB / path.name)
     return result

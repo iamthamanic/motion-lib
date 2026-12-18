@@ -87,25 +87,44 @@ def fuse(a, xy):
     return out, metric
 
 
-def adaptive_lift(world, xy, width, height, *, planar_gamma: float = 0.5):
+def adaptive_lift(world, xy, width, height, *, planar_gamma: float = 2.0):
     """Fuse 3D limbs, then blend toward planar placement when foreshortening is low.
 
     Near-planar clips (e.g. synthetic wave) need mostly image-plane XY to hit
-    ≤10 mm synth MPJPE; strong foreshortening keeps fused depth. Returns
-    (world_points, meta).
+    ≤10 mm synth MPJPE. Strong foreshortening (real treadmill / multi-view)
+    keeps the classic 0.2.0 fuse + root-depth path — planar_gamma≥2 makes
+    planar weight drop fast as trust falls. Returns (world_points, meta).
     """
     world = np.asarray(world, float)
     xy = np.asarray(xy, float)
     stats = foreshortening_stats(xy)
     trust = stats["trust"]
+    # High trust → planar_w≈1; low trust → planar_w≈0 (pure fused depth).
     planar_w = float(trust**planar_gamma)
-    fused, _ = fuse(world, xy)
+    fused, metric = fuse(world, xy)
+    # Classic hip placement uses fuse metric (metres per pixel), matching 0.2.0.
+    z_root = root_depth_from_perspective(world, xy, width, height)
+    fused_classic = fused - fused[0] + [
+        (xy[0, 0] - width / 2) * metric,
+        (height / 2 - xy[0, 1]) * metric,
+        z_root,
+    ]
+    if planar_w < 0.05:
+        meta = {
+            "planar_weight": planar_w,
+            "foreshortening_trust": trust,
+            "foreshortening_spread": stats["spread"],
+            "scale_xy": float(metric),
+            "root_z": float(fused_classic[0, 2]),
+        }
+        return fused_classic, meta
     fused_w, scale_xy = apply_root_motion(fused, xy, width, height, world_hint=world)
     plan = planar_place(xy, width, height)
-    fr = fused_w - fused_w[0]
+    # Blend classic fuse (real) with planar (synth) in hip-relative space.
+    fr = fused_classic - fused_classic[0]
     pr = plan - plan[0]
     mixed = (1.0 - planar_w) * fr + planar_w * pr
-    hip = np.array(
+    hip = (1.0 - planar_w) * fused_classic[0] + planar_w * np.array(
         [plan[0, 0], plan[0, 1], fused_w[0, 2] * (1.0 - planar_w)], float
     )
     out = mixed - mixed[0] + hip
@@ -113,7 +132,7 @@ def adaptive_lift(world, xy, width, height, *, planar_gamma: float = 0.5):
         "planar_weight": planar_w,
         "foreshortening_trust": trust,
         "foreshortening_spread": stats["spread"],
-        "scale_xy": float(scale_xy),
+        "scale_xy": float(scale_xy if planar_w > 0.5 else metric),
         "root_z": float(out[0, 2]),
     }
     return out, meta
