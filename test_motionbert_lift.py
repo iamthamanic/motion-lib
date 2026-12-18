@@ -8,6 +8,7 @@ import numpy as np
 
 from motionlib.motionbert_lift import (
     coco17_to_h36m17,
+    ensemble_multi,
     ensemble_with_mediapipe,
     h36m17_to_motionlib20,
 )
@@ -37,6 +38,16 @@ class MotionBertMapping(unittest.TestCase):
         for i in range(5):
             np.testing.assert_allclose(
                 out0[i] - out0[i, 0], mp[i] - mp[i, 0], atol=1e-6
+            )
+
+    def test_ensemble_multi_weights(self):
+        mp = np.random.randn(3, 20, 3)
+        a = np.random.randn(3, 20, 3)
+        b = np.random.randn(3, 20, 3)
+        out = ensemble_multi(mp, [a, b], weights=[1.0, 0.0, 0.0])
+        for i in range(3):
+            np.testing.assert_allclose(
+                out[i] - out[i, 0], mp[i] - mp[i, 0], atol=1e-6
             )
 
 

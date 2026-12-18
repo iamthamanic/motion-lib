@@ -2,7 +2,8 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
-- Raw-MP preference + free MotionBERT-27 ONNX ensemble on real clips: synth **7.85 mm** PASS; real mono **98.04 mm** FAIL (floor); multicam **21.27 mm** PASS. Thresholds unchanged.
+- MixSTE-243 + MotionBERT-81 + MediaPipe multi-ensemble: synth **6.60 mm** PASS; real mono **95.86 mm** FAIL (free-tooling floor; PA ≈76 mm); multicam **21.27 mm** PASS. Thresholds unchanged.
+- Raw-MP preference + MotionBERT-27 ONNX ensemble (earlier): mono **98.04 mm**; multicam **21.27 mm**.
 - Spatial Heavy + adaptive lift (`planar_gamma=2`) + optional RTMPose XY: synth MPJPE **5.48 mm**; real mono **128.14 mm**; multicam **31.08 mm** (historical morning numbers).
 - Multiview `reconstruct()` re-detects body XY with RTMPose-M to align with Pose2Sim-style GT.
 - Katulu technical endrender PASS (`benchmarks/results/storypipe-katulu/render_candidate.mp4`); visual sign-off PENDING_VISUAL_APPROVAL.

@@ -1,8 +1,8 @@
-"""Free MotionBERT ONNX pose lifter (Apache-2.0 weights via HuggingFace).
+"""Free MotionBERT / MixSTE ONNX pose lifters (Apache-2.0 / public HF weights).
 
-Downloads ``motionbert3d_27.onnx`` on first use. Input is a COCO-17 2D track;
-output is MotionLib-20 hip-relative metres after H36M remapping. Used as an
-optional ensemble with MediaPipe world landmarks for monocular quality mode.
+Prefers longer temporal windows when present (81 / 243) and optional MixSTE-243.
+Input is a COCO-17 2D track; output is MotionLib-20 hip-relative metres after
+H36M remapping. Used as an optional ensemble with MediaPipe world landmarks.
 """
 
 from __future__ import annotations
@@ -15,11 +15,18 @@ from pathlib import Path
 
 import numpy as np
 
-MB_URL = (
-    "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/"
-    "motionbert3d_27.onnx"
+# Preference for single-lifter path: MixSTE ≈ MB-81 > MB-27. MB-243 is optional
+# (slow) and only used when explicitly listed via available_lifters().
+_MODEL_CANDIDATES = (
+    ("mixste_3d_243.onnx", "https://huggingface.co/jaybanez/MixSTE-3d-ONNX/resolve/main/mixste_3d_243.onnx"),
+    ("motionbert3d_81.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_81.onnx"),
+    ("motionbert3d_27.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_27.onnx"),
 )
-MB_NAME = "motionbert3d_27.onnx"
+_OPTIONAL_SLOW = (
+    ("motionbert3d_243.onnx", "https://huggingface.co/bukuroo/MotionBERT3D-ONNX/resolve/main/motionbert3d_243.onnx"),
+)
+MB_URL = _MODEL_CANDIDATES[-1][1]
+MB_NAME = _MODEL_CANDIDATES[-1][0]
 WINDOW = 27
 
 
@@ -32,32 +39,76 @@ def _models_dir() -> Path:
 
 
 def motionbert_path() -> Path | None:
-    p = _models_dir() / MB_NAME
-    return p if p.exists() and p.stat().st_size > 1_000_000 else None
+    """Return best available local ONNX (MixSTE / MB-81 / MB-27), else None."""
+    for name, _url in _MODEL_CANDIDATES:
+        p = _models_dir() / name
+        if p.exists() and p.stat().st_size > 1_000_000:
+            return p
+    return None
 
 
-def download_motionbert(progress=None) -> Path:
-    """Fetch MotionBERT-27 ONNX (≈162 MB) into ~/.motionlib/models/."""
+def available_lifters(*, include_slow: bool = False) -> list[Path]:
+    """Local ONNX lifters for ensemble: MixSTE (if any) + best MotionBERT.
+
+    Avoids running MB-27 and MB-81 together (redundant). Optional MB-243 when
+    ``include_slow``.
+    """
+    out: list[Path] = []
+    mix = _models_dir() / "mixste_3d_243.onnx"
+    if mix.exists() and mix.stat().st_size > 1_000_000:
+        out.append(mix)
+    mb_order = []
+    if include_slow:
+        mb_order.append("motionbert3d_243.onnx")
+    mb_order.extend(["motionbert3d_81.onnx", "motionbert3d_27.onnx"])
+    for name in mb_order:
+        p = _models_dir() / name
+        if p.exists() and p.stat().st_size > 1_000_000:
+            out.append(p)
+            break
+    return out
+def download_motionbert(progress=None, *, prefer: str = "motionbert3d_81.onnx") -> Path:
+    """Fetch a free lifter ONNX into ~/.motionlib/models/.
+
+    Default prefer MB-81 (good accuracy/speed). Falls back to MB-27.
+    """
     import certifi
 
-    dest = _models_dir() / MB_NAME
-    if dest.exists() and dest.stat().st_size > 1_000_000:
-        return dest
-    if progress:
-        progress("Downloading MotionBERT-27 ONNX…")
-    with urllib.request.urlopen(
-        MB_URL,
-        timeout=180,
-        context=ssl.create_default_context(cafile=certifi.where()),
-    ) as r:
-        raw = r.read()
-    if len(raw) < 1_000_000:
-        raise ValueError("MotionBERT download too small")
-    with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as t:
-        t.write(raw)
-    os.replace(t.name, dest)
-    return dest
-
+    existing = motionbert_path()
+    if existing is not None:
+        return existing
+    names = {n: u for n, u in _MODEL_CANDIDATES}
+    order = []
+    if prefer in names:
+        order.append(prefer)
+    order.extend(["motionbert3d_81.onnx", "motionbert3d_27.onnx"])
+    last_err: Exception | None = None
+    for name in order:
+        url = names.get(name)
+        if not url:
+            continue
+        dest = _models_dir() / name
+        if dest.exists() and dest.stat().st_size > 1_000_000:
+            return dest
+        if progress:
+            progress(f"Downloading {name}…")
+        try:
+            with urllib.request.urlopen(
+                url,
+                timeout=180,
+                context=ssl.create_default_context(cafile=certifi.where()),
+            ) as r:
+                raw = r.read()
+            if len(raw) < 1_000_000:
+                raise ValueError(f"{name} download too small")
+            with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as t:
+                t.write(raw)
+            os.replace(t.name, dest)
+            return dest
+        except Exception as e:
+            last_err = e
+            continue
+    raise RuntimeError(f"MotionBERT download failed: {last_err}")
 
 def coco17_to_h36m17(coco: np.ndarray) -> np.ndarray:
     """Map COCO-17 (…,17,2) to H36M-17 used by MotionBERT."""
@@ -137,7 +188,8 @@ def lift_coco17_sequence(
 ) -> np.ndarray | None:
     """Lift (F,17,2) COCO track → (F,20,3) MotionLib hip-relative metres.
 
-    Applies MotionBERT axis convention (Y-up, Z flip) used in Pose2Sim scoring.
+    Auto-detects temporal window and channel count (MotionBERT=3, MixSTE=2).
+    Applies Y-up / Z-flip convention used in Pose2Sim scoring.
     Returns None if onnxruntime / weights are unavailable.
     """
     try:
@@ -159,17 +211,23 @@ def lift_coco17_sequence(
     coco = np.asarray(coco_xy, float)
     if coco.ndim != 3 or coco.shape[1] < 17 or coco.shape[2] < 2:
         return None
+    shape = sess.get_inputs()[0].shape
+    win = int(shape[1]) if isinstance(shape[1], int) else WINDOW
+    ch = int(shape[3]) if isinstance(shape[3], int) else 3
     F = coco.shape[0]
     h36 = coco17_to_h36m17(coco[:, :17, :2])
     mid = _normalize_screen(h36[:, 0, :2], width, height)[:, None, :]
     norm = _normalize_screen(h36[..., :2], width, height) - mid
-    conf = np.ones((F, 17, 1), np.float32) * 0.9
-    inp = np.concatenate([norm.astype(np.float32), conf], axis=-1)
+    if ch >= 3:
+        conf = np.ones((F, 17, 1), np.float32) * 0.9
+        inp = np.concatenate([norm.astype(np.float32), conf], axis=-1)
+    else:
+        inp = norm.astype(np.float32)
     out = np.zeros((F, 17, 3), np.float32)
-    half = WINDOW // 2
+    half = win // 2
     in_name = sess.get_inputs()[0].name
     for i in range(F):
-        idxs = [max(0, min(F - 1, i - half + t)) for t in range(WINDOW)]
+        idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
         pred = sess.run(None, {in_name: inp[idxs][None]})[0][0]
         out[i] = pred[half]
     # Y-up + Z flip matches measured Pose2Sim alignment.
@@ -202,5 +260,55 @@ def ensemble_with_mediapipe(
         R, s = _kabsch(B, A)
         B2 = B @ R * s
         mixed = (1.0 - alpha) * A + alpha * B2
+        out[i] = mixed - mixed[0] + mp[i, 0]
+    return out
+
+
+def ensemble_multi(
+    mp_world: np.ndarray,
+    lifts: list[np.ndarray],
+    *,
+    weights: list[float] | None = None,
+) -> np.ndarray:
+    """Blend several hip-relative lifts into MediaPipe via per-frame Kabsch.
+
+    ``weights`` are relative weights for [MP, *lifts]; default equal on lifts
+    with MP getting the residual so sum(weights)=1. If omitted, MP=0.4 and
+    lifts share 0.6 equally.
+    """
+    mp = np.asarray(mp_world, float)
+    aligned = []
+    for lift in lifts:
+        b = np.asarray(lift, float)
+        if b.shape != mp.shape:
+            raise ValueError("ensemble_multi shape mismatch")
+        out = np.empty_like(mp)
+        for i in range(len(mp)):
+            A = mp[i] - mp[i, 0]
+            B = b[i] - b[i, 0]
+            pw = float(np.linalg.norm(B[12] - B[16]))
+            gw = float(np.linalg.norm(A[12] - A[16]))
+            if pw > 1e-6 and gw > 1e-6:
+                B = B * (gw / pw)
+            R, s = _kabsch(B, A)
+            out[i] = (B @ R) * s
+        aligned.append(out)
+    n = 1 + len(aligned)
+    if weights is None:
+        if not aligned:
+            return mp.copy()
+        w_mp = 0.4
+        w_rest = (1.0 - w_mp) / len(aligned)
+        weights = [w_mp] + [w_rest] * len(aligned)
+    if len(weights) != n:
+        raise ValueError("weights length must be 1+len(lifts)")
+    w = np.asarray(weights, float)
+    w = w / max(float(w.sum()), 1e-8)
+    out = np.empty_like(mp)
+    for i in range(len(mp)):
+        A = mp[i] - mp[i, 0]
+        mixed = w[0] * A
+        for j, al in enumerate(aligned):
+            mixed = mixed + w[j + 1] * al[i]
         out[i] = mixed - mixed[0] + mp[i, 0]
     return out

@@ -378,12 +378,21 @@ def analyze(src, features, progress):
     ):
         try:
             from .motionbert_lift import (
+                available_lifters,
+                ensemble_multi,
                 ensemble_with_mediapipe,
                 lift_coco17_sequence,
                 motionbert_path,
             )
 
-            if motionbert_path() is not None or features.get("motionbert_download"):
+            lifters = available_lifters(
+                include_slow=bool(features.get("motionbert_slow"))
+            )
+            if (
+                lifters
+                or motionbert_path() is not None
+                or features.get("motionbert_download")
+            ):
                 coco_track = []
                 for idx in indices:
                     c = frames[idx].get("coco17")
@@ -396,17 +405,48 @@ def analyze(src, features, progress):
                         (fr["image_size"] for fr in frames if fr.get("image_size")),
                         [960, 960],
                     )
-                    mb = lift_coco17_sequence(
-                        np.asarray(coco_track, float), float(wh[0]), float(wh[1])
-                    )
-                    if mb is not None and len(mb) == len(observed):
-                        observed_arr = np.asarray(observed, float)
-                        # Place MB hip-relative onto each MP hip translation.
-                        mb_placed = mb - mb[:, 0:1] + observed_arr[:, 0:1]
-                        alpha = float(features.get("motionbert_alpha", 0.5))
-                        blended = ensemble_with_mediapipe(
-                            observed_arr, mb_placed, alpha=alpha
+                    observed_arr = np.asarray(observed, float)
+                    placed = []
+                    used_names = []
+                    paths = list(lifters)
+                    if not paths:
+                        p0 = motionbert_path()
+                        if p0 is None and features.get("motionbert_download"):
+                            from .motionbert_lift import download_motionbert as _dl
+
+                            with contextlib.suppress(Exception):
+                                p0 = _dl()
+                        if p0 is not None:
+                            paths = [p0]
+                    for path in paths:
+                        if path is None:
+                            continue
+                        mb = lift_coco17_sequence(
+                            np.asarray(coco_track, float),
+                            float(wh[0]),
+                            float(wh[1]),
+                            onnx_path=path,
                         )
+                        if mb is None or len(mb) != len(observed):
+                            continue
+                        placed.append(mb - mb[:, 0:1] + observed_arr[:, 0:1])
+                        used_names.append(path.name)
+                    if placed:
+                        if len(placed) == 1:
+                            alpha = float(features.get("motionbert_alpha", 0.5))
+                            blended = ensemble_with_mediapipe(
+                                observed_arr, placed[0], alpha=alpha
+                            )
+                            frames[0]["motionbert_alpha"] = alpha
+                        else:
+                            # MP ~0.45 + equal share of free lifters (MixSTE/MB).
+                            w_mp = float(features.get("motionbert_mp_weight", 0.45))
+                            rest = (1.0 - w_mp) / len(placed)
+                            weights = [w_mp] + [rest] * len(placed)
+                            blended = ensemble_multi(
+                                observed_arr, placed, weights=weights
+                            )
+                            frames[0]["motionbert_weights"] = weights
                         flat = blended.reshape(len(indices), -1)
                         pts = np.array(
                             [
@@ -433,10 +473,9 @@ def analyze(src, features, progress):
                                     pts[start:stop], 0.85, axis=0
                                 )
                         frames[0]["motionbert_ensemble"] = True
-                        frames[0]["motionbert_alpha"] = alpha
+                        frames[0]["motionbert_models"] = used_names
         except Exception:
             pass
-
     # Root: keep XYZ including depth; normalize start to origin on XZ, preserve Y floor
     root = pts[:, 0].copy()
     root[:, [0, 2]] -= root[0, [0, 2]]
