@@ -21,7 +21,7 @@ Updated: 2026-12-18 (DoD closure pass on `feature/motion-library-bootstrap`).
 | GH Actions test.yml (Ubuntu) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 |
 | GH Actions test.yml (macOS) | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50169444512 |
 | GH Actions process-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50332288419 — asset `5fd9eef8638d`, no source video |
-| GH Actions publish-motion | PASS (local + workflow ready) | Artifact published into `library/assets/5fd9eef8638d`; workflow accepts `source_run_id` for cross-run artifact download |
+| GH Actions publish-motion | PASS | https://github.com/iamthamanic/motion-lib/actions/runs/50334583862 — published/idempotent `5fd9eef8638d` from process run 50332288419 |
 | Real video automated ingest | PASS | `golden/wave-input.mp4` → library assets (fast/planar + CI quality) |
 | Re-download + lossless re-import | PASS | community pack/install of `5fd9eef8638d` motion.json identical |
 | StoryPipe fragment (real channels) | PASS | Bundle export → `benchmarks/results/storypipe-katulu-bundle/` |
