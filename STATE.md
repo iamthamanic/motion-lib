@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:21:10Z |
+| Updated (UTC) | 2026-12-19T06:28:32Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `292eb3fbd147181e970c45c142854b7717351e60` |
+| HEAD | `6833d1f940642de935bd6293cd0d730a228a31ad` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-aniso+bone+sh combo full bench
+elmp+vpwr full bench after anisobone 55.24
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ aniso+bone+sh combo full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **55.38 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **55.24 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristcam.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-anisobone.json`.
 
 ## Test results
 
@@ -45,14 +45,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristcam.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 55.38 mm (wristcam). Do not loosen.
+Real mono ≤50: best honest 55.24 mm (anisobone). Do not loosen.
 ## Next step
 
-full real_benchmark anisobone; keep hunting if FAIL
+full real_benchmark elmpvp; keep hunting if FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:28:32Z | WIP: elbow_mp 0.25 + vp wrist_dir 0.10 on anisobone; starting full bench |
+| 2026-12-19T06:28:16Z | anisobone full: mono 55.24 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:21:10Z | WIP: aniso 0.08/0.12 + bone per-cam + sh (0,0.10,0.20,0.15) proxy~54.32; starting full bench |
 | 2026-12-19T06:20:19Z | heartbeat: best 55.38 wristcam; anel/STC/tipRidge/soft2d rejected; still FAIL vs ≤50; multicam 21.27 PASS |
 | 2026-12-19T06:18:02Z | anel full 55.41 WORSE than wristcam 55.38; reverted ankle/elbow per-cam; best remains 55.38 |
