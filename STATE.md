@@ -6,6 +6,7 @@
 
 | Field | Value |
 |---|---|
+| 2026-12-19T10:04:22Z | magank FULL mono 53.734 FAIL multicam 21.27 PASS (new best; MAG27 ankle limb_dir) |
 | Report | [`docs/GOAL_COMPLETION_AUDIT.md`](docs/GOAL_COMPLETION_AUDIT.md) |
 | Motion library (WP01–07) | **TECHNICALLY READY** |
 | Video recognition (WP08) | **PARTIAL** — mono **53.80 mm** FAIL |
@@ -15,10 +16,10 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:22:36Z |
+| Updated (UTC) | 2026-12-19T10:04:22Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | WP08 PARTIAL complete |
+| Working tree | magank 53.73 new best |
 
 ## Current task
 
@@ -44,7 +45,7 @@ MAG27 ankle limb_dir; full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.80 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.73 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
