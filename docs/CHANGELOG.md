@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Soft-IK hip/knee weights: real mono **55.95 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softikhk.json`.
 - Soft-IK per-cam shoulder weights: real mono **56.10 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softiksh.json`.
 - Per-cam ensemble + soft-IK: real mono **56.30 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-enscam.json`.
 - Per-cam soft-IK packing: real mono **56.63 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softikcam.json`.
