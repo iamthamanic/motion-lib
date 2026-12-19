@@ -31,7 +31,11 @@
     "STCFormer",
     "mirror average",
     "LOO linear/MLP residual",
-    "One Euro filter"
+    "One Euro filter",
+    "RTMPose-L 2D",
+    "RTMPose-X input mismatch",
+    "DWPose needs custom preproc",
+    "no_stabilize (95.61 worse)"
   ],
   "best_full_benchmark_mm": 95.39,
   "target_mm": 50.0,

@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:17:21Z |
+| Updated (UTC) | 2026-12-19T00:17:48Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `6ee25ed3a5c60dc997f1e58d1024d1d0424d72f7` |
+| HEAD | `5f91c912e7cb02ed4656e8a73e8668c992a1e4d3` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 95.39 FAIL; RTMPose-L rejected; continuing
+mono 95.39 FAIL; exploring more 2D/3D free weights
 ## Progress
 
 - [x] smoothσ2 full bench → **95.39 mm** FAIL (−0.13 vs 95.52)
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 **Real mono ≤50:** 95.39 mm; oracle~95; PA~68. Do not loosen.
 ## Next step
 
-try rtmpose-x or other free levers
+keep searching; maintain green matrix elsewhere
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:17:48Z | DWPose/RTMPose-X need nondefault input shapes; L rejected |
 | 2026-12-19T00:17:21Z | RTMPose-L worse (99.6 vs 95.9 proxy); keep M |
 | 2026-12-19T00:15:04Z | no_stabilize 95.61; keep stabilize+σ2; error analysis JSON |
 | 2026-12-19T00:11:57Z | smoothσ2 real_benchmark 95.39 FAIL; multicam 21.27 PASS |
