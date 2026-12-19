@@ -98,7 +98,7 @@ Der [Beispielexport](storypipe-example.json) ordnet 48 Frames anhand der räumli
 Siehe [Prüfbericht](VERIFICATION.md) und [Datenvertrag](FORMAT.md). Code und mitgelieferte eigene synthetische Beispiele unter Apache-2.0. Externe Modelle, Bibliotheken und importierte Medien behalten ihre jeweiligen Bedingungen. Keine fremden Filme oder Modellgewichte im Repository.
 
 ## Recent changes
-- **2026-12-19** — Trial_2 bone-chain scale + tip-restore: real mono **60.95 mm** FAIL (multicam 21.27 PASS); thresholds unchanged (`docs/CHANGELOG.md`)
+- **2026-12-19** — Trial_2 bone-chain scale + tip-restore: real mono **60.46 mm** FAIL (multicam 21.27 PASS); thresholds unchanged (`docs/CHANGELOG.md`)
 - **2026-12-18** — DoD: synth MPJPE 5.48 mm, Katulu technical render PASS, real mono/multicam improved but still FAIL (128.1 / 31.1 mm); Mixamo/Meshy SKIPPED (`docs/PRODUCTION_READINESS.md`)
 - **2026-12-18** — Earlier: synth 8.10 mm, 126 CMU assets, process-motion E2E, contact gates PASS
 - 2026-12-17: Motion library bootstrap — multi-source importers + `import-source` CI ([docs/LIBRARY_BOOTSTRAP.md](docs/LIBRARY_BOOTSTRAP.md)).

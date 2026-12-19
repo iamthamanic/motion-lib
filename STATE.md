@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:17:03Z |
+| Updated (UTC) | 2026-12-19T04:20:47Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `c628eb8acb88cdf4475c25e9a2c63db358f95414` |
+| HEAD | `2d753b3a3c73c29b14ace7da58cc2eb718d0a519` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | postlimb2 60.95 recorded |
+| Working tree | postlimbcam 60.46 recorded |
 
 ## Current task
 
-cam postlimb full bench
+postlimbcam 60.46; keep attacking
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ cam postlimb full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **60.95 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **60.46 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb2.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimbcam.json`.
 
 ## Test results
 
@@ -45,15 +45,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb2.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 60.95 mm. Do not loosen.
+Real mono ≤50: best honest 60.46 mm. Do not loosen.
 
 ## Next step
 
-cut below 60.95 toward ≤50
+cut below 60.46 toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:20:48Z | postlimbcam full: mono 60.46 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:17:03Z | WIP: cam postlimb heads s=0.12; proxy~60.69; starting full bench |
 | 2026-12-19T04:15:37Z | heartbeat: best 60.95; postlimb variants probing |
 | 2026-12-19T04:15:24Z | postlimb2 full: mono 60.95 FAIL multicam 21.27 PASS (new best) |
