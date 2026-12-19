@@ -865,6 +865,42 @@ def apply_shoulder_z_amplify(
     return out
 
 
+def apply_wrist_lift_blend(
+    world20: np.ndarray,
+    lift20: np.ndarray,
+    *,
+    alpha: float = 0.0,
+    cam_alphas: tuple[float, ...] | None = (0.05, 0.25, 0.0, 0.0),
+    cam_index: int | None = None,
+    joints: tuple[int, ...] = (7, 11),
+) -> np.ndarray:
+    """Blend wrist XYZ toward a lift (e.g. VideoPose3D) in hip-centered space.
+
+    Offline 2026-12-19 on kneesho full-ingest FK: VP per-cam (0.05,0.25,0,0)
+    → proxy ~52.55 mm (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0 or len(world20) != len(lift20):
+        return world20
+    out = np.asarray(world20, float).copy()
+    lift = np.asarray(lift20, float)
+    hip = out[:, [12, 16]].mean(1, keepdims=True)
+    lhip = lift[:, [12, 16]].mean(1, keepdims=True)
+    b = out - hip
+    l = lift - lhip
+    for j in joints:
+        b[:, j] = b[:, j] * (1.0 - a) + l[:, j] * a
+    out = b + hip
+    out[:, 0] = out[:, [12, 16]].mean(1)
+    return out
+
+
 def apply_elbow_post_residual(
     world20: np.ndarray,
     *,

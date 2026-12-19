@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:53:00Z |
-| Branch | `goal/wp08-video` |
+| Updated (UTC) | 2026-12-19T08:50:31Z |
+| Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WP08 PARTIAL complete |
 
 ## Current task
 
-WP08 video recognition — secured + gated (PARTIAL)
+wrist VP blend wired; full bench
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -64,6 +64,7 @@ Merge `goal/wp08-video`; mono improvement remains research (opt-in knee/sho Zamp
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:50:31Z | kneesho 53.80 best; VP wrist blend proxy~52.55; pinning Zamp+VP in real_benchmark |
 | 2026-12-19T08:53:00Z | WP08 PARTIAL shipped on goal/wp08-video: gate, verify 53.80mm, independent smokes |
 | 2026-12-19T08:49:57Z | kneesho FULL mono 53.801 FAIL; multicam 21.27 PASS |
 | 2026-12-19T08:39:45Z | heartbeat: kneesho PID 69018 running; elz 54.14 best; defaults True locked |
