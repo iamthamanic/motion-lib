@@ -6,30 +6,31 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:19:17Z |
+| Updated (UTC) | 2026-12-19T08:29:00Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | tipz 54.27 recorded |
+| Working tree | elz 54.14; knee+sho wired |
 
 ## Current task
 
-knee+sho Zamp wired; wait elz full; next full bench knee+sho
+knee+sho full real_benchmark
 ## Progress
 
-- [x] zamp 54.27 new best
+- [x] tipz 54.27 → elz **54.14** new best (multicam 21.27 held)
+- [ ] knee+sho Zamp full validation (proxy ~52.93)
 ## Quality matrix
 
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **54.27 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **54.14 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-tipz.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-elz.json`.
 
 ## Test results
 
@@ -39,18 +40,20 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-tipz.json`.
 
 ## Errors
 
-- None blocking.
+- None blocking. Wrong-branch checkout risk: always verify `feature/motion-library-bootstrap` before commit.
 
 ## Blockers
 
-Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
+Real mono ≤50: best honest **54.14 mm** (elz). Do not loosen. Oracle wrists ~39 mm on tipz+elz+knee+sho stack.
 ## Next step
 
-full bench tipz; keep hunting
+record knee+sho; keep hunting mono tips
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:29:01Z | elz FULL 54.140 recorded; knee+sho wired proxy~52.93; starting full |
+| 2026-12-19T08:29:00Z | elz FULL mono 54.140 FAIL multicam 21.27 PASS (new best); start knee+sho full |
 | 2026-12-19T08:19:18Z | proxy tipz+elz+knee+sho ~52.93; oracle wrists~39; foreshorten noop; elz full still running |
 | 2026-12-19T08:12:43Z | WIP: elbow Zamp (-0.1,-0.1,0.15,0.1) on tipz; fullingest ~53.91; starting full bench |
 | 2026-12-19T08:11:53Z | tipz full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
