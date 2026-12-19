@@ -1182,7 +1182,7 @@ def analyze(src, features, progress):
                         (8.0, 5.10, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
-                        (3.0, 4.0, 0.25),
+                        (3.0, 4.5, 0.25),
                     )
                     tip_w = features.get("pose2sim_soft_ik_tip_w")
                     mid_w = features.get("pose2sim_soft_ik_mid_w")
@@ -1403,7 +1403,7 @@ def analyze(src, features, progress):
                             _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _wm = features.get("pose2sim_wrist_mag_blend_cam")
                             if _wm is None:
-                                _wm = (0.275, 0.0, 0.0, 0.078)
+                                _wm = (0.27, 0.0, 0.0, 0.075)
                             aw = 0.0
                             if cam_index is not None and 0 <= int(cam_index) < len(_wm):
                                 aw = float(_wm[int(cam_index)])
