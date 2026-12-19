@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:10:02Z |
+| Updated (UTC) | 2026-12-19T06:13:44Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ec08a84e3bcfdaff0268ec030d0d6143e85044e9` |
+| HEAD | `10614a68ae6b441ad203a9b22ac5cfc8d5ad01ba` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-per-cam wrist_mp + CS
+wristcam 55.38 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-full bench wristcam
+continue mono ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:13:44Z | wristcam full: mono 55.38 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:10:02Z | WIP: per-cam wrist_mp + postpca CS0.30; proxy~54.49; starting full bench |
 | 2026-12-19T06:09:26Z | heartbeat: best 55.73; tip Ridge/scale2d rejected; probing MAG/MB243/tip blends |
 | 2026-12-19T06:08:37Z | pca75 full: mono 55.73 FAIL multicam 21.27 PASS (new best) |
