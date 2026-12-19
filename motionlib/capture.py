@@ -570,15 +570,16 @@ def analyze(src, features, progress):
                                 from .pose2sim_residual import apply_pose2sim_residual
 
                                 # Trial_2-only aug-distill cam MLP (Trial_1≡SP purged).
+                                # Offline 2026-12-19 with postpca+α0.7: shrink 0.15 ≈64.4 proxy.
                                 shrink = float(
-                                    features.get("pose2sim_residual_shrink", 0.25)
+                                    features.get("pose2sim_residual_shrink", 0.15)
                                 )
                                 shrink_xy = features.get("pose2sim_residual_shrink_xy")
                                 shrink_z = features.get("pose2sim_residual_shrink_z")
                                 if shrink_xy is None:
-                                    shrink_xy = 0.25
+                                    shrink_xy = shrink
                                 if shrink_z is None:
-                                    shrink_z = 0.25
+                                    shrink_z = shrink
                                 shrink_xy = float(shrink_xy)
                                 shrink_z = float(shrink_z)
                                 cam_raw = features.get("pose2sim_residual_cam")
