@@ -1,0 +1,16 @@
+{
+  "schema": "motionlib.wp10_resume/1",
+  "paused_at": "2026-12-19T19:35:00Z",
+  "reason": "WP10-PERF controlled halt (Phase A)",
+  "discover_total": 2548,
+  "ingest_done_checksums": 176,
+  "ingest_failed": 0,
+  "published_cmu": 123,
+  "staging_manifests": 147,
+  "state_file": "library/_inbox/cmu/_ingest_state.json",
+  "pending_report": "library/reports/import-cmu-wp10.json",
+  "resume_after_perf": {
+    "branch": "goal/wp10-complete",
+    "cmd": ".venv/bin/python -m motionlib.cli import-source cmu --cache library/_inbox --library library --workers 12 --report library/reports/import-cmu-wp10.json"
+  }
+}
