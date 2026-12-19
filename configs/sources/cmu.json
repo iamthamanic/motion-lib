@@ -1,0 +1,8 @@
+{
+  "source": "cmu",
+  "license": "CMU-MOCAP",
+  "mirror": "https://github.com/una-dinosauria/cmu-mocap",
+  "do_not_crawl": "https://mocap.cs.cmu.edu/",
+  "format": "bvh",
+  "notes": "Use GitHub BVH mirror only."
+}

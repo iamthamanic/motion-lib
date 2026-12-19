@@ -1,0 +1,198 @@
+# Batch import from a configured lawful source into MotionLib assets (artifacts).
+# Does NOT commit raw FBX/BVH/video. Secrets: MESHY_API_KEY, OLLAMA_API_KEY (optional).
+name: import-source
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Source connector"
+        required: true
+        type: choice
+        options: [cmu, 100style, quaternius, accad, kinemiq, meshy, mixamo, all]
+      max_files:
+        description: "Max files to process (0 = connector default)"
+        required: false
+        default: "3"
+        type: string
+      dry_run:
+        description: "Discover/fetch only (no processing)"
+        required: false
+        default: false
+        type: boolean
+      finalize:
+        description: "Run validate → approve/quarantine → index after import"
+        required: false
+        default: true
+        type: boolean
+      commit:
+        description: "Commit published assets + manifests to this branch"
+        required: false
+        default: false
+        type: boolean
+      resume:
+        description: "Reuse prior ingest state artifact for this source"
+        required: false
+        default: true
+        type: boolean
+      semantic:
+        description: "Ollama Cloud semantic tagging (needs OLLAMA_API_KEY)"
+        required: false
+        default: false
+        type: boolean
+      workers:
+        description: "Parallel workers"
+        required: false
+        default: "1"
+        type: string
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
+      max_files:
+        required: false
+        type: string
+        default: "3"
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+      finalize:
+        required: false
+        type: boolean
+        default: true
+      commit:
+        required: false
+        type: boolean
+        default: false
+      resume:
+        required: false
+        type: boolean
+        default: true
+      semantic:
+        required: false
+        type: boolean
+        default: false
+      workers:
+        required: false
+        type: string
+        default: "1"
+    secrets:
+      MESHY_API_KEY:
+        required: false
+      MESHY_BUDGET_CREDITS:
+        required: false
+      OLLAMA_API_KEY:
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-source-${{ inputs.source }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ inputs.commit == true }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: Restore ingest resume state
+        if: ${{ inputs.resume == true && inputs.dry_run == false }}
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: import-state-${{ inputs.source }}
+          path: library/_inbox
+
+      - name: Import source
+        env:
+          MOTIONLIB_HOME: /tmp/motionlib-home
+          MESHY_API_KEY: ${{ secrets.MESHY_API_KEY }}
+          MESHY_BUDGET_CREDITS: ${{ secrets.MESHY_BUDGET_CREDITS }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          SOURCE: ${{ inputs.source }}
+          MAX_FILES: ${{ inputs.max_files }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SEMANTIC: ${{ inputs.semantic }}
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$MOTIONLIB_HOME" library/_inbox library/reports library/_import_staging/assets
+          EXTRA=()
+          if [ "$DRY_RUN" = "true" ]; then EXTRA+=(--dry-run); fi
+          if [ "$SEMANTIC" = "true" ]; then EXTRA+=(--semantic); fi
+          if [ "$WORKERS" -gt 4 ] 2>/dev/null; then WORKERS=4; fi
+          MAX_ARG=()
+          if [ -n "$MAX_FILES" ] && [ "$MAX_FILES" != "0" ]; then
+            MAX_ARG=(--max-files "$MAX_FILES")
+          fi
+          motionlib import-source "$SOURCE" \
+            --cache library/_inbox \
+            --library library \
+            --workers "$WORKERS" \
+            --report "library/reports/import-${SOURCE}.json" \
+            "${MAX_ARG[@]}" \
+            "${EXTRA[@]}" | tee /tmp/import-out.json
+
+      - name: Finalize import
+        if: ${{ inputs.dry_run == false && inputs.finalize == true }}
+        run: motionlib import-finalize --library library --report "library/reports/import-${{ inputs.source }}.json"
+
+      - name: Release manifest
+        if: ${{ inputs.dry_run == false && inputs.finalize == true }}
+        run: motionlib release-manifest --library library --label "${{ inputs.source }}"
+
+      - name: Dedup scan
+        if: ${{ inputs.dry_run == false && inputs.finalize == true }}
+        run: motionlib dedup-scan library | tee library/reports/dedup-latest.json
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: import-report-${{ inputs.source }}
+          path: |
+            library/reports/import-*.json
+            library/reports/import-finalize-latest.json
+            library/reports/release-manifest-latest.json
+            library/reports/dedup-latest.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Save ingest resume state
+        if: ${{ inputs.resume == true && inputs.dry_run == false }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: import-state-${{ inputs.source }}
+          path: library/_inbox/**/_ingest_state.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Commit published library updates
+        if: ${{ inputs.commit == true && inputs.dry_run == false && inputs.finalize == true }}
+        run: |
+          set -euo pipefail
+          git config user.name "motionlib-ci"
+          git config user.email "motionlib-ci[bot]@users.noreply.github.com"
+          git add library/assets library/index.json library/reports/import-*.json library/reports/import-finalize-latest.json library/reports/release-manifest-latest.json library/reports/dedup-latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(library): import-source ${{ inputs.source }} publish batch [skip publish]"
+          git push
+
+      - name: Scrub inbox and staging
+        if: always()
+        run: rm -rf library/_inbox library/_import_staging /tmp/motionlib-home

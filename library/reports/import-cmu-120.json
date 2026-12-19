@@ -1,0 +1,10 @@
+{
+  "schema": "motionlib.import_report/1",
+  "cmu": {
+    "processed": 10,
+    "failed": 0,
+    "dups": 110,
+    "errors": [],
+    "library_count": 126
+  }
+}

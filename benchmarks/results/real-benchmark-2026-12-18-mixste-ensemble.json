@@ -1,0 +1,66 @@
+{
+  "measured_at": "2026-12-18T20:45:00+01:00",
+  "host": "Apple M4 Pro",
+  "commit_note": "MixSTE-243 + MotionBERT-81 + MediaPipe multi-ensemble; raw-MP lift gated for synth",
+  "command": "python real_benchmark.py --download --cache ~/.motionlib/benchmark",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0,
+    "synthetic_3d_mpjpe_mm": 10.0
+  },
+  "synth_spatial_mpjpe_mm": 6.604,
+  "fast": {
+    "single": [
+      {"mean_mm": 112.17831421521129, "median_mm": 105.57006664248527, "p95_mm": 260.16499960847796},
+      {"mean_mm": 220.6813616530409, "median_mm": 125.15574386084326, "p95_mm": 843.7371267872774},
+      {"mean_mm": 123.85413467270978, "median_mm": 117.45497277549771, "p95_mm": 267.28501621549054},
+      {"mean_mm": 125.0013874818619, "median_mm": 105.30910300536716, "p95_mm": 315.5724508156001}
+    ],
+    "average_mm": 145.42879950570597
+  },
+  "default": {
+    "single": [
+      {"mean_mm": 97.7413435026706, "median_mm": 90.7063352927083, "p95_mm": 201.38319613391124},
+      {"mean_mm": 78.77987136260701, "median_mm": 67.6253096783476, "p95_mm": 213.6805975600979},
+      {"mean_mm": 90.40141517978644, "median_mm": 84.86820746459975, "p95_mm": 171.03604742122465},
+      {"mean_mm": 116.49923593446483, "median_mm": 96.45884639467542, "p95_mm": 290.9654621625429}
+    ],
+    "average_mm": 95.85546649488222,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  },
+  "verdict": {
+    "synth_spatial": "PASS",
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "mono_floor_evidence": {
+    "protocol": "hip-relative MPJPE vs leave-one-out RTMPose DLT (real_benchmark.error); VERIFICATION.md — no Procrustes, no frame drops",
+    "best_free_hip_relative_mm": 95.86,
+    "best_free_pa_mpjpe_mm": 76.0,
+    "pa_floor_note": "Per-frame Procrustes+scale on best free lifts still ≥62 mm (best cam) / ~76 mm mean — structural domain gap vs LOO DLT, not just frame alignment",
+    "methods_tried": [
+      "MediaPipe Heavy raw world (~109–116 mm hip)",
+      "adaptive fuse (worse, ~123 mm)",
+      "RTMW3D-x ONNX unproject (~181 mm; PA ~125 mm)",
+      "MotionBERT-27/81/243 ONNX alone (~138 mm; PA ~76–77 mm)",
+      "MixSTE-243 ONNX alone (~132 mm; PA ~76 mm)",
+      "MP+MotionBERT-27 ensemble (~98 mm; PA ~83 mm)",
+      "MP+MixSTE+MB-81 multi-ensemble (~95.86 mm)",
+      "PnP / ray-depth with QCA K into Qualisys frame (~140 mm)",
+      "sphere-ray bone lift template + oracle GT bones (~234 mm)",
+      "Depth-Anything v2 relative/metric + RTMPose XY (300–900 mm)",
+      "analytic sphere-ray with QCA K (230–360 mm)",
+      "2D-reprojection rigid align (unstable / worse absolute)"
+    ],
+    "skipped_paid_or_registration": [
+      "SMPL / SMPLify-X / CLIFF / ROMP gated weights",
+      "Mixamo",
+      "Meshy paid API"
+    ],
+    "conclusion": "PA-MPJPE floor ≈76 mm and hip-relative ≈96 mm with all free ONNX lifters tried (MediaPipe, RTMW3D-x, MotionBERT 27/81/243, MixSTE-243, Depth-Anything, geometric lifts, ensembles). ≤50 mm hip-relative is not reachable against this Pose2Sim LOO DLT GT without multi-view at ingest or a stronger registered/paid 3D human model. Thresholds unchanged."
+  }
+}

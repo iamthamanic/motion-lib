@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .core import read
+from .quality_status import is_production_selectable
 
 SCHEMA = "motionlib.library.index/1"
 
@@ -44,7 +45,7 @@ def asset_entry(manifest_path: Path) -> dict[str, Any]:
         "frames": m.get("frames"),
         "body_channels": channels,
         "objects_contacts": contacts,
-        "quality_status": quality.get("status") or m.get("acceptance_status") or "needs_review",
+        "quality_status": quality.get("status") or m.get("acceptance_status") or "IMPORTED",
         "reference_files": [n for n in ("reference.json", "keyframes") if (path / n).exists()],
         "schema_version": m.get("version", "0.1"),
         "model_versions": {
@@ -83,10 +84,14 @@ def write_index(library_root: Path, out: Path | None = None) -> dict[str, Any]:
     return {"path": str(dest), **{k: idx[k] for k in ("schema", "count")}}
 
 
-def search_index(index: dict[str, Any], query: str = "") -> list[dict[str, Any]]:
+def search_index(
+    index: dict[str, Any], query: str = "", *, production_only: bool = False
+) -> list[dict[str, Any]]:
     words = query.casefold().split()
     out = []
     for a in index.get("assets") or []:
+        if production_only and not is_production_selectable(a.get("quality_status")):
+            continue
         blob = " ".join(
             [
                 a.get("description") or "",

@@ -1,0 +1,44 @@
+{
+  "measured_at": "2026-12-18T17:15:00+01:00",
+  "host": "Apple M4 Pro",
+  "commit_note": "solve() hips/neck basis: exact local-Y along child bone (Gram-Schmidt fix)",
+  "command": "python -c '…ingest 4 cams; reconstruct; score…' (real_benchmark.score)",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 122.22056602869044,
+        "median_mm": 122.49154622533297,
+        "p95_mm": 234.06882084757066
+      },
+      {
+        "mean_mm": 94.57051816302645,
+        "median_mm": 70.40905498110286,
+        "p95_mm": 240.91750297060213
+      },
+      {
+        "mean_mm": 140.3618945375274,
+        "median_mm": 131.4111225105678,
+        "p95_mm": 289.6371226649466
+      },
+      {
+        "mean_mm": 152.6475058466605,
+        "median_mm": 135.78498346521843,
+        "p95_mm": 341.102660935975
+      }
+    ],
+    "average_mm": 127.45012114397619,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  },
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  }
+}

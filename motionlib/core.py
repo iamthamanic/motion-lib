@@ -234,11 +234,16 @@ def write_motion(
     *,
     features=None,
     image_size=None,
+    offsets=None,
+    import_meta=None,
 ):
     if len(root) < 2 or len(root) > 1801 or not 1 <= fps <= 240:
         raise ValueError("Zeitachse ungültig")
     features = features or {}
-    pts = fk(root, q)
+    bone_offsets = OFFSETS if offsets is None else np.asarray(offsets, float)
+    if bone_offsets.shape != OFFSETS.shape or not np.isfinite(bone_offsets).all():
+        raise ValueError("Offsets ungültig")
+    pts = fk(root, q, bone_offsets)
     n = len(root)
     missing = [i for i, f in enumerate(tracks or []) if "pose" not in f]
     low = [i for i, f in enumerate(tracks or []) if f["visibility"] < 0.6]
@@ -289,7 +294,7 @@ def write_motion(
         from .ik import correct_contacts
 
         q, ik_meta = correct_contacts(root, q, contacts, pts)
-        pts = fk(root, q)
+        pts = fk(root, q, bone_offsets)
         source = dict(source)
         source["ik"] = ik_meta
 
@@ -303,7 +308,7 @@ def write_motion(
         version="0.1",
         names=N,
         parents=P,
-        offsets=OFFSETS.tolist(),
+        offsets=np.asarray(bone_offsets).round(7).tolist(),
         fps=fps,
         root=np.asarray(root).round(7).tolist(),
         rotations=np.asarray(q).round(7).tolist(),
@@ -314,9 +319,11 @@ def write_motion(
     frames_video(path / "preview.mp4", pts, fps)
     jump_n = count_jumps(pts, fps)
     contact_stats = summarize_contacts(contacts)
+    from .quality_status import map_validation_report_status
+
+    anatomical = audit(pts, fps, tracks)
     report = dict(
-        **audit(pts, fps, tracks),
-        status="needs_review",
+        **anatomical,
         missing=missing,
         low_visibility=low,
         peak_joint_step_m=float(np.linalg.norm(np.diff(pts, axis=0), axis=2).max()),
@@ -324,6 +331,29 @@ def write_motion(
         jump_count=jump_n,
         root_z_range_m=float(np.ptp(np.asarray(root)[:, 2])),
         **{k: v for k, v in contact_stats.items() if v is not None},
+    )
+    if import_meta:
+        report["import"] = dict(import_meta)
+        if import_meta.get("fk_max_error_m") is not None:
+            report["fk_max_error_m"] = import_meta["fk_max_error_m"]
+        if import_meta.get("fk_mean_error_m") is not None:
+            report["fk_mean_error_m"] = import_meta["fk_mean_error_m"]
+    engine = (source or {}).get("engine")
+    if engine == "motionlib-importer" or (source or {}).get("kind") in ("bvh", "fbx", "rig", "c3d", "amc"):
+        report.setdefault(
+            "non_measurable",
+            [
+                "hand_object_contact_mm",
+                "unintended_penetration_mm",
+                "person_id_swaps",
+                "synthetic_3d_mpjpe_mm",
+                "real_mono_mpjpe_mm",
+                "real_multicam_mpjpe_mm",
+            ],
+        )
+    report["status"] = map_validation_report_status(
+        report,
+        source_engine=engine,
     )
     save(path / "validation.json", report)
     m = dict(
@@ -370,11 +400,15 @@ def validate(path):
     a = read(path / "motion.json")
     q = np.array(a["rotations"])
     root = np.array(a["root"])
+    offsets = np.array(a["offsets"], float)
     n = m["frames"]
+    # FORMAT: fixed hierarchy; offsets may be subject-calibrated (multiview).
     if (
         a["names"] != N
         or a["parents"] != P
-        or a["offsets"] != OFFSETS.tolist()
+        or offsets.shape != OFFSETS.shape
+        or not np.isfinite(offsets).all()
+        or not np.allclose(offsets[0], 0, atol=1e-6)
         or a["version"] != "0.1"
         or not 1 <= a["fps"] == m["fps"] <= 240
         or n < 2
@@ -408,7 +442,12 @@ def ingest(src, features=None, progress=lambda _: None):
                 from .anime import detect_anime_style
 
                 features["anime_hint"] = detect_anime_style(src)
-            root, q, fps, tracks = analyze(src, features, progress)
+            analyzed = analyze(src, features, progress)
+            if len(analyzed) == 5:
+                root, q, fps, tracks, bone_offsets = analyzed
+            else:
+                root, q, fps, tracks = analyzed
+                bone_offsets = None
             estimator = (
                 "2D"
                 if features.get("planar")
@@ -444,6 +483,7 @@ def ingest(src, features=None, progress=lambda _: None):
             q = solve(pts)
             fps = d["fps"]
             tracks = None
+            bone_offsets = None
             source.update(engine="blender")
         progress(0.94)
         m = write_motion(
@@ -456,6 +496,7 @@ def ingest(src, features=None, progress=lambda _: None):
             tracks,
             features=features,
             image_size=image_size,
+            offsets=bone_offsets,
         )
         if features.get("storypipe_hooks"):
             from .storypipe import render_hook_manifest

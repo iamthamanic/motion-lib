@@ -25,7 +25,7 @@ all=["onnxruntime>=1.16,<2","mink>=0.0.5"]
 [project.scripts]
 motionlib="motionlib.cli:main"
 [tool.setuptools]
-packages=["motionlib", "motionlib.adapters"]
+packages=["motionlib", "motionlib.adapters", "motionlib.importers", "motionlib.sources"]
 [tool.setuptools.package-data]
 motionlib=["*.html","*.json"]
 

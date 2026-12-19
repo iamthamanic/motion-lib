@@ -1,0 +1,110 @@
+{
+  "coverage": {
+    "missing": [],
+    "substitutions_used": [],
+    "warnings": []
+  },
+  "episode_id": "WP05_MOTIONLIB",
+  "kind": "storypipe.resolved_plan",
+  "plan_sha256": "ba73bf809cf5f43e2ed6c415ba45f35fba880bae4e116f37af93bbc11dd9dda1",
+  "schema_version": "1.0",
+  "shots": [
+    {
+      "actors": [
+        {
+          "angle": "front",
+          "base": "character/katulu_rig2/front/base",
+          "costume": "suit",
+          "expression": "neutral",
+          "ground_y": 0.88,
+          "instance_id": "k",
+          "look_at": "camera",
+          "outfit": "suit",
+          "pose": "neutral",
+          "pose_requested": "neutral",
+          "rig": "katulu_rig2",
+          "role": "KATULU",
+          "scale": 2.322,
+          "speaking": true,
+          "x": 0.5,
+          "z": 10
+        }
+      ],
+      "after_pause_ms": null,
+      "background": {
+        "id": "hook_studio",
+        "requested": "hook_studio",
+        "view": "establishing"
+      },
+      "block_id": "B1",
+      "camera": "medium_hands_safe",
+      "camera_requested": "medium_hands_safe",
+      "captions": null,
+      "direction": "WP05: single line; Motion-Lib drives clip keys on line start.",
+      "effects": [],
+      "events": [
+        {
+          "action": "motionlib_00000000000a",
+          "at": {
+            "edge": "start",
+            "line_id": "L1"
+          },
+          "channel": "clip",
+          "index": 0,
+          "keys": [
+            {
+              "frames": 3,
+              "pose": "neutral"
+            },
+            {
+              "frames": 8,
+              "pose": "explain"
+            },
+            {
+              "frames": 4,
+              "pose": "neutral"
+            },
+            {
+              "frames": 8,
+              "pose": "point_camera"
+            },
+            {
+              "frames": 4,
+              "pose": "neutral"
+            },
+            {
+              "frames": 8,
+              "pose": "explain"
+            },
+            {
+              "frames": 4,
+              "pose": "neutral"
+            },
+            {
+              "frames": 8,
+              "pose": "point_camera"
+            },
+            {
+              "frames": 1,
+              "pose": "neutral"
+            }
+          ],
+          "loop": false,
+          "requested": "motionlib_00000000000a",
+          "substituted": false,
+          "target": "k",
+          "value": "motionlib_00000000000a"
+        }
+      ],
+      "focus": "k",
+      "line_id": "L1",
+      "line_pose_requested": "neutral",
+      "props": [],
+      "shot_id": "S1",
+      "speaker": "k",
+      "transition": "hard_cut"
+    }
+  ],
+  "status": "planned",
+  "title": "WP05 Motion-Lib native StoryPipe clip proof"
+}
