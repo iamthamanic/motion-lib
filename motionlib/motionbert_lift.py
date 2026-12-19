@@ -109,6 +109,11 @@ def available_lifters(
         if p is not None:
             out.append(p)
             break
+    # Optional H36M-finetuned MotionBERT (local free ONNX) — offline 2026-12-19
+    # cut proxy ~1.5 mm when lightly ensembled with MixSTE/MB-81/VP.
+    ft = _ok("motionbert_ft_h36m_243.onnx")
+    if ft is not None:
+        out.append(ft)
     return out
 def download_motionbert(progress=None, *, prefer: str = "motionbert3d_81.onnx") -> Path:
     """Fetch a free lifter ONNX into ~/.motionlib/models/.

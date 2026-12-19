@@ -501,28 +501,62 @@ def analyze(src, features, progress):
                             frames[0]["motionbert_soft_2d"] = True
                             frames[0]["motionbert_soft_2d_temperature"] = temp
                         else:
-                            # With VideoPose3D + MixSTE + MB: MP 0.30 / 0.20 / 0.25 / 0.25
-                            # (offline sweep 2026-12-19). Otherwise MP 0.35 + equal rest.
+                            # MixSTE + MB-81 + VP + optional FT-H36M.
+                            # Offline 2026-12-19: MP 0.10 / FT 0.25 among 4 lifts ≈62.4 proxy.
                             has_vp = any(
                                 n.startswith("videopose3d") for n in used_names
                             )
                             has_mix = any("mixste" in n for n in used_names)
-                            has_mb = any("motionbert" in n for n in used_names)
-                            if has_vp and has_mix and has_mb and len(placed) == 3:
-                                w_mp = float(
-                                    features.get("motionbert_mp_weight", 0.30)
+                            has_mb81 = any(
+                                "motionbert3d_81" in n or n.endswith("motionbert3d_81.onnx")
+                                for n in used_names
+                            )
+                            has_ft = any("motionbert_ft_h36m" in n for n in used_names)
+                            w_mp = float(
+                                features.get(
+                                    "motionbert_mp_weight",
+                                    0.10 if has_ft else (0.30 if has_vp else 0.35),
                                 )
+                            )
+                            if (
+                                has_vp
+                                and has_mix
+                                and has_mb81
+                                and has_ft
+                                and len(placed) == 4
+                            ):
+                                w_ft = float(
+                                    features.get("motionbert_ft_weight", 0.25)
+                                )
+                                rem = max(1e-6, 1.0 - w_mp - w_ft)
+                                # Place lifts in used_names order: mix, mb81, vp, ft
+                                # Weights must follow [MP] + placed order.
+                                w_by = {
+                                    "mixste": rem * 0.20 / 0.70,
+                                    "motionbert3d_81": rem * 0.25 / 0.70,
+                                    "videopose3d": rem * 0.25 / 0.70,
+                                    "motionbert_ft_h36m": w_ft,
+                                }
+                                weights = [w_mp]
+                                for n in used_names:
+                                    if "mixste" in n:
+                                        weights.append(w_by["mixste"])
+                                    elif "motionbert_ft_h36m" in n:
+                                        weights.append(w_by["motionbert_ft_h36m"])
+                                    elif "motionbert3d_81" in n:
+                                        weights.append(w_by["motionbert3d_81"])
+                                    elif n.startswith("videopose3d"):
+                                        weights.append(w_by["videopose3d"])
+                                    else:
+                                        weights.append(rem / max(1, len(placed)))
+                                s = sum(weights)
+                                weights = [w / s for w in weights]
+                            elif has_vp and has_mix and has_mb81 and len(placed) == 3:
                                 weights = [w_mp, 0.20, 0.25, 0.25]
                                 s = sum(weights)
                                 weights = [w / s for w in weights]
                             else:
-                                w_mp = float(
-                                    features.get(
-                                        "motionbert_mp_weight",
-                                        0.30 if has_vp else 0.35,
-                                    )
-                                )
-                                rest = (1.0 - w_mp) / len(placed)
+                                rest = (1.0 - w_mp) / max(1, len(placed))
                                 weights = [w_mp] + [rest] * len(placed)
                             blended = ensemble_multi(
                                 observed_arr, placed, weights=weights
@@ -755,16 +789,24 @@ def analyze(src, features, progress):
                 and lift_mix20 is not None
                 and lift_vp20 is not None
             ):
+                # Per-cam shrink (offline 2026-12-19): cams 0/3 need more correction.
+                postpca_shrink = features.get("pose2sim_postpca_shrink")
+                if postpca_shrink is None and cam_index is not None:
+                    _cam_s = (0.30, 0.25, 0.25, 0.50)
+                    if 0 <= int(cam_index) < len(_cam_s):
+                        postpca_shrink = _cam_s[int(cam_index)]
                 corrected = apply_postpca_residual(
                     corrected,
                     mix20=lift_mix20,
                     vp20=lift_vp20,
-                    shrink=features.get("pose2sim_postpca_shrink"),
+                    shrink=postpca_shrink,
                     smooth_sigma=float(
                         features.get("pose2sim_postpca_smooth", 1.0)
                     ),
                 )
                 frames[0]["pose2sim_postpca_residual"] = True
+                if postpca_shrink is not None:
+                    frames[0]["pose2sim_postpca_shrink"] = float(postpca_shrink)
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]

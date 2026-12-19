@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:40:30Z |
+| Updated (UTC) | 2026-12-19T03:41:56Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `c58421b7b749c3f3e21943786e2c52133d3a5a0c` |
+| HEAD | `5619cb3d14b9af2662b9ce1f2aac1ce4fce9f833` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-aniso full 64.01 FAIL; continue mono
+FT-MB + cam postpca shrink; full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -53,6 +53,8 @@ keep searching below 64.01 toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:41:56Z | WIP: FT-H36M ens + cam postpca shrinks proxy~62.36; starting full bench |
+| 2026-12-19T03:40:52Z | heartbeat: best 64.01 aniso; MAG/cam-shrink sweeps in flight |
 | 2026-12-19T03:40:30Z | aniso full: mono 64.01 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:38:16Z | WIP: aniso residual sxy=0.10 sz=0.15 proxy~64.26; starting full bench |
 | 2026-12-19T03:38:02Z | shrink15 full: mono 64.16 FAIL multicam 21.27 PASS (new best) |
