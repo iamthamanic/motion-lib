@@ -1374,7 +1374,7 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
-                        if features.get("pose2sim_wrist_mix_blend", True):
+                        if features.get("pose2sim_wrist_mix_blend", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
                             _mw = features.get("pose2sim_wrist_mix_blend_cam")
