@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Soft-IK packing (tip_w=4/mid_w=3/a=0.25/n=8) + extremity cam_shrink retune: real mono **57.04 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softik.json`.
 - Postpca CS (0.25/0.20/0.40/0.55) + bone0.65/el0.30/wr0.30/post_w0.55: real mono **57.45 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-cscombo.json`.
 - Ensemble MP0.18/FT0.18/Mix0.12: real mono **57.65 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ens3.json`.
 - Ensemble MP0.15/FT0.22/Mix0.15: real mono **57.69 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ens2.json`.
