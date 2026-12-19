@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:39:23Z |
+| Updated (UTC) | 2026-12-19T00:41:21Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `97c981795e28f122ff8df4406ff981c217be171d` |
+| HEAD | `19e6d7e72a185ad7ba11a2ed3415d192009e9074` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
@@ -55,6 +55,7 @@ continue free search below 92.42
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:41:21Z | heartbeat: soft2d rejected 102.65; best VP 92.42; axis/MB243 flat |
 | 2026-12-19T00:39:23Z | soft-2d full 102.65 FAIL regression; default off; best remains VP 92.42 |
 | 2026-12-19T00:36:10Z | soft_ensemble_by_2d temp=10; proxy 92.27; synth 6.60 held |
 | 2026-12-19T00:35:10Z | full real_benchmark VP: mono 92.42 FAIL multicam 21.27 PASS synth 6.60 |
