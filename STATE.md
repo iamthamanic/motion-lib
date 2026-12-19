@@ -6,35 +6,33 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:06:29Z |
+| Updated (UTC) | 2026-12-19T00:11:57Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1fb9168bd166d4755a7819119f0df3d811bf9f0f` |
+| HEAD | `b262654722a10ffe131d2e468333648420f3a1c9` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono: STCFormer no gain; shipping ensemble smooth σ=2; full rebench
+mono 95.39 FAIL after smoothσ2; continuing free-method search
 ## Progress
 
-- [x] MAG+TT regressed to 127.17 — defaults off
-- [x] Ablation cache: best smoothσ2 ≈95.94 proxy
-- [x] Depth-Anything / geometric / STCFormer — no gain or worse
-- [x] Ship motionbert_smooth_sigma=2.0 after ensemble
-- [ ] Full real_benchmark with smooth σ=2
+- [x] smoothσ2 full bench → **95.39 mm** FAIL (−0.13 vs 95.52)
+- [x] MAG/TT/DA/STCFormer/geo/mirror rejected
+- [ ] Further free ONNX / RTMW3D-x path
 ## Quality matrix
 
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **95.52 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **95.39 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 
 ## Test results
 
@@ -47,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Blockers
 
-**Real mono ≤50:** free-lifter oracle ~95 mm; PA floor ~68. Smooth σ=2 best tiny gain. Do not loosen threshold.
+**Real mono ≤50:** 95.39 mm; oracle~95; PA~68. Do not loosen.
 ## Next step
 
-record smoothσ2 real_benchmark; keep searching free levers
+try RTMW3D-x / more ONNX; keep multicam green
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:11:57Z | smoothσ2 real_benchmark 95.39 FAIL; multicam 21.27 PASS |
 | 2026-12-19T00:06:29Z | STCFormer avg 117 alone / 98.4 ens; smoothσ2 proxy 95.94; DA/MAG/TT/geo hurt |
 | 2026-12-19T00:01:06Z | heartbeat: ablation lift cache cam4 in progress |
 | 2026-12-18T23:57:00Z | MAG+TT mono 127.17 FAIL regression; multicam 21.27 held; defaults reverted |

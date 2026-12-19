@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Post-ensemble temporal smooth σ=2: real mono **95.39 mm** FAIL (−0.13 mm vs 95.52); multicam **21.27 mm** PASS. Rejected: MAG+TT (127 mm), Depth-Anything, STCFormer, geometric/QCA lift, mirror avg. Evidence: `real-benchmark-2026-12-19-smooth2.json`.
 - Ensemble MP weight default **0.35** (was 0.45): real mono **95.52 mm** FAIL (−0.34 mm vs 95.86); multicam **21.27 mm** PASS held. Thresholds unchanged. Sweep: `benchmarks/runners/sweep_mono_ensemble_weights.py`.
 - MixSTE-243 + MotionBERT-81 + MediaPipe multi-ensemble (prior): synth **6.60 mm** PASS; real mono **95.86 mm** FAIL (free-tooling floor; PA ≈76 mm); multicam **21.27 mm** PASS. Thresholds unchanged.
 - Git persistence: root `STATE.md` + `docs/GIT_PERSISTENCE.md` (15-min commit/push cadence for agents).

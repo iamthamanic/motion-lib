@@ -2,7 +2,7 @@
 
 Statuses: **PASS** / **FAIL** / **NOT_TESTED** / **NOT_APPLICABLE** / **SKIPPED** / **PENDING_VISUAL_APPROVAL**.
 Brutal honesty: adapter presence ≠ working inference; missing GT ≠ PASS; no threshold gaming.
-Updated: 2026-12-18 (MP ensemble weight 0.35 — mono **95.52 mm** still FAIL; multicam PASS).
+Updated: 2026-12-19 (ensemble smooth σ=2 — mono **95.39 mm** still FAIL; multicam PASS).
 
 | Criterion | Status | Evidence / notes |
 |---|---|---|
@@ -29,7 +29,7 @@ Updated: 2026-12-18 (MP ensemble weight 0.35 — mono **95.52 mm** still FAIL; m
 | Katulu end render (technical) | PASS | preflight `render_ready=true`; preview/render OK → `benchmarks/results/storypipe-katulu/render_candidate.mp4` (run `R20261218T183927Z-2ab537`); see `HUMAN_APPROVAL_PENDING.md` |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | Technical render succeeded; human visual approval of refs vs animation still required |
 | Synth 3D MPJPE ≤10 mm | PASS | **6.60 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `library/assets/00000000000a` (ensemble gated off when planar) |
-| Real mono ≤50 mm | FAIL | **95.52 mm** default mean (`benchmarks/results/real-benchmark-2026-12-18-mp035.json`) — MP weight 0.35 + MixSTE/MB-81; PA floor ≈76 mm; thresholds unchanged |
+| Real mono ≤50 mm | FAIL | **95.39 mm** default mean (`benchmarks/results/real-benchmark-2026-12-19-smooth2.json`) — MixSTE+MB-81 + MP 0.35 + post-ensemble σ=2; MAG/TT/DA/STCFormer hurt or flat; PA floor ≈68 mm; thresholds unchanged |
 | Real multicam ≤25 mm | PASS | Combined mean **21.27 mm** (same JSON) |
 | Hand-object contact ≤2 mm | PASS | g02cd measured medicine bottle: min distal gap **0.019 mm**; report `benchmarks/results/contact-medicine-bottle.json` |
 | Penetration ≤1 mm | PASS | g02cd `all_hand_max_penetration_mm` **0.446 mm** (≤1); same report |
@@ -44,12 +44,12 @@ Updated: 2026-12-18 (MP ensemble weight 0.35 — mono **95.52 mm** still FAIL; m
 
 See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement runs must use `real_benchmark.py` / `compare-models` — never invent PASS rows.
 
-### Latest measurements (2026-12-18 night, Apple M4 Pro)
+### Latest measurements (2026-12-19, Apple M4 Pro)
 
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
 | Synth spatial MPJPE | 6.60 mm | ≤10 | PASS |
-| Real mono (default) | 95.52 mm | ≤50 | FAIL |
+| Real mono (default) | 95.39 mm | ≤50 | FAIL |
 | Real multicam | 21.27 mm | ≤25 | PASS |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
@@ -59,11 +59,11 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 → 127.45 → 98.04 → 95.86 mm | **95.52 mm** | MixSTE+MB-81 + MP weight 0.35 (offline sweep) |
+| Real mono | 171.78 → 127.45 → 98.04 → 95.86 → 95.52 mm | **95.39 mm** | + post-ensemble gaussian σ=2 (MAG/TT/DA/STCFormer rejected) |
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
-**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Exhaustive free tooling (MediaPipe Heavy, RTMW3D-x, MotionBERT 27/81/243, MixSTE-243, Depth-Anything, geometric bone/ray lifts, PnP, multi-ensembles, weight sweeps) bottoms out at ~95.5 mm hip-relative / ~76 mm PA-MPJPE vs Pose2Sim leave-one-out DLT (`VERIFICATION.md` protocol: hip-relative, no Procrustes). Closing the gap needs multi-view at ingest or a stronger registered/paid 3D model. Latest: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`; prior floor notes in `real-benchmark-2026-12-18-mixste-ensemble.json`.
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Free tooling ceiling (frame-oracle across MixSTE/MAG/MB/STC ≈95 mm; PA-MPJPE ≈68 mm) remains above 50. Tried and rejected or flat: MAG+TT (127 mm regression), Depth-Anything Z blend, QCA-intrinsics geometric lift, STCFormer, LOO linear residuals, mirror avg. Latest: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 
 ## Example assets
 
@@ -92,7 +92,7 @@ Technical path (completed 2026-12-18):
 | Meshy | SKIPPED | No free key; paid |
 | Ollama Cloud | SKIPPED | No key |
 | CoreML | SKIPPED | Converter API gone |
-| Real mono ≤50 | FAIL | Measured 95.52 mm; free-tooling PA floor ~76 mm; thresholds unchanged |
+| Real mono ≤50 | FAIL | Measured 95.39 mm; free-tooling PA floor ~68 mm; thresholds unchanged |
 | Real multicam ≤25 | PASS | Measured 21.27 mm |
 
 ## Open PRs
