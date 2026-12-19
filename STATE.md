@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:41:21Z |
+| Updated (UTC) | 2026-12-19T00:43:46Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `19e6d7e72a185ad7ba11a2ed3415d192009e9074` |
+| HEAD | `2a832b2f4fa5301e6fb1814e7c6ca788c03463ef` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-vp.json`.
 **Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-continue free search below 92.42
+keep searching free mono levers
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:43:46Z | Trial_2 cross-seq residual hurts SP (118/158 vs 92); bbox/domain gap; best still VP 92.42 |
 | 2026-12-19T00:41:21Z | heartbeat: soft2d rejected 102.65; best VP 92.42; axis/MB243 flat |
 | 2026-12-19T00:39:23Z | soft-2d full 102.65 FAIL regression; default off; best remains VP 92.42 |
 | 2026-12-19T00:36:10Z | soft_ensemble_by_2d temp=10; proxy 92.27; synth 6.60 held |
