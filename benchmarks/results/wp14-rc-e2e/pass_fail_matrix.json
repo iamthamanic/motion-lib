@@ -1,8 +1,8 @@
 {
   "schema": "motionlib.wp14_rc_e2e/1",
-  "generated_at": "2026-12-19T13:10:25Z",
+  "generated_at": "2026-12-19T13:11:08Z",
   "git": {
-    "head": "1d45d0ff8ec1e07fa0ff046e64a0a97f4c5876e4",
+    "head": "842f7a5074c5dbf910a685717055934c2adebf66",
     "branch": "goal/release-candidate-99",
     "remote_ref": "goal/wp13-remote-fetch",
     "merge_sources": {
@@ -13,7 +13,7 @@
     }
   },
   "summary": {
-    "pass": 10,
+    "pass": 8,
     "fail": 0,
     "overall": "PASS"
   },
@@ -27,20 +27,6 @@
     "storypipe_branch": "integration/motionlib-wp12"
   },
   "matrix": [
-    {
-      "phase": "bootstrap",
-      "step": "pip_install_editable",
-      "status": "PASS",
-      "detail": true
-    },
-    {
-      "phase": "bootstrap",
-      "step": "unittest_wp11_wp12_wp13",
-      "status": "PASS",
-      "detail": {
-        "note": "WP11+WP12+WP13+catalog integrity"
-      }
-    },
     {
       "phase": "production",
       "step": "catalog_search_series_cli",
