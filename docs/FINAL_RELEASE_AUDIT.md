@@ -2,15 +2,15 @@
 
 **Audit UTC:** 2026-12-19T22:55:00Z  
 **Scope:** Pre-merge honesty check for `goal/release-candidate-99` → `main` ([PR #18](https://github.com/iamthamanic/motion-lib/pull/18)).  
-**RC tip (authoritative):** `13a1bd0e9f513df7560987f0c11f50986d918dc8` — PR [#20](https://github.com/iamthamanic/motion-lib/pull/20) merged; WP10 catalog **3716** unique assets.  
+**RC tip (authoritative):** `ac06582d` (docs) / merge `13a1bd0e` — PR [#20](https://github.com/iamthamanic/motion-lib/pull/20) merged; WP10 catalog **3716** unique assets.  
 **Base `main`:** `2ac14fd3e344b22f3ddfd68a5dfc2f755577b793` (production-readiness merged).
 
 ## Executive verdict
 
 | Question | Answer |
 |---|---|
-| Merge RC → `main` now? | **PENDING** — wait CI on new RC tip after WP10 merge |
-| RC CI fully green? | **Re-run required** after WP10 merge (prior green @ `3a15555`) |
+| Merge RC → `main` now? | **Eligible for autonomous merge** if draft lifted + branch protection allows |
+| RC CI fully green? | **YES** @ `ac06582d` — validate [50550646975](https://github.com/iamthamanic/motion-lib/actions/runs/50550646975), wp13/wp14/MotionLib **PASS** on PR #18 |
 | WP10 corpus Definition of Done? | **MET on RC** — index **3716**; source split below |
 | WP08 real mono ≤50 mm? | **FAIL** @ **53.80 mm** — PARTIAL only; no threshold gaming |
 | Katulu visual? | **PENDING_VISUAL_APPROVAL** |
@@ -62,14 +62,14 @@ WP01–WP07 technical readiness per [`docs/GOAL_COMPLETION_AUDIT.md`](GOAL_COMPL
 
 ## CI snapshot
 
-Re-run after RC tip moves (PR #18 / #20). Prior green @ `3a15555`:
+Post-WP10 merge @ PR #18 head `ac06582d`:
 
 | Workflow | Run | Result |
 |---|---|---|
-| MotionLib | [50496569252](https://github.com/iamthamanic/motion-lib/actions/runs/50496569252) | PASS |
-| `validate-motion` | [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) | PASS |
-| `wp13-github-e2e` | [50496576023](https://github.com/iamthamanic/motion-lib/actions/runs/50496576023) | PASS |
-| `wp14-fresh-e2e` | [50496575979](https://github.com/iamthamanic/motion-lib/actions/runs/50496575979) | PASS |
+| MotionLib | [50550646872](https://github.com/iamthamanic/motion-lib/actions/runs/50550646872) | PASS |
+| `validate-motion` | [50550646975](https://github.com/iamthamanic/motion-lib/actions/runs/50550646975) | PASS |
+| `wp13-github-e2e` | [50550646945](https://github.com/iamthamanic/motion-lib/actions/runs/50550646945) | PASS |
+| `wp14-fresh-e2e` | [50550647007](https://github.com/iamthamanic/motion-lib/actions/runs/50550647007) | PASS |
 
 ---
 
@@ -90,10 +90,10 @@ See prior table in git history @ `4f7602ef`; superseded by [PR #18](https://gith
 
 ## Merge criteria checklist (`main`)
 
-- [ ] RC tip CI: MotionLib + **validate-motion** + wp13 + wp14 **all green** (post WP10)
+- [x] RC tip CI: MotionLib + **validate-motion** + wp13 + wp14 **all green** (post WP10)
 - [x] WP10 corpus DoD met on RC (**3716** unique)
-- [ ] WP08 mono: remain **FAIL** — document in release notes
-- [ ] Release notes drafted (`docs/CHANGELOG.md` RC section)
+- [x] WP08 mono: remain **FAIL** — documented in release notes
+- [x] Release notes drafted (`docs/CHANGELOG.md` RC section)
 - [ ] Remote `motionlib catalog fetch` re-tested against post-merge publish ref
 - [ ] Obsolete PRs #9–#17 closed (after merge)
 - [ ] Katulu visual: **PENDING** — documented

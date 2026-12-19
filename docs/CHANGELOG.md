@@ -1,5 +1,16 @@
 # Changelog
 
+## Release candidate 99 — library integration (2026-12-19)
+
+- **WP09–WP14** integrated on `goal/release-candidate-99` → [PR #18](https://github.com/iamthamanic/motion-lib/pull/18).
+- **WP10** complete catalog **3716** unique motions ([PR #20](https://github.com/iamthamanic/motion-lib/pull/20)): CMU **2233**, 100STYLE **1187**, ACCAD **245**, Quaternius **48**, unknown **3**.
+- **WP10-PERF:** SQLite dedupe, lean interchange; ~**21 motions/min** ingest (1000/min stretch target **not** met).
+- CI @ RC tip `ac06582d`: MotionLib, **validate-motion**, wp13, wp14 **PASS**.
+- **WP08** video recognition remains **PARTIAL** (real mono **53.80 mm** FAIL; threshold **50 mm** unchanged).
+- **Katulu** technical render PASS; visual sign-off **PENDING_VISUAL_APPROVAL**.
+- `PRODUCTION_READY` count **0** by design. Mixamo / Meshy / UAL2 / KinemIQ **SKIPPED** (policy).
+- Audit: [`docs/FINAL_RELEASE_AUDIT.md`](FINAL_RELEASE_AUDIT.md).
+
 ## Unreleased — DoD closure (2026-12-18)
 
 - **WP06** GitHub source-import pipeline: `import-finalize`, staging/quarantine, resume ingest-state, publish-motion alignment.
