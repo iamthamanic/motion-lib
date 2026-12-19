@@ -1150,7 +1150,7 @@ def analyze(src, features, progress):
                     # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
                     # Retune 2026-12-19 softtip FULL 53.70 (softtip2 10/7/3/5 rejected 53.79).
                     _cam_soft = (
-                        (8.0, 3.0, 0.15),
+                        (8.0, 5.0, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
                         (3.0, 4.0, 0.25),
@@ -1254,7 +1254,7 @@ def analyze(src, features, progress):
                                 _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
                                 if _z2 is None:
                                     # cam0 had 0 wrist Zamp; second pass for cam0/3
-                                    _z2 = (0.18, 0.0, 0.0, 0.12)
+                                    _z2 = (0.12, 0.0, 0.0, 0.08)
                                 cur = apply_wrist_z_amplify(
                                     cur,
                                     alpha=float(
