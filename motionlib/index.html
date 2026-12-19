@@ -44,8 +44,28 @@
       font-size: 13px;
       letter-spacing: 0;
     }
-    header span {
+    .header-tabs {
       margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+    .header-tabs [role="tab"] {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      padding: 10px 18px;
+      margin-bottom: -1px;
+      font-size: 14px;
+      font-weight: 550;
+      color: #a7afb8;
+    }
+    .header-tabs [role="tab"]:hover {
+      color: #e8ecef;
+    }
+    .header-tabs [role="tab"][aria-selected="true"] {
+      color: var(--mint);
+      border-bottom-color: var(--mint);
     }
     main {
       display: grid;
@@ -301,8 +321,11 @@
       stroke-linecap="round"
     >
       <path d="M3 25V12m7 19V5m8 20V11m8 20V5m7 19V12" /></svg
-    ><strong>MotionLib</strong><small>Studio</small
-    ><span>Lokale Bibliothek</span>
+    ><strong>MotionLib</strong><small>Studio</small>
+    <nav class="header-tabs" role="tablist" aria-label="Studio-Bereiche">
+      <button type="button" role="tab" id="tab-upload" aria-selected="false" aria-controls="aside-upload" tabindex="-1">Upload</button>
+      <button type="button" role="tab" id="tab-library" aria-selected="true" aria-controls="aside-library" tabindex="0">Library</button>
+    </nav>
   </header>
   <main>
     <aside>
@@ -312,6 +335,7 @@
         id="file"
         accept=".mov,.mp4,.webm,.mkv,.avi,.glb,.bvh,.fbx"
       />
+      <div id="aside-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
       <button id="drop">
         <b>+ Datei wählen oder ablegen</b><br /><small
           >Video · GLB · BVH · FBX</small
@@ -362,6 +386,8 @@
       </details>
       <div id="msg" role="status"></div>
       <progress hidden id="progress" max="1"></progress>
+      </div>
+      <div id="aside-library" role="tabpanel" aria-labelledby="tab-library">
       <h2>Bibliothek <small id="count"></small></h2>
       <input
         type="search"
@@ -371,6 +397,7 @@
       />
       <div id="list"></div>
       <button id="demos">10 Testbewegungen laden</button>
+      </div>
     </aside>
     <section>
       <div id="empty">
@@ -474,6 +501,28 @@
   <script>
     const $ = (id) => document.getElementById(id),
       msg = (t) => ($("msg").textContent = t);
+    function setStudioTab(which) {
+      const upload = which === "upload";
+      for (const [id, on] of [
+        ["tab-upload", upload],
+        ["tab-library", !upload],
+      ]) {
+        const t = $(id);
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+      }
+      $("aside-upload").hidden = !upload;
+      $("aside-library").hidden = upload;
+    }
+    $("tab-upload").onclick = () => setStudioTab("upload");
+    $("tab-library").onclick = () => setStudioTab("library");
+    $("tab-upload").onkeydown = $("tab-library").onkeydown = (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      setStudioTab(e.target.id === "tab-upload" ? "library" : "upload");
+      $(e.target.id === "tab-upload" ? "tab-library" : "tab-upload").focus();
+    };
+    setStudioTab("library");
     let zoom = 320,
       center = 0.96,
       m,
@@ -719,6 +768,7 @@
       }
     }
     async function job(path, body) {
+      setStudioTab("upload");
       $("progress").hidden = false;
       $("progress").value = 0;
       msg("Verarbeitung läuft …");
@@ -732,6 +782,7 @@
           if (j.status === "done") {
             msg("Lokal gespeichert");
             $("search").value = "";
+            setStudioTab("library");
             await refresh(j.item?.id);
             break;
           }
@@ -752,7 +803,11 @@
       data.append("options", JSON.stringify(o));
       job("/upload", data);
     }
-    $("drop").onclick = $("open").onclick = () => $("file").click();
+    $("drop").onclick = () => $("file").click();
+    $("open").onclick = () => {
+      setStudioTab("upload");
+      $("file").click();
+    };
     $("file").onchange = (e) => {
       upload(e.target.files[0]);
       e.target.value = "";
