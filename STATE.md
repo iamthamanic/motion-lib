@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:49:47Z |
+| Updated (UTC) | 2026-12-19T23:51:20Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ensft72 rejected; restore ensft5; magank3 FULL
+Studio premium UI redesign
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,9 +40,7 @@ ensft72 rejected; restore ensft5; magank3 FULL
 
 ## Progress
 
-- [x] WP08 gate + tests + docs + benchmark re-verify
-- [x] Mono best **53.80 mm** (kneesho full ≈wp08-verify; proxy did not hold)
-- [x] Independent video ingest smokes PASS
+index.html premium shell shipped (7a4f3e0c)
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -72,11 +70,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
 ## Next step
 
-next free mono tip method
+Manual visual QA
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:51:20Z | STATE.md snapshot refreshed |
 | 2026-12-19T23:49:47Z | ensft5 53.197 best; ankle MAG 0.38/0.05 with FT stack |
 | 2026-12-19T23:48:33Z | studio: Upload|Library header tabs in index.html |
 | 2026-12-19T23:45:36Z | ensft5 53.197 best; probe FT 0.72/0.55 |
