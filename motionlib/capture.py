@@ -620,9 +620,9 @@ def analyze(src, features, progress):
                                 shrink_xy = features.get("pose2sim_residual_shrink_xy")
                                 shrink_z = features.get("pose2sim_residual_shrink_z")
                                 if shrink_xy is None:
-                                    shrink_xy = 0.08
+                                    shrink_xy = 0.10
                                 if shrink_z is None:
-                                    shrink_z = 0.12
+                                    shrink_z = 0.15
                                 shrink_xy = float(shrink_xy)
                                 shrink_z = float(shrink_z)
                                 cam_raw = features.get("pose2sim_residual_cam")
