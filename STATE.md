@@ -6,6 +6,7 @@
 
 | Field | Value |
 |---|---|
+| 2026-12-19T11:48:52Z | sik16 FULL mono 53.703 FAIL multicam 21.27 PASS (≈softtip; keep iters=16) |
 | 2026-12-19T11:07:57Z | softtip FULL mono 53.705 FAIL multicam 21.27 PASS (new best; soft_ik tip_w cam0/1) |
 | 2026-12-19T10:04:22Z | magank FULL mono 53.734 FAIL multicam 21.27 PASS (new best; MAG27 ankle limb_dir) |
 | Report | [`docs/GOAL_COMPLETION_AUDIT.md`](docs/GOAL_COMPLETION_AUDIT.md) |
@@ -17,10 +18,10 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T11:28:38Z |
+| Updated (UTC) | 2026-12-19T11:48:52Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | softtip 53.70 new best |
+| Working tree | sik16 53.70 best |
 
 ## Current task
 
