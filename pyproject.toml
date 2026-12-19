@@ -25,9 +25,9 @@ all=["onnxruntime>=1.16,<2","mink>=0.0.5"]
 [project.scripts]
 motionlib="motionlib.cli:main"
 [tool.setuptools]
-packages=["motionlib", "motionlib.adapters", "motionlib.importers", "motionlib.sources"]
+packages=["motionlib", "motionlib.adapters", "motionlib.importers", "motionlib.sources", "motionlib.data"]
 [tool.setuptools.package-data]
-motionlib=["*.html","*.json"]
+motionlib=["*.html","*.json","data/*.json"]
 
 [tool.ruff.lint]
 select=["F","I","E9","E741","B023"]

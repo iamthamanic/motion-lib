@@ -1,0 +1,47 @@
+{
+  "schema": "motionlib.wp13_github_proof/1",
+  "generated_at": "2026-12-19T10:14:27Z",
+  "git": {
+    "head": "cfd440da8f915059d6c859a50196980d830046b2",
+    "branch": "goal/wp14-e2e",
+    "ref": "main"
+  },
+  "motion_id": "00000000000a",
+  "catalog_row": {
+    "quality_status": "TECHNICALLY_VALIDATED",
+    "version": "0.1",
+    "files": [
+      "contacts.json",
+      "motion.bvh",
+      "motion.glb",
+      "motion.json",
+      "preview.mp4",
+      "validation.json"
+    ]
+  },
+  "fetch": {
+    "motion_id": "00000000000a",
+    "path": "/var/folders/d4/knyx2ytd6696b7zpdn09kgxh0000gn/T/tmpbjsanagm/cache/assets/00000000000a",
+    "idempotent": true,
+    "files": [
+      "contacts.json",
+      "motion.bvh",
+      "motion.glb",
+      "motion.json",
+      "preview.mp4",
+      "validation.json"
+    ]
+  },
+  "storypipe": {
+    "mapping_poses": [
+      "neutral",
+      "emphasis"
+    ],
+    "motion_id_in_mapping": "00000000000a"
+  },
+  "limitations": [
+    "E2E import on CI uses small CMU subset; WP10 continues 100STYLE batch ingest",
+    "Remote fetch requires published assets on GitHub at ref",
+    "No raw source video in published packages"
+  ]
+}

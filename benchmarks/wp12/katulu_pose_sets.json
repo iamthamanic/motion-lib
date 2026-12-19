@@ -1,0 +1,70 @@
+{
+  "katulu_rig2": {
+    "default_joints": [
+      "LeftForeArm",
+      "LeftHand",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "RightUpLeg"
+    ],
+    "roles": {
+      "wave": {
+        "poses": [
+          "neutral",
+          "explain",
+          "point_camera"
+        ]
+      },
+      "point": {
+        "poses": [
+          "neutral",
+          "point_camera",
+          "explain"
+        ]
+      },
+      "dialogue_gesture": {
+        "poses": [
+          "neutral",
+          "explain",
+          "neutral"
+        ]
+      },
+      "grasp": {
+        "poses": [
+          "neutral",
+          "explain",
+          "point_camera"
+        ]
+      },
+      "walk": {
+        "poses": [
+          "neutral",
+          "explain",
+          "neutral"
+        ]
+      },
+      "sit": {
+        "poses": [
+          "neutral",
+          "explain",
+          "neutral"
+        ]
+      },
+      "stand_up": {
+        "poses": [
+          "explain",
+          "neutral",
+          "point_camera"
+        ]
+      },
+      "motion_transitions": {
+        "poses": [
+          "neutral",
+          "explain",
+          "neutral"
+        ]
+      }
+    }
+  }
+}

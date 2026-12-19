@@ -1,0 +1,36 @@
+# WP14: fresh-checkout agent paths (production + dev) after pip install.
+name: wp14-fresh-e2e
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "motionlib/storypipe_adapter.py"
+      - "scripts/wp14_fresh_e2e.py"
+      - ".github/workflows/wp14-fresh-e2e.yml"
+  push:
+    branches: [goal/wp14-e2e]
+
+permissions:
+  contents: read
+
+jobs:
+  wp14:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: WP14 harness (simulates post-clone pip install)
+        run: python -m pip install -U pip && python -m pip install . && python scripts/wp14_fresh_e2e.py
+
+      - name: Upload matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp14-e2e-matrix
+          path: benchmarks/results/wp14-e2e/pass_fail_matrix.json

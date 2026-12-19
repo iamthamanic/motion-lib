@@ -66,6 +66,17 @@ def run():
     a.add_argument("--limit", type=int, default=0)
     stats_p = cat.add_parser("stats")
     stats_p.add_argument("--index", type=Path, default=Path("library/index.json"))
+    fetch_p = cat.add_parser("fetch")
+    fetch_p.add_argument("id")
+    fetch_p.add_argument("--dest", type=Path, default=Path("library"))
+    fetch_p.add_argument("--ref", default="main")
+    fetch_p.add_argument("--repo", default="iamthamanic/motion-lib")
+    fetch_p.add_argument(
+        "--local-mirror",
+        type=Path,
+        help="Repo root for offline fetch tests (reads library/… from disk)",
+    )
+    fetch_p.add_argument("--no-skip-existing", action="store_true")
     a = cat.add_parser("show")
     a.add_argument("id")
     a.add_argument("--index", type=Path, default=Path("library/index.json"))
@@ -217,6 +228,19 @@ def run():
                 "production_ready": counts.get("PRODUCTION_READY", 0),
                 "technically_validated": counts.get("TECHNICALLY_VALIDATED", 0),
             }
+        if args.catalog_cmd == "fetch":
+            from .github_catalog import GitHubCatalogClient
+
+            client = GitHubCatalogClient(
+                repo=args.repo,
+                ref=args.ref,
+                local_root=args.local_mirror,
+            )
+            return client.fetch_asset(
+                args.id,
+                Path(args.dest) / "assets",
+                skip_existing=not args.no_skip_existing,
+            )
         if args.catalog_cmd == "starter":
             from .starter_catalog import run_starter_regression, write_starter_catalog
 

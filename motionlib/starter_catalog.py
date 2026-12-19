@@ -267,6 +267,24 @@ def select_starter_entries(
     return out
 
 
+def load_starter_entry(
+    role: str,
+    *,
+    library_root: Path | None = None,
+    catalog_path: Path | None = None,
+) -> dict[str, Any]:
+    """Resolve one starter-catalog row by role (agents + WP12 regression)."""
+    root = Path(library_root or "library")
+    cpath = Path(catalog_path or root / "starter-catalog.json")
+    if not cpath.is_file():
+        raise FileNotFoundError(f"Starter catalog missing: {cpath}")
+    doc = read(cpath)
+    for entry in doc.get("entries") or []:
+        if entry.get("role") == role:
+            return dict(entry)
+    raise ValueError(f"Unknown starter role: {role!r}")
+
+
 def build_starter_catalog(
     library_root: Path | None = None,
     *,
