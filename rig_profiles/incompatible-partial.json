@@ -1,0 +1,15 @@
+{
+  "name": "incompatible-partial",
+  "offsets": {
+    "Hips": [0.0, 0.0, 0.0],
+    "Spine": [0.0, 0.2, 0.0],
+    "Neck": [0.0, 0.2, 0.0],
+    "Head": [0.0, 0.15, 0.0],
+    "LeftShoulder": [0.05, 0.0, 0.0],
+    "LeftArm": [0.1, 0.0, 0.0],
+    "LeftForeArm": [0.2, 0.0, 0.0],
+    "LeftHand": [0.18, 0.0, 0.0]
+  },
+  "root_scale": 1.0,
+  "_note": "WP12 fixture: missing legs and right arm — must surface INCOMPATIBLE_RIG"
+}

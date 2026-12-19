@@ -17,7 +17,7 @@
 | WP09 | Integration | **IN PROGRESS** (catalog index fix) |
 | WP10 | Complete motion library | PENDING |
 | WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
-| WP12 | StoryPipe real motion transfer | PENDING |
+| WP12 | StoryPipe real motion transfer | **COMPLETE** (local) — `docs/WP12_STORYPIPE.md` |
 | WP13 | GitHub productive library E2E | PENDING |
 | WP14 | Fresh-checkout E2E (prod + dev agents) | PENDING |
 
@@ -37,15 +37,15 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:42:50Z |
-| Branch | `goal/wp09-integration` |
-| HEAD | `d3d2f107c67230a03447eb81ef5200f9b97794f3` |
+| Updated (UTC) | 2026-12-19T09:43:19Z |
+| Branch | `goal/wp12-storypipe` |
+| HEAD | `eee5fb013056ff261561b30cbb425c77b3bebdc1` |
 | PR | Coordinator: merge integration; open #9–#16 |
-| Working tree | WP09 catalog index integrity (393 unique rows) |
+| Working tree | WP12 adapter + evidence matrix (8 motion types) |
 
 ## Current task
 
-WP09: push catalog index integrity
+WP12 StoryPipe motion transfer
 ## WP09 (integration)
 
 | Item | Value |
@@ -68,14 +68,7 @@ WP09: push catalog index integrity
 
 ## Progress
 
-- [x] WP09: consolidate #9–#16 onto `goal/wp09-integration`
-- [x] Conflict resolution (bootstrap mono + WP04 catalog v2 + WP06 finalize)
-- [x] Local CI parity: unittest + starter regression
-- [x] WP09: remote CI green (runs 50469461423, 50469461390) — **before** index audit
-- [x] WP09: rebuild `library/index.json` (393/393); `catalog_integrity` + CI test
-- [ ] WP09: push + CI after index fix
-- [ ] WP10: 100STYLE remaining ingest
-
+- [x] WP12: motion transfer + starter regression path
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -110,11 +103,12 @@ WP09: push catalog index integrity
 
 ## Next step
 
-Verify CI on goal/wp09-integration
+push goal/wp12-storypipe
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:43:19Z | WP12: 8 motion types, agent pipeline, evidence matrix |
 | 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
 | 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
 | 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
