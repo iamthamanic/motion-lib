@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:57:00Z |
+| Updated (UTC) | 2026-12-19T04:57:22Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `981cb5e19319f57b6b8b9b4cfb4fdbebf914853c` |
+| HEAD | `298d4693b87c8b95e1a381c1c70a0b2c069ab6bb` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ continue mono ≤50 search
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:57:22Z | heartbeat: best 58.24 postfk03; extremity retrain rejected (restored); continuing |
 | 2026-12-19T04:57:00Z | postfk03 full: mono 58.24 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:53:16Z | shcam full: mono 58.39 FAIL multicam 21.27 PASS (new best); WIP postfk cam [0.05,0,0.03,0.02] proxy~57.88 |
 | 2026-12-19T04:49:11Z | WIP: per-cam shoulder α [0.1,0.15,0.2,0.15] proxy~58.10; starting full bench |
