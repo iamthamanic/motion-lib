@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:51:53Z |
+| Updated (UTC) | 2026-12-19T06:55:41Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `8866ecf0f7200a588b367231e7e4ab55eea7e70a` |
+| HEAD | `e231b0b81c6de4e4491d1576160ca79e2831f3eb` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-wrist MLP post-len full bench
+wristmlp 54.57 new best; keep hunting
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ wrist MLP post-len full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **54.60 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **54.57 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-limblen4.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristmlp.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-limblen4.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 54.60 mm (limblen4). Do not loosen.
+Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-full real_benchmark wristmlp; keep hunting
+more free tip methods; keep hunting to ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:55:41Z | wristmlp full: mono 54.57 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:51:53Z | WIP: post-limblen4 wrist MLP s=0.05 proxy~53.45; starting full bench |
 | 2026-12-19T06:49:56Z | limblen4 full: mono 54.60 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:46:15Z | WIP: limb length snap af0.5/as0.8/au0.2/at0.3 proxy~53.59; starting full bench |
