@@ -375,6 +375,7 @@ def analyze(src, features, progress):
     lift_ft20 = None
     lift_mb20 = None
     lift_mag20 = None
+    lift_stc20 = None
     lift_mp20 = None
     if (
         not features.get("fast")
@@ -660,6 +661,32 @@ def analyze(src, features, progress):
                                             - _mag[:, 0:1]
                                             + observed_arr[:, 0:1]
                                         )
+                        lift_stc20 = None
+                        if features.get("pose2sim_wrist_stc_blend", False):
+                            with contextlib.suppress(Exception):
+                                from pathlib import Path as _Path
+
+                                _stc_p = (
+                                    _Path.home()
+                                    / ".motionlib"
+                                    / "models"
+                                    / "stcformer_3d_27.onnx"
+                                )
+                                if _stc_p.exists():
+                                    _stc = lift_coco17_sequence(
+                                        np.asarray(coco_track, float),
+                                        float(wh[0]),
+                                        float(wh[1]),
+                                        onnx_path=_stc_p,
+                                    )
+                                    if _stc is not None and len(_stc) == len(
+                                        observed_arr
+                                    ):
+                                        lift_stc20 = (
+                                            _stc
+                                            - _stc[:, 0:1]
+                                            + observed_arr[:, 0:1]
+                                        )
                         lift_mp20 = observed_arr
                         # Ankle/wrist blend toward MediaPipe.
                         # Per-cam wrist MP (offline 2026-12-19 pca75) → proxy ~54.49.
@@ -778,6 +805,7 @@ def analyze(src, features, progress):
                         lift_ft20 = _interp_lift(lift_ft20)
                         lift_mb20 = _interp_lift(lift_mb20)
                         lift_mag20 = _interp_lift(lift_mag20)
+                        lift_stc20 = _interp_lift(lift_stc20)
                         lift_mp20 = _interp_lift(lift_mp20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
@@ -1165,7 +1193,18 @@ def analyze(src, features, progress):
                         else:
                             hip_w = 0.5
                     hip_w = float(hip_w)
-                    kn_w = float(features.get("pose2sim_soft_ik_kn_w", 5.0))
+                    kn_w = features.get("pose2sim_soft_ik_kn_w")
+                    if kn_w is None:
+                        # Per-cam knee pull (mono hunt 2026-12-19) — cam0/3 still high.
+                        _cam_kn = (7.0, 5.0, 5.0, 6.5)
+                        if (
+                            cam_index is not None
+                            and 0 <= int(cam_index) < len(_cam_kn)
+                        ):
+                            kn_w = _cam_kn[int(cam_index)]
+                        else:
+                            kn_w = 5.0
+                    kn_w = float(kn_w)
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 16))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
@@ -1346,6 +1385,27 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
+                        if features.get("pose2sim_wrist_stc_blend", False):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _sw = features.get("pose2sim_wrist_stc_blend_cam")
+                            if _sw is None:
+                                _sw = (0.15, 0.0, 0.0, 0.08)
+                            saw = 0.0
+                            if cam_index is not None and 0 <= int(cam_index) < len(_sw):
+                                saw = float(_sw[int(cam_index)])
+                            if (
+                                saw > 0
+                                and lift_stc20 is not None
+                                and len(lift_stc20) == len(cur)
+                            ):
+                                cur = apply_limb_dir_blend(
+                                    cur,
+                                    lift_stc20,
+                                    wrist_alpha=saw,
+                                    ankle_alpha=0.0,
+                                )
+                                frames[0]["pose2sim_wrist_stc_blend"] = True
                         # Extra MixSTE elbow + VP/MixSTE wrist limb_dir after MAG ankles.
                         # Offline 2026-12-19 magank FK: elb(0.3,0,0,0.15)+vpw(0.15,0.2,0,0.1)
                         # +mw(0,0,0.05,0.2) → proxy ~52.37 mm (thresholds unchanged).
