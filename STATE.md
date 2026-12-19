@@ -6,21 +6,21 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:31:48Z |
+| Updated (UTC) | 2026-12-19T01:34:38Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `90f9c1cc13cfa8969d19ad5f6831989344497e58` |
+| HEAD | `6760ea5896df134f09ed10ae4b01e6faab583e1d` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-cam-matched MLP residual + ankle0.2; full bench starting
+mono 79.41 FAIL new best (cam MLP); drive toward 50
 ## Progress
 
-- [x] T1+T2 MLP full **81.53 mm** FAIL (was 83.93)
-- [x] Aniso 0.25/0.30 rejected 86.37
-- [x] unit tests 65 OK (3 skipped)
-- [ ] wrist/ankle + per-joint + more free methods toward ≤50
+- [x] cam-matched MLP full **79.41 mm** FAIL (was 81.53)
+- [x] T1+T2 global MLP 81.53; aniso rejected 86.37
+- [x] unit tests green
+- [ ] temporal/bone/more free methods toward ≤50
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -47,14 +47,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 81.53 mm full; wrists/ankles dominate error. Do not loosen.
+**Real mono ≤50:** 79.41 mm full; wrists/ankles dominate. Do not loosen.
 ## Next step
 
-record cam MLP full number; continue free mono if >50
+temporal cam MLP + bone constraints + more free lifts
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:34:38Z | 2026-12-19T01:34:33Z camMLP full: mono 79.41 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:31:48Z | 2026-12-19T01:32:00Z cam MLP proxy 78.87; calib match; ankle_pre 0.2 |
 | 2026-12-19T01:30:12Z | 2026-12-19T01:30:08Z T1+T2 MLP full: mono 81.53 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:25:58Z | 2026-12-19T01:25:56Z aniso full 86.37 FAIL (regression vs 83.93); T1+T2 MLP proxy 81.32 saved |

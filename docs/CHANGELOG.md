@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Cam-matched Trial_1+2 MLP residual + ankle 0.2: real mono **79.41 mm** FAIL; multicam PASS. Evidence: `real-benchmark-2026-12-19-cammlp.json`.
 - Trial_1+2 MLP(256,128,64) residual: real mono **81.53 mm** FAIL; multicam PASS. Evidence: `real-benchmark-2026-12-19-t12mlp.json`.
 - Anisotropic-only Trial_2 residual (sxy=0.25,sz=0.30) rejected: **86.37 mm**.
 - MLP(256,128) Trial_2 residual shrink=0.18: real mono **83.93 mm** FAIL; multicam PASS. Thresholds unchanged. Evidence: `real-benchmark-2026-12-19-mlp256.json`.
