@@ -52,7 +52,7 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 
 ## Errors
 
-- None blocking. Wrong-branch checkout risk: always verify `feature/motion-library-bootstrap` before commit.
+- None blocking. Wrong-branch checkout risk: always verify `goal/wp08-video` before commit.
 
 ## Blockers
 
