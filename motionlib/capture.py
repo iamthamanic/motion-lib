@@ -967,7 +967,7 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (0.85, 0.45, 0.75, 0.85)
+                    _bone = (0.95, 0.45, 0.75, 0.95)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
@@ -1117,7 +1117,7 @@ def analyze(src, features, progress):
                 ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
                 au = features.get("pose2sim_tip_upperarm_alpha")
                 if au is None:
-                    _cam_au = (0.45, 0.20, 0.20, 0.38)
+                    _cam_au = (0.40, 0.20, 0.20, 0.35)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_au):
                         au = _cam_au[int(cam_index)]
                     else:
