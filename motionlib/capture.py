@@ -1194,7 +1194,7 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_elbow_z_amplify"] = True
-                        if features.get("pose2sim_knee_z_amplify", True):
+                        if features.get("pose2sim_knee_z_amplify", False):
                             from .pose2sim_residual import apply_knee_z_amplify
 
                             _kz = features.get("pose2sim_knee_z_amplify_cam")
@@ -1206,7 +1206,7 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_knee_z_amplify"] = True
-                        if features.get("pose2sim_shoulder_z_amplify", True):
+                        if features.get("pose2sim_shoulder_z_amplify", False):
                             from .pose2sim_residual import apply_shoulder_z_amplify
 
                             _sz = features.get("pose2sim_shoulder_z_amplify_cam")
