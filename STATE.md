@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:38:16Z |
+| Updated (UTC) | 2026-12-19T03:40:30Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1b84328792ee7854525517435115e309dd32b25f` |
+| HEAD | `c58421b7b749c3f3e21943786e2c52133d3a5a0c` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-aniso sxy0.1 sz0.15; full bench
+aniso full 64.01 FAIL; continue mono
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ aniso sxy0.1 sz0.15; full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **64.16 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **64.01 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-shrink15.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-aniso.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-shrink15.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 64.16 mm. Do not loosen.
+Real mono ≤50: best honest 64.01 mm. Do not loosen.
 ## Next step
 
-keep cutting mono below 64.16
+keep searching below 64.01 toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:40:30Z | aniso full: mono 64.01 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:38:16Z | WIP: aniso residual sxy=0.10 sz=0.15 proxy~64.26; starting full bench |
 | 2026-12-19T03:38:02Z | shrink15 full: mono 64.16 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:35:49Z | WIP: pose2sim_residual_shrink 0.15 proxy~64.43; starting full bench |
