@@ -479,11 +479,12 @@ def analyze(src, features, progress):
                                 observed_arr, placed[0], alpha=alpha
                             )
                             frames[0]["motionbert_alpha"] = alpha
-                        elif features.get("motionbert_soft_2d", True) and len(
+                        elif features.get("motionbert_soft_2d", False) and len(
                             placed
                         ) >= 2:
                             # Softmax blend by weak-perspective 2D error (no GT).
-                            # Offline Pose2Sim proxy ~92.27 mm at temperature=10.
+                            # Proxy looked good (~92.3) but full real_benchmark
+                            # 2026-12-19 regressed to 102.65 mm — keep default off.
                             temp = float(
                                 features.get("motionbert_soft_2d_temperature", 10.0)
                             )
