@@ -16,6 +16,7 @@ from typing import Any
 
 from .core import read
 from .catalog_enrich import enrich_asset_dir
+from .catalog_integrity import assert_index_valid, dedupe_index
 from .quality_status import _norm_legacy, is_production_selectable
 
 SCHEMA = "motionlib.library.index/2"
@@ -112,7 +113,10 @@ def build_index(library_root: Path, *, enrich: bool = True) -> dict[str, Any]:
 
 
 def write_index(library_root: Path, out: Path | None = None, *, enrich: bool = True) -> dict[str, Any]:
+    library_root = Path(library_root)
     idx = build_index(library_root, enrich=enrich)
+    idx = dedupe_index(idx)
+    assert_index_valid(idx, library_root)
     dest = Path(out) if out else Path(library_root) / "index.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

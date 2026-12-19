@@ -32,6 +32,7 @@
 .ruff_cache/
 .venv-benchmark/
 .venv/
+.venv-wp09/
 __pycache__/
 benchmarks/categories/**/*.avi
 benchmarks/categories/**/*.mov

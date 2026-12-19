@@ -52,7 +52,11 @@ jobs:
           idx = json.loads(pathlib.Path("library/index.json").read_text())
           print("count", idx.get("count"))
           assert idx.get("schema") == "motionlib.library.index/2"
+          assert idx.get("count") == len(idx.get("assets") or [])
+          ids = [a.get("id") for a in idx.get("assets") or []]
+          assert len(ids) == len(set(ids))
           PY
+          python -m unittest test_catalog_index_integrity -v
 
       - name: Upload reports
         uses: actions/upload-artifact@v4

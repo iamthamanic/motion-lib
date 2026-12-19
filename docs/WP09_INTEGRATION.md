@@ -1,6 +1,6 @@
 # WP09 — Integrate all work packages
 
-**Status:** COMPLETE (integration branch green locally)  
+**Status:** IN PROGRESS — prior “complete” missed **872-row** corrupt `library/index.json` (393 unique IDs). Rebuilt + `test_catalog_index_integrity.py`.  
 **Branch:** `goal/wp09-integration`  
 **Base:** `feature/motion-library-bootstrap` @ `da9f073` (WP08 mono best **53.80 mm**)  
 **Integration HEAD:** see `STATE.md` snapshot after push
@@ -23,7 +23,7 @@ PRs **#10–#16** remain open against `main`; this branch is the **single integr
 |---|---|
 | `motionlib/capture.py`, `pose2sim_residual.py` | Bootstrap (VP wrist blend, kneesho stack) |
 | `motionlib/catalog.py` | WP04 v2 over WP01 deltas |
-| `library/index.json` | WP04 v2 schema + WP02/WP01 index rows (`-X ours` merges) |
+| `library/index.json` | Rebuild from manifests (**393** assets, one row per ID); no duplicate merge-append |
 | `docs/PRODUCTION_READINESS.md` | Mono **53.80 mm** (not 54.27) |
 | `STATE.md` | Rewritten for WP09 |
 
@@ -45,15 +45,15 @@ PRs **#10–#16** remain open against `main`; this branch is the **single integr
 
 Earlier failure (50469088328): starter `CHECKSUM_FAIL` — `*.bvh` gitignore negation was ordered before global `*.bvh`; fixed in `98c7b15`.
 
-## Remaining for WP10–WP14 (carry-forward)
+## Remaining for WP10–WP14 (user order)
 
 | WP | Focus | Blockers |
 |---|---|---|
-| **WP10** | Finish **100STYLE** batch import (~1215 BVH inbox); **orphan catalog** / index consistency | Long-running ingest; index count vs assets audit |
-| **WP11** | Merge integration → `main` via coordinator; close #9–#16 | CI green on integration; no threshold loosening |
-| **WP12** | Katulu **visual** sign-off (`PENDING_VISUAL_APPROVAL`) | Human approval only |
-| **WP13** | Optional mono ≤50 continuation (WP08 stays PARTIAL until met) | Honest FAIL at 53.80 mm |
-| **WP14** | SKIPPED sources unchanged (Mixamo, Meshy, UAL2, KinemIQ itch gates) | Policy |
+| **WP10** | **Complete motion library** — 100STYLE batch import (~1215 BVH inbox), provenance | Long-running ingest |
+| **WP11** | **Agent usability** — DEV → `TECHNICALLY_VALIDATED`, SERIES → `PRODUCTION_READY`; structured search | Quality lifecycle; no fake approval |
+| **WP12** | **StoryPipe real motion transfer** — walk/sit/stand-up/wave/point/dialogue/grasp/transitions | Starter + adapter |
+| **WP13** | **GitHub productive E2E** — Import→StoryPipe; PRs to `main` | CI on integration |
+| **WP14** | **Fresh-checkout E2E** for prod + dev agents | Docs + CI smoke |
 
 ## SKIPPED (unchanged)
 

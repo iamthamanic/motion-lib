@@ -2,6 +2,27 @@
 
 > Agents must update this file at least every **15 minutes** while working, and after every completed work package. Timestamps are **UTC**. See [`docs/GIT_PERSISTENCE.md`](docs/GIT_PERSISTENCE.md).
 
+## Native Goal
+
+**Motion-Lib Production Readiness & Integration (WP09–WP14)**
+
+| Field | Value |
+|---|---|
+| Goal status | **active** (`UpdateGoal` — not complete) |
+| Goal-ID | conversation-native goal |
+| WP11–WP14 | Definitions restored from prior mis-labeling in integration docs |
+
+| WP | Name | Status |
+|---|---|---|
+| WP09 | Integration | **IN PROGRESS** (catalog index fix) |
+| WP10 | Complete motion library | PENDING |
+| WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
+| WP12 | StoryPipe real motion transfer | PENDING |
+| WP13 | GitHub productive library E2E | PENDING |
+| WP14 | Fresh-checkout E2E (prod + dev agents) | PENDING |
+
+WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
+
 ## Goal completion audit (2026-12-19)
 
 | Field | Value |
@@ -16,22 +37,23 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:21:54Z |
+| Updated (UTC) | 2026-12-19T09:42:50Z |
 | Branch | `goal/wp09-integration` |
-| HEAD | `52cba96d31ee0abdc8decddc9c5259f5d90daed2` |
+| HEAD | `d3d2f107c67230a03447eb81ef5200f9b97794f3` |
 | PR | Coordinator: merge integration; open #9–#16 |
-| Working tree | WP09 integration complete (local tests green) |
+| Working tree | WP09 catalog index integrity (393 unique rows) |
 
 ## Current task
 
-T2 wrist train in flight; best 53.80
+WP09: push catalog index integrity
 ## WP09 (integration)
 
 | Item | Value |
 |---|---|
-| Status | **COMPLETE** (local) |
+| Status | **IN PROGRESS** — prior CI green missed corrupt index (**872** rows / **393** IDs) |
 | Base | `feature/motion-library-bootstrap` + merges/cherry-picks per `docs/WP09_INTEGRATION.md` |
-| Tests | **106** unittest OK, 3 skipped; starter regression **9/9** |
+| Catalog | **393** assets, **1** row per ID; `test_catalog_index_integrity.py` |
+| Tests | **106** unittest OK (pre-fix); +5 integrity tests locally |
 | Mono | **53.80 mm** FAIL (threshold 50 unchanged) |
 | Strategy | Prefer newer WP04/06/08; reject wp02/wp01 mono bleed |
 
@@ -49,8 +71,10 @@ T2 wrist train in flight; best 53.80
 - [x] WP09: consolidate #9–#16 onto `goal/wp09-integration`
 - [x] Conflict resolution (bootstrap mono + WP04 catalog v2 + WP06 finalize)
 - [x] Local CI parity: unittest + starter regression
-- [x] WP09: remote CI green (runs 50469461423, 50469461390)
-- [ ] WP10: 100STYLE remaining ingest + orphan catalog fix
+- [x] WP09: remote CI green (runs 50469461423, 50469461390) — **before** index audit
+- [x] WP09: rebuild `library/index.json` (393/393); `catalog_integrity` + CI test
+- [ ] WP09: push + CI after index fix
+- [ ] WP10: 100STYLE remaining ingest
 
 ## Quality matrix
 
@@ -67,7 +91,8 @@ T2 wrist train in flight; best 53.80
 
 - Integration: `python -m unittest discover` → **106 OK** (3 skipped)
 - Starter: `motionlib catalog starter regression` → **9/9 passed**
-- Catalog schema: `motionlib.library.index/2`, **393** assets in index
+- Catalog: `motionlib.library.index/2`, **393** unique IDs; quality: TV **175**, PVA **194**, FAIL **24**
+- `test_catalog_index_integrity` → **5 OK** (local)
 
 ## Errors
 
@@ -77,20 +102,20 @@ T2 wrist train in flight; best 53.80
 
 | WP | Blocker |
 |---|---|
-| WP10 | 100STYLE **1215** BVH inbox → batch catalog; orphan index rows |
-| WP11 | Await CI on `goal/wp09-integration`; coordinator merge to `main` |
-| WP12 | Human Katulu visual approval |
-| WP13 | Real mono ≤50 (optional; do not loosen gates) |
-| WP14 | SKIPPED sources unchanged |
+| WP10 | 100STYLE **1215** BVH inbox → batch catalog |
+| WP11 | Real validation-derived statuses; structured search |
+| WP12 | Starter motions + adapter beyond Katulu poses |
+| WP13 | Integration CI + coordinator merge to `main` |
+| WP14 | Fresh-checkout smoke tests + docs |
 
 ## Next step
 
-Push integration branch; fix any CI failures; start WP10 100STYLE import batch if CI green.
-
+Verify CI on goal/wp09-integration
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
 | 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
 | 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
 | 2026-12-19T09:18:00Z | WP09 CI fix `98c7b15`: gitignore negation order + library motion binaries |
