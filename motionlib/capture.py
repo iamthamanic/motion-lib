@@ -526,9 +526,10 @@ def analyze(src, features, progress):
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
-                        # Ankle blend toward MediaPipe — offline ~0.6 mm proxy gain.
-                        # Offline 2026-12-19: ankle_pre 0.2 + cam MLP → ~78.9 proxy.
-                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.20))
+                        # Ankle/wrist blend toward MediaPipe.
+                        # Offline 2026-12-19 PCA+offsets: wrist_w=0.5, ankle_w=0.1
+                        # → ~68.7 mm proxy (wrists dominate residual error).
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
@@ -536,6 +537,14 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
+                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.50))
+                        if wrist_w > 0:
+                            for j in (7, 11):
+                                blended[:, j] = (
+                                    wrist_w * observed_arr[:, j]
+                                    + (1.0 - wrist_w) * blended[:, j]
+                                )
+                            frames[0]["ensemble_wrist_mp_weight"] = wrist_w
                         # Cross-sequence Pose2Sim Trial residual (rich ens+mix+vp).
                         if features.get("pose2sim_residual", True):
                             with contextlib.suppress(Exception):

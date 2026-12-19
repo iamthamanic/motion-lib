@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:01:10Z |
+| Updated (UTC) | 2026-12-19T03:01:51Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `88c3328eb1102a79a1d01364b3042487bc10d63a` |
+| HEAD | `5ed27051addee93cf1b6624cb3d9aff28d5c3d83` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 69.00 PCA+offsets; chase ≤50
+wrist MP blend; full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-pcaoff.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-limb PCA / soft IK / more free data
+record wrist-blend mono
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:01:51Z | WIP: wrist_w=0.5 ankle_w=0.1; starting real_benchmark |
 | 2026-12-19T03:01:10Z | pcaoff full: mono 69.00 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T02:54:58Z | PCA full: mono 71.81 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T02:52:18Z | real_benchmark PCA PID 48073 running; proxy ~64.2 |
