@@ -79,6 +79,19 @@ def run():
     a.add_argument("--mapping", type=Path)
     a.add_argument("--pose")
     a.add_argument("--out", type=Path)
+    a = sub.add_parser("storypipe-shot")
+    a.add_argument("id")
+    a.add_argument("actor")
+    a.add_argument("line")
+    a.add_argument("mapping", type=Path)
+    a.add_argument("--actor-instance", default="k")
+    a.add_argument("--shot", default="S1")
+    a.add_argument("--library", type=Path, default=Path("golden"))
+    a.add_argument("--mirror", action="store_true")
+    a.add_argument("--fps", type=int)
+    a = sub.add_parser("storypipe-search")
+    a.add_argument("query", nargs="?", default="")
+    a.add_argument("--index", type=Path, default=Path("library/index.json"))
     a = sub.add_parser("anime-check")
     a.add_argument("file", type=Path)
     a = sub.add_parser("extract-clips")
@@ -255,6 +268,40 @@ def run():
             print(json.dumps(result, ensure_ascii=False, indent=2))
             sys.exit(2)
         return result
+    if cmd == "storypipe-search":
+        from .storypipe_adapter import search_motions
+
+        return search_motions(args.query, index_path=args.index)
+    if cmd == "storypipe-shot":
+        from .core import read
+        from .storypipe_adapter import (
+            apply_to_benchmark_plan,
+            build_clip_event,
+            build_clip_from_mapping,
+            load_motion,
+            motionlib_provenance,
+        )
+
+        library_root = args.library
+        if library_root.name == "00000000000a" or (library_root / "manifest.json").is_file():
+            library_root = library_root.parent
+        loaded = load_motion(args.id, library_root=library_root)
+        frag = build_clip_from_mapping(
+            loaded,
+            args.mapping,
+            args.actor,
+            args.line,
+            mirror=args.mirror,
+            time_adapt_fps=args.fps,
+        )
+        ev = build_clip_event(frag, actor_instance=args.actor_instance, line_id=args.line)
+        base = read(Path("benchmarks/wp05/base_benchmark.plan.json"))
+        return apply_to_benchmark_plan(
+            base,
+            ev,
+            shot_id=args.shot,
+            provenance=motionlib_provenance(loaded),
+        )
     if cmd == "storypipe-bundle":
         from .storypipe import export_katulu_bundle
 

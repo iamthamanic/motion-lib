@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:36:53Z |
-| Branch | `feature/motion-library-bootstrap` |
-| HEAD | `83f4b661960fb53db1a36ce64aec1fd736397d33` |
+| Updated (UTC) | 2026-12-19T07:57:30Z |
+| Branch | `goal/wp05-storypipe` |
+| HEAD | (WP05 commit pending) |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
