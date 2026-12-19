@@ -37,9 +37,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:50:00Z |
+| Updated (UTC) | 2026-12-19T10:00:00Z |
 | Branch | `goal/wp10-complete` |
-| HEAD | `70baa2a` |
+| HEAD | `a6e9076` |
 | Worktree | `/tmp/motion-lib-wp10` |
 | WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
@@ -55,8 +55,8 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Catalog | **449** assets; index **449/449** unique rows; orphans **0** (rebuilt, no 872-row regression) |
 | ACCAD | **304** discovered → **113** processed (batch done); finalize partial |
 | Quaternius UAL1 | **6** processed (**40** dupes); UAL2 **SKIPPED** |
-| 100STYLE | Zenodo fetched (**~1620** BVH); import **pending/resume** |
-| CMU | **2548** BVH manifest; import **pending** |
+| 100STYLE | **~1620** BVH; import **running** (staging **~306+**, resume via ingest) |
+| CMU | **2548** BVH manifest; **queued** after 100STYLE batch |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 
 ## Coordinator interrupt (WP08 mono)
@@ -134,7 +134,8 @@ Finish CMU + 100STYLE → per-source `import-finalize` → `dedup-scan` → `cat
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T09:50:00Z | WP10: rebase complete onto `eee5fb0`; 100STYLE+CMU batch running |
+| 2026-12-19T10:00:00Z | WP10: 100STYLE ingest in flight (staging growing); pushed `a6e9076` |
+| 2026-12-19T09:50:00Z | WP10: rebase complete onto `eee5fb0`; batch script started |
 | 2026-12-19T09:48:00Z | WP10: rebase onto `eee5fb0`; keep rebuilt index 449/449 |
 | 2026-12-19T09:45:30Z | WP09: pushed `eee5fb0`; CI 50472190119 success |
 | 2026-12-19T09:40:00Z | WP10: mono halted by coordinator; partial ACCAD/quaternius pushed `6b671d1` |
