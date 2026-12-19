@@ -7,7 +7,13 @@ from pathlib import Path
 
 import numpy as np
 
-from motionlib.pose2sim_residual import BODY, apply_pose2sim_residual, _DEFAULT_MLP
+from motionlib.pose2sim_residual import (
+    BODY,
+    apply_pose2sim_residual,
+    apply_pose_pca,
+    _DEFAULT_MLP,
+    _DEFAULT_PCA,
+)
 
 
 class Pose2SimResidual(unittest.TestCase):
@@ -42,6 +48,16 @@ class Pose2SimResidual(unittest.TestCase):
             world, weights_path=Path("/nonexistent/residual.npz")
         )
         np.testing.assert_array_equal(out, world)
+
+    def test_pose_pca_weights_and_shape(self):
+        self.assertTrue(_DEFAULT_PCA.exists(), msg=str(_DEFAULT_PCA))
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        out = apply_pose_pca(world, cam_index=0)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        other = [i for i in range(20) if i not in BODY]
+        np.testing.assert_allclose(out[:, other], world[:, other])
 
 
 if __name__ == "__main__":

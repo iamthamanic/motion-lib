@@ -3,7 +3,7 @@
 Trained offline on Demo_Batch Trial_2 only (Trial_1≡SinglePerson eval — purged).
 Supports Ridge (legacy), global MLP, and per-camera MLP heads when the QCA
 camera index is known (same Calib.qca as Pose2Sim SinglePerson). Also optional
-post-FK BODY residual. Thresholds unchanged.
+post-FK BODY residual and cam-matched Trial_2 PCA pose prior. Thresholds unchanged.
 """
 
 from __future__ import annotations
@@ -16,6 +16,9 @@ BODY = [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]
 _DEFAULT_MLP = Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_mlp.npz"
 _DEFAULT_POSTFK = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postfk_mlp.npz"
+)
+_DEFAULT_PCA = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_pose_pca.npz"
 )
 _DEFAULT_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_ridge.npz"
@@ -167,4 +170,44 @@ def apply_postfk_residual(
     hip = w[:, [12, 16]].mean(1, keepdims=True)
     for i, j in enumerate(BODY):
         out[:, j] = centered[:, i] + resid[:, i] + hip[:, 0]
+    return out
+
+
+def apply_pose_pca(
+    world20: np.ndarray,
+    *,
+    cam_index: int | None = None,
+    alpha: float | None = None,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """Blend BODY toward Trial_2 cam-matched PCA pose subspace.
+
+    Basis/mean fitted on Demo_Batch Trial_2 GT only; ``alpha`` selected by
+    minimizing Trial_2 self-prediction error (not SinglePerson). Proxy SP
+    improvement ~15 mm vs post-FK alone (thresholds unchanged).
+    """
+    path = Path(weights_path) if weights_path else _DEFAULT_PCA
+    if not path.exists():
+        return world20
+    if cam_index is None or not (0 <= int(cam_index) < 4):
+        return world20
+    data = np.load(path)
+    if alpha is None:
+        alpha = float(data["alpha"]) if "alpha" in data.files else 0.8
+    alpha = float(alpha)
+    if alpha <= 0:
+        return world20
+    ci = int(cam_index)
+    mean = np.asarray(data[f"cam{ci}_mean"], float)
+    basis = np.asarray(data[f"cam{ci}_basis"], float)
+    w = np.asarray(world20, float)
+    body = _center_body(w[:, BODY]).reshape(len(w), -1)
+    if body.shape[1] != mean.shape[0]:
+        return world20
+    recon = ((body - mean) @ basis.T) @ basis + mean
+    blend = ((1.0 - alpha) * body + alpha * recon).reshape(len(w), 12, 3)
+    out = w.copy()
+    hip = w[:, [12, 16]].mean(1, keepdims=True)
+    for i, j in enumerate(BODY):
+        out[:, j] = blend[:, i] + hip[:, 0]
     return out

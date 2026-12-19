@@ -6,20 +6,19 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T02:38:06Z |
+| Updated (UTC) | 2026-12-19T02:52:01Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `6ff4e0e11dc3449d1cfe9adcf33464890caae353` |
+| HEAD | `e53a05ebedd812e3768877becb0ac0932b33edb4` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 80.87 FAIL best; postfk0.04 rejected 80.95; continue
+PCA prior full real_benchmark
 ## Progress
 
-- [x] Honest post-FK full **80.87 mm** FAIL (was 81.86)
-- [x] Trial_1≡SP purged
-- [ ] Continue free mono toward ≤50
+- [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
+- [ ] Full real_benchmark PCA
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -49,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-more free mono attacks toward ≤50
+record PCA mono number; keep iterating if FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T02:52:01Z | WIP: Trial_2 cam PCA prior wired; proxy ~64.2 mm; starting full bench |
 | 2026-12-19T02:38:06Z | 2026-12-19T02:38:02Z postfk04 80.95 worse than 80.87; restored s=0.05 |
 | 2026-12-19T02:34:28Z | 2026-12-19T02:28:00Z heartbeat: 80.87 held; 69 tests OK; FT-MB probe in flight |
 | 2026-12-19T02:24:44Z | 2026-12-19T02:25:00Z postfk s=0.05 held 80.87; T2-min shrink 0.2 hurts SP |

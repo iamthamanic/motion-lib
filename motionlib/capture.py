@@ -652,21 +652,34 @@ def analyze(src, features, progress):
     else:
         bone_offsets = None
         q = solve(pts)
-    # Optional post-FK BODY residual (Trial_2-only; shrink≈0.05). Re-solve.
-    if features.get("pose2sim_postfk_residual", True) and not features.get("planar"):
+    # Optional post-FK BODY residual + Trial_2 PCA prior. Re-solve.
+    if not features.get("planar") and (
+        features.get("pose2sim_postfk_residual", True)
+        or features.get("pose2sim_pose_pca", True)
+    ):
         with contextlib.suppress(Exception):
-            from .pose2sim_residual import apply_postfk_residual
+            from .pose2sim_residual import apply_postfk_residual, apply_pose_pca
             from .rig import OFFSETS, fk
 
             cam_raw = features.get("pose2sim_residual_cam")
             cam_index = int(cam_raw) if cam_raw is not None else None
             off = bone_offsets if bone_offsets is not None else OFFSETS
             fk_pts = fk(root, q, off)
-            corrected = apply_postfk_residual(
-                fk_pts,
-                cam_index=cam_index,
-                shrink=features.get("pose2sim_postfk_shrink"),
-            )
+            corrected = fk_pts
+            if features.get("pose2sim_postfk_residual", True):
+                corrected = apply_postfk_residual(
+                    corrected,
+                    cam_index=cam_index,
+                    shrink=features.get("pose2sim_postfk_shrink"),
+                )
+                frames[0]["pose2sim_postfk_residual"] = True
+            if features.get("pose2sim_pose_pca", True):
+                corrected = apply_pose_pca(
+                    corrected,
+                    cam_index=cam_index,
+                    alpha=features.get("pose2sim_pose_pca_alpha"),
+                )
+                frames[0]["pose2sim_pose_pca"] = True
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -676,5 +689,4 @@ def analyze(src, features, progress):
                     q = solve(corrected, bone_offsets)
                 else:
                     q = solve(corrected)
-                frames[0]["pose2sim_postfk_residual"] = True
     return root, q, out_fps, frames, bone_offsets
