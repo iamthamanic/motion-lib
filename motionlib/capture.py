@@ -376,6 +376,7 @@ def analyze(src, features, progress):
     lift_mb20 = None
     lift_mag20 = None
     lift_stc20 = None
+    lift_mag243 = None
     lift_mp20 = None
     if (
         not features.get("fast")
@@ -661,6 +662,32 @@ def analyze(src, features, progress):
                                             - _mag[:, 0:1]
                                             + observed_arr[:, 0:1]
                                         )
+                        lift_mag243 = None
+                        if features.get("pose2sim_wrist_mag243_blend", True):
+                            with contextlib.suppress(Exception):
+                                from pathlib import Path as _Path
+
+                                _m243 = (
+                                    _Path.home()
+                                    / ".motionlib"
+                                    / "models"
+                                    / "motionagformer_3d_243.onnx"
+                                )
+                                if _m243.exists():
+                                    _m = lift_coco17_sequence(
+                                        np.asarray(coco_track, float),
+                                        float(wh[0]),
+                                        float(wh[1]),
+                                        onnx_path=_m243,
+                                    )
+                                    if _m is not None and len(_m) == len(
+                                        observed_arr
+                                    ):
+                                        lift_mag243 = (
+                                            _m
+                                            - _m[:, 0:1]
+                                            + observed_arr[:, 0:1]
+                                        )
                         lift_stc20 = None
                         if features.get("pose2sim_wrist_stc_blend", False):
                             with contextlib.suppress(Exception):
@@ -806,6 +833,7 @@ def analyze(src, features, progress):
                         lift_mb20 = _interp_lift(lift_mb20)
                         lift_mag20 = _interp_lift(lift_mag20)
                         lift_stc20 = _interp_lift(lift_stc20)
+                        lift_mag243 = _interp_lift(lift_mag243)
                         lift_mp20 = _interp_lift(lift_mp20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
@@ -1183,7 +1211,7 @@ def analyze(src, features, progress):
                             sh_w = 2.0
                     sh_w = float(sh_w)
                     # Per-cam hip pull (offline 2026-12-19) + strong knees → proxy ~54.67.
-                    _cam_hip = (0.8, 0.2, 0.5, 0.6)
+                    _cam_hip = (0.2, 0.2, 0.5, 0.2)
                     hip_w = features.get("pose2sim_soft_ik_hip_w")
                     if hip_w is None:
                         if (
@@ -1391,6 +1419,27 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
+                        if features.get("pose2sim_wrist_mag243_blend", True):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _m2 = features.get("pose2sim_wrist_mag243_blend_cam")
+                            if _m2 is None:
+                                _m2 = (0.15, 0.0, 0.0, 0.08)
+                            ma = 0.0
+                            if cam_index is not None and 0 <= int(cam_index) < len(_m2):
+                                ma = float(_m2[int(cam_index)])
+                            if (
+                                ma > 0
+                                and lift_mag243 is not None
+                                and len(lift_mag243) == len(cur)
+                            ):
+                                cur = apply_limb_dir_blend(
+                                    cur,
+                                    lift_mag243,
+                                    wrist_alpha=ma,
+                                    ankle_alpha=0.0,
+                                )
+                                frames[0]["pose2sim_wrist_mag243_blend"] = True
 
                         if features.get("pose2sim_tip_ema", False):
                             from scipy.ndimage import gaussian_filter1d
