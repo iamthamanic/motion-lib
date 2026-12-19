@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T12:51:46Z |
+| Updated (UTC) | 2026-12-19T12:51:58Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-running magwri FULL (MAG wrist limb_dir after az2)
+magwri FULL restart with --download
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T12:51:58Z | az2 best 53.62 FAIL; magwri (MAG wrist) running correctly |
 | 2026-12-19T12:51:46Z | az2 best 53.62 FAIL; magwri cam (0.2,0,0,0.05) in flight; shw rejected |
 | 2026-12-19T12:50:53Z | shw FULL 53.860 WORSE; reverted sh_w; best az2 53.62 FAIL vs ≤50 |
 | 2026-12-19T12:09:33Z | az2 53.62 best; soft_ik sh_w cam0 2.5→4 |
