@@ -1,0 +1,31 @@
+name: source-import-pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        required: true
+        type: choice
+        options: [cmu, quaternius, accad, kinemiq]
+      max_files:
+        required: false
+        default: "2"
+        type: string
+      commit:
+        required: false
+        default: true
+        type: boolean
+permissions:
+  contents: write
+jobs:
+  e2e:
+    uses: ./.github/workflows/import-source.yml
+    with:
+      source: ${{ inputs.source }}
+      max_files: ${{ inputs.max_files }}
+      dry_run: false
+      finalize: true
+      commit: ${{ inputs.commit }}
+      resume: true
+      semantic: false
+      workers: "1"
+    secrets: inherit

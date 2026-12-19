@@ -1,0 +1,71 @@
+{
+  "measured_at": "2026-12-18T23:46:53Z",
+  "host": "Apple M4 Pro",
+  "commit_note": "motionbert_mp_weight default 0.45\u21920.35 (offline sweep); MixSTE+MB-81 ensemble",
+  "command": "python real_benchmark.py --download --cache ~/.motionlib/benchmark",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0,
+    "synthetic_3d_mpjpe_mm": 10.0
+  },
+  "prior_default_average_mm": 95.85546649488222,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "fast": {
+    "single": [
+      {
+        "mean_mm": 112.17831421521129,
+        "median_mm": 105.57006664248527,
+        "p95_mm": 260.16499960847796
+      },
+      {
+        "mean_mm": 220.6813616530409,
+        "median_mm": 125.15574386084326,
+        "p95_mm": 843.7371267872774
+      },
+      {
+        "mean_mm": 123.85413467270978,
+        "median_mm": 117.45497277549771,
+        "p95_mm": 267.28501621549054
+      },
+      {
+        "mean_mm": 125.0013874818619,
+        "median_mm": 105.30910300536716,
+        "p95_mm": 315.5724508156001
+      }
+    ],
+    "average_mm": 145.42879950570597
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 97.72508399347142,
+        "median_mm": 91.03367221189052,
+        "p95_mm": 200.32942154958525
+      },
+      {
+        "mean_mm": 80.22435945961084,
+        "median_mm": 67.34698852557116,
+        "p95_mm": 217.64757015654848
+      },
+      {
+        "mean_mm": 88.03199873158333,
+        "median_mm": 82.47130599397669,
+        "p95_mm": 163.81475319306455
+      },
+      {
+        "mean_mm": 116.08191132390151,
+        "median_mm": 97.0499072256447,
+        "p95_mm": 290.3501176182228
+      }
+    ],
+    "average_mm": 95.51583837714178,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}

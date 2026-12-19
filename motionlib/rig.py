@@ -32,24 +32,58 @@ def unit(x):
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-8)
 
 
-def solve(points):
+def calibrate_offsets(points, *, min_frames: int = 8):
+    """Scale template bone offsets to the subject's measured bone lengths.
+
+    Rest directions stay on the MotionLib T-pose template (required by solve());
+    only lengths are taken from the median |child−parent| over frames. That lets
+    FK after solve match triangulated proportions without breaking the local
+    rest basis. FORMAT.md allows alternate offsets for a compatible skeleton.
+    """
+    a = np.asarray(points, float)
+    if a.ndim != 3 or a.shape[1] != len(N) or a.shape[0] < min_frames:
+        return OFFSETS.copy()
+    out = OFFSETS.copy()
+    for j, p in enumerate(P):
+        if j == 0 or p < 0:
+            continue
+        lengths = np.linalg.norm(a[:, j] - a[:, p], axis=1)
+        ok = np.isfinite(lengths) & (lengths > 1e-4)
+        if ok.sum() < max(3, min_frames // 2):
+            continue
+        template = OFFSETS[j]
+        tlen = float(np.linalg.norm(template)) or 1.0
+        length = float(np.median(lengths[ok]))
+        length = float(np.clip(length, 0.55 * tlen, 1.45 * tlen))
+        out[j] = unit(template) * length
+    out[0] = 0.0
+    return out
+
+
+def solve(points, offsets=None):
     """Fit directions. Branch joints set their basis using two observed axes."""
     a = np.asarray(points)
+    off = OFFSETS if offsets is None else np.asarray(offsets, float)
     local = []
     world = []
     for j, p in enumerate(P):
         parent = world[p] if p >= 0 else R.identity(len(a))
         if j in (0, 2):
+            # Bone offsets for Spine/Head sit on local Y. Build the basis so Y is
+            # exactly the observed child direction — Gram-Schmidt from the hip /
+            # shoulder axis alone leaves a ~10° residual (~35–40 mm on the torso).
             left, right = (12, 16) if j == 0 else (5, 9)
+            y = unit(a[:, j + 1] - a[:, j])
             x = unit(a[:, left] - a[:, right])
-            z = unit(np.cross(x, a[:, j + 1] - a[:, j]))
-            bad = np.linalg.norm(z, axis=1) < 0.9
-            mat = np.stack([x, np.cross(z, x), z], axis=-1)
+            x = unit(x - y * np.sum(x * y, axis=-1, keepdims=True))
+            z = unit(np.cross(x, y))
+            bad = (np.linalg.norm(x, axis=1) < 0.5) | (np.linalg.norm(z, axis=1) < 0.5)
+            mat = np.stack([x, y, z], axis=-1)
             mat[bad] = np.eye(3)
             rot = parent.inv() * R.from_matrix(mat)
         elif children[j]:
             k = children[j][0]
-            u = unit(OFFSETS[k])
+            u = unit(off[k])
             v = unit(parent.inv().apply(a[:, k] - a[:, j]))
             q = np.column_stack([np.cross(u, v), 1 + v @ u])
             bad = np.linalg.norm(q, axis=1) < 1e-6
@@ -65,10 +99,11 @@ def solve(points):
 def fk(root, q, offsets=OFFSETS):
     world = []
     pts = []
+    off = np.asarray(offsets, float)
     for j, p in enumerate(P):
         rot = R.from_quat(q[:, j])
         world.append(rot if j == 0 else world[p] * rot)
-        pts.append(root if j == 0 else pts[p] + world[p].apply(offsets[j]))
+        pts.append(root if j == 0 else pts[p] + world[p].apply(off[j]))
     return np.stack(pts, axis=1)
 
 

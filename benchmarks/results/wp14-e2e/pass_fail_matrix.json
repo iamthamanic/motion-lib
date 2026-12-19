@@ -1,0 +1,142 @@
+{
+  "schema": "motionlib.wp14_fresh_e2e/1",
+  "generated_at": "2026-12-19T10:14:16Z",
+  "git": {
+    "head": "cfd440da8f915059d6c859a50196980d830046b2",
+    "branch": "goal/wp14-e2e",
+    "origin_goal_wp13_github": "cfd440da8f915059d6c859a50196980d830046b2",
+    "origin_goal_wp09_integration": "8e1e5afccd77443fe6cdaa25fc76889aed6b3ae1"
+  },
+  "summary": {
+    "pass": 11,
+    "fail": 0,
+    "skip": 0,
+    "overall": "PASS"
+  },
+  "matrix": [
+    {
+      "phase": "bootstrap",
+      "step": "pip_install_editable",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "phase": "bootstrap",
+      "step": "unittest_wp11_wp12_wp13",
+      "status": "PASS",
+      "detail": {
+        "note": "WP11+WP12+WP13+catalog integrity"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "catalog_search_production_gate",
+      "status": "PASS",
+      "detail": {
+        "production_ready_count": 0,
+        "default_search_hits": 0,
+        "expected_empty_when_zero_pr": true
+      }
+    },
+    {
+      "phase": "production",
+      "step": "agent_shot_pipeline_all_wp12_types",
+      "status": "PASS",
+      "detail": {
+        "motion_types": 8,
+        "sample": {
+          "role": "walk",
+          "motion_id": "0f459a56783c",
+          "clip_keys": 3
+        }
+      }
+    },
+    {
+      "phase": "production",
+      "step": "retrieve_published_motion_local_mirror",
+      "status": "PASS",
+      "detail": {
+        "motion_id": "00000000000a",
+        "mapping_poses": [
+          "neutral",
+          "emphasis"
+        ],
+        "mirror": "local_repo"
+      }
+    },
+    {
+      "phase": "development",
+      "step": "catalog_search_dev_wp11",
+      "status": "PASS",
+      "detail": {
+        "cli_ok": true,
+        "python_search_count": 71
+      }
+    },
+    {
+      "phase": "development",
+      "step": "catalog_stats",
+      "status": "PASS",
+      "detail": {
+        "stdout_lines": 11
+      }
+    },
+    {
+      "phase": "development",
+      "step": "starter_catalog_regression_harness",
+      "status": "PASS",
+      "detail": {
+        "regression_roles": [
+          "walk",
+          "sit",
+          "stand_up",
+          "wave",
+          "point",
+          "dialogue_gesture",
+          "grasp",
+          "regression_transition"
+        ]
+      }
+    },
+    {
+      "phase": "development",
+      "step": "wp12_storypipe_proof_regression",
+      "status": "PASS",
+      "detail": {
+        "out": "/Users/halteverbotsocialmacpro/Desktop/arsvivai/2-DEV-PROJEKTE/motion-lib/benchmarks/results/wp14-e2e/wp12-artifacts"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "wp13_github_proof_local_mirror",
+      "status": "PASS",
+      "detail": {
+        "proof": "/Users/halteverbotsocialmacpro/Desktop/arsvivai/2-DEV-PROJEKTE/motion-lib/benchmarks/results/wp13-github/e2e_proof.json"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "retrieve_published_motion_remote_github",
+      "status": "PASS",
+      "detail": {
+        "motion_id": "00000000000a",
+        "remote_asset_count": 2
+      }
+    }
+  ],
+  "fresh_checkout_commands": [
+    "git clone https://github.com/iamthamanic/motion-lib.git motion-lib && cd motion-lib",
+    "git fetch origin goal/wp14-e2e && git checkout goal/wp14-e2e",
+    "python3 -m venv .venv && source .venv/bin/activate",
+    "python -m pip install . && python -m pip check",
+    "python scripts/wp14_fresh_e2e.py",
+    "python scripts/wp14_fresh_e2e.py --try-remote"
+  ],
+  "limitations": [
+    "Full 100STYLE corpus is WP10; E2E uses bundled TECHNICALLY_VALIDATED + starter-catalog pins",
+    "PRODUCTION_READY catalog search may be empty until visual_approved assets exist",
+    "Remote GitHub fetch requires motion packages published on github.com at --ref",
+    "Mono video MPJPE 53.80 mm remains FAIL; not part of WP14 gate",
+    "No raw source video in published packages; local library required for full asset set offline"
+  ]
+}

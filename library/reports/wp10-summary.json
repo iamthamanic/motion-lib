@@ -1,0 +1,76 @@
+{
+  "schema": "motionlib.wp10_complete/1",
+  "generated_at": "2026-12-19T22:41:49Z",
+  "catalog": {
+    "count": 3716,
+    "schema": "motionlib.library.index/2",
+    "orphan_index_entries": 0,
+    "orphan_ids_sample": []
+  },
+  "sources": {
+    "cmu": {
+      "available": 2548,
+      "downloaded": 1632,
+      "clips_identified": 1632,
+      "processed": 1656,
+      "duplicates": 921,
+      "license_blocked": 0,
+      "tech_failed": 1,
+      "publishable": 1656,
+      "quarantine": 0
+    },
+    "100style": {
+      "available": 1620,
+      "downloaded": 3,
+      "clips_identified": 1,
+      "processed": 3,
+      "duplicates": 1617,
+      "license_blocked": 0,
+      "tech_failed": 2,
+      "publishable": 3,
+      "quarantine": 0
+    },
+    "quaternius": {
+      "available": 1,
+      "downloaded": 1,
+      "clips_identified": 46,
+      "processed": 6,
+      "duplicates": 40,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 6,
+      "quarantine": 0
+    },
+    "accad": {
+      "available": 304,
+      "downloaded": 304,
+      "clips_identified": 304,
+      "processed": 113,
+      "duplicates": 191,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 113,
+      "quarantine": 0
+    }
+  },
+  "finalize_latest": {
+    "published": 12,
+    "quarantined": 0,
+    "rejected": 1,
+    "missing": 0,
+    "idempotent_skips": 0
+  },
+  "dedup": {
+    "asset_count": 3716
+  },
+  "skipped": {
+    "mixamo": "policy: local FBX only under private/mixamo/",
+    "meshy": "policy: MESHY_BUDGET_CREDITS=0 / no API key",
+    "kinemiq": "itch.io interactive download gate \u2014 manual inbox",
+    "quaternius_ual2": "itch.io name-your-price gate for UAL2"
+  },
+  "evidence": {
+    "worktree": "/private/tmp/motion-lib-wp10",
+    "reports_dir": "/private/tmp/motion-lib-wp10/library/reports"
+  }
+}

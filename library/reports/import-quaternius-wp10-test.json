@@ -1,0 +1,308 @@
+{
+  "schema": "motionlib.import_report/1",
+  "sources": {
+    "quaternius": {
+      "source": "quaternius",
+      "available": 1,
+      "downloaded": 1,
+      "clips_identified": 46,
+      "processed": 6,
+      "duplicates": 40,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 6,
+      "pending_visual_approval": 6,
+      "quarantine": 0,
+      "blocked_reason": null,
+      "notes": [
+        "UAL2 SKIPPED: itch.io returns an interactive download gate (HTML) without a completed purchase/session; automated fetch attempted via download_url + CSRF + purchase POST. (primary https://quaternius.itch.io/universal-animation-library-2)"
+      ],
+      "items": [
+        {
+          "status": "ok",
+          "id": "quaternius:AnimationLibrary_Godot_Standard",
+          "sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+          "result": {
+            "file": "library/_inbox/quaternius/gltf-mirror/gltf-universal-animation-library-main/glTF/AnimationLibrary_Godot_Standard.gltf",
+            "sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+            "clips_identified": 46,
+            "processed": [
+              {
+                "id": "38518d4b6c5c",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Sprint_Loop",
+                "visibility": "public"
+              },
+              {
+                "id": "b74692eda47b",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Roll_RM",
+                "visibility": "public"
+              },
+              {
+                "id": "af57443e0118",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Roll",
+                "visibility": "public"
+              },
+              {
+                "id": "f1ac4bf0db84",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Enter",
+                "visibility": "public"
+              },
+              {
+                "id": "7c08e85b23d5",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Shoot",
+                "visibility": "public"
+              },
+              {
+                "id": "4870a740b287",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Jog_Fwd_Loop",
+                "visibility": "public"
+              }
+            ],
+            "duplicates": [
+              {
+                "clip": "A_TPose",
+                "existing_id": "c060752ed274",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Walk_Loop",
+                "existing_id": "a1a759dd0844",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Walk_Formal_Loop",
+                "existing_id": "0f459a56783c",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sword_Idle",
+                "existing_id": "aa2957007514",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sword_Attack_RM",
+                "existing_id": "85408e9fb480",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sword_Attack",
+                "existing_id": "4275c38ae0df",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Swim_Idle_Loop",
+                "existing_id": "3c3e6600e455",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Swim_Fwd_Loop",
+                "existing_id": "29b2670b5211",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Spell_Simple_Shoot",
+                "existing_id": "4c5e56fd1851",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Spell_Simple_Idle_Loop",
+                "existing_id": "9a5dc855c2aa",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Spell_Simple_Exit",
+                "existing_id": "21a9e0336b0e",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Spell_Simple_Enter",
+                "existing_id": "4bb18d4c3e54",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sitting_Talking_Loop",
+                "existing_id": "d9f35e157b51",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sitting_Idle_Loop",
+                "existing_id": "b8747ff0963c",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sitting_Exit",
+                "existing_id": "3da67077ad0e",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Sitting_Enter",
+                "existing_id": "cdcda95063b6",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Push_Loop",
+                "existing_id": "1a52199c050e",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Punch_Jab",
+                "existing_id": "bed2f7dc4b3f",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Punch_Cross",
+                "existing_id": "76a092decc73",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Pistol_Reload",
+                "existing_id": "321ae400e1a0",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Pistol_Idle_Loop",
+                "existing_id": "84405a789418",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Pistol_Aim_Up",
+                "existing_id": "98fbadab2faf",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Pistol_Aim_Neutral",
+                "existing_id": "98fbadab2faf",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Pistol_Aim_Down",
+                "existing_id": "b42118d5a83e",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "PickUp_Table",
+                "existing_id": "360702706404",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Jump_Start",
+                "existing_id": "99bf7754c308",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Jump_Loop",
+                "existing_id": "69f5ae64d67d",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Jump_Land",
+                "existing_id": "90543ec44200",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Interact",
+                "existing_id": "2dc317d4e1f8",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Idle_Torch_Loop",
+                "existing_id": "9706d4d76f3d",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Idle_Talking_Loop",
+                "existing_id": "ac148e3890b3",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Idle_Loop",
+                "existing_id": "9374baa8353d",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Hit_Head",
+                "existing_id": "f04fa8e5228c",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Hit_Chest",
+                "existing_id": "68584c7a0b8a",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Fixing_Kneeling",
+                "existing_id": "2cd5134fba11",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Driving_Loop",
+                "existing_id": "5bd565e26163",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Death01",
+                "existing_id": "6a016922ca4b",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Dance_Loop",
+                "existing_id": "c68352954486",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Crouch_Idle_Loop",
+                "existing_id": "2cacc3fcff3a",
+                "match": "motion_signature"
+              },
+              {
+                "clip": "Crouch_Fwd_Loop",
+                "existing_id": "bd51d838973f",
+                "match": "motion_signature"
+              }
+            ],
+            "license_blocked": [],
+            "tech_failed": [],
+            "publishable": [
+              {
+                "id": "38518d4b6c5c",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Sprint_Loop",
+                "visibility": "public"
+              },
+              {
+                "id": "b74692eda47b",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Roll_RM",
+                "visibility": "public"
+              },
+              {
+                "id": "af57443e0118",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Roll",
+                "visibility": "public"
+              },
+              {
+                "id": "f1ac4bf0db84",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Enter",
+                "visibility": "public"
+              },
+              {
+                "id": "7c08e85b23d5",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Shoot",
+                "visibility": "public"
+              },
+              {
+                "id": "4870a740b287",
+                "title": "quaternius:AnimationLibrary_Godot_Standard / Jog_Fwd_Loop",
+                "visibility": "public"
+              }
+            ],
+            "quarantine": [],
+            "extract_warnings": []
+          }
+        }
+      ],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ],
+      "dry_run": false
+    }
+  }
+}

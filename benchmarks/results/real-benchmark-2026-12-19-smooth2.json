@@ -1,0 +1,36 @@
+{
+  "measured_at": "2026-12-19T00:11:40Z",
+  "host": "Apple M4 Pro",
+  "commit_note": "motionbert_smooth_sigma=2.0 after MixSTE+MB-81 ensemble; MAG/TT off",
+  "command": "python real_benchmark.py --download --cache ~/.motionlib/benchmark",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "prior_default_average_mm": 95.51583837714178,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 97.67724660467508
+      },
+      {
+        "mean_mm": 79.32076154243077
+      },
+      {
+        "mean_mm": 88.43623851978624
+      },
+      {
+        "mean_mm": 116.12840397603772
+      }
+    ],
+    "average_mm": 95.39066266073245,
+    "combined": {
+      "mean_mm": 21.27365504405133
+    }
+  },
+  "delta_vs_prior_mm": -0.12517571640933056
+}

@@ -13,6 +13,11 @@ on:
         description: "Motion id (must match artifact folder)"
         required: true
         type: string
+      source_run_id:
+        description: "Optional prior workflow run id that uploaded the artifact (process-motion)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +50,9 @@ jobs:
         with:
           name: ${{ inputs.asset_artifact }}
           path: /tmp/publish-asset
+          # Cross-run download when publishing after a separate process-motion dispatch
+          run-id: ${{ inputs.source_run_id != '' && inputs.source_run_id || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Validate then publish
         env:
@@ -52,35 +60,44 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, pathlib, shutil, subprocess, sys
+          import json, os, pathlib, re, shutil, subprocess, sys
           from motionlib.core import digest, file_digests, read, save, validate
           from motionlib.catalog import write_index
-          from motionlib.acceptance import FAIL, applicability_from_validation, evaluate, from_validation
+          from motionlib.acceptance import FAIL
+          from motionlib.import_finalize import evaluate_publish_acceptance, assess_asset
 
           mid = os.environ["ASSET_ID"]
-          src = pathlib.Path("/tmp/publish-asset") / mid
+          root = pathlib.Path("/tmp/publish-asset")
+          src = root / mid
           if not src.is_dir():
-              # artifact may be flat
-              cand = list(pathlib.Path("/tmp/publish-asset").glob("*/manifest.json"))
-              if len(cand) == 1:
+              # Nested once (download-artifact wrap) or flat package files
+              nested = list(root.glob(f"*/{mid}")) + list(root.glob("*/*/manifest.json"))
+              flat = root / "manifest.json"
+              cand = list(root.glob("*/manifest.json"))
+              if (root / mid).is_dir():
+                  src = root / mid
+              elif flat.is_file():
+                  # Flat artifact: treat root as package, rename conceptually to mid
+                  src = root
+              elif len(cand) == 1:
                   src = cand[0].parent
+                  if src.name != mid and mid:
+                      pass  # keep folder name as id if hex-like
+                  mid = src.name if re.fullmatch(r"[0-9a-f]{12}", src.name) else mid
+              elif nested:
+                  src = nested[0] if nested[0].is_dir() else nested[0].parent
                   mid = src.name
               else:
-                  raise SystemExit("asset folder not found in artifact")
+                  raise SystemExit(f"asset folder not found in artifact under {root}: {list(root.iterdir())[:20]}")
           if any(src.glob("source.*")):
               raise SystemExit("refusing to publish asset that contains source video")
           validate(src)
-          q = read(src / "validation.json")
-          measured = from_validation(q)
-          app = applicability_from_validation(q)
-          for k in ("synthetic_3d_mpjpe_mm", "real_mono_mpjpe_mm", "real_multicam_mpjpe_mm"):
-              app.setdefault(k, "NOT_APPLICABLE")
-          for k in ("hand_object_contact_mm", "unintended_penetration_mm", "person_id_swaps"):
-              if measured.get(k) is None:
-                  app.setdefault(k, "NOT_APPLICABLE")
-          if measured.get("implausible_joint_jumps") is None:
-              measured["implausible_joint_jumps"] = int(q.get("jump_count") or 0)
-          acc = evaluate({"package_valid": True}, measured, applicability=app)
+          gate_row = assess_asset(src)
+          if gate_row["decision"] == "quarantine":
+              raise SystemExit("license quarantine — not publishing")
+          if gate_row["decision"] == "reject" and gate_row.get("reason") != "invalid_asset_id":
+              raise SystemExit(f"publish gate reject: {gate_row.get('reason')}")
+          acc = evaluate_publish_acceptance(src)
           if acc["status"] == FAIL:
               print(json.dumps(acc, indent=2))
               raise SystemExit("acceptance FAIL — not publishing")

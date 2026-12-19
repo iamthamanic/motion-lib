@@ -1,0 +1,1 @@
+[{"joint":"LeftToeBase","start":0,"stop":1800,"type":"estimated_ground"},{"joint":"RightToeBase","start":0,"stop":1143,"type":"estimated_ground"},{"joint":"RightToeBase","start":1144,"stop":1656,"type":"estimated_ground"},{"joint":"RightToeBase","start":1672,"stop":1800,"type":"estimated_ground"}]

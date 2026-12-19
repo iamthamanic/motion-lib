@@ -1,0 +1,315 @@
+{
+  "schema": "motionlib.catalog_quality_audit/1",
+  "generated_at": "2026-12-19T22:54:34Z",
+  "library_root": "/private/tmp/motion-lib-rc99/library",
+  "asset_count": 3717,
+  "counts_by_status": {
+    "FAIL": 80,
+    "SERIES_CANDIDATE": 3633,
+    "TECHNICALLY_VALIDATED": 4
+  },
+  "changes": 3323,
+  "written": false,
+  "sample_changes": [
+    {
+      "id": "00104750e8eb",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0017ad9cfc76",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0026fb378f64",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "003929a8bc8f",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0084ac6c672a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0088e24c1764",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0089b4c57831",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0092b4e10775",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0093e66a4cf2",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "00a422071d35",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "00aa588d8442",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "00b8f9ff05bd",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "00c868805b97",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "00df50d06d64",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0106e5190805",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01165234d56b",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0138a3da085d",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "014cb1fba72f",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "015dbbed064e",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0160b939f517",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01678bfeae8d",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "017e06b9ad2a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01b506847b44",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01bb3735291a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01d9824a98f1",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01da6b78c816",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01dd27a8a561",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01ee742b7af7",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "01f185662f77",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "020a336a0707",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "022026f8c3dd",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0226b95d5b59",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0243598b58be",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "026784ebcc66",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "027b6bd2b74a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "027fad9ce51a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "029ee48a0f0a",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "02b58b411a96",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "02c4d5b46155",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "02d0db9255ca",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "030f2b9ec5f7",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "031be9bb374f",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "031f2a0ca1ca",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "031f4a091f27",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0321dd301190",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0321df9cdb28",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "034c5abd99c9",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "03659f182e3c",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "036795341e16",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    },
+    {
+      "id": "0384fa7b6b79",
+      "prior_status": "TECHNICALLY_VALIDATED",
+      "quality_status": "SERIES_CANDIDATE",
+      "acceptance": "PASS"
+    }
+  ]
+}
