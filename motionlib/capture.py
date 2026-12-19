@@ -516,7 +516,7 @@ def analyze(src, features, progress):
                             w_mp = float(
                                 features.get(
                                     "motionbert_mp_weight",
-                                    0.15 if has_ft else (0.30 if has_vp else 0.35),
+                                    0.18 if has_ft else (0.30 if has_vp else 0.35),
                                 )
                             )
                             if (
@@ -527,16 +527,16 @@ def analyze(src, features, progress):
                                 and len(placed) == 4
                             ):
                                 w_ft = float(
-                                    features.get("motionbert_ft_weight", 0.22)
+                                    features.get("motionbert_ft_weight", 0.18)
                                 )
                                 rem = max(1e-6, 1.0 - w_mp - w_ft)
                                 # Place lifts in used_names order: mix, mb81, vp, ft
                                 # Weights must follow [MP] + placed order.
-                                # Offline 2026-12-19 retune3: mix 0.15 / mb 0.25 /
-                                # vp 0.25 of rem (den=0.65) → proxy ~57.44 mm.
-                                _den = 0.15 + 0.25 + 0.25
+                                # Offline 2026-12-19: MP0.18/FT0.18/Mix0.12 of rem
+                                # (den=0.62) → proxy ~57.39 mm.
+                                _den = 0.12 + 0.25 + 0.25
                                 w_by = {
-                                    "mixste": rem * 0.15 / _den,
+                                    "mixste": rem * 0.12 / _den,
                                     "motionbert3d_81": rem * 0.25 / _den,
                                     "videopose3d": rem * 0.25 / _den,
                                     "motionbert_ft_h36m": w_ft,
