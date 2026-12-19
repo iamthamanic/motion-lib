@@ -16,9 +16,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:12:00Z |
+| Updated (UTC) | 2026-12-19T09:18:00Z |
 | Branch | `goal/wp09-integration` |
-| HEAD | `70582c6` |
+| HEAD | `98c7b15` |
 | PR | Coordinator: merge integration; open #9–#16 |
 | Working tree | WP09 integration complete (local tests green) |
 
@@ -50,7 +50,7 @@
 - [x] WP09: consolidate #9–#16 onto `goal/wp09-integration`
 - [x] Conflict resolution (bootstrap mono + WP04 catalog v2 + WP06 finalize)
 - [x] Local CI parity: unittest + starter regression
-- [ ] WP09: remote CI green on integration branch
+- [x] WP09: remote CI green (runs 50469461423, 50469461390)
 - [ ] WP10: 100STYLE remaining ingest + orphan catalog fix
 
 ## Quality matrix
@@ -92,5 +92,7 @@ Push integration branch; fix any CI failures; start WP10 100STYLE import batch i
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T09:12:00Z | WP09 integration branch `70582c6`: merges wp06+wp04, cherry-picks wp01/wp02/wp08 defaults; 106 tests OK |
+| 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
+| 2026-12-19T09:18:00Z | WP09 CI fix `98c7b15`: gitignore negation order + library motion binaries |
+| 2026-12-19T09:12:00Z | WP09 integration `c957339` on `70582c6`: merges wp06+wp04, cherry-picks wp01/wp02/wp08 |
 | 2026-12-19T09:06:26Z | (prior) WP08 PARTIAL mono 53.80 on bootstrap |

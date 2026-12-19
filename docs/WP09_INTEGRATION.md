@@ -38,7 +38,12 @@ PRs **#10–#16** remain open against `main`; this branch is the **single integr
 
 ## CI
 
-Push `goal/wp09-integration` and watch GitHub Actions `test` + `validate` workflows on the branch (run IDs recorded in `STATE.md` push log).
+| Run | Workflow | Conclusion | URL |
+|---|---|---|---|
+| 50469461423 | MotionLib (unittest + community index) | **success** | https://github.com/iamthamanic/motion-lib/actions/runs/50469461423 |
+| 50469461390 | validate-motion | **success** | https://github.com/iamthamanic/motion-lib/actions/runs/50469461390 |
+
+Earlier failure (50469088328): starter `CHECKSUM_FAIL` — `*.bvh` gitignore negation was ordered before global `*.bvh`; fixed in `98c7b15`.
 
 ## Remaining for WP10–WP14 (carry-forward)
 
