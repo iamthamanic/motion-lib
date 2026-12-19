@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:01:57Z |
+| Updated (UTC) | 2026-12-19T13:07:19Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-magwri NEW BEST 53.54; trying stronger MAG wrist alphas
+magwri2 rejected 53.67; revert alphas; next STCFormer/MAG243
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T13:07:19Z | magwri 53.54 best FAIL; magwri2 53.67 WORSE; multi 21.27 |
 | 2026-12-19T13:01:58Z | magwri FULL 53.539 FAIL (new best); multi 21.27 PASS; next magwri2 (0.35,0.05,0,0.12) |
 | 2026-12-19T12:56:28Z | archive/wp08-mono-partial pushed 6611090; bootstrap push rejected (non-FF); coordinator/p0-wp08-mono-halt pushed @ 2388899 |
 | 2026-12-19T12:51:58Z | az2 best 53.62 FAIL; magwri (MAG wrist) running correctly |
