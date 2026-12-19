@@ -1,0 +1,150 @@
+{
+  "black_from_frame": 12,
+  "blinks": {},
+  "captions": [
+    {
+      "emphasis": [],
+      "end_frame": 9,
+      "end_sample": 27840,
+      "line_id": "L1",
+      "lines": [
+        "Watch this."
+      ],
+      "start_frame": 1,
+      "start_sample": 3840,
+      "words": [
+        "Watch",
+        "this."
+      ]
+    }
+  ],
+  "episode_id": "WP05_MOTIONLIB",
+  "events": [
+    {
+      "action": "motionlib_00000000000a",
+      "anchor": {
+        "edge": "start",
+        "line_id": "L1"
+      },
+      "channel": "clip",
+      "end_frame": 12,
+      "index": 0,
+      "keys": [
+        {
+          "frames": 3,
+          "pose": "neutral"
+        },
+        {
+          "frames": 8,
+          "pose": "explain"
+        },
+        {
+          "frames": 4,
+          "pose": "neutral"
+        },
+        {
+          "frames": 8,
+          "pose": "point_camera"
+        },
+        {
+          "frames": 4,
+          "pose": "neutral"
+        },
+        {
+          "frames": 8,
+          "pose": "explain"
+        },
+        {
+          "frames": 4,
+          "pose": "neutral"
+        },
+        {
+          "frames": 8,
+          "pose": "point_camera"
+        },
+        {
+          "frames": 1,
+          "pose": "neutral"
+        }
+      ],
+      "loop": false,
+      "requested": "motionlib_00000000000a",
+      "shot_id": "S1",
+      "start_frame": 1,
+      "target": "k",
+      "value": "motionlib_00000000000a"
+    }
+  ],
+  "fps": 12,
+  "lines": [
+    {
+      "end_sample": 42440,
+      "line_id": "L1",
+      "mouth_cues": [
+        {
+          "end_sample": 5280,
+          "start_sample": 3840,
+          "viseme": "X"
+        },
+        {
+          "end_sample": 9600,
+          "start_sample": 5280,
+          "viseme": "F"
+        },
+        {
+          "end_sample": 12960,
+          "start_sample": 9600,
+          "viseme": "D"
+        },
+        {
+          "end_sample": 39840,
+          "start_sample": 12960,
+          "viseme": "B"
+        },
+        {
+          "end_sample": 42240,
+          "start_sample": 39840,
+          "viseme": "X"
+        }
+      ],
+      "shot_id": "S1",
+      "speaker": "k",
+      "start_sample": 3840,
+      "text": "Watch this.",
+      "words": [
+        {
+          "end": 0.22,
+          "end_sample": 14400,
+          "measured": true,
+          "start": 0.0,
+          "start_sample": 3840,
+          "text": "Watch"
+        },
+        {
+          "end": 0.5,
+          "end_sample": 27840,
+          "measured": true,
+          "start": 0.22,
+          "start_sample": 14400,
+          "text": "this"
+        }
+      ]
+    }
+  ],
+  "plan_sha256": "ba73bf809cf5f43e2ed6c415ba45f35fba880bae4e116f37af93bbc11dd9dda1",
+  "sample_rate": 48000,
+  "samples_per_frame": 4000,
+  "schema_version": "timeline-1.0",
+  "shots": [
+    {
+      "end_frame": 12,
+      "line_id": "L1",
+      "shot_id": "S1",
+      "start_frame": 0
+    }
+  ],
+  "speech_end_sample": 42440,
+  "timeline_sha256": "db1758d1dd3c92673dc2f4693e90ce4886eac4cc6115503f52979e15fd82c41e",
+  "total_frames": 19,
+  "total_samples": 76000
+}

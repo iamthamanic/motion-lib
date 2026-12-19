@@ -5,8 +5,31 @@ from __future__ import annotations
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
+from pathlib import Path
+
 from .core import read, validate
 from .rig import N, P, fk
+
+
+def _resolve_motion_dir(ref_id: str) -> Path:
+    """Resolve a motion id from MOTIONLIB_HOME, repo library/, or golden/."""
+    import re
+
+    from .core import LIB, get
+
+    if not re.fullmatch(r"[a-f0-9]{12}", ref_id):
+        raise ValueError("Ungültige Motion-ID")
+    try:
+        return get(ref_id)
+    except ValueError:
+        pass
+    for base in (Path("library") / "assets", Path("library"), Path("golden")):
+        p = base / ref_id
+        if (p / "manifest.json").is_file():
+            return p
+    if (LIB / ref_id / "manifest.json").is_file():
+        return LIB / ref_id
+    raise ValueError("Unbekannte Motion")
 
 
 def _axis_matrix(axes: dict) -> np.ndarray:
@@ -68,6 +91,87 @@ def project(path, profile):
     )
 
 
+# Left/right joint index pairs (same topology — mirror swaps these).
+_MIRROR_SWAP = (
+    (4, 8),
+    (5, 9),
+    (6, 10),
+    (7, 11),
+    (12, 16),
+    (13, 17),
+    (14, 18),
+    (15, 19),
+)
+
+
+def resample_motion(motion: dict, target_fps: int, *, target_frames: int | None = None) -> dict:
+    """Time-adapt root + local rotations to a new FPS (optional fixed frame count)."""
+    root = np.array(motion["root"], dtype=float)
+    q = np.array(motion["rotations"], dtype=float)
+    src_fps = float(motion["fps"])
+    if not 1 <= int(target_fps) <= 120:
+        raise ValueError("target_fps ungültig")
+    n_src = len(root)
+    if target_frames is None:
+        target_frames = max(1, round(n_src * target_fps / src_fps))
+    if target_frames > 7200:
+        raise ValueError("Clip zu lang")
+    idx = np.minimum(
+        n_src - 1,
+        np.rint(np.arange(target_frames) * src_fps / target_fps).astype(int),
+    )
+    return {
+        "root": root[idx].round(6).tolist(),
+        "rotations": q[idx].round(6).tolist(),
+        "fps": float(target_fps),
+        "frames": int(target_frames),
+    }
+
+
+def mirror_motion(motion: dict) -> dict:
+    """Mirror L/R on the MotionLib 20-joint skeleton (flip root X, swap paired joints)."""
+    root = np.array(motion["root"], dtype=float)
+    q = np.array(motion["rotations"], dtype=float)
+    root = root.copy()
+    root[:, 0] *= -1
+    q = q.copy()
+    for left, right in _MIRROR_SWAP:
+        q[:, [left, right]] = q[:, [right, left]]
+        ql, qr = q[:, left].copy(), q[:, right].copy()
+        ql[:, 0] *= -1
+        ql[:, 2] *= -1
+        qr[:, 0] *= -1
+        qr[:, 2] *= -1
+        q[:, left], q[:, right] = ql, qr
+    out = dict(motion)
+    out["root"] = root.round(6).tolist()
+    out["rotations"] = q.round(6).tolist()
+    out["mirrored"] = True
+    return out
+
+
+def combine_motions(*parts: dict, fps: float | None = None) -> dict:
+    """Concatenate motions (same skeleton); uses first part's fps unless overridden."""
+    if not parts:
+        raise ValueError("Keine Motion-Segmente")
+    use_fps = float(fps if fps is not None else parts[0]["fps"])
+    roots, rots = [], []
+    for p in parts:
+        if abs(float(p["fps"]) - use_fps) > 1e-3:
+            p = resample_motion(p, int(round(use_fps)))
+        roots.append(np.array(p["root"], dtype=float))
+        rots.append(np.array(p["rotations"], dtype=float))
+    root = np.concatenate(roots, axis=0)
+    q = np.concatenate(rots, axis=0)
+    return {
+        "root": root.round(6).tolist(),
+        "rotations": q.round(6).tolist(),
+        "fps": use_fps,
+        "frames": int(len(root)),
+        "combined_from": len(parts),
+    }
+
+
 def face_retarget(blendshapes: dict[str, float], mapping: dict[str, str] | None = None) -> dict:
     """Map MediaPipe face blendshapes onto named target morphs (passthrough + remap)."""
     mapping = mapping or {}
@@ -82,7 +186,6 @@ def clip(path, mapping, actor, line):
     """Match root-relative FK poses against curated keyframes from local motions."""
     import re
 
-    from .core import get
     from .rig import fk
 
     validate(path)
@@ -106,7 +209,7 @@ def clip(path, mapping, actor, line):
     basis = []
     for name in names:
         ref = mapping["poses"][name]
-        src = get(ref["id"])
+        src = _resolve_motion_dir(ref["id"])
         validate(src)
         basis.append(relative(read(src / "motion.json"))[ref["frame"]])
     pts = relative(m)

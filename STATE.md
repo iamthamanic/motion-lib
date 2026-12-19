@@ -1,0 +1,231 @@
+# MotionLib — agent state (live)
+
+> Agents must update this file at least every **15 minutes** while working, and after every completed work package. Timestamps are **UTC**. See [`docs/GIT_PERSISTENCE.md`](docs/GIT_PERSISTENCE.md).
+
+## Snapshot
+
+| Field | Value |
+|---|---|
+| Updated (UTC) | 2026-12-19T08:11:38Z |
+| Branch | `goal/wp02-acquire` |
+| HEAD | `771c0f94e396b0b33aef64702cccecf826ddf298` |
+| PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
+| Working tree | elbowdir 60.16 recorded |
+
+## WP05 — StoryPipe native integration
+
+| Item | Status |
+|---|---|
+| Adapter `motionlib/storypipe_adapter.py` | DONE |
+| Dual-rig retarget (small-rig / tall-rig) | PASS — `benchmarks/results/wp05-storypipe/dual_rig_retarget.json` |
+| StoryPipe render (Motion-Lib clip keys) | PASS — run `R20261219T075534Z-61f9f0` · `render_candidate.mp4` |
+| Motion id/version/rig in render log | PASS — `motionlib_render_log.json` |
+| Docs | `docs/WP05_STORYPIPE.md` |
+
+## Current task
+
+tipz 54.27 new best; keep hunting
+## Progress
+
+- [x] zamp 54.27 new best
+## Quality matrix
+
+| Metric | Status | Value | Target |
+|---|---|---:|---:|
+| Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
+| Real mono MPJPE | FAIL | **54.27 mm** | ≤50 |
+| Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
+| Katulu technical render | PASS | `render_candidate.mp4` | — |
+| Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
+| Mixamo | SKIPPED | policy | — |
+| Meshy | SKIPPED | no free key | — |
+
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-tipz.json`.
+
+## Test results
+
+- MLP256 residual default avg **83.9325 mm**; multicam **21.2737 mm**; synth **6.60 mm**
+- Thresholds unchanged (`real_mono_mpjpe_mm` = 50)
+- VideoPose3D weights: CC-BY-NC (optional; local `~/.motionlib/models/`)
+
+## Errors
+
+- None blocking.
+
+## Blockers
+
+Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
+## Next step
+
+bigger tip levers; still need ~4.27mm
+## Push / sync log
+
+| UTC | Event |
+|---|---|
+| 2026-12-19T08:11:38Z | tipz full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T08:09:13Z | WP02: see docs/WP02_ACQUIRE.md |
+| 2026-12-19T07:57:30Z | WP05: adapter + dual-rig tests + StoryPipe render R20261219T075534Z-61f9f0 |
+| 2026-12-19T07:36:53Z | heartbeat: best 54.27 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
+| 2026-12-19T07:25:03Z | zamp full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T07:21:22Z | WIP: wrist Z amplify (0,0,0.15,0.15) fullingest -0.30mm; starting full real_benchmark |
+| 2026-12-19T07:14:09Z | restore full mono 54.57 multicam 21.27; elbowdrag rejected 70.28; full-path tip sweeps running |
+| 2026-12-19T07:05:01Z | elbowdrag full 70.28 WORSE than wristmlp 54.57; reverted defaults+wiring; rebench restore |
+| 2026-12-19T07:01:06Z | STATE.md snapshot refreshed |
+| 2026-12-19T06:56:33Z | heartbeat: best 54.57 wristmlp; ankle residual rejected; still FAIL vs ≤50; multicam 21.27 PASS |
+| 2026-12-19T06:55:41Z | wristmlp full: mono 54.57 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:51:53Z | WIP: post-limblen4 wrist MLP s=0.05 proxy~53.45; starting full bench |
+| 2026-12-19T06:49:56Z | limblen4 full: mono 54.60 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:46:15Z | WIP: limb length snap af0.5/as0.8/au0.2/at0.3 proxy~53.59; starting full bench |
+| 2026-12-19T06:45:42Z | tiplen full: mono 54.82 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:41:51Z | WIP: tip length snap forearm/shank α0.5 proxy~53.78; starting full bench |
+| 2026-12-19T06:37:04Z | heartbeat: best 55.24 anisobone; elmpvp/VP-FT/tipRidge-T2 rejected; probing RTMPose-L+VitPose with detector |
+| 2026-12-19T06:32:17Z | elmpvp full 55.40 WORSE than anisobone 55.24; reverted elbow_mp+vp_wr; best remains 55.24 |
+| 2026-12-19T06:28:32Z | WIP: elbow_mp 0.25 + vp wrist_dir 0.10 on anisobone; starting full bench |
+| 2026-12-19T06:28:16Z | anisobone full: mono 55.24 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:21:10Z | WIP: aniso 0.08/0.12 + bone per-cam + sh (0,0.10,0.20,0.15) proxy~54.32; starting full bench |
+| 2026-12-19T06:20:19Z | heartbeat: best 55.38 wristcam; anel/STC/tipRidge/soft2d rejected; still FAIL vs ≤50; multicam 21.27 PASS |
+| 2026-12-19T06:18:02Z | anel full 55.41 WORSE than wristcam 55.38; reverted ankle/elbow per-cam; best remains 55.38 |
+| 2026-12-19T06:14:22Z | WIP: per-cam ankle_mp + elbow_dir proxy~54.20; starting full bench |
+| 2026-12-19T06:13:44Z | wristcam full: mono 55.38 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:10:02Z | WIP: per-cam wrist_mp + postpca CS0.30; proxy~54.49; starting full bench |
+| 2026-12-19T06:09:26Z | heartbeat: best 55.73; tip Ridge/scale2d rejected; probing MAG/MB243/tip blends |
+| 2026-12-19T06:08:37Z | pca75 full: mono 55.73 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T06:04:57Z | WIP: PCA α0.75 + softik n=12 proxy~54.64; starting full bench |
+| 2026-12-19T06:04:35Z | softikhk full: mono 55.95 FAIL multicam 21.27 PASS (new best; first <56) |
+| 2026-12-19T06:00:55Z | WIP: softik hip per-cam + kn_w=5 proxy~54.67; starting full bench |
+| 2026-12-19T06:00:17Z | softiksh full: mono 56.10 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:56:37Z | WIP: revert retune4 overfit; softik sh_w per-cam proxy~54.93; starting full bench |
+| 2026-12-19T05:52:12Z | WIP: wrist0.35 ankle0.15 sigma1.1 post_w0.48 proxy~55.08; starting full bench |
+| 2026-12-19T05:51:01Z | enscam full: mono 56.30 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:47:20Z | WIP: per-cam ens weights + soft-IK; proxy~55.14; starting full bench |
+| 2026-12-19T05:42:32Z | softikcam full: mono 56.63 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:38:52Z | WIP: per-cam soft-IK params proxy~55.84; starting full bench |
+| 2026-12-19T05:37:20Z | softik full: mono 57.04 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:33:38Z | WIP: soft-IK tip_w4 mid_w3 a0.25 n8 + ext CS; proxy~56.28; starting full bench |
+| 2026-12-19T05:29:43Z | WIP: soft-IK tip_w4 mid_w3 a0.25 n8 + ext CS; proxy~56.28; starting full bench |
+| 2026-12-19T05:26:45Z | cscombo full: mono 57.45 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:23:00Z | WIP: postpca CS (0.25,0.20,0.40,0.55) + bone0.65 el0.30 wr0.30 post_w0.55 proxy~57.18; starting full bench |
+| 2026-12-19T05:21:52Z | ens3 full: mono 57.65 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:18:12Z | WIP: ens MP0.18 FT0.18 Mix0.12 proxy~57.39; starting full bench |
+| 2026-12-19T05:17:48Z | ens2 full: mono 57.69 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:14:09Z | WIP: ens MP0.15 FT0.22 Mix0.15 proxy~57.44; starting full bench |
+| 2026-12-19T05:14:01Z | heartbeat: best full 57.91 retune3; ankle/aniso rejected; ens weight sweep |
+| 2026-12-19T05:13:45Z | aniso2 full 58.01 worse than 57.91; reverted aniso+ext shrink; best remains retune3 |
+| 2026-12-19T05:10:05Z | WIP: aniso 0.08/0.12 + ext cam_shrink retune proxy~57.47; starting full bench |
+| 2026-12-19T05:09:41Z | ankle_mp 0.2 full 57.92 worse than 57.91; reverted to 0.10; continuing |
+| 2026-12-19T05:06:01Z | WIP: ankle_mp 0.2 proxy~57.54; starting full bench |
+| 2026-12-19T05:05:43Z | retune3 full: mono 57.91 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T05:02:03Z | WIP: post_w0.6 + elbow α0.25 proxy~57.60; starting full bench |
+| 2026-12-19T05:01:31Z | retune2 full: mono 57.95 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:57:50Z | WIP: ens σ1.25 + bone α0.55 + wrist σ1.0 proxy~57.67; starting full bench |
+| 2026-12-19T04:57:22Z | heartbeat: best 58.24 postfk03; extremity retrain rejected (restored); continuing |
+| 2026-12-19T04:57:00Z | postfk03 full: mono 58.24 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:53:16Z | shcam full: mono 58.39 FAIL multicam 21.27 PASS (new best); WIP postfk cam [0.05,0,0.03,0.02] proxy~57.88 |
+| 2026-12-19T04:49:11Z | WIP: per-cam shoulder α [0.1,0.15,0.2,0.15] proxy~58.10; starting full bench |
+| 2026-12-19T04:48:39Z | heartbeat: best 58.45 extmlp; seed-ens/2D-refine/stage2 probing |
+| 2026-12-19T04:47:38Z | extmlp full: mono 58.45 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:43:54Z | WIP: extremity MLP after shoulder proxy~58.14; starting full bench |
+| 2026-12-19T04:43:32Z | shoulder full: mono 58.90 FAIL multicam 21.27 PASS (new best); MLP+sh proxy~58.14 next |
+| 2026-12-19T04:39:39Z | WIP: FT shoulder-dir α0.2 proxy~58.41; starting full bench |
+| 2026-12-19T04:37:48Z | extcam full: mono 59.17 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:34:02Z | WIP: per-cam extremity shrink [0.12,0.07,0.02,0.09] proxy~58.86; starting full bench |
+| 2026-12-19T04:32:30Z | extremity full: mono 59.36 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:28:44Z | WIP: FT-elbow/knee + MixSTE wr/an + extremity Ridge s=0.08 proxy~59.04; starting full bench |
+| 2026-12-19T04:26:35Z | heartbeat: best 60.16; geometric Z-search / knee rejected; continuing |
+| 2026-12-19T04:25:49Z | heartbeat: best 60.16 elbowdir; knee/elbow sweeps; postlimb retrain rejected |
+| 2026-12-19T04:25:25Z | elbowdir full: mono 60.16 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:21:13Z | WIP: elbow MixSTE dir α0.25; proxy~60.32; starting full bench |
+| 2026-12-19T04:20:57Z | heartbeat: best 60.46 postlimbcam; joint/cam-shrink probes |
+| 2026-12-19T04:20:48Z | postlimbcam full: mono 60.46 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:17:03Z | WIP: cam postlimb heads s=0.12; proxy~60.69; starting full bench |
+| 2026-12-19T04:15:37Z | heartbeat: best 60.95; postlimb variants probing |
+| 2026-12-19T04:15:24Z | postlimb2 full: mono 60.95 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:11:27Z | WIP: postlimb Ridge + wrist smooth σ1.25; proxy~60.89; starting full bench |
+| 2026-12-19T04:10:56Z | heartbeat: best 61.16 retune; RTMW2D/bilat probes in flight |
+| 2026-12-19T04:07:05Z | retune full: mono 61.16 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T04:03:21Z | WIP: retune limb-dir 0.15 + ft0.28 + wmp0.42 proxy~61.05; starting full bench |
+| 2026-12-19T04:02:15Z | limbdir full: mono 61.22 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:58:24Z | WIP: wrist_mp=0.4 + MixSTE limb-dir fore/ankle 0.2; proxy~61.11; starting full bench |
+| 2026-12-19T03:57:54Z | heartbeat: best 61.41 bonescale; RTMW/DA/VP-FT/temporal residual rejected; searching |
+| 2026-12-19T03:55:23Z | pushed bonescale 61.41 evidence |
+| 2026-12-19T03:55:21Z | bonescale full: mono 61.41 FAIL multicam 21.27 PASS (new best); VP-FT/DA rejected |
+| 2026-12-19T03:51:02Z | pushed WIP bonescale+tip-restore; starting real_benchmark |
+| 2026-12-19T03:50:50Z | WIP: Trial_2 bone-chain scale α0.75 + tip-restore iters=1; proxy~61.56; starting full bench |
+| 2026-12-19T03:47:34Z | heartbeat: best 62.61; T2-FT retrain postpca flat; next DA/wrist attacks |
+| 2026-12-19T03:45:35Z | ftcam full: mono 62.61 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:41:56Z | WIP: FT-H36M ens + cam postpca shrinks proxy~62.36; starting full bench |
+| 2026-12-19T03:40:52Z | heartbeat: best 64.01 aniso; MAG/cam-shrink sweeps in flight |
+| 2026-12-19T03:40:30Z | aniso full: mono 64.01 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:38:16Z | WIP: aniso residual sxy=0.10 sz=0.15 proxy~64.26; starting full bench |
+| 2026-12-19T03:38:02Z | shrink15 full: mono 64.16 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:35:49Z | WIP: pose2sim_residual_shrink 0.15 proxy~64.43; starting full bench |
+| 2026-12-19T03:35:34Z | pca07 full: mono 65.14 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:33:06Z | WIP: pca_alpha=0.7 post_w=0.5 post_a=0.1 proxy~65.49; starting full bench |
+| 2026-12-19T03:32:38Z | heartbeat: postpca 65.56 held; soft-IK rejected (fights LOO GT); temporal/stack flat |
+| 2026-12-19T03:31:15Z | postpca full: mono 65.56 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:27:29Z | WIP: postpca ridge (proxy 66.09) wired; starting full bench |
+| 2026-12-19T03:12:47Z | heartbeat: best 67.57; FT-VP rejected 77.6; weight sweep in flight |
+| 2026-12-19T03:12:02Z | postlimb full: mono 67.57 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:09:08Z | WIP: post_w=0.35 post_a=0.20; bench starting |
+| 2026-12-19T03:08:43Z | postwrist full: mono 67.98 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:06:00Z | WIP: post_wrist_mp=0.25; starting bench |
+| 2026-12-19T03:05:15Z | wrist full: mono 68.56 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T03:01:51Z | WIP: wrist_w=0.5 ankle_w=0.1; starting real_benchmark |
+| 2026-12-19T03:01:10Z | pcaoff full: mono 69.00 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T02:54:58Z | PCA full: mono 71.81 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T02:52:18Z | real_benchmark PCA PID 48073 running; proxy ~64.2 |
+| 2026-12-19T02:52:01Z | WIP: Trial_2 cam PCA prior wired; proxy ~64.2 mm; starting full bench |
+| 2026-12-19T02:38:06Z | 2026-12-19T02:38:02Z postfk04 80.95 worse than 80.87; restored s=0.05 |
+| 2026-12-19T02:34:28Z | 2026-12-19T02:28:00Z heartbeat: 80.87 held; 69 tests OK; FT-MB probe in flight |
+| 2026-12-19T02:24:44Z | 2026-12-19T02:25:00Z postfk s=0.05 held 80.87; T2-min shrink 0.2 hurts SP |
+| 2026-12-19T02:20:53Z | 2026-12-19T02:20:46Z postfk full: mono 80.87 FAIL multicam 21.27 PASS (new honest best) |
+| 2026-12-19T02:17:55Z | 2026-12-19T02:18:00Z postfk residual shrink0.05; proxy ~81.24 |
+| 2026-12-19T02:00:01Z | 2026-12-19T01:59:54Z T2aug full: mono 81.86 FAIL multicam 21.27 PASS (honest best) |
+| 2026-12-19T01:57:17Z | 2026-12-19T01:58:00Z aug-distill cam MLP proxy 81.84; starting full bench |
+| 2026-12-19T01:54:47Z | 2026-12-19T01:54:42Z honest T2-only full: mono 81.96 FAIL multicam 21.27 PASS |
+| 2026-12-19T01:52:00Z | 2026-12-19T01:52:00Z CRITICAL: Trial_1==SP; invalidated 79.41/81.53; Trial_2-only cam proxy 82.2; re-bench |
+| 2026-12-19T01:45:31Z | 2026-12-19T01:45:00Z heartbeat: camMLP 79.41 held; 144d/FT/temporal flat; continue |
+| 2026-12-19T01:34:38Z | 2026-12-19T01:34:33Z camMLP full: mono 79.41 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T01:31:48Z | 2026-12-19T01:32:00Z cam MLP proxy 78.87; calib match; ankle_pre 0.2 |
+| 2026-12-19T01:30:12Z | 2026-12-19T01:30:08Z T1+T2 MLP full: mono 81.53 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T01:25:58Z | 2026-12-19T01:25:56Z aniso full 86.37 FAIL (regression vs 83.93); T1+T2 MLP proxy 81.32 saved |
+| 2026-12-19T01:22:40Z | 2026-12-19T01:22:38Z aniso WIP pushed; real_benchmark PID 34715 |
+| 2026-12-19T01:20:50Z | MLP256 full: mono **83.93** FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T01:15:29Z | MLP residual full: mono 84.99 FAIL multicam 21.27 PASS |
+| 2026-12-19T01:12:14Z | rich014 full 86.44 flat vs prior; MLP residual sweep |
+| 2026-12-19T01:08:44Z | rich residual full: mono 86.44 FAIL multicam 21.27 PASS |
+| 2026-12-19T01:03:25Z | full bench α10/0.175: mono 88.04 FAIL multicam 21.27 PASS |
+| 2026-12-19T00:58:42Z | full bench shrink0.15: mono 89.69 FAIL multicam 21.27 |
+| 2026-12-19T00:55:41Z | full bench residual: mono 89.78 FAIL multicam 21.27 PASS |
+| 2026-12-19T00:52:49Z | pose2sim residual shrink0.2 proxy 90.88; synth 6.60; starting full bench |
+| 2026-12-19T00:48:26Z | YOLO11-pose 2D rejected (212mm); upsample MixSTE experiment |
+| 2026-12-19T00:48:21Z | YOLO rejected; MixSTE upsample hung/killed; best VP 92.42 FAIL; continue |
+| 2026-12-19T00:43:46Z | Trial_2 cross-seq residual hurts SP (118/158 vs 92); bbox/domain gap; best still VP 92.42 |
+| 2026-12-19T00:41:21Z | heartbeat: soft2d rejected 102.65; best VP 92.42; axis/MB243 flat |
+| 2026-12-19T00:39:23Z | soft-2d full 102.65 FAIL regression; default off; best remains VP 92.42 |
+| 2026-12-19T00:36:10Z | soft_ensemble_by_2d temp=10; proxy 92.27; synth 6.60 held |
+| 2026-12-19T00:35:10Z | full real_benchmark VP: mono 92.42 FAIL multicam 21.27 PASS synth 6.60 |
+| 2026-12-19T00:32:13Z | heartbeat: real_benchmark VP PID 23779 running; synth smoke ingest ok |
+| 2026-12-19T00:31:41Z | VideoPose3D COCO wired; proxy ~93.07; bench PID 23439; thresholds held |
+| 2026-12-19T00:25:46Z | PR checks glance; FT-MB/flip rejected; mono 95.39 held |
+| 2026-12-19T00:25:09Z | MotionBERT FT H36M ONNX exported; flip TTA 96.13 worse than 95.94 proxy |
+| 2026-12-19T00:17:48Z | DWPose/RTMPose-X need nondefault input shapes; L rejected |
+| 2026-12-19T00:17:21Z | RTMPose-L worse (99.6 vs 95.9 proxy); keep M |
+| 2026-12-19T00:15:04Z | no_stabilize 95.61; keep stabilize+σ2; error analysis JSON |
+| 2026-12-19T00:11:57Z | smoothσ2 real_benchmark 95.39 FAIL; multicam 21.27 PASS |
+| 2026-12-19T00:06:29Z | STCFormer avg 117 alone / 98.4 ens; smoothσ2 proxy 95.94; DA/MAG/TT/geo hurt |
+| 2026-12-19T00:01:06Z | heartbeat: ablation lift cache cam4 in progress |
+| 2026-12-18T23:57:00Z | MAG+TT mono 127.17 FAIL regression; multicam 21.27 held; defaults reverted |
+| 2026-12-18T23:56:05Z | heartbeat: real_benchmark MAG+TT still running |
+| 2026-12-18T23:52:27Z | WIP: starting full real_benchmark MAG+TT |
+| 2026-12-18T23:52:19Z | WIP: TT 2D refine default on; MAG via motionbert_mag |
+| 2026-12-18T23:51:09Z | WIP: MAG+batch lift+hypothesis; sweep PID active |
+| 2026-12-18T23:50:00Z | WIP resume: MotionAGFormer + multi-lifter mono attack |
+| 2026-12-18T23:47:37Z | results commit 960e68e pushed; mono 95.52 FAIL held threshold |
+| 2026-12-18T23:39:17Z | STATE.md created; HEAD verified `387cde4` |
+| 2026-12-18T23:39:39Z | Persistence commit `be8d0fa` pushed |
+| 2026-12-18T23:39:43Z | WIP STATE mono start `ae4971f` |
+| 2026-12-18T23:40:02Z | WIP STATE sweep start `237c1a5` |
+| 2026-12-18T23:43:36Z | WIP MP weight 0.35 + sweep `9d3ae5c` |
+| 2026-12-18T23:43:58Z | WIP real_benchmark running `db8c89f` |
+| 2026-12-18T23:47:27Z | Benchmark done: mono 95.52 FAIL; multicam 21.27 PASS; documenting |

@@ -1,0 +1,177 @@
+{
+  "schema": "motionlib.import_report/1",
+  "sources": {
+    "100style": {
+      "source": "100style",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for 100style. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for 100style. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ]
+    },
+    "accad": {
+      "source": "accad",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for accad. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for accad. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ]
+    },
+    "cmu": {
+      "source": "cmu",
+      "available": 2,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": null,
+      "notes": [
+        "dry_run cmu:01_01",
+        "dry_run cmu:01_02"
+      ],
+      "items": [
+        {
+          "status": "dry_run",
+          "id": "cmu:01_01",
+          "path": "library/_inbox/cmu/01_01.bvh"
+        },
+        {
+          "status": "dry_run",
+          "id": "cmu:01_02",
+          "path": "library/_inbox/cmu/01_02.bvh"
+        }
+      ],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ],
+      "dry_run": true
+    },
+    "kinemiq": {
+      "source": "kinemiq",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for kinemiq. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for kinemiq. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ]
+    },
+    "meshy": {
+      "source": "meshy",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for meshy. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for meshy. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "MESHY_API_KEY",
+        "MESHY_BUDGET_CREDITS"
+      ]
+    },
+    "mixamo": {
+      "source": "mixamo",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for mixamo. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for mixamo. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ]
+    },
+    "quaternius": {
+      "source": "quaternius",
+      "available": 0,
+      "downloaded": 0,
+      "clips_identified": 0,
+      "processed": 0,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 0,
+      "pending_visual_approval": 0,
+      "quarantine": 0,
+      "blocked_reason": "No items discovered for quaternius. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md).",
+      "notes": [
+        "No items discovered for quaternius. Place lawful archives under cache or set API keys (see docs/LIBRARY_BOOTSTRAP.md)."
+      ],
+      "items": [],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ]
+    }
+  },
+  "totals": {
+    "available": 2,
+    "downloaded": 0,
+    "clips_identified": 0,
+    "processed": 0,
+    "duplicates": 0,
+    "license_blocked": 0,
+    "tech_failed": 0,
+    "publishable": 0,
+    "quarantine": 0
+  }
+}

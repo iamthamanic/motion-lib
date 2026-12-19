@@ -1,0 +1,56 @@
+{
+  "schema_version": "3.5",
+  "kind": "storypipe.episode_plan",
+  "episode_id": "WP05_MOTIONLIB",
+  "title": "WP05 Motion-Lib native StoryPipe clip proof",
+  "language": "en",
+  "purpose": "benchmark",
+  "status": "test",
+  "notes": ["Injected clip keys from Motion-Lib adapter; not prior Katulu-only renders."],
+  "cast": {
+    "KATULU": {
+      "character": "katulu",
+      "rig": "katulu_rig2",
+      "outfit": "suit",
+      "species": "vampire",
+      "voice_profile": "katulu.en-gb.qwen3"
+    }
+  },
+  "blocks": [
+    {
+      "id": "B1",
+      "background": {"id": "hook_studio"},
+      "props": [],
+      "actors": [
+        {
+          "id": "k",
+          "role": "KATULU",
+          "view": "front",
+          "position": [0.5, 0.88],
+          "scale": 0.86,
+          "z": 10,
+          "pose": "neutral",
+          "look_at": "camera"
+        }
+      ],
+      "direction": "WP05: single line; Motion-Lib drives clip keys on line start.",
+      "lines": [
+        {
+          "id": "L1",
+          "speaker": "KATULU",
+          "text": "Watch this.",
+          "performance": "neutral",
+          "pose": "neutral"
+        }
+      ],
+      "shots": [
+        {
+          "id": "S1",
+          "line_id": "L1",
+          "camera": "medium_hands_safe",
+          "events": []
+        }
+      ]
+    }
+  ]
+}
