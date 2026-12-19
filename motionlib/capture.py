@@ -520,10 +520,10 @@ def analyze(src, features, progress):
                             has_ft = any("motionbert_ft_h36m" in n for n in used_names)
                             # Per-cam ens (offline 2026-12-19 softikcam): proxy ~55.14.
                             _cam_ens = (
-                                (0.08, 0.28, 0.20),  # mp, ft, mix_f
+                                (0.08, 0.35, 0.08),  # mp, ft, mix_f
                                 (0.15, 0.10, 0.08),
                                 (0.22, 0.10, 0.25),
-                                (0.22, 0.10, 0.18),
+                                (0.25, 0.18, 0.08),
                             )
                             _def_mp = (
                                 0.18 if has_ft else (0.30 if has_vp else 0.35)

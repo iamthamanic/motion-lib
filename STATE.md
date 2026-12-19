@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:14:55Z |
+| Updated (UTC) | 2026-12-19T23:19:10Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-bone115 rejected; keep bone110; ensmix FULL
+ensmix rejected; ensft FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -48,7 +48,7 @@ bone115 rejected; keep bone110; ensmix FULL
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.42 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.415 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:19:10Z | bone110 53.415 best; MixSTE mix worse; raise FT weight cam0/3 |
 | 2026-12-19T23:14:56Z | bone110 53.415 best; MixSTE mix_f cam0/3 raised |
 | 2026-12-19T23:10:34Z | bone110 53.415 best; probe 1.15 |
 | 2026-12-19T23:06:04Z | bone110 53.415 FAIL (new best); probe 1.25 |
