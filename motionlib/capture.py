@@ -646,17 +646,17 @@ def analyze(src, features, progress):
                                 from .pose2sim_residual import apply_pose2sim_residual
 
                                 # Trial_2-only aug-distill cam MLP (Trial_1≡SP purged).
-                                # Offline 2026-12-19: isotropic 0.15 ≈64.16 full; aniso
-                                # sxy=0.10 / sz=0.15 ≈64.26 proxy (slightly better).
+                                # Offline 2026-12-19 (post soft-IK stack): aniso
+                                # sxy=0.08 / sz=0.12 ≈54.42 proxy vs 0.10/0.15 ≈54.49.
                                 shrink = float(
                                     features.get("pose2sim_residual_shrink", 0.15)
                                 )
                                 shrink_xy = features.get("pose2sim_residual_shrink_xy")
                                 shrink_z = features.get("pose2sim_residual_shrink_z")
                                 if shrink_xy is None:
-                                    shrink_xy = 0.10
+                                    shrink_xy = 0.08
                                 if shrink_z is None:
-                                    shrink_z = 0.15
+                                    shrink_z = 0.12
                                 shrink_xy = float(shrink_xy)
                                 shrink_z = float(shrink_z)
                                 cam_raw = features.get("pose2sim_residual_cam")
@@ -852,11 +852,18 @@ def analyze(src, features, progress):
                 if postpca_shrink is not None:
                     frames[0]["pose2sim_postpca_shrink"] = float(postpca_shrink)
             # Trial_2 limb length prior (forearm/upper-arm/thigh/shank). Offline
-            # 2026-12-19: ~0.5–0.8 mm mono gain vs postpca-only (thresholds held).
+            # 2026-12-19: per-cam α with aniso → proxy ~54.32 mm (vs flat 0.65).
             if features.get("pose2sim_bone_scale", True):
                 from .pose2sim_residual import apply_bone_chain_scale
 
-                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.65))
+                bone_alpha = features.get("pose2sim_bone_scale_alpha")
+                if bone_alpha is None and cam_index is not None:
+                    _bone = (0.85, 0.45, 0.75, 0.85)
+                    if 0 <= int(cam_index) < len(_bone):
+                        bone_alpha = _bone[int(cam_index)]
+                if bone_alpha is None:
+                    bone_alpha = 0.65
+                bone_alpha = float(bone_alpha)
                 corrected = apply_bone_chain_scale(corrected, alpha=bone_alpha)
                 frames[0]["pose2sim_bone_scale"] = True
                 frames[0]["pose2sim_bone_scale_alpha"] = bone_alpha
@@ -942,7 +949,7 @@ def analyze(src, features, progress):
                 if cam_index is not None:
                     frames[0]["pose2sim_postlimb_cam"] = int(cam_index)
             # FT-H36M shoulder-dir after post-limb. Per-cam α offline
-            # 2026-12-19: [0.10, 0.15, 0.20, 0.15] → proxy ~58.10 mm.
+            # 2026-12-19: [0.0, 0.10, 0.20, 0.15] with aniso+bone → ~54.32 proxy.
             if (
                 features.get("pose2sim_shoulder_dir", True)
                 and lift_ft20 is not None
@@ -952,7 +959,7 @@ def analyze(src, features, progress):
 
                 sh_a = features.get("pose2sim_limb_dir_shoulder")
                 if sh_a is None and cam_index is not None:
-                    _sh = (0.10, 0.15, 0.20, 0.15)
+                    _sh = (0.0, 0.10, 0.20, 0.15)
                     if 0 <= int(cam_index) < len(_sh):
                         sh_a = _sh[int(cam_index)]
                 if sh_a is None:
