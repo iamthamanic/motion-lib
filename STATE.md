@@ -6,15 +6,16 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:50:50Z |
+| Updated (UTC) | 2026-12-19T03:55:21Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `b81b3d7609f7f4903769a181fcf16e5987c56ea3` |
+| HEAD | `pending` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | bone-scale+tip-restore wired; full bench starting |
+| Working tree | bonescale 61.41 recorded |
 
 ## Current task
 
-bone-scale + tip-restore full bench
+bonescale 61.41 best; searching wrist/ankle free methods
+
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +25,14 @@ bone-scale + tip-restore full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **62.61 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **61.41 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-ftcam.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-bonescale.json`.
 
 ## Test results
 
@@ -45,14 +46,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-ftcam.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 62.61 mm pending bonescale bench. Do not loosen.
+Real mono ≤50: best honest 61.41 mm. Do not loosen.
 ## Next step
 
-record bonescale JSON; then DA/VP-FT attacks
+cam0 wrist attack; geometric ankle; new free lifts
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:55:21Z | bonescale full: mono 61.41 FAIL multicam 21.27 PASS (new best); VP-FT/DA rejected |
+| 2026-12-19T03:51:02Z | pushed WIP bonescale+tip-restore; starting real_benchmark |
 | 2026-12-19T03:50:50Z | WIP: Trial_2 bone-chain scale α0.75 + tip-restore iters=1; proxy~61.56; starting full bench |
 | 2026-12-19T03:47:34Z | heartbeat: best 62.61; T2-FT retrain postpca flat; next DA/wrist attacks |
 | 2026-12-19T03:45:35Z | ftcam full: mono 62.61 FAIL multicam 21.27 PASS (new best) |
