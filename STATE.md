@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:41:56Z |
+| Updated (UTC) | 2026-12-19T03:45:35Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `5619cb3d14b9af2662b9ce1f2aac1ce4fce9f833` |
+| HEAD | `1913ea850bfad0e92ebbc22a93663eb202dfd8d6` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-FT-MB + cam postpca shrink; full bench
+ftcam full 62.61 FAIL; continue
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ FT-MB + cam postpca shrink; full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **64.01 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **62.61 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-aniso.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-ftcam.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-aniso.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 64.01 mm. Do not loosen.
+Real mono ≤50: best honest 62.61 mm. Do not loosen.
 ## Next step
 
-keep searching below 64.01 toward ≤50
+keep cutting below 62.61 toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:45:35Z | ftcam full: mono 62.61 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:41:56Z | WIP: FT-H36M ens + cam postpca shrinks proxy~62.36; starting full bench |
 | 2026-12-19T03:40:52Z | heartbeat: best 64.01 aniso; MAG/cam-shrink sweeps in flight |
 | 2026-12-19T03:40:30Z | aniso full: mono 64.01 FAIL multicam 21.27 PASS (new best) |

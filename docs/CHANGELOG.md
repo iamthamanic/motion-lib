@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- FT-H36M ensemble (MP 0.10 / FT 0.25) + per-cam postpca shrink: real mono **62.61 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ftcam.json`.
 - Aniso residual sxy=0.10 / sz=0.15 + PCA α=0.7 + postpca: real mono **64.01 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-aniso.json`.
 - Pose2Sim residual shrink 0.15 + PCA α=0.7 + postpca: real mono **64.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-shrink15.json`.
 - PCA α=0.7 + post_w=0.5 / post_a=0.1 with postpca Ridge: real mono **65.14 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-pca07.json`.
