@@ -14,7 +14,15 @@ from typing import Any
 from .catalog import write_index
 from .core import file_digests, read, save, validate
 from .import_finalize import evaluate_publish_acceptance
-from .quality_status import ALL_STATUSES, _norm_legacy, classify_quality_status
+from .quality_status import (
+    ALL_STATUSES,
+    PRODUCTION_READY,
+    SERIES_CANDIDATE,
+    TECHNICALLY_VALIDATED,
+    _norm_legacy,
+    classify_quality_status,
+    usage_tier,
+)
 from .tech_validate import measure_motion_acceptance, validate_package_integrity
 
 SCHEMA = "motionlib.catalog_quality_audit/1"
@@ -141,3 +149,16 @@ def quality_status_counts(index: dict[str, Any]) -> dict[str, int]:
     for row in index.get("assets") or []:
         c[_norm_legacy(row.get("quality_status")) or "IMPORTED"] += 1
     return dict(sorted(c.items()))
+
+
+def usage_tier_counts(index: dict[str, Any]) -> dict[str, int]:
+    tiers = {
+        TECHNICALLY_VALIDATED: 0,
+        SERIES_CANDIDATE: 0,
+        PRODUCTION_READY: 0,
+    }
+    for row in index.get("assets") or []:
+        t = usage_tier(row.get("quality_status"))
+        if t in tiers:
+            tiers[t] += 1
+    return tiers

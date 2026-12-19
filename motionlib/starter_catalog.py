@@ -114,8 +114,8 @@ def _score_asset(row: dict[str, Any], *, validation: dict[str, Any] | None = Non
         score += 28
     elif qs == FAIL:
         score -= 1000
-    elif qs in ("NEEDS_REVIEW", "PENDING_VISUAL_APPROVAL"):
-        score += 6
+    elif qs in ("NEEDS_REVIEW", "PENDING_VISUAL_APPROVAL", "SERIES_CANDIDATE"):
+        score += 12
     files = row.get("files") or []
     if "storypipe-hook.json" in files:
         score += 10

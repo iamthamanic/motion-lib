@@ -1,18 +1,14 @@
 {
   "schema": "motionlib.catalog_quality_audit/1",
-  "generated_at": "2026-12-19T09:46:41Z",
-  "library_root": "library",
+  "generated_at": "2026-12-19T13:00:41Z",
+  "library_root": "/Users/halteverbotsocialmacpro/Desktop/arsvivai/2-DEV-PROJEKTE/motion-lib/library",
   "asset_count": 393,
   "counts_by_status": {
     "FAIL": 80,
-    "TECHNICALLY_VALIDATED": 313
+    "SERIES_CANDIDATE": 310,
+    "TECHNICALLY_VALIDATED": 3
   },
   "changes": 0,
-  "written": true,
-  "index": {
-    "path": "library/index.json",
-    "schema": "motionlib.library.index/2",
-    "count": 393
-  },
+  "written": false,
   "sample_changes": []
 }

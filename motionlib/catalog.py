@@ -17,7 +17,12 @@ from typing import Any
 from .core import read
 from .catalog_enrich import enrich_asset_dir
 from .catalog_integrity import assert_index_valid, dedupe_index
-from .quality_status import _norm_legacy, is_production_selectable
+from .quality_status import (
+    _norm_legacy,
+    is_production_selectable,
+    is_series_candidate_selectable,
+    usage_tier,
+)
 
 SCHEMA = "motionlib.library.index/2"
 LEGACY_SCHEMA = "motionlib.library.index/1"
@@ -56,6 +61,7 @@ def asset_entry(manifest_path: Path, *, enrich: bool = True) -> dict[str, Any]:
         "body_channels": channels,
         "objects_contacts": contacts,
         "quality_status": status,
+        "usage_tier": usage_tier(status),
         "reference_files": [n for n in ("reference.json", "keyframes") if (path / n).exists()],
         "schema_version": m.get("version", "0.1"),
         "model_versions": {
@@ -129,6 +135,7 @@ class CatalogFilter:
 
     query: str = ""
     production_only: bool = True
+    series_candidate_only: bool = False
     quality_status: list[str] = field(default_factory=list)
     min_duration_s: float | None = None
     max_duration_s: float | None = None
@@ -170,6 +177,8 @@ def _asset_blob(a: dict[str, Any]) -> str:
 def _matches_filter(a: dict[str, Any], flt: CatalogFilter) -> bool:
     status = _norm_legacy(a.get("quality_status"))
     if flt.production_only and not is_production_selectable(status):
+        return False
+    if flt.series_candidate_only and not is_series_candidate_selectable(status):
         return False
     if flt.quality_status:
         want = {_norm_legacy(s) for s in flt.quality_status}
