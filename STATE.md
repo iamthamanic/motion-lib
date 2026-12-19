@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:33:06Z |
+| Updated (UTC) | 2026-12-19T03:35:34Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `539865f918b372fe4e449582fa0016a17d816398` |
+| HEAD | `a7f0359e9e3623b6741b9734acc21ea9be4d5cec` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-PCA a=0.7 + limb retune; full real_benchmark
+pca07 full 65.14 FAIL; continue mono
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ PCA a=0.7 + limb retune; full real_benchmark
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **65.56 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **65.14 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-postpca.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-pca07.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postpca.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 65.56 mm. Do not loosen.
+Real mono ≤50: best honest 65.14 mm. Do not loosen.
 ## Next step
 
-record bench; continue if still FAIL
+next free approach below 65.14
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:35:34Z | pca07 full: mono 65.14 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:33:06Z | WIP: pca_alpha=0.7 post_w=0.5 post_a=0.1 proxy~65.49; starting full bench |
 | 2026-12-19T03:32:38Z | heartbeat: postpca 65.56 held; soft-IK rejected (fights LOO GT); temporal/stack flat |
 | 2026-12-19T03:31:15Z | postpca full: mono 65.56 FAIL multicam 21.27 PASS (new best) |
