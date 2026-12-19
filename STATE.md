@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:32:06Z |
+| Updated (UTC) | 2026-12-19T14:22:39Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-stcwri FULL restart after STC ingest OK
+stcwri rejected 53.546; MixSTE wrist FULL next
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T14:22:39Z | stcwri 53.546 WORSE; magwri 53.54 best; mix wrist (0.12,0,0,0.06) |
 | 2026-12-19T13:32:07Z | magwri 53.54 best; STC ingest ok; full bench restart |
 | 2026-12-19T13:12:22Z | knw 53.544 ≈noop/worse; magwri 53.54 best; enabling STC wrist |
 | 2026-12-19T13:07:38Z | magwri 53.54 best; testing soft_ik kn_w 7/5/5/6.5 |
