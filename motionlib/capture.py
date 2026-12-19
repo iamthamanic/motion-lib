@@ -987,9 +987,27 @@ def analyze(src, features, progress):
                     from .rig import fk as _fk
 
                     off = bone_offsets if bone_offsets is not None else OFFSETS
-                    tip_w = float(features.get("pose2sim_soft_ik_tip_w", 4.0))
-                    mid_w = float(features.get("pose2sim_soft_ik_mid_w", 3.0))
-                    base_a = float(features.get("pose2sim_soft_ik_base_a", 0.25))
+                    # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
+                    _cam_soft = (
+                        (5.0, 2.0, 0.2),
+                        (5.0, 4.0, 0.2),
+                        (2.0, 3.0, 0.35),
+                        (2.0, 4.0, 0.25),
+                    )
+                    tip_w = features.get("pose2sim_soft_ik_tip_w")
+                    mid_w = features.get("pose2sim_soft_ik_mid_w")
+                    base_a = features.get("pose2sim_soft_ik_base_a")
+                    if (
+                        tip_w is None
+                        and mid_w is None
+                        and base_a is None
+                        and cam_index is not None
+                        and 0 <= int(cam_index) < len(_cam_soft)
+                    ):
+                        tip_w, mid_w, base_a = _cam_soft[int(cam_index)]
+                    tip_w = float(4.0 if tip_w is None else tip_w)
+                    mid_w = float(3.0 if mid_w is None else mid_w)
+                    base_a = float(0.25 if base_a is None else base_a)
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 8))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
@@ -1009,6 +1027,9 @@ def analyze(src, features, progress):
                     bone_offsets = off
                     frames[0]["pose2sim_soft_ik"] = True
                     frames[0]["pose2sim_soft_ik_iters"] = int(n_iter)
+                    frames[0]["pose2sim_soft_ik_tip_w"] = tip_w
+                    frames[0]["pose2sim_soft_ik_mid_w"] = mid_w
+                    frames[0]["pose2sim_soft_ik_base_a"] = base_a
                     frames[0]["pose2sim_recalibrate_offsets"] = True
                 else:
                     # Classic tip-restore: FK → snap BODY to target → re-solve.
