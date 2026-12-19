@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:58:24Z |
+| Updated (UTC) | 2026-12-19T04:02:15Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `52554ccb18b086d55606fafb091430f710f59d7a` |
+| HEAD | `36be896f4f6001123df21316375f30726fef0ab7` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | bonescale 61.41 recorded |
+| Working tree | limbdir 61.22 recorded |
 
 ## Current task
 
-limb-dir blend wired; full bench
+limbdir 61.22; next free mono attacks
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ limb-dir blend wired; full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **61.41 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **61.22 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-bonescale.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-limbdir.json`.
 
 ## Test results
 
@@ -45,14 +45,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-bonescale.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 61.41 mm. Do not loosen.
+Real mono ≤50: best honest 61.22 mm. Do not loosen.
+
 ## Next step
 
-record limbdir JSON
+keep cutting below 61.22 toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:02:15Z | limbdir full: mono 61.22 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:58:24Z | WIP: wrist_mp=0.4 + MixSTE limb-dir fore/ankle 0.2; proxy~61.11; starting full bench |
 | 2026-12-19T03:57:54Z | heartbeat: best 61.41 bonescale; RTMW/DA/VP-FT/temporal residual rejected; searching |
 | 2026-12-19T03:55:23Z | pushed bonescale 61.41 evidence |

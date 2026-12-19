@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- MixSTE limb-dir (fore/ankle α=0.2) + wrist_mp=0.4 + bone-scale: real mono **61.22 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-limbdir.json`.
 - Trial_2 bone-chain scale (α=0.75) + tip-restore iter: real mono **61.41 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-bonescale.json`. VP-FT-Trial2 / Depth-Anything Z rejected (domain mismatch).
 - FT-H36M ensemble (MP 0.10 / FT 0.25) + per-cam postpca shrink: real mono **62.61 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ftcam.json`.
 - Aniso residual sxy=0.10 / sz=0.15 + PCA α=0.7 + postpca: real mono **64.01 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-aniso.json`.
