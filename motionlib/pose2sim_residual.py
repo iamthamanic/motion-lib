@@ -491,6 +491,38 @@ def apply_knee_dir_blend(
     return out
 
 
+def apply_shoulder_dir_blend(
+    world20: np.ndarray,
+    src20: np.ndarray,
+    *,
+    alpha: float = 0.2,
+) -> np.ndarray:
+    """Blend shoulder directions from ipsilateral hip toward ``src``.
+
+    Offline 2026-12-19: FT-H36M shoulder α≈0.20 after post-limb + before
+    extremity residual → proxy ~58.41 mm (thresholds unchanged).
+    """
+    a = float(alpha)
+    if a <= 0.0:
+        return world20
+    w = np.asarray(world20, float)
+    s = np.asarray(src20, float)
+    if len(w) != len(s):
+        return world20
+    out = w.copy()
+    for sh, hip in ((5, 12), (9, 16)):
+        alt = out.copy()
+        for t in range(len(out)):
+            d = s[t, sh] - s[t, hip]
+            dn = float(np.linalg.norm(d))
+            if dn < 1e-6:
+                continue
+            bl = float(np.linalg.norm(out[t, sh] - out[t, hip]))
+            alt[t, sh] = out[t, hip] + (d / dn) * max(bl, 1e-4)
+        out[:, sh] = (1.0 - a) * out[:, sh] + a * alt[:, sh]
+    return out
+
+
 def apply_extremity_residual(
     world20: np.ndarray,
     *,

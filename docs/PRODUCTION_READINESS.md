@@ -59,7 +59,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 → … → 60.46 mm | **60.16 mm** | + MixSTE elbow-dir α=0.25 |
+| Real mono | 171.78 → … → 59.36 mm | **59.17 mm** | + per-cam extremity shrink |
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 

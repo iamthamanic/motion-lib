@@ -906,8 +906,23 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_postlimb_residual"] = True
                 if cam_index is not None:
                     frames[0]["pose2sim_postlimb_cam"] = int(cam_index)
+            # FT-H36M shoulder-dir after post-limb (proxy ~58.41 with α=0.2).
+            if (
+                features.get("pose2sim_shoulder_dir", True)
+                and lift_ft20 is not None
+                and len(lift_ft20) == len(corrected)
+            ):
+                from .pose2sim_residual import apply_shoulder_dir_blend
+
+                sh_a = float(features.get("pose2sim_limb_dir_shoulder", 0.20))
+                if sh_a > 0:
+                    corrected = apply_shoulder_dir_blend(
+                        corrected, lift_ft20, alpha=sh_a
+                    )
+                    frames[0]["pose2sim_shoulder_dir"] = True
+                    frames[0]["pose2sim_limb_dir_shoulder"] = sh_a
             # Extremity-only cam Ridge (elbows/wrists/ankles; body+mix+ft).
-            # Offline 2026-12-19 shrink 0.08 → proxy ~59.04 mm.
+            # Offline 2026-12-19 per-cam shrink → proxy ~58.86 mm.
             if (
                 features.get("pose2sim_extremity_residual", True)
                 and lift_mix20 is not None
@@ -942,6 +957,7 @@ def analyze(src, features, progress):
                     or features.get("pose2sim_bone_scale", True)
                     or features.get("pose2sim_limb_dir", True)
                     or features.get("pose2sim_postlimb_residual", True)
+                    or features.get("pose2sim_shoulder_dir", True)
                     or features.get("pose2sim_extremity_residual", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)

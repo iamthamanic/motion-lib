@@ -13,6 +13,7 @@ from motionlib.pose2sim_residual import (
     apply_extremity_residual,
     apply_knee_dir_blend,
     apply_limb_dir_blend,
+    apply_shoulder_dir_blend,
     apply_pose2sim_residual,
     apply_pose_pca,
     apply_postlimb_residual,
@@ -118,6 +119,17 @@ class Pose2SimResidual(unittest.TestCase):
         self.assertTrue(np.isfinite(out).all())
         np.testing.assert_array_equal(
             apply_knee_dir_blend(world, src, alpha=0.0), world
+        )
+
+    def test_shoulder_dir_blend_shape(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        src = world + np.random.randn(t, 20, 3) * 0.01
+        out = apply_shoulder_dir_blend(world, src, alpha=0.2)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        np.testing.assert_array_equal(
+            apply_shoulder_dir_blend(world, src, alpha=0.0), world
         )
 
     def test_extremity_residual_shape(self):
