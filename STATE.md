@@ -12,9 +12,19 @@
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
+## WP05 — StoryPipe native integration
+
+| Item | Status |
+|---|---|
+| Adapter `motionlib/storypipe_adapter.py` | DONE |
+| Dual-rig retarget (small-rig / tall-rig) | PASS — `benchmarks/results/wp05-storypipe/dual_rig_retarget.json` |
+| StoryPipe render (Motion-Lib clip keys) | PASS — run `R20261219T075534Z-61f9f0` · `render_candidate.mp4` |
+| Motion id/version/rig in render log | PASS — `motionlib_render_log.json` |
+| Docs | `docs/WP05_STORYPIPE.md` |
+
 ## Current task
 
-ablating soft_ik/wrist; hunting tips
+WP05 complete; resume mono ≤50 on `feature/motion-library-bootstrap`
 ## Progress
 
 - [x] zamp 54.43 new best
@@ -47,11 +57,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-zamp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-ablate results; next free tip method
+merge WP05 branch; continue mono benchmark on feature branch
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T07:57:30Z | WP05: adapter + dual-rig tests + StoryPipe render R20261219T075534Z-61f9f0 |
 | 2026-12-19T07:36:53Z | heartbeat: best 54.43 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
 | 2026-12-19T07:25:03Z | zamp full: mono 54.43 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T07:21:22Z | WIP: wrist Z amplify (0,0,0.15,0.15) fullingest -0.30mm; starting full real_benchmark |
