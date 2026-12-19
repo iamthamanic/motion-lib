@@ -98,11 +98,11 @@ def promote_asset(path: Path, *, library_root: Path, assessment: dict[str, Any] 
     if "_import_staging" in str(path):
         shutil.rmtree(path, ignore_errors=True)
     man = read(dest / "manifest.json")
-    man["files"] = file_digests(dest)
-    man["publication"] = {"status": "published", "visibility": "public", "allow_public": True, "acceptance": row["acceptance"]["status"], "quality_status": row.get("quality_status"), "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     q = read(dest / "validation.json")
     q["status"] = row.get("quality_status") or TECHNICALLY_VALIDATED
     save(dest / "validation.json", q)
+    man["files"] = file_digests(dest)
+    man["publication"] = {"status": "published", "visibility": "public", "allow_public": True, "acceptance": row["acceptance"]["status"], "quality_status": row.get("quality_status"), "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     save(dest / "manifest.json", man)
     validate(dest)
     return {**row, "promoted": True, "path": str(dest)}

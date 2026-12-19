@@ -19,7 +19,7 @@
 | WP11 | Agent usability | **RC merged** |
 | WP12 | StoryPipe real motion transfer | **RC merged** |
 | WP13 | GitHub productive library E2E | **RC merged** |
-| WP14 | Fresh-checkout E2E (prod + dev agents) | **RC merged** |
+| WP14 | RC strict E2E (prod series + dev regression) | **ACTIVE** (`goal/wp14-rc-e2e`) |
 
 WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
@@ -37,16 +37,17 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:06:30Z |
-| Branch | `goal/wp13-remote-fetch` |
-| HEAD | `0475035` |
-| PR | [#19](https://github.com/iamthamanic/motion-lib/pull/19) → `goal/release-candidate-99` |
+| Updated (UTC) | 2026-12-19T13:12:00Z |
+| Branch | `goal/release-candidate-99` → `goal/wp14-rc-e2e` |
+| RC HEAD (pre-push) | `1d45d0f` (+ WP14 commit pending) |
+| PR | [#19](https://github.com/iamthamanic/motion-lib/pull/19) merged into RC locally |
 | RC worktree | `/tmp/motion-lib-rc99` |
+| WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**P5 / WP13 (ACTIVE)** — prove **HTTP** `motionlib catalog fetch` from `goal/wp13-remote-fetch` (not local mirror). Evidence: `benchmarks/results/wp13-remote/`. WP11 `SERIES_CANDIDATE` on branch; **RC integration via PR pending**.
+**P6 / WP14 (ACTIVE)** — strict RC E2E: production `--series` (SERIES_CANDIDATE) → remote fetch → FK StoryPipe MP4; development `--dev` + starter regression. Doc: `docs/WP14_RC_E2E.md`. **Do not merge RC → main**; goal stays **active**.
 
 ## WP13 remote fetch (strict)
 
@@ -58,7 +59,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Doc | `docs/WP13_REMOTE.md` |
 | Proof | `checksum_ok` — motions `c013abad0001`, `00000000000a` (main); evidence `benchmarks/results/wp13-remote/` |
 | Main publish | branch-protection — use fetchable publish branch, not direct `main` push |
-| WP11 | `SERIES_CANDIDATE` on branch; merge to RC via PR #19 |
+| WP11 | `SERIES_CANDIDATE` on RC; index audit **310** series / **450** unique |
 
 ## RC merge log (goal/release-candidate-99)
 
@@ -67,14 +68,17 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Base | `origin/goal/wp09-integration` @ `8e1e5af` | WP09 + PRs #9–#16 integration (`docs/WP09_INTEGRATION.md`) |
 | FF | `origin/goal/wp10-complete` @ `bfcdee3` | 449-asset index; ingest assets |
 | Merge | `origin/goal/wp11-agent-usability` | **Keep WP10 `library/index.json`**; WP11 catalog quality + `--dev` search |
-| Merge | `origin/goal/wp14-e2e` @ `cdbf9d6` | WP12+WP13+WP14; **take WP14 `motionlib/cli.py` fetch**; WP10 STATE until this update |
+| Merge | `origin/goal/wp14-e2e` @ `cdbf9d6` | WP12+WP13+WP14 harness |
+| Merge | `origin/goal/wp11-three-tiers` @ `8faeb25` | SERIES_CANDIDATE; **keep RC index rows** |
+| Merge | `origin/goal/wp12-real-render` @ `454abe1` | FK render modules + wp12-real-render evidence |
+| Merge | `origin/goal/wp13-remote-fetch` @ `2dab2d8` | HTTP remote fetch proof |
 
 ## WP10 (complete motion library)
 
 | Item | Value |
 |---|---|
 | Status | **RC merged** |
-| Catalog | **449** assets; index **449/449** unique; orphan rows **0** |
+| Catalog | **450** assets on RC after audit; **450/450** unique; WP10 100STYLE full corpus may still be incomplete off-RC |
 | Doc | `docs/WP10_COMPLETE.md` |
 | Off-RC | CMU/100STYLE batch ingest may continue on `goal/wp10-complete` |
 
@@ -150,7 +154,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Next step
 
-Push RC `eeaa7c7`; monitor CI; draft PR to `main`.
+Push `goal/release-candidate-99` + `goal/wp14-rc-e2e`; re-run `scripts/wp14_rc_e2e.py` from fresh worktree; monitor CI. No merge to `main`.
 ## Push / sync log
 
 | UTC | Event |

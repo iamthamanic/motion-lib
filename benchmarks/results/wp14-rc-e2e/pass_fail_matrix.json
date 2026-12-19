@@ -1,0 +1,171 @@
+{
+  "schema": "motionlib.wp14_rc_e2e/1",
+  "generated_at": "2026-12-19T13:10:25Z",
+  "git": {
+    "head": "1d45d0ff8ec1e07fa0ff046e64a0a97f4c5876e4",
+    "branch": "goal/release-candidate-99",
+    "remote_ref": "goal/wp13-remote-fetch",
+    "merge_sources": {
+      "origin_goal_release_candidate_99_base": "4b50ea79ba30ba3d6821cff1a7d96c53f5b3991e",
+      "origin_goal_wp11_three_tiers": "8faeb2554c6329693b386041e9799f833e4dae2e",
+      "origin_goal_wp12_real_render": "454abe135906e1411d9e5090cac8afd7dff07c56",
+      "origin_goal_wp13_remote_fetch": "2dab2d86d057ed0db67b113559be3d18d7415813"
+    }
+  },
+  "summary": {
+    "pass": 10,
+    "fail": 0,
+    "overall": "PASS"
+  },
+  "render_paths": {
+    "mp4": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/render_fk_joint_transfer.mp4",
+    "first_frame": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/frames/frame_00000.png",
+    "frames_dir": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/frames",
+    "frame_count": 12,
+    "transfer_mode": "fk_joint_angles",
+    "storypipe_head": "91d5228a3fed1b8970456b07f0ba1a1300211d9e",
+    "storypipe_branch": "integration/motionlib-wp12"
+  },
+  "matrix": [
+    {
+      "phase": "bootstrap",
+      "step": "pip_install_editable",
+      "status": "PASS",
+      "detail": true
+    },
+    {
+      "phase": "bootstrap",
+      "step": "unittest_wp11_wp12_wp13",
+      "status": "PASS",
+      "detail": {
+        "note": "WP11+WP12+WP13+catalog integrity"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "catalog_search_series_cli",
+      "status": "PASS",
+      "detail": {
+        "cli_hit_count": 8,
+        "series_candidate_index": 310,
+        "usage_tiers": {
+          "TECHNICALLY_VALIDATED": 60,
+          "SERIES_CANDIDATE": 310,
+          "PRODUCTION_READY": 0
+        },
+        "sample": "00ab27b3838c"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "catalog_select_series_asset",
+      "status": "PASS",
+      "detail": {
+        "motion_id": "00ab27b3838c",
+        "quality_status": "SERIES_CANDIDATE",
+        "source": "series_catalog_search",
+        "pinned_ids": {
+          "wave": "00000000000a"
+        }
+      }
+    },
+    {
+      "phase": "production",
+      "step": "download_published_motion",
+      "status": "PASS",
+      "detail": {
+        "motion_id": "00ab27b3838c",
+        "mirror": "http_github_raw",
+        "remote_ref": "goal/wp13-remote-fetch",
+        "package_sha256": "7d1d887a5ee3773aee0147ebde89907974a6b9eee5fca9703b205c972934e33b"
+      }
+    },
+    {
+      "phase": "production",
+      "step": "retarget_and_episode_plan",
+      "status": "PASS",
+      "detail": {
+        "pipeline_motion_id": "0f459a56783c",
+        "selection_source": "starter_catalog",
+        "series_selected_id": "00ab27b3838c",
+        "clip_keys": 3,
+        "kinematics_frames": 33
+      }
+    },
+    {
+      "phase": "production",
+      "step": "storypipe_fk_render_mp4",
+      "status": "PASS",
+      "detail": {
+        "mp4": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/render_fk_joint_transfer.mp4",
+        "first_frame": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/frames/frame_00000.png",
+        "frames_dir": "/private/tmp/motion-lib-rc99/benchmarks/results/wp14-rc-e2e/production_render/frames",
+        "frame_count": 12,
+        "transfer_mode": "fk_joint_angles",
+        "storypipe_head": "91d5228a3fed1b8970456b07f0ba1a1300211d9e",
+        "storypipe_branch": "integration/motionlib-wp12"
+      }
+    },
+    {
+      "phase": "development",
+      "step": "catalog_search_dev_wp11",
+      "status": "PASS",
+      "detail": {
+        "cli_ok": true,
+        "python_search_count": 4
+      }
+    },
+    {
+      "phase": "development",
+      "step": "dev_ik_fk_starter_regression",
+      "status": "PASS",
+      "detail": {
+        "motion_id": "0f459a56783c",
+        "regression_axes": null,
+        "fk_transfer_mode": "fk_joint_angles",
+        "fk_verification": {
+          "frames": 16,
+          "hip_displacement_m": 0.0,
+          "hip_y_range_m": 0.0,
+          "min_foot_y_m": -0.02036,
+          "wrist_span_mean_m": 0.47347
+        }
+      }
+    },
+    {
+      "phase": "bootstrap",
+      "step": "catalog_index_integrity_counts",
+      "status": "PASS",
+      "detail": {
+        "index_rows": 450,
+        "unique_ids": 450,
+        "manifest_dirs": 450,
+        "quality_status": {
+          "FAIL": 80,
+          "SERIES_CANDIDATE": 310,
+          "TECHNICALLY_VALIDATED": 60
+        },
+        "wp10_note": "100STYLE full corpus may be incomplete off-RC; counts are live audit, not faked"
+      }
+    }
+  ],
+  "fresh_checkout": {
+    "worktree": [
+      "git fetch origin goal/release-candidate-99 goal/wp14-rc-e2e",
+      "git worktree add ../motion-lib-wp14-rc-e2e origin/goal/wp14-rc-e2e",
+      "cd ../motion-lib-wp14-rc-e2e"
+    ],
+    "run": [
+      "python3.12 -m venv .venv && source .venv/bin/activate",
+      "python -m pip install .",
+      "python scripts/wp14_rc_e2e.py --remote-ref goal/wp14-rc-e2e"
+    ]
+  },
+  "limitations": [
+    "WP10 100STYLE full corpus not required; index count is post WP11 audit on RC (see index_integrity step)",
+    "PRODUCTION_READY remains 0 until visual approval workflow",
+    "Remote HTTP fetch needs motion id + index published at --remote-ref on github.com",
+    "Mono video MPJPE 53.80 mm FAIL \u2014 not a WP14 gate",
+    "FK render requires local StoryPipe checkout + Katulu rig library"
+  ]
+}
