@@ -55,12 +55,15 @@ benchmarks/results/*
 !benchmarks/results/**/*.json
 !benchmarks/results/**/*.md
 !benchmarks/results/storypipe-katulu-bundle/**
+!benchmarks/results/wp05-storypipe/**
 !benchmarks/results/storypipe-katulu/*.mp4
 !benchmarks/results/storypipe-katulu/*.png
 build/
 dist/
 exports/
 library/_inbox/
+library/_import_staging/
+library/_quarantine/
 library/_tmp/
 library/assets/**/source.*
 library/reports/*

@@ -61,7 +61,9 @@ def ingest_clip_points(*, title: str, points: np.ndarray, fps: float,
     features = dict(features or {})
     lib = Path(dest_lib) if dest_lib else LIB
     lib.mkdir(parents=True, exist_ok=True)
-    root, q = points_to_motion(np.asarray(points, dtype=float), fps)
+    root, q, bone_offsets, import_meta = points_to_motion(
+        np.asarray(points, dtype=float), fps, return_meta=True
+    )
     source = {
         "kind": provenance.extra.get("format") or "rig",
         "sha256": provenance.checksum,
@@ -76,6 +78,8 @@ def ingest_clip_points(*, title: str, points: np.ndarray, fps: float,
         write_motion(
             path, title, root, q, float(fps), source,
             tags=[provenance.source, provenance.license], features=features,
+            offsets=bone_offsets,
+            import_meta=import_meta,
         )
         m = read(path / "manifest.json")
         m["license"] = (
@@ -152,7 +156,9 @@ def process_source_file(
                 report["tech_failed"].append({"clip": clip.name, "error": "no points"})
             continue
         try:
-            root_arr, q = points_to_motion(np.asarray(clip.points), clip.fps)
+            root_arr, q, _, _ = points_to_motion(
+                np.asarray(clip.points), clip.fps, return_meta=True
+            )
             if dedup_index and skip_duplicates:
                 hit = find_duplicate(
                     source_sha256=report["sha256"] if len(extracted.clips) == 1 else None,

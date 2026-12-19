@@ -62,7 +62,7 @@ def run_source(
     library_root = Path(library_root)
     # Publishable packages land under library/assets (git catalog), not MOTIONLIB_HOME.
     if dest_lib is None:
-        dest_lib = library_root / "assets"
+        dest_lib = library_root / "_import_staging" / "assets"
     dest_lib = Path(dest_lib)
     dest_lib.mkdir(parents=True, exist_ok=True)
 

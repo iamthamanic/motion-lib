@@ -2,6 +2,9 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- **WP06** GitHub source-import pipeline: `import-finalize`, staging/quarantine, resume ingest-state, publish-motion alignment.
+- **WP05** native StoryPipe adapter (`motionlib/storypipe_adapter.py`) with render proof.
+- **WP07** StoryPipe starter catalog + regression harness.
 - **WP08** video recognition PARTIAL: secured defaults (knee/shoulder Zamp off); re-verify mono **53.80 mm** FAIL; multicam **21.27 mm** PASS; synth **6.60 mm** PASS. Gate: `motionlib/video_recognition.py`; doc: `docs/WP08_VIDEO_RECOGNITION.md`. Evidence: `real-benchmark-2026-12-19-wp08-verify.json`, `wp08-independent-videos.json`.
 - Elbow Z amplify (per-cam -0.1/-0.1/0.15/0.1 post tipz): real mono **54.14 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-elz.json`.
 - Ankle+wrist Z amplify: real mono **54.27 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-tipz.json`.
