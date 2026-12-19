@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:11:53Z |
-| Branch | `goal/wp01-wp03-quality` |
+| Updated (UTC) | 2026-12-19T08:12:43Z |
+| Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | tipz 54.27 recorded |
 
 ## Current task
 
-ankle+wrist Zamp; full bench
+elbow Zamp stack; full bench
 ## Progress
 
 - [x] zamp 54.27 new best
@@ -51,6 +51,7 @@ full bench tipz; keep hunting
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:12:43Z | WIP: elbow Zamp (-0.1,-0.1,0.15,0.1) on tipz; fullingest ~53.91; starting full bench |
 | 2026-12-19T08:11:53Z | tipz full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T07:49:22Z | WIP: ankle Zamp (0.05,-0.05,0.10,0.15) + wrist Zamp; fullingest ~54.07; starting full bench |
 | 2026-12-19T07:36:53Z | heartbeat: best 54.27 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |

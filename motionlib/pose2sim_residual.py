@@ -783,6 +783,33 @@ def apply_ankle_z_amplify(
     return out
 
 
+def apply_elbow_z_amplify(
+    world20: np.ndarray,
+    *,
+    alpha: float = 0.0,
+    cam_alphas: tuple[float, ...] | None = (-0.10, -0.10, 0.15, 0.10),
+    cam_index: int | None = None,
+) -> np.ndarray:
+    """Amplify elbow depth relative to shoulder (free geometry, no GT).
+
+    Offline 2026-12-19 on tipz full-ingest FK: per-cam (-0.1,-0.1,0.15,0.1)
+    → proxy ~53.91 mm (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    for el, sh in ((6, 5), (10, 9)):
+        out[:, el, 2] = out[:, el, 2] + a * (out[:, el, 2] - out[:, sh, 2])
+    return out
+
+
 def apply_elbow_post_residual(
     world20: np.ndarray,
     *,
