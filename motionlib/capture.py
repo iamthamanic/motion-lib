@@ -541,7 +541,7 @@ def analyze(src, features, progress):
                                 from .pose2sim_residual import apply_pose2sim_residual
 
                                 shrink = float(
-                                    features.get("pose2sim_residual_shrink", 0.15)
+                                    features.get("pose2sim_residual_shrink", 0.18)
                                 )
                                 mix_pts = next(
                                     (
