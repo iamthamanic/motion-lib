@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:53:16Z |
+| Updated (UTC) | 2026-12-19T04:57:00Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `0af60d50418ae8e70d56edd9da2b7691b0416341` |
+| HEAD | `981cb5e19319f57b6b8b9b4cfb4fdbebf914853c` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-shcam 58.39; postfk cam shrink next
+postfk03 58.24 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-full bench postfk cam
+continue mono ≤50 search
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:57:00Z | postfk03 full: mono 58.24 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:53:16Z | shcam full: mono 58.39 FAIL multicam 21.27 PASS (new best); WIP postfk cam [0.05,0,0.03,0.02] proxy~57.88 |
 | 2026-12-19T04:49:11Z | WIP: per-cam shoulder α [0.1,0.15,0.2,0.15] proxy~58.10; starting full bench |
 | 2026-12-19T04:48:39Z | heartbeat: best 58.45 extmlp; seed-ens/2D-refine/stage2 probing |

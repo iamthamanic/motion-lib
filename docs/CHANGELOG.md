@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Postfk cam shrink [0.05,0,0.03,0.02] + per-cam shoulder: real mono **58.24 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postfk03.json`.
 - Per-cam shoulder α [0.10,0.15,0.20,0.15]: real mono **58.39 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-shcam.json`.
 - Extremity MLP (64×64) + FT shoulder-dir: real mono **58.45 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-extmlp.json`.
 - FT shoulder-dir α=0.2 + per-cam extremity: real mono **58.90 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-shoulder.json`.
