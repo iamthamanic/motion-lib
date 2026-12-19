@@ -164,7 +164,7 @@ if __name__ == "__main__":
                 "pose2sim_wrist_mix_blend": False,
                 "pose2sim_postzamp_limb_dir": False,
                 "pose2sim_soft_ik_iters": 24,
-                "rtmpose_x": True,
+                "rtmpose_x": False,
                 "pose2sim_ankle_z_amplify2": True,
                 "pose2sim_wrist_z_amplify2": True,
                 "pose2sim_tip_ema": False,
