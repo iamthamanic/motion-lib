@@ -306,6 +306,48 @@ _DEFAULT_BONE_SCALES: dict[int, float] = {
 }
 
 
+# Trial_2 median tip segment lengths (hip-centered BODY), metres.
+_T2_FOREARM_M = 0.24714610854034158
+_T2_SHANK_M = 0.38239484584125844
+
+
+def apply_tip_length_snap(
+    world20: np.ndarray,
+    *,
+    forearm_m: float = _T2_FOREARM_M,
+    shank_m: float = _T2_SHANK_M,
+    forearm_alpha: float = 0.5,
+    shank_alpha: float = 0.5,
+) -> np.ndarray:
+    """Soft-snap wrists/ankles to Trial_2 median forearm/shank lengths.
+
+    Keeps parent→child direction; blends toward fixed length. Offline
+    2026-12-19 on anisobone stack: af=0.5/as=0.5 → proxy ~53.78 mm.
+    """
+    af = float(forearm_alpha)
+    ash = float(shank_alpha)
+    if af <= 0.0 and ash <= 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    if af > 0.0:
+        Lf = float(forearm_m)
+        for wr, el in ((7, 6), (11, 10)):
+            v = out[:, wr] - out[:, el]
+            n = np.linalg.norm(v, axis=-1, keepdims=True)
+            n = np.maximum(n, 1e-6)
+            target = out[:, el] + (v / n) * Lf
+            out[:, wr] = (1.0 - af) * out[:, wr] + af * target
+    if ash > 0.0:
+        Ls = float(shank_m)
+        for an, kn in ((14, 13), (18, 17)):
+            v = out[:, an] - out[:, kn]
+            n = np.linalg.norm(v, axis=-1, keepdims=True)
+            n = np.maximum(n, 1e-6)
+            target = out[:, kn] + (v / n) * Ls
+            out[:, an] = (1.0 - ash) * out[:, an] + ash * target
+    return out
+
+
 def apply_bone_chain_scale(
     world20: np.ndarray,
     *,

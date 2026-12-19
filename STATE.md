@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:37:04Z |
+| Updated (UTC) | 2026-12-19T06:41:51Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `256e95cd9eff5b819b1a5228ab7d9dcea49c27d3` |
+| HEAD | `289804fbfd7d4bbc8d5a9072529675d6a806b843` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-anisobone 55.24 held; probing RTMPose-L/VitPose 2D
+tiplen snap af0.5/as0.5 full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-anisobone.json`.
 Real mono ≤50: best honest 55.24 mm (anisobone). Do not loosen.
 ## Next step
 
-proper detector 2D re-lift; tip geometry; keep hunting
+full real_benchmark tiplen; keep hunting if FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:41:51Z | WIP: tip length snap forearm/shank α0.5 proxy~53.78; starting full bench |
 | 2026-12-19T06:37:04Z | heartbeat: best 55.24 anisobone; elmpvp/VP-FT/tipRidge-T2 rejected; probing RTMPose-L+VitPose with detector |
 | 2026-12-19T06:32:17Z | elmpvp full 55.40 WORSE than anisobone 55.24; reverted elbow_mp+vp_wr; best remains 55.24 |
 | 2026-12-19T06:28:32Z | WIP: elbow_mp 0.25 + vp wrist_dir 0.10 on anisobone; starting full bench |
