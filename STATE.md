@@ -37,27 +37,30 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T12:58:00Z |
-| Branch | `goal/wp10-complete` (`goal/release-candidate-99` — not on origin yet) |
-| HEAD | *(WIP push pending)* |
+| Updated (UTC) | 2026-12-19T14:20:00Z |
+| Branch | `goal/wp10-complete` (PR target: `origin/goal/release-candidate-99` @ `f508d58`) |
+| HEAD | `9a5e5a8` (local catalog **1606** published; pending commit after CMU) |
 | Worktree | `/tmp/motion-lib-wp10` |
 | WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
 ## Current task
 
-**WP10 / P2** — finish all autonomous sources on `/tmp/motion-lib-wp10`. **P0:** `real_benchmark` killed; no mono tuning. **100STYLE** resumed w/ 809 checksum checkpoints + incremental `_ingest_state` saves.
+**WP10 / P2** — finalize pipeline blocked on **CMU import**. **P0:** no mono. **100STYLE** import+finalize **DONE**. **CMU** `import-source` running (PID 59433, 4 workers). **ACCAD** rerun started (2 workers).
 
 ## WP10 (complete motion library)
 
 | Item | Value |
 |---|---|
-| Status | **IN PROGRESS** |
-| Catalog | **449** assets; index **449/449** unique rows; orphans **0** (rebuilt, no 872-row regression) |
-| ACCAD | **304** discovered → **113** processed (batch done); finalize partial |
-| Quaternius UAL1 | **6** processed (**40** dupes); UAL2 **SKIPPED** |
-| 100STYLE | **1620** BVH; **~809** checksums recovered; import **resumed** (3 workers); staging **~1815** |
-| CMU | **2548** manifest; **120** checksums recovered; after 100STYLE finalize |
+| Status | **IN PROGRESS** (await CMU) |
+| Catalog | **1606** published; index rebuild pending post-CMU; orphans **0** (last build) |
+| Published by source | 100style **1187**, accad **245**, cmu **123**, quaternius **48**, unknown **3** |
+| Staging | **~16** manifests (CMU in flight) |
+| ACCAD | **245** pub; ingest **249/304**; rerun **running** |
+| Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
+| 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
+| CMU | **132/2548** ingest `done`; **123** pub; report **pending** |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
+| Next | CMU complete → finalize staging → dedup → catalog build → integrity → rebase RC → PR |
 
 ## Coordinator interrupt (WP08 mono)
 
