@@ -384,22 +384,24 @@ def apply_postlimb_residual(
     vp20: np.ndarray | None = None,
     shrink: float | None = None,
     smooth_sigma: float = 0.8,
+    cam_index: int | None = None,
     weights_path: Path | None = None,
 ) -> np.ndarray:
     """BODY residual after bone-scale + limb-dir (Trial_2 lift-only Ridge).
 
-    Trained on Demo_Batch Trial_2 only. Default shrink≈0.08 (offline proxy
-    ~60.89 mm with wrist temporal σ=1.25; thresholds unchanged).
+    Supports global ``ridge_postlimb`` or per-cam ``ridge_postlimb_cam`` heads
+    (same Calib.qca as Pose2Sim). Default cam shrink≈0.12 (offline proxy
+    ~60.69 mm; thresholds unchanged).
     """
     path = Path(weights_path) if weights_path else _DEFAULT_POSTLIMB
     if not path.exists() or mix20 is None or vp20 is None:
         return world20
     data = np.load(path)
     kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
-    if kind != "ridge_postlimb":
+    if kind not in ("ridge_postlimb", "ridge_postlimb_cam"):
         return world20
     if shrink is None:
-        shrink = float(data["shrink"]) if "shrink" in data.files else 0.08
+        shrink = float(data["shrink"]) if "shrink" in data.files else 0.12
     w = np.asarray(world20, float)
     if len(w) != len(mix20) or len(w) != len(vp20):
         return world20
@@ -414,8 +416,15 @@ def apply_postlimb_residual(
         ],
         axis=1,
     )
-    coef = np.asarray(data["coef"], float)
-    intercept = np.asarray(data["intercept"], float)
+    if kind == "ridge_postlimb_cam":
+        if cam_index is None or not (0 <= int(cam_index) < 4):
+            return world20
+        ci = int(cam_index)
+        coef = np.asarray(data[f"cam{ci}_coef"], float)
+        intercept = np.asarray(data[f"cam{ci}_intercept"], float)
+    else:
+        coef = np.asarray(data["coef"], float)
+        intercept = np.asarray(data["intercept"], float)
     if X.shape[1] != coef.shape[1]:
         return world20
     resid = (X @ coef.T + intercept).reshape(-1, 12, 3)

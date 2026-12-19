@@ -860,8 +860,11 @@ def analyze(src, features, progress):
                     smooth_sigma=float(
                         features.get("pose2sim_postlimb_smooth", 0.8)
                     ),
+                    cam_index=cam_index,
                 )
                 frames[0]["pose2sim_postlimb_residual"] = True
+                if cam_index is not None:
+                    frames[0]["pose2sim_postlimb_cam"] = int(cam_index)
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]

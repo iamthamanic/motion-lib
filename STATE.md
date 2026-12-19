@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:15:24Z |
+| Updated (UTC) | 2026-12-19T04:17:03Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ca741eb62d88f01abac9d5d1eb5f63557006b6fa` |
+| HEAD | `c628eb8acb88cdf4475c25e9a2c63db358f95414` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | postlimb2 60.95 recorded |
 
 ## Current task
 
-postlimb2 60.95; keep attacking
+cam postlimb full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,8 @@ cut below 60.95 toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:17:03Z | WIP: cam postlimb heads s=0.12; proxy~60.69; starting full bench |
+| 2026-12-19T04:15:37Z | heartbeat: best 60.95; postlimb variants probing |
 | 2026-12-19T04:15:24Z | postlimb2 full: mono 60.95 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:11:27Z | WIP: postlimb Ridge + wrist smooth σ1.25; proxy~60.89; starting full bench |
 | 2026-12-19T04:10:56Z | heartbeat: best 61.16 retune; RTMW2D/bilat probes in flight |
