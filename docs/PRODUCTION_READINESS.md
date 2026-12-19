@@ -29,7 +29,7 @@ Updated: 2026-12-19 (post-limb + PCA — mono **67.57 mm** still FAIL; multicam 
 | Katulu end render (technical) | PASS | preflight `render_ready=true`; preview/render OK → `benchmarks/results/storypipe-katulu/render_candidate.mp4` (run `R20261218T183927Z-2ab537`); see `HUMAN_APPROVAL_PENDING.md` |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | Technical render succeeded; human visual approval of refs vs animation still required |
 | Synth 3D MPJPE ≤10 mm | PASS | **6.60 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `library/assets/00000000000a` (ensemble gated off when planar) |
-| Real mono ≤50 mm | FAIL | **57.04 mm** (`real-benchmark-2026-12-19-softik.json`) Trial_2 bone-chain scale + tip-restore; thresholds unchanged
+| Real mono ≤50 mm | FAIL | **56.63 mm** (`real-benchmark-2026-12-19-softikcam.json`) Trial_2 bone-chain scale + tip-restore; thresholds unchanged
 | Real multicam ≤25 mm | PASS | Combined mean **21.27 mm** (same JSON) |
 | Hand-object contact ≤2 mm | PASS | g02cd measured medicine bottle: min distal gap **0.019 mm**; report `benchmarks/results/contact-medicine-bottle.json` |
 | Penetration ≤1 mm | PASS | g02cd `all_hand_max_penetration_mm` **0.446 mm** (≤1); same report |
@@ -49,7 +49,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
 | Synth spatial MPJPE | 6.60 mm | ≤10 | PASS |
-| Real mono (default) | 57.04 mm | ≤50 | FAIL |
+| Real mono (default) | 56.63 mm | ≤50 | FAIL |
 | Real multicam | 21.27 mm | ≤25 | PASS |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
@@ -59,11 +59,11 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 → … → 57.45 mm | **57.04 mm** | + soft-IK packing |
+| Real mono | 171.78 → … → 57.04 mm | **56.63 mm** | + per-cam soft-IK |
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
-**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Oracle wrists+ankles under FK resolve ≈45–49 mm (path exists). Soft-IK / VP-FT-Trial2 / Depth-Anything Z rejected. Latest: `benchmarks/results/real-benchmark-2026-12-19-softik.json`.
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Oracle wrists+ankles under FK resolve ≈45–49 mm (path exists). Soft-IK / VP-FT-Trial2 / Depth-Anything Z rejected. Latest: `benchmarks/results/real-benchmark-2026-12-19-softikcam.json`.
 
 ## Example assets
 
