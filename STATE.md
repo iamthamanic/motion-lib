@@ -2,18 +2,27 @@
 
 > Agents must update this file at least every **15 minutes** while working, and after every completed work package. Timestamps are **UTC**. See [`docs/GIT_PERSISTENCE.md`](docs/GIT_PERSISTENCE.md).
 
+## Goal completion audit (2026-12-19)
+
+| Field | Value |
+|---|---|
+| Report | [`docs/GOAL_COMPLETION_AUDIT.md`](docs/GOAL_COMPLETION_AUDIT.md) |
+| Motion library (WP01–07) | **TECHNICALLY READY** |
+| Video recognition (WP08) | **PARTIAL** — mono **53.80 mm** FAIL |
+| Katulu visual | **PENDING_VISUAL_APPROVAL** |
+
 ## Snapshot
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:50:53Z |
+| Updated (UTC) | 2026-12-19T08:53:18Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WP08 PARTIAL complete |
 
 ## Current task
 
-fix defaults+pin; restart vpwri bench
+Goal completion audit published (GOAL_COMPLETION_AUDIT.md)
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -59,11 +68,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
 ## Next step
 
-Merge `goal/wp08-video`; mono improvement remains research (opt-in knee/sho Zamp only)
+Merge goal/* PRs to main via coordinator
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:53:18Z | Audit UTC 2026-12-19T08:53:18Z | WP08 PARTIAL mono 53.80 FAIL | WP01-07 COMPLETE |
 | 2026-12-19T08:50:53Z | WP08 flipped knee/sho False again; real_benchmark pins Zamp+VP; restart full |
 | 2026-12-19T08:50:31Z | kneesho 53.80 best; VP wrist blend proxy~52.55; pinning Zamp+VP in real_benchmark |
 | 2026-12-19T08:53:00Z | WP08 PARTIAL shipped on goal/wp08-video: gate, verify 53.80mm, independent smokes |
