@@ -222,17 +222,54 @@ def _kabsch(X: np.ndarray, Y: np.ndarray):
     return R, scale
 
 
+# H36M-17 left/right joint permutation (MotionBERT / MixSTE convention).
+_H36M_FLIP = [0, 4, 5, 6, 1, 2, 3, 7, 8, 9, 10, 14, 15, 16, 11, 12, 13]
+
+
+def _run_lift_windows(sess, inp: np.ndarray, win: int, shape) -> np.ndarray:
+    """Sliding-window ONNX inference → (F,17,3) H36M."""
+    F = inp.shape[0]
+    out = np.zeros((F, 17, 3), np.float32)
+    half = win // 2
+    in_name = sess.get_inputs()[0].name
+    batch_dim = shape[0]
+    can_batch = not isinstance(batch_dim, int) or batch_dim != 1
+    batch = 8 if can_batch else 1
+    for start in range(0, F, batch):
+        end = min(F, start + batch)
+        windows = []
+        for i in range(start, end):
+            idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
+            windows.append(inp[idxs])
+        feed = np.stack(windows, axis=0)
+        try:
+            pred = sess.run(None, {in_name: feed})[0]
+        except Exception:
+            if feed.shape[0] == 1:
+                raise
+            pred = np.stack(
+                [sess.run(None, {in_name: w[None]})[0][0] for w in windows],
+                axis=0,
+            )
+        for j, i in enumerate(range(start, end)):
+            out[i] = pred[j, half]
+    return out
+
+
 def lift_coco17_sequence(
     coco_xy: np.ndarray,
     width: float,
     height: float,
     *,
     onnx_path: Path | None = None,
+    flip_test: bool = False,
 ) -> np.ndarray | None:
     """Lift (F,17,2) COCO track → (F,20,3) MotionLib hip-relative metres.
 
     Auto-detects temporal window and channel count (MotionBERT=3, MixSTE=2).
     Applies Y-up / Z-flip convention used in Pose2Sim scoring.
+    Optional ``flip_test`` averages with a left-right flipped pass (MotionBERT
+    infer_wild style). Measured Pose2Sim proxy: flip TTA flat/worse — default off.
     Returns None if onnxruntime / weights are unavailable.
     """
     try:
@@ -266,33 +303,22 @@ def lift_coco17_sequence(
         inp = np.concatenate([norm.astype(np.float32), conf], axis=-1)
     else:
         inp = norm.astype(np.float32)
-    out = np.zeros((F, 17, 3), np.float32)
-    half = win // 2
-    in_name = sess.get_inputs()[0].name
-    # Prefer batched windows when the ONNX graph allows dynamic batch; many
-    # exported MixSTE/MotionBERT graphs fix batch=1 — fall back per-frame.
-    batch_dim = shape[0]
-    can_batch = not isinstance(batch_dim, int) or batch_dim != 1
-    batch = 8 if can_batch else 1
-    for start in range(0, F, batch):
-        end = min(F, start + batch)
-        windows = []
-        for i in range(start, end):
-            idxs = [max(0, min(F - 1, i - half + t)) for t in range(win)]
-            windows.append(inp[idxs])
-        feed = np.stack(windows, axis=0)
-        try:
-            pred = sess.run(None, {in_name: feed})[0]
-        except Exception:
-            if feed.shape[0] == 1:
-                raise
-            # Fixed-batch export: run one window at a time.
-            pred = np.stack(
-                [sess.run(None, {in_name: w[None]})[0][0] for w in windows],
-                axis=0,
+    out = _run_lift_windows(sess, inp, win, shape)
+    if flip_test:
+        # Flip X of normalized 2D, permute L/R, run again, unflip 3D.
+        flip_xy = norm.copy()
+        flip_xy[..., 0] *= -1
+        flip_xy = flip_xy[:, _H36M_FLIP]
+        if ch >= 3:
+            flip_inp = np.concatenate(
+                [flip_xy.astype(np.float32), conf], axis=-1
             )
-        for j, i in enumerate(range(start, end)):
-            out[i] = pred[j, half]
+        else:
+            flip_inp = flip_xy.astype(np.float32)
+        out_f = _run_lift_windows(sess, flip_inp, win, shape)
+        out_f = out_f[:, _H36M_FLIP]
+        out_f[..., 0] *= -1
+        out = 0.5 * (out + out_f)
     # Y-up + Z flip matches measured Pose2Sim alignment.
     return h36m17_to_motionlib20(out * np.array([1.0, -1.0, -1.0], float))
 

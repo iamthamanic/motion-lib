@@ -6,20 +6,21 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:17:48Z |
+| Updated (UTC) | 2026-12-19T00:25:09Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `5f91c912e7cb02ed4656e8a73e8668c992a1e4d3` |
+| HEAD | `a0fdd96e7d991ab4474be3972f60b04056d48692` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 95.39 FAIL; exploring more 2D/3D free weights
+mono 95.39 FAIL; H36M-FT MB + flip TTA no gain
 ## Progress
 
-- [x] smoothσ2 full bench → **95.39 mm** FAIL (−0.13 vs 95.52)
-- [x] MAG/TT/DA/STCFormer/geo/mirror rejected
-- [ ] Further free ONNX / RTMW3D-x path
+- [x] smoothσ2 full bench **95.39 mm** FAIL
+- [x] Rejected: MAG/TT/DA/STC/geo/L/X/FT-MB/flip-TTA/LOO-MLP
+- [x] unit tests 63 OK
+- [ ] Keep searching free levers
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -45,14 +46,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 95.39 mm; oracle~95; PA~68. Do not loosen.
+**Real mono ≤50:** 95.39 mm full; free oracle~95; PA~66.6. Do not loosen.
 ## Next step
 
-keep searching; maintain green matrix elsewhere
+continue free search; keep multicam/synth green
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:25:09Z | MotionBERT FT H36M ONNX exported; flip TTA 96.13 worse than 95.94 proxy |
 | 2026-12-19T00:17:48Z | DWPose/RTMPose-X need nondefault input shapes; L rejected |
 | 2026-12-19T00:17:21Z | RTMPose-L worse (99.6 vs 95.9 proxy); keep M |
 | 2026-12-19T00:15:04Z | no_stabilize 95.61; keep stabilize+σ2; error analysis JSON |
