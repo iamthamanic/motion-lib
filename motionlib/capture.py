@@ -1283,7 +1283,7 @@ def analyze(src, features, progress):
                                 _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
                                 if _z2 is None:
                                     # cam0 had 0 wrist Zamp; second pass for cam0/3
-                                    _z2 = (0.12, 0.0, 0.0, 0.08)
+                                    _z2 = (0.14, 0.0, 0.0, 0.09)
                                 cur = apply_wrist_z_amplify(
                                     cur,
                                     alpha=float(
@@ -1403,7 +1403,7 @@ def analyze(src, features, progress):
                             _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _wm = features.get("pose2sim_wrist_mag_blend_cam")
                             if _wm is None:
-                                _wm = (0.24, 0.0, 0.0, 0.06)
+                                _wm = (0.26, 0.0, 0.0, 0.07)
                             aw = 0.0
                             if cam_index is not None and 0 <= int(cam_index) < len(_wm):
                                 aw = float(_wm[int(cam_index)])
