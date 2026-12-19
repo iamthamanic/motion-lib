@@ -1232,6 +1232,17 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_ankle_z_amplify"] = True
+                            # Second-pass ankle Z on magank/softtip FK (proxy ~52.55).
+                            if features.get("pose2sim_ankle_z_amplify2", True):
+                                _az2 = features.get("pose2sim_ankle_z_amplify2_cam")
+                                if _az2 is None:
+                                    _az2 = (-0.05, -0.05, 0.10, -0.05)
+                                cur = apply_ankle_z_amplify(
+                                    cur,
+                                    cam_alphas=tuple(_az2),
+                                    cam_index=cam_index,
+                                )
+                                frames[0]["pose2sim_ankle_z_amplify2"] = True
                         if features.get("pose2sim_elbow_z_amplify", True):
                             from .pose2sim_residual import apply_elbow_z_amplify
 
