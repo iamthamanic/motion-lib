@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-18T23:57:00Z |
+| Updated (UTC) | 2026-12-19T00:01:06Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `e2b2dbf9a7226aed0945b33dabdb82e229627377` |
+| HEAD | `48c4c5d207be5d82f156aab3473215ed8bf723bf` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
@@ -54,6 +54,7 @@ pick best ablation; full rebench; keep searching free levers
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:01:06Z | heartbeat: ablation lift cache cam4 in progress |
 | 2026-12-18T23:57:00Z | MAG+TT mono 127.17 FAIL regression; multicam 21.27 held; defaults reverted |
 | 2026-12-18T23:56:05Z | heartbeat: real_benchmark MAG+TT still running |
 | 2026-12-18T23:52:27Z | WIP: starting full real_benchmark MAG+TT |
