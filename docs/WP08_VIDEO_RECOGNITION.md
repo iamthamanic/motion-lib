@@ -2,6 +2,8 @@
 
 **Overall: PARTIAL** (2026-12-19). Thresholds in `motionlib/acceptance.py` unchanged.
 
+Mono optimization loops are **stopped** for Final Production Release. Artifacts on **`archive/wp08-mono-partial`** only — see [`WP08_MONO_ARCHIVE.md`](WP08_MONO_ARCHIVE.md); **do not merge** to RC.
+
 ## Measured vs targets (calibrated Pose2Sim hold-out)
 
 | Metric | Measured | Target | Status |
@@ -52,7 +54,7 @@ Results artifact: `benchmarks/results/wp08-independent-videos.json` (from `bench
 
 ## Attempts exhausted on mono (free tooling)
 
-Best honest full-ingest mono: **53.80 mm** WP08 secured defaults (not ≤50; prior elz **54.14 mm**). Many post-processing and ensemble variants rejected or regressed; see `docs/CHANGELOG.md`. Oracle wrist stack ≈39 mm suggests residual headroom but not achieved end-to-end with current weights.
+Best **gated** full-ingest mono: **53.80 mm** WP08 secured defaults (not ≤50; prior elz **54.14 mm**). Many post-processing and ensemble variants rejected or regressed; see `docs/CHANGELOG.md`. Oracle wrist stack ≈39 mm suggests residual headroom but not achieved end-to-end with current weights.
 
 ## CLI
 
