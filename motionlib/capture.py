@@ -891,7 +891,15 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
             # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.55))
+            post_w = features.get("pose2sim_post_wrist_mp")
+            if post_w is None:
+                _cam_pw = (0.70, 0.55, 0.55, 0.65)
+                if cam_index is not None and 0 <= int(cam_index) < len(_cam_pw):
+                    post_w = _cam_pw[int(cam_index)]
+                else:
+                    post_w = 0.55
+            post_w = float(post_w)
+
             post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
@@ -1349,7 +1357,7 @@ def analyze(src, features, progress):
                             _src = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _am = features.get("pose2sim_ankle_mag_blend_cam")
                             if _am is None:
-                                _am = (0.45, 0.20, 0.10, 0.05)
+                                _am = (0.30, 0.20, 0.10, 0.0)
                             a = 0.0
                             if (
                                 cam_index is not None
