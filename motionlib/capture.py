@@ -1374,6 +1374,27 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
+                        if features.get("pose2sim_wrist_ft_blend", True):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _fw = features.get("pose2sim_wrist_ft_blend_cam")
+                            if _fw is None:
+                                _fw = (0.10, 0.0, 0.0, 0.05)
+                            fa = 0.0
+                            if cam_index is not None and 0 <= int(cam_index) < len(_fw):
+                                fa = float(_fw[int(cam_index)])
+                            if (
+                                fa > 0
+                                and lift_ft20 is not None
+                                and len(lift_ft20) == len(cur)
+                            ):
+                                cur = apply_limb_dir_blend(
+                                    cur,
+                                    lift_ft20,
+                                    wrist_alpha=fa,
+                                    ankle_alpha=0.0,
+                                )
+                                frames[0]["pose2sim_wrist_ft_blend"] = True
                         if features.get("pose2sim_wrist_mix_blend", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
