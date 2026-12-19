@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:00:17Z |
+| Updated (UTC) | 2026-12-19T06:00:55Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `702ad37b4b730bfb1f16e4460f600b408ee7654e` |
+| HEAD | `7769cb235eab2a7f8c08cef48b8a48c1ff585067` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-softiksh 56.10 recorded
+softik hip/knee wired
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-continue mono ≤50
+full bench softik-hk
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:00:55Z | WIP: softik hip per-cam + kn_w=5 proxy~54.67; starting full bench |
 | 2026-12-19T06:00:17Z | softiksh full: mono 56.10 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:56:37Z | WIP: revert retune4 overfit; softik sh_w per-cam proxy~54.93; starting full bench |
 | 2026-12-19T05:52:12Z | WIP: wrist0.35 ankle0.15 sigma1.1 post_w0.48 proxy~55.08; starting full bench |

@@ -1041,14 +1041,31 @@ def analyze(src, features, progress):
                         else:
                             sh_w = 2.0
                     sh_w = float(sh_w)
+                    # Per-cam hip pull (offline 2026-12-19) + strong knees → proxy ~54.67.
+                    _cam_hip = (0.2, 0.2, 0.5, 0.2)
+                    hip_w = features.get("pose2sim_soft_ik_hip_w")
+                    if hip_w is None:
+                        if (
+                            cam_index is not None
+                            and 0 <= int(cam_index) < len(_cam_hip)
+                        ):
+                            hip_w = _cam_hip[int(cam_index)]
+                        else:
+                            hip_w = 0.5
+                    hip_w = float(hip_w)
+                    kn_w = float(features.get("pose2sim_soft_ik_kn_w", 5.0))
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 8))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
                         weights[j] = tip_w
-                    for j in (6, 10, 13, 17):
+                    for j in (6, 10):
                         weights[j] = mid_w
+                    for j in (13, 17):
+                        weights[j] = kn_w
                     for j in (5, 9):
                         weights[j] = sh_w
+                    for j in (12, 16):
+                        weights[j] = hip_w
                     cur = corrected.copy()
                     for _ in range(max(1, n_iter)):
                         pred = _fk(root, q, off)
@@ -1066,6 +1083,8 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_soft_ik_mid_w"] = mid_w
                     frames[0]["pose2sim_soft_ik_base_a"] = base_a
                     frames[0]["pose2sim_soft_ik_sh_w"] = sh_w
+                    frames[0]["pose2sim_soft_ik_hip_w"] = hip_w
+                    frames[0]["pose2sim_soft_ik_kn_w"] = kn_w
                     frames[0]["pose2sim_recalibrate_offsets"] = True
                 else:
                     # Classic tip-restore: FK → snap BODY to target → re-solve.
