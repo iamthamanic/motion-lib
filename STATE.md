@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:20:47Z |
+| Updated (UTC) | 2026-12-19T04:20:57Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `2d753b3a3c73c29b14ace7da58cc2eb718d0a519` |
+| HEAD | `e8d7673c22a89c107c3289319b04e72528e37a06` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | postlimbcam 60.46 recorded |
 
@@ -54,6 +54,7 @@ cut below 60.46 toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:20:57Z | heartbeat: best 60.46 postlimbcam; joint/cam-shrink probes |
 | 2026-12-19T04:20:48Z | postlimbcam full: mono 60.46 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:17:03Z | WIP: cam postlimb heads s=0.12; proxy~60.69; starting full bench |
 | 2026-12-19T04:15:37Z | heartbeat: best 60.95; postlimb variants probing |
