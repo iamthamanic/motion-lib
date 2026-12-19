@@ -6,19 +6,30 @@
 
 | Field | Value |
 |---|---|
-| 2026-12-19T08:49:57Z | kneesho FULL mono 53.801 FAIL multicam 21.27 PASS (new best; proxy was ~52.93) |
-| Updated (UTC) | 2026-12-19T08:49:57Z |
-| Branch | `feature/motion-library-bootstrap` |
+| Updated (UTC) | 2026-12-19T08:53:00Z |
+| Branch | `goal/wp08-video` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | kneesho 53.80 new best |
+| Working tree | WP08 PARTIAL complete |
 
 ## Current task
 
-knee+sho FULL 53.80; hunt next mm toward ≤50
+WP08 video recognition — secured + gated (PARTIAL)
+## WP08 (video recognition)
+
+| Item | Value |
+|---|---|
+| Status | **PARTIAL** (no full video-recognition approval) |
+| Synth / mono / multicam | 6.60 / **53.80** / 21.27 mm |
+| Library + StoryPipe | Unblocked (`motionlib/video_recognition.py`) |
+| Secured defaults | knee/sho Zamp **off** (opt-in); wrist/ankle/elbow on |
+| Independent smokes | `wp08-independent-videos.json` (wave, NTU, OpenPose) |
+| Doc | `docs/WP08_VIDEO_RECOGNITION.md` |
+
 ## Progress
 
-- [x] tipz 54.27 → elz **54.14** new best (multicam 21.27 held)
-- [ ] knee+sho Zamp full validation (proxy ~52.93)
+- [x] WP08 gate + tests + docs + benchmark re-verify
+- [x] Mono best **53.80 mm** (kneesho full ≈wp08-verify; proxy did not hold)
+- [x] Independent video ingest smokes PASS
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -31,7 +42,7 @@ knee+sho FULL 53.80; hunt next mm toward ≤50
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-kneesho.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also `kneesho.json` ≈53.80).
 
 ## Test results
 
@@ -53,6 +64,8 @@ Merge `goal/wp08-video`; mono improvement remains research (opt-in knee/sho Zamp
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:53:00Z | WP08 PARTIAL shipped on goal/wp08-video: gate, verify 53.80mm, independent smokes |
+| 2026-12-19T08:49:57Z | kneesho FULL mono 53.801 FAIL; multicam 21.27 PASS |
 | 2026-12-19T08:39:45Z | heartbeat: kneesho PID 69018 running; elz 54.14 best; defaults True locked |
 | 2026-12-19T08:35:36Z | restored knee/sho defaults after WP08 flipped False; kill stale bench; restart |
 | 2026-12-19T08:29:56Z | heartbeat: elz 54.14 best; kneesho proxy~52.93 in flight; Trial_2 wrist retrain next |
