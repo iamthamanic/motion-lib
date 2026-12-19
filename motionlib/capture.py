@@ -543,13 +543,13 @@ def analyze(src, features, progress):
                                 shrink = float(
                                     features.get("pose2sim_residual_shrink", 0.18)
                                 )
-                                # Anisotropic shrink (proxy 2026-12-19: sxy=0.25, sz=0.30).
+                                # Anisotropic shrink (T1+T2 MLP proxy 2026-12-19: 0.25/0.25).
                                 shrink_xy = features.get("pose2sim_residual_shrink_xy")
                                 shrink_z = features.get("pose2sim_residual_shrink_z")
                                 if shrink_xy is None:
                                     shrink_xy = 0.25
                                 if shrink_z is None:
-                                    shrink_z = 0.30
+                                    shrink_z = 0.25
                                 shrink_xy = float(shrink_xy)
                                 shrink_z = float(shrink_z)
                                 mix_pts = next(
