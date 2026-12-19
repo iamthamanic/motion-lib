@@ -38,10 +38,21 @@
     "no_stabilize (95.61 worse)",
     "MotionBERT FT H36M ONNX export (~96/106 mm)",
     "flip-test TTA (96.13 vs 95.94)",
-    "wrist sphere Z (noop)"
+    "wrist sphere Z (noop)",
+    "calibrated ray+bone IK (coord mismatch ~500mm)",
+    "TTA Z residual via weak-persp (regressed)",
+    "RTMW3D-X naive SimCC decode (~727mm)",
+    "VideoPose3D H36M-CPN (worse alone)",
+    "LOO residual / bias (fails generalization)"
   ],
-  "best_full_benchmark_mm": 95.39,
+  "best_full_benchmark_mm": 92.41893663950253,
   "target_mm": 50.0,
   "thresholds_unchanged": true,
-  "updated_at": "2026-12-19T00:25:46Z"
+  "updated_at": "2026-12-19T00:35:10Z",
+  "promising": {
+    "videopose3d_coco_ensemble_proxy_mm": 93.07,
+    "weights": "mp0.30 mix0.20 mb0.25 vp0.25 + ankle_mp0.35 \u03c31.75",
+    "license": "CC-BY-NC for VideoPose3D weights",
+    "videopose3d_full_benchmark_mm": 92.41893663950253
+  }
 }

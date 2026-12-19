@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:31:41Z |
+| Updated (UTC) | 2026-12-19T00:35:10Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `224b4d7b07f55badc1547d82b64c173e7411519d` |
+| HEAD | `d2f17aaf3414c295a4f5114fabc739872c92982d` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-VP ensemble full real_benchmark
+mono 92.42 FAIL after VP
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -26,19 +26,20 @@ VP ensemble full real_benchmark
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **95.39 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **92.42 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-vp.json`.
 
 ## Test results
 
-- Prior: real_benchmark default avg **95.5158 mm**; multicam **21.2737 mm**
+- VP ensemble default avg **92.4189 mm**; multicam **21.2737 mm**; synth **6.60 mm**
 - Thresholds unchanged (`real_mono_mpjpe_mm` = 50)
+- VideoPose3D weights: CC-BY-NC (optional; local `~/.motionlib/models/`)
 
 ## Errors
 
@@ -46,14 +47,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 95.39 mm full; free oracle~95; PA~66.6. Do not loosen.
+**Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-await real_benchmark VP; keep searching if FAIL
+continue free search below 92; toward 50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:35:10Z | full real_benchmark VP: mono 92.42 FAIL multicam 21.27 PASS synth 6.60 |
+| 2026-12-19T00:32:13Z | heartbeat: real_benchmark VP PID 23779 running; synth smoke ingest ok |
 | 2026-12-19T00:31:41Z | VideoPose3D COCO wired; proxy ~93.07; bench PID 23439; thresholds held |
 | 2026-12-19T00:25:46Z | PR checks glance; FT-MB/flip rejected; mono 95.39 held |
 | 2026-12-19T00:25:09Z | MotionBERT FT H36M ONNX exported; flip TTA 96.13 worse than 95.94 proxy |
