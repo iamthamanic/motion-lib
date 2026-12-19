@@ -6,38 +6,41 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:15:29Z |
+| Updated (UTC) | 2026-12-19T01:20:50Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `882731416ad98da33be19fc66679784907155603` |
+| HEAD | `8a46c88` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
+| Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 84.99 FAIL best
+mono **83.93 mm** FAIL (new best); drive toward ≤50 with free methods
+
 ## Progress
 
-- [x] smoothσ2 full bench **95.39 mm** FAIL
-- [x] Rejected: MAG/TT/DA/STC/geo/L/X/FT-MB/flip-TTA/LOO-MLP
-- [x] unit tests 63 OK
-- [ ] Keep searching free levers
+- [x] MLP(256,128) shrink=0.18 full real_benchmark **83.93 mm** FAIL (was 84.99)
+- [x] Multicam **21.27** held; synth 6.60 prior
+- [x] Rejected: MAG/TT/DA/STC/geo/L/X/FT-MB/flip-TTA/soft2d/YOLO
+- [ ] Per-joint shrink + Trial_1 residual + temporal features
+- [ ] Keep searching free levers toward ≤50
+
 ## Quality matrix
 
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **84.99 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **83.93 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Test results
 
-- VP ensemble default avg **86.4362 mm**; multicam **21.2737 mm**; synth **6.60 mm**
+- MLP256 residual default avg **83.9325 mm**; multicam **21.2737 mm**; synth **6.60 mm**
 - Thresholds unchanged (`real_mono_mpjpe_mm` = 50)
 - VideoPose3D weights: CC-BY-NC (optional; local `~/.motionlib/models/`)
 
@@ -47,14 +50,17 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
+**Real mono ≤50:** 83.93 mm full (MLP256+VP+ankle); free PA~66–80. Do not loosen.
+
 ## Next step
 
-continue below 85 toward 50
+per-joint shrink + Trial_1 DLT residual features; continue free mono search
+
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:20:50Z | MLP256 full: mono **83.93** FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:15:29Z | MLP residual full: mono 84.99 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:12:14Z | rich014 full 86.44 flat vs prior; MLP residual sweep |
 | 2026-12-19T01:08:44Z | rich residual full: mono 86.44 FAIL multicam 21.27 PASS |

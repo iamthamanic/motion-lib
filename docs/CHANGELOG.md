@@ -2,7 +2,8 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
-- MLP Trial_2 residual + VideoPose3D: real mono **84.99 mm** FAIL; multicam PASS. Thresholds unchanged.
+- MLP(256,128) Trial_2 residual shrink=0.18: real mono **83.93 mm** FAIL; multicam PASS. Thresholds unchanged. Evidence: `real-benchmark-2026-12-19-mlp256.json`.
+- MLP Trial_2 residual + VideoPose3D: real mono **84.99 mm** FAIL; multicam PASS (superseded).
 - Rich Trial_2 residual (ens+mix+vp): real mono **86.44 mm** FAIL
 - Pose2Sim Trial_2 Ridge α=10 shrink=0.175 + VideoPose3D: real mono **88.04 mm** FAIL (superseded)
 - Pose2Sim Trial_2 residual (shrink 0.2) + VideoPose3D ensemble: real mono **89.78 mm** FAIL (superseded)
