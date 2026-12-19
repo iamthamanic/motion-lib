@@ -979,26 +979,59 @@ def analyze(src, features, progress):
                     q = solve(corrected, bone_offsets)
                 else:
                     q = solve(corrected)
-                # One tip-restore iteration: FK → snap BODY to target → re-solve.
-                # Offline ~0.25 mm vs single resolve (proxy ~61.56).
-                tip_iters = int(features.get("pose2sim_tip_restore_iters", 1))
-                if tip_iters > 0:
+                # Soft-IK packing: weighted FK→lerp→recalib loop prioritizes
+                # wrists/ankles (tips) and elbows/knees. Offline 2026-12-19 with
+                # extremity cam_shrink retune → proxy ~56.28 mm (vs tip1 ~57.15).
+                # Falls back to classic tip-restore when soft_ik is disabled.
+                if features.get("pose2sim_soft_ik", True):
                     from .rig import fk as _fk
 
                     off = bone_offsets if bone_offsets is not None else OFFSETS
-                    blend = float(features.get("pose2sim_tip_restore_blend", 1.0))
-                    cur = corrected
-                    for _ in range(tip_iters):
+                    tip_w = float(features.get("pose2sim_soft_ik_tip_w", 4.0))
+                    mid_w = float(features.get("pose2sim_soft_ik_mid_w", 3.0))
+                    base_a = float(features.get("pose2sim_soft_ik_base_a", 0.25))
+                    n_iter = int(features.get("pose2sim_soft_ik_iters", 8))
+                    weights = np.ones(20, dtype=float)
+                    for j in (7, 11, 14, 18):
+                        weights[j] = tip_w
+                    for j in (6, 10, 13, 17):
+                        weights[j] = mid_w
+                    cur = corrected.copy()
+                    for _ in range(max(1, n_iter)):
                         pred = _fk(root, q, off)
-                        for j in (5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18):
-                            pred[:, j] = (1.0 - blend) * pred[:, j] + blend * target[
-                                :, j
-                            ]
+                        for j in range(20):
+                            a = min(1.0, base_a * float(weights[j]))
+                            pred[:, j] = (1.0 - a) * pred[:, j] + a * target[:, j]
                         pred[:, 0] = pred[:, [12, 16]].mean(1)
                         cur = pred
-                        if bone_offsets is not None:
-                            q = solve(cur, bone_offsets)
-                        else:
-                            q = solve(cur)
-                    frames[0]["pose2sim_tip_restore_iters"] = tip_iters
+                        off = calibrate_offsets(cur)
+                        q = solve(cur, off)
+                    bone_offsets = off
+                    frames[0]["pose2sim_soft_ik"] = True
+                    frames[0]["pose2sim_soft_ik_iters"] = int(n_iter)
+                    frames[0]["pose2sim_recalibrate_offsets"] = True
+                else:
+                    # Classic tip-restore: FK → snap BODY to target → re-solve.
+                    tip_iters = int(features.get("pose2sim_tip_restore_iters", 1))
+                    if tip_iters > 0:
+                        from .rig import fk as _fk
+
+                        off = bone_offsets if bone_offsets is not None else OFFSETS
+                        blend = float(
+                            features.get("pose2sim_tip_restore_blend", 1.0)
+                        )
+                        cur = corrected
+                        for _ in range(tip_iters):
+                            pred = _fk(root, q, off)
+                            for j in (5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18):
+                                pred[:, j] = (1.0 - blend) * pred[
+                                    :, j
+                                ] + blend * target[:, j]
+                            pred[:, 0] = pred[:, [12, 16]].mean(1)
+                            cur = pred
+                            if bone_offsets is not None:
+                                q = solve(cur, bone_offsets)
+                            else:
+                                q = solve(cur)
+                        frames[0]["pose2sim_tip_restore_iters"] = tip_iters
     return root, q, out_fps, frames, bone_offsets

@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:26:45Z |
+| Updated (UTC) | 2026-12-19T05:29:43Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1430831005087609a2ff3ceb7d1df737a8c17a1b` |
+| HEAD | `d305cd3ccd216f8f1fecc531cdc8d58967fbe18b` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-cscombo 57.45 recorded
+soft-IK wired proxy~56.28
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-wrist/ankle extremity attacks
+full bench soft-IK
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:29:43Z | WIP: soft-IK tip_w4 mid_w3 a0.25 n8 + ext CS; proxy~56.28; starting full bench |
 | 2026-12-19T05:26:45Z | cscombo full: mono 57.45 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:23:00Z | WIP: postpca CS (0.25,0.20,0.40,0.55) + bone0.65 el0.30 wr0.30 post_w0.55 proxy~57.18; starting full bench |
 | 2026-12-19T05:21:52Z | ens3 full: mono 57.65 FAIL multicam 21.27 PASS (new best) |
