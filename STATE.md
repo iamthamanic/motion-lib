@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:54:47Z |
+| Updated (UTC) | 2026-12-19T01:57:17Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ed358e1f43f0a2843f74ee848b7585393a3f410d` |
+| HEAD | `d1118da4b985f6fad60f75acd799dc4eb311fffc` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 81.96 FAIL honest (T2-only cam MLP); drive toward 50
+aug-distill T2 cam MLP proxy 81.84; full bench
 ## Progress
 
 - [x] Trial_1≡SP purged; honest T2-only full **81.96 mm** FAIL
@@ -49,11 +49,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 81.96 mm honest; wrists/ankles dominate. Do not loosen.
 ## Next step
 
-more free Trial_2-safe methods toward ≤50
+record aug-distill full; continue free mono
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:57:17Z | 2026-12-19T01:58:00Z aug-distill cam MLP proxy 81.84; starting full bench |
 | 2026-12-19T01:54:47Z | 2026-12-19T01:54:42Z honest T2-only full: mono 81.96 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:52:00Z | 2026-12-19T01:52:00Z CRITICAL: Trial_1==SP; invalidated 79.41/81.53; Trial_2-only cam proxy 82.2; re-bench |
 | 2026-12-19T01:45:31Z | 2026-12-19T01:45:00Z heartbeat: camMLP 79.41 held; 144d/FT/temporal flat; continue |
