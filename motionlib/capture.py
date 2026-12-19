@@ -1250,6 +1250,22 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_wrist_z_amplify"] = True
+                            if features.get("pose2sim_wrist_z_amplify2", True):
+                                _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
+                                if _z2 is None:
+                                    # cam0 had 0 wrist Zamp; second pass for cam0/3
+                                    _z2 = (0.12, 0.0, 0.0, 0.08)
+                                cur = apply_wrist_z_amplify(
+                                    cur,
+                                    alpha=float(
+                                        features.get(
+                                            "pose2sim_wrist_z_amplify_alpha", 0.09
+                                        )
+                                    ),
+                                    cam_alphas=tuple(_z2),
+                                    cam_index=cam_index,
+                                )
+                                frames[0]["pose2sim_wrist_z_amplify2"] = True
                         if features.get("pose2sim_ankle_z_amplify", True):
                             _az = features.get("pose2sim_ankle_z_amplify_cam")
                             if _az is None:
@@ -1374,7 +1390,7 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
-                        if features.get("pose2sim_wrist_ft_blend", True):
+                        if features.get("pose2sim_wrist_ft_blend", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
                             _fw = features.get("pose2sim_wrist_ft_blend_cam")
