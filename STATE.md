@@ -21,10 +21,10 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:08:00Z |
+| Updated (UTC) | 2026-12-19T10:12:00Z |
 | Branch | `goal/wp13-github` |
-| HEAD | `ca3fff792564728ab6cc90bb7accffb39d1fb418` |
-| PR | WP13 → `goal/wp09-integration` (open after push) |
+| HEAD | `df444c189ed0229170da79e71394dd470402b035` |
+| PR | https://github.com/iamthamanic/motion-lib/pull/17 → `goal/wp09-integration` |
 
 ## WP13 deliverable
 
