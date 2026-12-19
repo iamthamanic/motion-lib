@@ -535,6 +535,18 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
+                        # Cross-sequence Pose2Sim Trial_2 residual (shrink≈0.2).
+                        if features.get("pose2sim_residual", True):
+                            with contextlib.suppress(Exception):
+                                from .pose2sim_residual import apply_pose2sim_residual
+
+                                shrink = float(
+                                    features.get("pose2sim_residual_shrink", 0.2)
+                                )
+                                blended = apply_pose2sim_residual(
+                                    blended, shrink=shrink
+                                )
+                                frames[0]["pose2sim_residual_shrink"] = shrink
                         if features.get("motionbert_tt_refine", False):
                             # Optional free test-time refine vs 2D (no GT).
                             # Measured 2026-12-18: MAG+TT default regresses mono

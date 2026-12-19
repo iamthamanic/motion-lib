@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:48:21Z |
+| Updated (UTC) | 2026-12-19T00:52:49Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `6e5c3fb98cd07e7da5360c19a3398f21e837e0b8` |
+| HEAD | `8cb215262e59432e92bb593e29b649aeeaebd8e9` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono still FAIL 92.42
+Trial2 residual shrink full bench
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -50,11 +50,13 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-vp.json`.
 **Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-next free mono lever
+await residual real_benchmark
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:52:49Z | pose2sim residual shrink0.2 proxy 90.88; synth 6.60; starting full bench |
+| 2026-12-19T00:48:26Z | YOLO11-pose 2D rejected (212mm); upsample MixSTE experiment |
 | 2026-12-19T00:48:21Z | YOLO rejected; MixSTE upsample hung/killed; best VP 92.42 FAIL; continue |
 | 2026-12-19T00:43:46Z | Trial_2 cross-seq residual hurts SP (118/158 vs 92); bbox/domain gap; best still VP 92.42 |
 | 2026-12-19T00:41:21Z | heartbeat: soft2d rejected 102.65; best VP 92.42; axis/MB243 flat |
