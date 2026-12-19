@@ -495,13 +495,17 @@ def analyze(src, features, progress):
                                 ],
                                 max_mps=features.get("jump_clamp_mps") or 8.0,
                             )
-                        else:
-                            from scipy.ndimage import gaussian_filter1d
+                        # Extra temporal smooth after ensemble — offline ablation
+                        # preferred σ≈2.0 (~2 mm proxy gain; thresholds unchanged).
+                        from scipy.ndimage import gaussian_filter1d
 
+                        ens_sigma = float(features.get("motionbert_smooth_sigma", 2.0))
+                        if ens_sigma > 0:
                             for start, stop in zip(boundaries, boundaries[1:]):
                                 pts[start:stop] = gaussian_filter1d(
-                                    pts[start:stop], 0.85, axis=0
+                                    pts[start:stop], ens_sigma, axis=0
                                 )
+                            frames[0]["motionbert_smooth_sigma"] = ens_sigma
                         frames[0]["motionbert_ensemble"] = True
                         frames[0]["motionbert_models"] = used_names
         except Exception:

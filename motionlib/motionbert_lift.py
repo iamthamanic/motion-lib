@@ -21,6 +21,10 @@ import numpy as np
 _MODEL_CANDIDATES = (
     ("mixste_3d_243.onnx", "https://huggingface.co/jaybanez/MixSTE-3d-ONNX/resolve/main/mixste_3d_243.onnx"),
     (
+        "stcformer_3d_27.onnx",
+        "https://huggingface.co/jaybanez/STCFormer-3d-ONNX/resolve/main/stcformer_3d_27.onnx",
+    ),
+    (
         "motionagformer_3d_243.onnx",
         "https://huggingface.co/jaybanez/MotionAGFormer-3d-ONNX/resolve/main/motionagformer_3d_243.onnx",
     ),
@@ -78,6 +82,7 @@ def available_lifters(
     if include_all:
         names = [
             "mixste_3d_243.onnx",
+            "stcformer_3d_27.onnx",
             "motionagformer_3d_243.onnx",
             "motionagformer_3d_27.onnx",
             "motionbert3d_243.onnx",
@@ -91,9 +96,10 @@ def available_lifters(
     if mix is not None:
         out.append(mix)
     if include_mag:
-        mag = _ok("motionagformer_3d_243.onnx")
-        if mag is not None:
-            out.append(mag)
+        for name in ("stcformer_3d_27.onnx", "motionagformer_3d_243.onnx"):
+            p = _ok(name)
+            if p is not None:
+                out.append(p)
     mb_order = []
     if include_slow:
         mb_order.append("motionbert3d_243.onnx")

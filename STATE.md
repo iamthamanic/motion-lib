@@ -6,21 +6,22 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:01:06Z |
+| Updated (UTC) | 2026-12-19T00:06:29Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `48c4c5d207be5d82f156aab3473215ed8bf723bf` |
+| HEAD | `1fb9168bd166d4755a7819119f0df3d811bf9f0f` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono: MAG+TT REGRESSED to 127.17 — defaults off; running ablation cache sweep
+mono: STCFormer no gain; shipping ensemble smooth σ=2; full rebench
 ## Progress
 
-- [x] MAG+TT full bench → **127.17 mm** REGRESSION (prior 95.52)
-- [x] Defaults: motionbert_mag=False, motionbert_tt_refine=False
-- [ ] Ablation sweep with lift cache
-- [ ] Next free lever + rebench
+- [x] MAG+TT regressed to 127.17 — defaults off
+- [x] Ablation cache: best smoothσ2 ≈95.94 proxy
+- [x] Depth-Anything / geometric / STCFormer — no gain or worse
+- [x] Ship motionbert_smooth_sigma=2.0 after ensemble
+- [ ] Full real_benchmark with smooth σ=2
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -46,14 +47,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-18-mp035.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 95.52 baseline; MAG+TT hurt (+32 mm). Exploring ablations. Do not loosen threshold.
+**Real mono ≤50:** free-lifter oracle ~95 mm; PA floor ~68. Smooth σ=2 best tiny gain. Do not loosen threshold.
 ## Next step
 
-pick best ablation; full rebench; keep searching free levers
+record smoothσ2 real_benchmark; keep searching free levers
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:06:29Z | STCFormer avg 117 alone / 98.4 ens; smoothσ2 proxy 95.94; DA/MAG/TT/geo hurt |
 | 2026-12-19T00:01:06Z | heartbeat: ablation lift cache cam4 in progress |
 | 2026-12-18T23:57:00Z | MAG+TT mono 127.17 FAIL regression; multicam 21.27 held; defaults reverted |
 | 2026-12-18T23:56:05Z | heartbeat: real_benchmark MAG+TT still running |
