@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:18:12Z |
+| Updated (UTC) | 2026-12-19T05:21:52Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1572e409891c1bfd9e9c1314099a8784bf1ca529` |
+| HEAD | `522816a558f6d2363e6c2fc6cd28ef3a191a6885` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-ens2 57.69 recorded
+ens3 57.65 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,7 @@ continue mono ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:21:52Z | ens3 full: mono 57.65 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:18:12Z | WIP: ens MP0.18 FT0.18 Mix0.12 proxy~57.39; starting full bench |
 | 2026-12-19T05:17:48Z | ens2 full: mono 57.69 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:14:09Z | WIP: ens MP0.15 FT0.22 Mix0.15 proxy~57.44; starting full bench |
