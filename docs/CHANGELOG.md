@@ -2,7 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
-- FT-elbow/knee dir + MixSTE wr/an + cam extremity Ridge (s=0.08): proxy **~59.04 mm** (full bench pending). Evidence TBD: `real-benchmark-2026-12-19-extremity.json`.
+- FT-elbow/knee dir + MixSTE wr/an + cam extremity Ridge (s=0.08): real mono **59.36 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-extremity.json`.
 - MixSTE elbow-dir α=0.25 + cam postlimb: real mono **60.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-elbowdir.json`.
 - Cam-matched post-limb Ridge (s=0.12): real mono **60.46 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimbcam.json`.
 - Post-limb Ridge (s=0.08) + wrist smooth σ=1.25: real mono **60.95 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimb2.json`.
