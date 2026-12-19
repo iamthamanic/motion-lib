@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:25:09Z |
+| Updated (UTC) | 2026-12-19T00:25:46Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a0fdd96e7d991ab4474be3972f60b04056d48692` |
+| HEAD | `28ae81bcf3a4ea45063353737c6213feb5ea6d38` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
@@ -54,6 +54,7 @@ continue free search; keep multicam/synth green
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:25:46Z | PR checks glance; FT-MB/flip rejected; mono 95.39 held |
 | 2026-12-19T00:25:09Z | MotionBERT FT H36M ONNX exported; flip TTA 96.13 worse than 95.94 proxy |
 | 2026-12-19T00:17:48Z | DWPose/RTMPose-X need nondefault input shapes; L rejected |
 | 2026-12-19T00:17:21Z | RTMPose-L worse (99.6 vs 95.9 proxy); keep M |

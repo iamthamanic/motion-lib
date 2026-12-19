@@ -35,9 +35,13 @@
     "RTMPose-L 2D",
     "RTMPose-X input mismatch",
     "DWPose needs custom preproc",
-    "no_stabilize (95.61 worse)"
+    "no_stabilize (95.61 worse)",
+    "MotionBERT FT H36M ONNX export (~96/106 mm)",
+    "flip-test TTA (96.13 vs 95.94)",
+    "wrist sphere Z (noop)"
   ],
   "best_full_benchmark_mm": 95.39,
   "target_mm": 50.0,
-  "thresholds_unchanged": true
+  "thresholds_unchanged": true,
+  "updated_at": "2026-12-19T00:25:46Z"
 }
