@@ -147,7 +147,15 @@ if __name__ == "__main__":
         # (same Calib.qca as SinglePerson; no SinglePerson GT used in training).
         ids = []
         for i, f in enumerate(files):
-            feats = {"pose2sim_residual_cam": i}
+            # Pin mono-hunt Zamp stack on for measured default path (thresholds unchanged).
+            feats = {
+                "pose2sim_residual_cam": i,
+                "pose2sim_wrist_z_amplify": True,
+                "pose2sim_ankle_z_amplify": True,
+                "pose2sim_elbow_z_amplify": True,
+                "pose2sim_knee_z_amplify": True,
+                "pose2sim_shoulder_z_amplify": True,
+            }
             if mode == "fast":
                 feats["fast"] = True
             ids.append(ingest(f, feats)["id"])
