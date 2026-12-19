@@ -1,0 +1,4687 @@
+{
+  "schema": "motionlib.dedup/1",
+  "count": 449,
+  "entries": [
+    {
+      "id": "00000000000a",
+      "title": "Winken",
+      "source_sha256": null,
+      "motion_sig": "539fde28be6db134d9bd8960",
+      "frames": 48,
+      "fps": 24,
+      "license": "unreviewed",
+      "family_id": null
+    },
+    {
+      "id": "00ab27b3838c",
+      "title": "accad:Male2_B5_WalkBackwards / Male2_B5_WalkBackwards",
+      "source_sha256": "736e9c33d4928ef3ecb246c0f379375821c7cf2cf110e590131fcd8b7f8f1987",
+      "motion_sig": "709b062b2faa90ad9e3bb650",
+      "frames": 190,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "019d268dbe81",
+      "title": "cmu:03_03 / 03_03",
+      "source_sha256": "e32073a620ab5b11c598c7227990a216b6decdbad4cd047fb3579109e70ce067",
+      "motion_sig": "7ab968c61fa1f587ed00cb8e",
+      "frames": 1140,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "02ad7d36780f",
+      "title": "accad:Female1_A09_LieT2 / Female1_A09_LieT2",
+      "source_sha256": "6db688e8659c91461bd8fec58a3ea4392966abedbd09fed0b786fc7849b38272",
+      "motion_sig": "449bc3b615a4285c6379c609",
+      "frames": 237,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "02d6270287d1",
+      "title": "cmu:05_09 / 05_09",
+      "source_sha256": "830f15c9b2aba81eb63caef8342a6c5a40b828aef79722c3221c73da6b18a305",
+      "motion_sig": "d46fe433088044878a4b21a1",
+      "frames": 285,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0427217ed236",
+      "title": "cmu:08_11 / 08_11",
+      "source_sha256": "bfae5b6a26ade217c171e3ba028d8a01af9f95e908328e611bd7d9c2a8616d9c",
+      "motion_sig": "23c8c95b37fa28e63f4e1eea",
+      "frames": 93,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "05773f1779e5",
+      "title": "accad:Female1_C13_RunTurnLeft135 / Female1_C13_RunTurnLeft135",
+      "source_sha256": "eae4869ebeba19aa7c43d6e88f1fb65ca525eb59c86ccaa8ab25a9e734882d3b",
+      "motion_sig": "62b82b661ed4b049a9271444",
+      "frames": 83,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "05a3eb5e5d13",
+      "title": "accad:Female1_B04_StandToWalkBack / Female1_B04_StandToWalkBack",
+      "source_sha256": "e3bdcecacffce678751c9d1aee9ce828375b2d9aa60a2d0bc9999154d6f5d30f",
+      "motion_sig": "f07d65562372fe7b699de17a",
+      "frames": 221,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0617e76a28fa",
+      "title": "accad:Male2_E22_DuckRight / Male2_E22_DuckRight",
+      "source_sha256": "210ad1724a06c21161e659d75a0521fea9a52b7aca4291a528746ae896a420e7",
+      "motion_sig": "601cece6ebf5407c96ed86bd",
+      "frames": 77,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "064abd09bb34",
+      "title": "cmu:08_02 / 08_02",
+      "source_sha256": "fa3908bdd8d1842e4c9efd2c91ee94d76d82ebd4049d9468435ce82245bd11a0",
+      "motion_sig": "a2651c306bb33ddaae58ceac",
+      "frames": 77,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0729e4d4fa43",
+      "title": "accad:Female1_C12_RunTurnLeft45 / Female1_C12_RunTurnLeft45",
+      "source_sha256": "93910a24928e4b966f29e0912c80384baf0b04c5e7425cf8fdb8d8fffe9a1bfd",
+      "motion_sig": "6d66a3dd802799fac5a19f90",
+      "frames": 76,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "072d8160c8ef",
+      "title": "accad:Male2_B18_WalkToLeapToWalk / Male2_B18_WalkToLeapToWalk",
+      "source_sha256": "645b94b4f932b33c8dafd6c7fd7ef772e777c86f7cf588c5633f996174fa1ce0",
+      "motion_sig": "814c664adcfa1427ea50e35d",
+      "frames": 125,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "07b21d104ba9",
+      "title": "accad:Male1_C16_RunTurnRight135 / Male1_C16_RunTurnRight135",
+      "source_sha256": "949792c1a13247abf92d455bfea77ccdb73cd19367d954aa11564bb9d8d9ecd2",
+      "motion_sig": "08b802084c05a878fc81ce1a",
+      "frames": 72,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "08c34ba03f1e",
+      "title": "accad:Female1_C27_CrouchToRun1 / Female1_C27_CrouchToRun1",
+      "source_sha256": "624156d784575e95d6c6e493baa57d4d8506a282b49785bcbc1d17f6b96e6502",
+      "motion_sig": "64e4ec4fb0ff78f7912f70e9",
+      "frames": 88,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "09282bd5ee07",
+      "title": "accad:Male1_C13_RunTurnLeft135 / Male1_C13_RunTurnLeft135",
+      "source_sha256": "7225905a686f8834cc1cf1d5b035de2998c80ae36d1ecf1dafcc9e67e580717e",
+      "motion_sig": "0f5d9fc8d23b7f7f6d0f5c20",
+      "frames": 75,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0991d1adb845",
+      "title": "accad:Male2_A3_SwingArms / Male2_A3_SwingArms",
+      "source_sha256": "dbf142b4062bb5af4137e02c1c0767421068e1b73ac456c0f73872b2cb5dd8ce",
+      "motion_sig": "9e31a0ea7ab57f23916705c7",
+      "frames": 320,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0b3cd1383675",
+      "title": "cmu:13_02 / 13_02",
+      "source_sha256": "636265a85b5f0a1b7546ae20362d273b84dbc828f50f3939237b3544f22ac050",
+      "motion_sig": "205313c81537bfddfb41462e",
+      "frames": 869,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0b874c28c085",
+      "title": "accad:Male2_B20_WalkWithBox / Male2_B20_WalkWithBox",
+      "source_sha256": "7b387692b75e3c2a92c595abaff5f93b97496df844c88ca3b674fd9c288de516",
+      "motion_sig": "4cc80c13b512557ba6f6f28f",
+      "frames": 138,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0bc34e43a88f",
+      "title": "accad:Female1_B11_WalkTurnLeft135 / Female1_B11_WalkTurnLeft135",
+      "source_sha256": "33b4d3b9a2398df752e3fe192922d6e63d1b14c922da24eff688064f60c9955d",
+      "motion_sig": "8002ad2d64ed8ffbf636487f",
+      "frames": 246,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0c07c3360877",
+      "title": "cmu:05_20 / 05_20",
+      "source_sha256": "29740d08215d86824c767fcf974a274801500251039dc917f030474b7664f1a8",
+      "motion_sig": "87da5225cca057c3dabf6e65",
+      "frames": 273,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0ceef9a0265d",
+      "title": "100style:Akimbo_FR / Akimbo_FR part2",
+      "source_sha256": "fd332a2aef82e3e85b7b6591c21888b3f2a5ff5e38363b96359ee827a5c39b93",
+      "motion_sig": "41d67db4b2670b405a28d400",
+      "frames": 467,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "0cef1dee9127",
+      "title": "cmu:02_07 / 02_07",
+      "source_sha256": "40999e80d85823b2a10f0d1175065d86543d22cd115bad759d3c10ddf712c6de",
+      "motion_sig": "3df4f2bea274f35d9c2008bc",
+      "frames": 560,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0d7c72146629",
+      "title": "accad:Male2_E11_BlockLeftHigh / Male2_E11_BlockLeftHigh",
+      "source_sha256": "5d236f72108468793d87242c7c99e30e496e0ea7a3434922a77276265913e629",
+      "motion_sig": "30cd9c176fde087eda620e0d",
+      "frames": 82,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0dd97b2938a6",
+      "title": "cmu:05_04 / 05_04",
+      "source_sha256": "9d3e7044004cf63ae7bcf2248729a101e516b8daaab9d77c4972771d926de27f",
+      "motion_sig": "3a0d103931cf1d52912ab532",
+      "frames": 299,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0e1f08048305",
+      "title": "accad:Female1_B27_SkipToWalk1 / Female1_B27_SkipToWalk1",
+      "source_sha256": "62d1c05490267fda80354616addecff07f55193d2abf233bbbd186fa2067713f",
+      "motion_sig": "ca35feddcb22212b0e3f0d81",
+      "frames": 203,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0e5fe230ed22",
+      "title": "accad:Male1_B8_WalkBackToForward / Male1_B8_WalkBackToForward",
+      "source_sha256": "4921916e7c92c22c7ba4986418df59c735a3b4852350777111d86f7908a3eb72",
+      "motion_sig": "4e9632350fe28aa7eb0e59a8",
+      "frames": 384,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0e678c5aa11c",
+      "title": "accad:Male2_G18_PushKickRight / Male2_G18_PushKickRight",
+      "source_sha256": "dd9681292f5a0af6427f3361f607b562f57bf75dcf96ccffcc3d911f3ac5865e",
+      "motion_sig": "10067c583cad43fb7337fb9f",
+      "frames": 88,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0f3b1be08215",
+      "title": "accad:Male2_D12_ReadyToTaunt1ToReady / Male2_D12_ReadyToTaunt1ToReady",
+      "source_sha256": "ccc6f401b0ba33fd01c0fd42fe56b9efc136facb87ccf7f7761ebc9690c590b2",
+      "motion_sig": "72121625d61aeb9e133a82e8",
+      "frames": 162,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "0f459a56783c",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Walk_Formal_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "45cace755dcc89cfad5609c2",
+      "frames": 33,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "0f56262abbeb",
+      "title": "cmu:05_18 / 05_18",
+      "source_sha256": "70d1ed45aa696f2fd6ca5a02ea1ba7517fdd86ccf816e2757d055360de3c3cbf",
+      "motion_sig": "fbcb2b7b7fca5125e1b0be00",
+      "frames": 456,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "0fc67fba896a",
+      "title": "accad:Male2_E1_TurnAroundRight / Male2_E1_TurnAroundRight",
+      "source_sha256": "c8fece1ff576b4f443155605ffbb268c4a83c499fb5e34a0c13f45e45cff1247",
+      "motion_sig": "bf1ef46c3d9952d40d143d4d",
+      "frames": 431,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "109e55d3d3af",
+      "title": "cmu:13_08 / 13_08",
+      "source_sha256": "a83e4d2c6707d450ccff3a677eeaf4675d9efdb9b6202d4f7567a6067ba073b2",
+      "motion_sig": "59cb4928fd00b92ae181e4ad",
+      "frames": 400,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "11a2e5731a4c",
+      "title": "accad:Male2_E16_BodyJabLeft / Male2_E16_BodyJabLeft",
+      "source_sha256": "68c84db089c4c215cdae8ad2e060121de2dcc9f4ea7e14de972f7e38edb1cc0f",
+      "motion_sig": "2ccf7bd23451b44f4fcbf856",
+      "frames": 77,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "1409bd125a4b",
+      "title": "cmu:01_10 / 01_10",
+      "source_sha256": "b663fe0872c7d0d7ba0d61db48192053b2ba91cceb6206f514dbb9733adbbb4b",
+      "motion_sig": "73b6c1d13ca21bc1ad70adf5",
+      "frames": 815,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "142cd54a5316",
+      "title": "accad:Female1_A06_LiftBox / Female1_A06_LiftBox",
+      "source_sha256": "ef02cc12a50dd445d1ffd55661bb28f4fa7d00f0c542d11e0efe2d9fac1fea05",
+      "motion_sig": "e1c23e213598923986e59dfb",
+      "frames": 252,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "14539447f008",
+      "title": "100style:Akimbo_ID / Akimbo_ID",
+      "source_sha256": "5669e8987c17ea66beb54e575ed670fcc88b1d55f344e33d1c4ce7fe4e4c3e29",
+      "motion_sig": "40c2c8468ae855e0aad9d626",
+      "frames": 827,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "14ae94bfc7f2",
+      "title": "cmu:02_02 / 02_02",
+      "source_sha256": "569a1dcb5dba169249761fe32c9fc1e5fed5e75db43bd50576a514e57d1ca7a1",
+      "motion_sig": "241671ffac7b3ec7a0590ea2",
+      "frames": 74,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "17ffe4f187f1",
+      "title": "cmu:10_01 / 10_01",
+      "source_sha256": "eae9408ca4e979439700a537ab488e95dfef6b9804936af792c6daafd1ad497d",
+      "motion_sig": "f5b1fce0369bf60fb7d9eef9",
+      "frames": 200,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "19f23e4daffb",
+      "title": "cmu:02_03 / 02_03",
+      "source_sha256": "6f4d38b92b041221030de2e1058903e0f7a8fa08f9c6c9efabf7df9a128011ac",
+      "motion_sig": "01d4b4ab462232c35ae81eea",
+      "frames": 43,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "1a52199c050e",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Push_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "56351cbee62597f1929db5de",
+      "frames": 65,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "1aa187baa357",
+      "title": "accad:Male1_C02_RunToStand / Male1_C02_RunToStand",
+      "source_sha256": "0ad2dbdfa9753f4d57a3eae73ca3592111df040dd124c2d47822bcd54a5c86a9",
+      "motion_sig": "a72ce8bd075ddb40cd162ef6",
+      "frames": 99,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "1d0d35193cbc",
+      "title": "accad:Male2_D14_ReadyToCrouch / Male2_D14_ReadyToCrouch",
+      "source_sha256": "4a7a4ff9d9fe51ce0c824b45cb3398c51b2e5151a7ba211e0a80e582012c398d",
+      "motion_sig": "ec9827da57c8a7664666d7eb",
+      "frames": 100,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "1d89f8445bab",
+      "title": "100style:Aeroplane_TR1 / Aeroplane_TR1 part1",
+      "source_sha256": "8f8f800b8a363d1fbc93b02a1c4d2c9e8f71073e2fc3ab28fb072f84cca6c7cd",
+      "motion_sig": "54ee7f1ea60c9dc59820337f",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "1e36aecebd2a",
+      "title": "accad:Female1_A04_Look / Female1_A04_Look",
+      "source_sha256": "615c8f53eebd89f12b3ca30fcbb0c5c472679383f92a58405f7b1ad1fb7f5bbf",
+      "motion_sig": "7ec01d4018aa6d9ed0f270ff",
+      "frames": 639,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "1e5a8b77923d",
+      "title": "accad:Male2_B23_SideStepRight / Male2_B23_SideStepRight",
+      "source_sha256": "bd3f28bd438e3d69dfec7d86ed5a6d6348bcaeda51d7001cdb2275fd5443e2ce",
+      "motion_sig": "05557ca92f3c4cb862c49124",
+      "frames": 91,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "1fafa24fa42f",
+      "title": "cmu:05_01 / 05_01",
+      "source_sha256": "3d33195f4bee48b2dd2a742dc26044ce5bb09651ae9d67a5acbf50b44e3b17b1",
+      "motion_sig": "eb331735510aecdd304ff87b",
+      "frames": 149,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2009b30e0654",
+      "title": "accad:Female1_B07_WalkBackwardsTurnForwards / Female1_B07_WalkBackwardsTurnForwards",
+      "source_sha256": "80b5c84bd3348f45c8cfa9100449335248ed0fd70361827971672e03fd749754",
+      "motion_sig": "df199138f735f74410fce5aa",
+      "frames": 261,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "217d6832f71c",
+      "title": "cmu:09_11 / 09_11",
+      "source_sha256": "1ecc12d8ae242f271d8e1b17ac9b204d1c71cb17d06ba881bc1915a5b72dc712",
+      "motion_sig": "f57e4a24f1ff4c6e41ba1826",
+      "frames": 41,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "21a9e0336b0e",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Spell_Simple_Exit",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "a127bbbffb3ab153545ad167",
+      "frames": 11,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "236580395b0f",
+      "title": "accad:Female1_D5_RandomStuff2 / Female1_D5_RandomStuff2",
+      "source_sha256": "4fef80dd913810aebe5d1b40cd20fe346515b99848c09fb89604bbf7632c1840",
+      "motion_sig": "a72d713089fea9a714d93840",
+      "frames": 500,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "23a0124e85c2",
+      "title": "100style:Aeroplane_ID / Aeroplane_ID",
+      "source_sha256": "f8c8cc48fc5914a470359f7a53580d72882cc456b591085a299c9b2d42b15471",
+      "motion_sig": "82bbef733d0362c058969eea",
+      "frames": 896,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "23d0136d01f4",
+      "title": "accad:Female1_B02_WalkToStand / Female1_B02_WalkToStand",
+      "source_sha256": "9a82df427de32c52034fe2bbfb8a7cd4332efd6b8f37ae9818ed7027bb881a3e",
+      "motion_sig": "8b25661b3e1c70afac04ef78",
+      "frames": 166,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "24319a050927",
+      "title": "cmu:02_01 / 02_01",
+      "source_sha256": "cf56db43157acc3d200b3d4215523f54d354a8926bea67e1f6c8031bd335ba7e",
+      "motion_sig": "cb2c0e1afddcd922ffd1ef94",
+      "frames": 85,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2439399f0d8f",
+      "title": "accad:Male1_C09_RunBackTurnRunForward / Male1_C09_RunBackTurnRunForward",
+      "source_sha256": "7160781e04ebb247982ac33544173de778cc61ed4526dec0000c3039896b206c",
+      "motion_sig": "0baf83e14cda7182cd041721",
+      "frames": 56,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "244bc60b134c",
+      "title": "accad:Male2_B11_WalkTurnLeft135 / Male2_B11_WalkTurnLeft135",
+      "source_sha256": "4693e2e6c8b8d936e9f32ce9b2d4c2d18b3a3f4a45d4c9d1bd642bc71b1c56b1",
+      "motion_sig": "7e3e5821e1214c38f33bc691",
+      "frames": 167,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "244dfb838829",
+      "title": "cmu:02_05 / 02_05",
+      "source_sha256": "19e935a336e06981c1680b79c7db7cd9b2c95ff404696f6742181b9e4da39057",
+      "motion_sig": "fcd479ed63eb3ea6d55f4baa",
+      "frames": 463,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "26172c7acdf2",
+      "title": "accad:Female1_B09_WalkTurnLeft90 / Female1_B09_WalkTurnLeft90",
+      "source_sha256": "9930bf3df5f800fae554d235c9f077cb6427b6e06e18197a95b2e74c662f2b92",
+      "motion_sig": "39bfdc79289521094d5913bb",
+      "frames": 214,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "270784c949a3",
+      "title": "cmu:09_08 / 09_08",
+      "source_sha256": "991fe93d5aa15110434a48884847160efc6d5c859e44690322c2c6f9977a02b8",
+      "motion_sig": "43d31af013794cf9f39e3371",
+      "frames": 33,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2841582336ec",
+      "title": "cmu:13_09 / 13_09",
+      "source_sha256": "d17eb6e1088323b428486815a8008533f7798aace02cb0df3b02897baf30e8d8",
+      "motion_sig": "51557f110a4708c87d7e0e87",
+      "frames": 275,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2865e1d80e5a",
+      "title": "cmu:05_11 / 05_11",
+      "source_sha256": "50e801a21638ee2abf89fadba0ac99acd6de1650fca3510dc790fdd600fb3418",
+      "motion_sig": "e0961782f716fc8e6006bc6e",
+      "frames": 146,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "28dc8a67e9c9",
+      "title": "accad:Male2_A8_CrouchToLie / Male2_A8_CrouchToLie",
+      "source_sha256": "803f5daf2eb495f9fdc0ea34541409bf19aee1d77dc838050b0ad55533cbbbbe",
+      "motion_sig": "74dcdb44f0508a52523d5684",
+      "frames": 173,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "28e650294fce",
+      "title": "cmu:07_09 / 07_09",
+      "source_sha256": "ef9fab9da4885fd4d9a224771632cfaba38cb1a3119cc8e5c79efba3bb0c453f",
+      "motion_sig": "34ad7da9e09ce27253fe69ea",
+      "frames": 76,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "29b2670b5211",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Swim_Fwd_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "97503b2982d3927e63e87c9d",
+      "frames": 33,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "29c7477ed4c8",
+      "title": "cmu:12_04 / 12_04 part1",
+      "source_sha256": "5af1a866848ea5b82a2539a69e3b93a786b795174dacc01afad11b6a28fc2f8a",
+      "motion_sig": "0355e4055795b1a6f844cc18",
+      "frames": 1799,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2c2aa3043e10",
+      "title": "accad:Female1_C16_RunTurnRight135 / Female1_C16_RunTurnRight135",
+      "source_sha256": "566d97bed6c525bdf27e939dcdee53478cd31a9d8889e8b87ef875f1a7b017de",
+      "motion_sig": "49cc4f4e8b3392ffe8abf25d",
+      "frames": 71,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2c9bb4070bac",
+      "title": "accad:Female1_B12_WalkTurnRight90 / Female1_B12_WalkTurnRight90",
+      "source_sha256": "64ed9566a13ea24a89118fc94eaff139ddbf9ee3adc8b8b97452b3e07d1ac21a",
+      "motion_sig": "5e6e96579780544b3e40ff87",
+      "frames": 234,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2ca2df961bab",
+      "title": "accad:Male2_D2_WalkToReady / Male2_D2_WalkToReady",
+      "source_sha256": "2a96ef9732f7a0bc24430c7622d072f2590671fba7793492f48378ca24e60dae",
+      "motion_sig": "23a8b779dfa28c9fb1a4c6b9",
+      "frames": 132,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2cacc3fcff3a",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Crouch_Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "778ce72e0df02af862e05808",
+      "frames": 71,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "2cd5134fba11",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Fixing_Kneeling",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "ef536c3aeb3a2376423d7973",
+      "frames": 125,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "2d70085cf84d",
+      "title": "accad:Female1_C26_RunToCrouch / Female1_C26_RunToCrouch",
+      "source_sha256": "68488f98b49e760f3a6fb47a6516216dab14895c9e3a38e164a1e4541b306954",
+      "motion_sig": "3afdbd2ea006dc120ae96eec",
+      "frames": 86,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2dc317d4e1f8",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Interact",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "cfdb59839213a1002d09abc6",
+      "frames": 49,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "2decfca5ce14",
+      "title": "accad:Male1_C18_RunTurnChangeDirection / Male1_C18_RunTurnChangeDirection",
+      "source_sha256": "489f1f8ff06206c2ec77f8962a2b96a9e84c445fd7ff80c9b68c30a3fbfdfcff",
+      "motion_sig": "546ae02adbc5ed0ec3d849f0",
+      "frames": 63,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2e1f89a79f50",
+      "title": "cmu:02_09 / 02_09",
+      "source_sha256": "a3a4b23537931c50b6a0f4fb7f15382fe15d4cf5e4520a8dc2e6020e9eb5d009",
+      "motion_sig": "b56cce16d627e8104cd2cb45",
+      "frames": 258,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2ed04eb760b8",
+      "title": "cmu:10_02 / 10_02",
+      "source_sha256": "b1ab89efaaaed74bc9a74a73a3f37227dd471a67c0d035eb6f88d95ca226a136",
+      "motion_sig": "c697fa4b5b761b242dbe0a0f",
+      "frames": 147,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "2f5951434b5b",
+      "title": "accad:Male2_A13_Skip / Male2_A13_Skip",
+      "source_sha256": "ffbfd85384952d22492e1997cba355b6ac5dc1b1d22d3f7a4edfb5c296d2246e",
+      "motion_sig": "b540f29d3c7b47f58219fa26",
+      "frames": 103,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "2fda77e3b6fa",
+      "title": "accad:Male1_B22_SideStepLeft / Male1_B22_SideStepLeft",
+      "source_sha256": "40a0515afe63d89e13af6a9be022765cc711f81edc831b0cffa68cf4fcf8c8f1",
+      "motion_sig": "b8ce1170d0f3d884c1c74dc2",
+      "frames": 140,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "311b188bb328",
+      "title": "accad:Female1_A01_Stand / Female1_A01_Stand",
+      "source_sha256": "9cbbb4749b42922503fb24997d53f60d6c36b62f6c00a12d3c8a1a9cfd5987d4",
+      "motion_sig": "543d4c00d5433df54e091df4",
+      "frames": 91,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "321ae400e1a0",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Reload",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "3ce9a29b0a1fdbf23a5c0533",
+      "frames": 41,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "32675086d055",
+      "title": "cmu:03_04 / 03_04",
+      "source_sha256": "99117f928db2765412a9e57ee9fdb4573e3eea3eb2f35bdacf869ed66ca3d7e2",
+      "motion_sig": "6ef5ab35f1a272e4e820988e",
+      "frames": 1180,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "32bd3cd12fb8",
+      "title": "cmu:05_16 / 05_16",
+      "source_sha256": "15092b9f6fc60dfcefa37a1202056467872888314db6ed5c07ab181df9fa14b5",
+      "motion_sig": "1cbd6f389832f92be0a12e34",
+      "frames": 130,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "33259acf3c0f",
+      "title": "accad:Male1_B3_Walk / Male1_B3_Walk",
+      "source_sha256": "5acbd06ab7f5f0dcaa5b70c1caeba3e972e1472050ab92f9b8846ac1c8cd034e",
+      "motion_sig": "83ae83652ee28bcea1a15e1e",
+      "frames": 183,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "347727cea688",
+      "title": "cmu:02_06 / 02_06",
+      "source_sha256": "8aa5a8a583aeb20f0e66d4985f04b93becfb9af7eac534b20e62934911bf68bc",
+      "motion_sig": "da45bf6b18b747e1c1084a84",
+      "frames": 558,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "34fdb8ffe151",
+      "title": "accad:Female1_A03_SwingT2 / Female1_A03_SwingT2",
+      "source_sha256": "0e4c3e570aadfb529dc11a2334d50fcc14ff120034da09ad337687625b06a0b5",
+      "motion_sig": "c308decfa99f77cd96797e05",
+      "frames": 245,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "357329303e94",
+      "title": "accad:Female1_B15_WalkTurnAround180 / Female1_B15_WalkTurnAround180",
+      "source_sha256": "850f4a24e5aae2c8d6a22f4d03319c00a968858e63b53651ee3cd3209417e8d0",
+      "motion_sig": "5e06ea4e5d66991eb4b068eb",
+      "frames": 319,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "359c47822de8",
+      "title": "100style:Aeroplane_TR1 / Aeroplane_TR1 part2",
+      "source_sha256": "8f8f800b8a363d1fbc93b02a1c4d2c9e8f71073e2fc3ab28fb072f84cca6c7cd",
+      "motion_sig": "61001ec4ecec90573a980a46",
+      "frames": 1412,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "35fdbffdfc52",
+      "title": "accad:Male2_E2_TurnAroundLeft / Male2_E2_TurnAroundLeft",
+      "source_sha256": "c160c766acf8c732f43ddc372e0a9c71d10d578e47e2c12083feb0ea685a745d",
+      "motion_sig": "de67c6ea750b085b1e6b7629",
+      "frames": 393,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "360702706404",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / PickUp_Table",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "c51d51ac12d1fbddf87e469c",
+      "frames": 21,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "37fea4689620",
+      "title": "accad:Male1_C04_RunToWalk / Male1_C04_RunToWalk",
+      "source_sha256": "fc7fa1631e97771c33e4f245a0c6c3485b041df50cdd089999ab893b7a9c8040",
+      "motion_sig": "b06f5b6fbb5590158c90d5cf",
+      "frames": 121,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3956765fe21e",
+      "title": "accad:Male2_B15_WalkTurnAround / Male2_B15_WalkTurnAround",
+      "source_sha256": "540cf8e9712116eecfc9004380256b06b22be25e10ba788f046600317d681795",
+      "motion_sig": "911afe7d081456e91b8bcc4e",
+      "frames": 207,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3a4f9f8f5fdb",
+      "title": "accad:Male2_B10_WalkTurnLeft45 / Male2_B10_WalkTurnLeft45",
+      "source_sha256": "f7dd79efbef187daed5b4c212d1c9d863886e33dc2ed593f459d9089282443d7",
+      "motion_sig": "7da0eab642c67bacc2e2fe25",
+      "frames": 149,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3a539845d4d6",
+      "title": "accad:Female1_A02_Sway / Female1_A02_Sway",
+      "source_sha256": "3204542c265fc479993137407deaf0418a46e0d01ac99fc679a7536dd77c991e",
+      "motion_sig": "9489bd9f598accda50000f5b",
+      "frames": 362,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3bbae0787f71",
+      "title": "accad:Male2_B22_SideStepLeft / Male2_B22_SideStepLeft",
+      "source_sha256": "6ce9c1f53114d247bee6823b2d0980869cfb843948b4c69f5e50ffd2e6dcd961",
+      "motion_sig": "b3e853f0dcf127cad8ba9662",
+      "frames": 75,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3bd5bb81adca",
+      "title": "wave-input",
+      "source_sha256": "d5c065999281bbdd989cb637f88f3942b85ea5fe8473698449d893d88fae5d01",
+      "motion_sig": "a4908d3fae9ee7460b8aa1a2",
+      "frames": 48,
+      "fps": 24.0,
+      "license": "unreviewed",
+      "family_id": null
+    },
+    {
+      "id": "3c3e6600e455",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Swim_Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "e965503c303e213ec482efb5",
+      "frames": 81,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "3c432f68529a",
+      "title": "cmu:06_13 / 06_13",
+      "source_sha256": "84da9e6e6f3094984b65214a8c5aa5143402365779a09401fcb6d8aae93fa33d",
+      "motion_sig": "e06a751fd700507e05f81413",
+      "frames": 1225,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "3c4986666e34",
+      "title": "100style:Akimbo_BW / Akimbo_BW part2",
+      "source_sha256": "d4abff283e38857d81eb8686db6baded7f83912f51014063744ffa9e1b13f692",
+      "motion_sig": "53a7adb26ae3ebbc9557a51c",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "3cf06479efb0",
+      "title": "cmu:05_10 / 05_10",
+      "source_sha256": "e0603c83ecff76070204936da43acbb7367903ea93e9535d9ef3b4ed4ece27ae",
+      "motion_sig": "16905633665682cbfd5f6b09",
+      "frames": 204,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "3d133bca7996",
+      "title": "accad:Male1_B4_StandToWalkBack / Male1_B4_StandToWalkBack",
+      "source_sha256": "85915b6ba70051acc71de9a21a0cd1672a22dcd2ea8113f423c7e869e83bbacf",
+      "motion_sig": "1bcc63d26b49d5d9668ceb60",
+      "frames": 357,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3d64b88e47a9",
+      "title": "cmu:09_04 / 09_04",
+      "source_sha256": "9fd8f872739053df52ecd1b26f499ee74520837062cd5bedfad2cfdfbe7cdc40",
+      "motion_sig": "8a879a6ebe1d6f68cffb1911",
+      "frames": 35,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "3da67077ad0e",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Exit",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "024f56ddf3cdb163e2d1ba97",
+      "frames": 25,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "3dbbada61cbb",
+      "title": "accad:Male2_D8_BowToReady / Male2_D8_BowToReady",
+      "source_sha256": "5da9be08c24df8523e026821c1a339de7ddfb8272f112c417d5673c52bbce7da",
+      "motion_sig": "0e9b8d90a194a0dcda364df2",
+      "frames": 129,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3e2dfb206ad7",
+      "title": "accad:Male2_B6_WalkBackwardsToStand / Male2_B6_WalkBackwardsToStand",
+      "source_sha256": "4629389f6db4f81c6b26f96f03d54c7d3c2921f600f9c1f4a1bdef572adcc947",
+      "motion_sig": "0249977ff3ef9b8ee33487da",
+      "frames": 188,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "3e743f03132e",
+      "title": "cmu:05_07 / 05_07",
+      "source_sha256": "429be7f444178f818903a9f1bbf42f7738a704d667d043ead8a028aa8b5aa6a6",
+      "motion_sig": "5f50bcd9998fb1fb11692021",
+      "frames": 297,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "3ee4290f296a",
+      "title": "100style:Akimbo_FW / Akimbo_FW part3",
+      "source_sha256": "fcdcae6ee54983ff5cfef50aae0a1ae0fb7474cb72c1dd8518dd2babc83d5710",
+      "motion_sig": "a0a84f7659d6a4b4c48bbe73",
+      "frames": 243,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "40bb5bc2aa88",
+      "title": "cmu:06_14 / 06_14",
+      "source_sha256": "76d42138b69cbb1d00aa5ec2d8f219943b9290522d4d2c9170db138863bf38cd",
+      "motion_sig": "267b01802780380ca58ce5eb",
+      "frames": 118,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4117c855d55b",
+      "title": "accad:Male1_B20_WalkWithBox / Male1_B20_WalkWithBox",
+      "source_sha256": "4a1374b550f290eec620ed43a0cf2f03a44c6c39f1eb080377edb331e790d2fb",
+      "motion_sig": "00b6c7807631e0826a59bfb4",
+      "frames": 171,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "41d7884510d9",
+      "title": "accad:Male2_E15_BodyJabRight / Male2_E15_BodyJabRight",
+      "source_sha256": "c35fcea38fa92b81298a24f3077497e568b9819097796f12c126a5a66fc3f28e",
+      "motion_sig": "8371e447c6f6740413e36ebc",
+      "frames": 52,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "420bdc98d35f",
+      "title": "cmu:06_15 / 06_15",
+      "source_sha256": "b0132f43db552d83bbe1eccc2aa2a19fba4f5b473c6e4630e1f2226173c1f31c",
+      "motion_sig": "15ad6bb4c08a4deb5f2620ce",
+      "frames": 135,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4275c38ae0df",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sword_Attack",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "a7eb9e37d13e5ceac1c16e04",
+      "frames": 37,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "42f34e2e5485",
+      "title": "accad:Male2_D11_ReadyToTaunt1ToReady / Male2_D11_ReadyToTaunt1ToReady",
+      "source_sha256": "5a6afbe63d0abb12e186f09f687c2212609c6f95878470c2191a57959ea790dc",
+      "motion_sig": "1fbd74c60e044691e0662c9d",
+      "frames": 162,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "42f6fa5cff5e",
+      "title": "accad:Female1_A05_PickUpBox / Female1_A05_PickUpBox",
+      "source_sha256": "f1f8d3415d9540f2e0137064a963068b7fcf4fc53475f60f2abbfd6552fd3026",
+      "motion_sig": "8d6d8529d090689baa2c3465",
+      "frames": 189,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4385f5e45e7f",
+      "title": "cmu:05_05 / 05_05",
+      "source_sha256": "2564a661c801b2633c63cb82950266ed9d0f58ecc3e9f3423519b19ef3b5e717",
+      "motion_sig": "27fd0e987c9aad3d208b4c3d",
+      "frames": 228,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "440fe752052a",
+      "title": "cmu:06_04 / 06_04",
+      "source_sha256": "eca1e30887a9c5233a00b98a2076d89e1912df0ae07c54f9829c658adce56082",
+      "motion_sig": "aa1d9bb7369e6c33d5609bc2",
+      "frames": 99,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "458bb59fbab1",
+      "title": "cmu:05_12 / 05_12",
+      "source_sha256": "7844dba87ed9f7b09d868af7fb1d6cfed15adbe006ab1a57062c5cc21d883ca7",
+      "motion_sig": "2bb488b644218c733a65ecff",
+      "frames": 337,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4696c31e20c1",
+      "title": "accad:Female1_C24_SideStepLeft / Female1_C24_SideStepLeft",
+      "source_sha256": "b77616fd2fd3cd26686f228200d40a182690905f12f0de9645fbcce5de45d254",
+      "motion_sig": "08811a4de60d6f584420237a",
+      "frames": 120,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "46d7f67b97bf",
+      "title": "cmu:09_06 / 09_06",
+      "source_sha256": "d6470e7caad38c7a687ea84bf147077c7c07c41ac8c8d6126039976f50f6baf7",
+      "motion_sig": "3853caf19d85cbf5f197c729",
+      "frames": 35,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "46dab2c00a6a",
+      "title": "cmu:08_09 / 08_09",
+      "source_sha256": "938c69eb38b69bb061fdd4919141ecb03c1f3d593d1a6040ec599ea25deb5940",
+      "motion_sig": "7f8185d1ccc0a8c6276083b0",
+      "frames": 73,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4817543a99d6",
+      "title": "cmu:09_07 / 09_07",
+      "source_sha256": "4a4afc1d0fdd789629038421f33bb433604537e0e7bd08d0b0ec41729fdeeb99",
+      "motion_sig": "4d895a053fcaccdd55cdb7e7",
+      "frames": 34,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "494fd85d0214",
+      "title": "accad:Male2_E4_QuickAdvance / Male2_E4_QuickAdvance",
+      "source_sha256": "2433fdc74a14fded1f27fa54b9f90a68fefeed8e50b8b0ebd460a64115658750",
+      "motion_sig": "c12226849e68c75baf68f310",
+      "frames": 113,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "496427328e8f",
+      "title": "accad:Female1_C07_RunBackwards / Female1_C07_RunBackwards",
+      "source_sha256": "876fdb07521ff525a8fb4708585214fd3d64d34af1217d47c5f3e52f01272e37",
+      "motion_sig": "7c50fe8cbe9b1e105ba13212",
+      "frames": 94,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4995d5451180",
+      "title": "accad:Female1_B26_WalkToSkip / Female1_B26_WalkToSkip",
+      "source_sha256": "657a582c1cd884d2172e7de9919eca3cfcc42884776a83ffd266b2a718373655",
+      "motion_sig": "92e79223474a82148c346c24",
+      "frames": 166,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "49bad1d9e0da",
+      "title": "accad:Female1_C06_StandToRunBackwards / Female1_C06_StandToRunBackwards",
+      "source_sha256": "08eee0fb9d191efbdd7a23fc4ccbb6fbcaaa69159bab9cf8feb910bcbbba56d1",
+      "motion_sig": "26b2339a01eb633691d0f918",
+      "frames": 225,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4a3445db1dec",
+      "title": "accad:Male2_G5_BackKick / Male2_G5_BackKick",
+      "source_sha256": "6268861f86557d8cafab74c39519b9bdc9e5b55312d92f72f19799e758ff7894",
+      "motion_sig": "5243606ace6965ad5618058e",
+      "frames": 69,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4bb18d4c3e54",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Spell_Simple_Enter",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "328325ed505a30c84e6156c7",
+      "frames": 13,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "4bf6e2354979",
+      "title": "cmu:01_08 / 01_08",
+      "source_sha256": "d751a9355cf3610cdae6d7ec4f2bda4cc71a29eec57e6f7e2384f64e33044bbb",
+      "motion_sig": "b245835433067eb9350ebd90",
+      "frames": 651,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4c2b799e7ce5",
+      "title": "accad:Female1_B25_CrouchToWalk / Female1_B25_CrouchToWalk",
+      "source_sha256": "c2688d72907239ca658e8dca04aa5cbb898da5febae890d265a6363d89b78236",
+      "motion_sig": "dea494591b03c393faeed13e",
+      "frames": 178,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4c5e56fd1851",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Spell_Simple_Shoot",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "7413fef9006831b02f13b430",
+      "frames": 13,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "4c90910d8146",
+      "title": "cmu:06_05 / 06_05",
+      "source_sha256": "b86f267598a970a88014f5c03a63be16cceab159a0d1a86d2330b0dd35c65b91",
+      "motion_sig": "9a5fc302526b5889ca298678",
+      "frames": 96,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4c93b9159bc1",
+      "title": "accad:Male2_E14_BodyCrossRight / Male2_E14_BodyCrossRight",
+      "source_sha256": "75da859d238dbbb357cb36515a8edec1695aa77cabf21a69c559d9213d792fa1",
+      "motion_sig": "fadd41c31ceaad8746e32d61",
+      "frames": 74,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4d76b9d44253",
+      "title": "cmu:06_06 / 06_06",
+      "source_sha256": "dcceaf3cc365ff4b64ce5cc87b13af1f212384325ae4592a6ba707bf4d799024",
+      "motion_sig": "24fe39578d2fe1380e99cfc1",
+      "frames": 100,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4d8fef58a999",
+      "title": "accad:Male2_E5_Retreat / Male2_E5_Retreat",
+      "source_sha256": "2dcf9d589c547fd6f574c3c93340fab655a4608346e5b9034030cb3e21e9b04f",
+      "motion_sig": "46d2ed2db74468d3f40a527f",
+      "frames": 232,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4da6798cdcb5",
+      "title": "accad:Female1_C08_RunBackwardsToStand / Female1_C08_RunBackwardsToStand",
+      "source_sha256": "1b1c39ca156130a6b8f246ad4ffa700297125f1915a900e7951f5ba937ddc08b",
+      "motion_sig": "d376445090d9107cc634ae16",
+      "frames": 117,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4e163b19d2c9",
+      "title": "cmu:09_02 / 09_02",
+      "source_sha256": "96cc613c494a44d593c97e3dd475d10d768eb7fc7ea8c4c6eee813ae69922cb8",
+      "motion_sig": "ebbf5ecacf817db9d4a325cf",
+      "frames": 33,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "4e7b903b833d",
+      "title": "accad:Male2_D7_WalkToBow / Male2_D7_WalkToBow",
+      "source_sha256": "4799a559b2360b0fd010918faa9ad9abc20042d5f4516ea6ef9e038c5bdf36a8",
+      "motion_sig": "c1fe7f9e68f47ce3d0f13646",
+      "frames": 183,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "4fcb3ccaa044",
+      "title": "accad:Male2_B27_SkipToWalk / Male2_B27_SkipToWalk",
+      "source_sha256": "c7404df27fd24a42e76d8041a8097c358c8ed9ecc37b96e6244e20863d06c73e",
+      "motion_sig": "9ed28a9d4c44453a1feef6f4",
+      "frames": 117,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5062c2510964",
+      "title": "accad:Male2_A6_BoxLift / Male2_A6_BoxLift",
+      "source_sha256": "b4a7831185986c68b97beb1e0b0afe2eb68568c8a069c5505a07011d29eccb1c",
+      "motion_sig": "41862cc7cd6a49d795e3c852",
+      "frames": 333,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "510a424c3211",
+      "title": "accad:Male2_A4_LookAround / Male2_A4_LookAround",
+      "source_sha256": "021e24b0006ea1ecaf94f1c9450d31c68cb2779339a14b94e321707293b17efd",
+      "motion_sig": "a392d06fc361e420adc03ce3",
+      "frames": 482,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "52ee06841cf7",
+      "title": "accad:Male2_B2_WalkToStand / Male2_B2_WalkToStand",
+      "source_sha256": "793c7f48418c9eee4dea95077e2a2685a786f66a74dc0046b55510ed00075347",
+      "motion_sig": "e24704acd94ce7f7656640e7",
+      "frames": 110,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "52fb24192b8e",
+      "title": "accad:Male1_B13_WalkTurnRight45 / Male1_B13_WalkTurnRight45",
+      "source_sha256": "05a0f3ad47cbb40ece73e1b77873bb9297a695de5f59c6c7ed9115b558732bdf",
+      "motion_sig": "5fb5771cbf6b1b9b48a39d42",
+      "frames": 235,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "531699cb55f3",
+      "title": "accad:Male2_E9_SideStepLeft / Male2_E9_SideStepLeft",
+      "source_sha256": "8af9c36343fdbe30aae7bf4de5052503009b8fc1f700fcbbf4124c12d525e3a4",
+      "motion_sig": "921967b7b9fdfa6862b127fc",
+      "frames": 69,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "536cbac7fbca",
+      "title": "cmu:09_10 / 09_10",
+      "source_sha256": "1149cbc2d6d4603ac7a0cb5bca7ee4dce938a5e87db965793a10b6922d8f4f87",
+      "motion_sig": "5175ee1b542a7425f541f327",
+      "frames": 34,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "53bfc57f3e02",
+      "title": "cmu:07_12 / 07_12",
+      "source_sha256": "704b63c1ecb291cde10625d2cd6b90d8f77d14763ba9931233ab2dc02148a578",
+      "motion_sig": "e35f7ea237c76bdcf0bf2cae",
+      "frames": 65,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "543199aed60f",
+      "title": "cmu:06_12 / 06_12",
+      "source_sha256": "f5741499f6353d99dda378d4b4bce1c19715652860e5e42d236e5e1d4f54114f",
+      "motion_sig": "6ab98ed9ee3a328e91aa7f30",
+      "frames": 305,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5458389be4f4",
+      "title": "accad:Male2_C25_QuickSidestepRight / Male2_C25_QuickSidestepRight",
+      "source_sha256": "d39dc049c8310e2f8f188c067abc191109666a91041a4a0f31252a80db7fb8b5",
+      "motion_sig": "4e932df9e4da15ac837e3ff2",
+      "frames": 61,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "545ac111688d",
+      "title": "cmu:05_17 / 05_17",
+      "source_sha256": "f485e4a012fd5fabf47461010a1773c5eda49fe4306b6652c6cbfb5bed0b2484",
+      "motion_sig": "ffe1934b82ebc5f56361c8ad",
+      "frames": 260,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "548a5c51a139",
+      "title": "accad:Male2_E3_Advance / Male2_E3_Advance",
+      "source_sha256": "a75c868714caf4dabe72004340e9b70c83f9d303a2eab15956b47a1493faaee5",
+      "motion_sig": "941de7db93a4749d2e53e81c",
+      "frames": 186,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "551b50212e07",
+      "title": "accad:Male2_D15_SwitchStance / Male2_D15_SwitchStance",
+      "source_sha256": "c4fb5c1d1fbd7e01bdfdabf90f2400669cb7989974ecf6dedfe726960b84c142",
+      "motion_sig": "ae4ad9ddbb092259a16ed510",
+      "frames": 92,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5605de0a7a74",
+      "title": "accad:Male1_A1_Stand / Male1_A1_Stand",
+      "source_sha256": "0f820d765d21e9748accbadfdd967e13b0ce71e182d03dc3129fc4d60b9271e2",
+      "motion_sig": "516223b10b652a5247a25919",
+      "frames": 187,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "56d0c9f27773",
+      "title": "accad:Male1_B17_Walk2Hop2Walk / Male1_B17_Walk2Hop2Walk",
+      "source_sha256": "32782470cc24c2c6b50102d3ef141ce4d476f8e50dd7c3a05627a4a92b15700d",
+      "motion_sig": "9ebf11f91596ea0199950c34",
+      "frames": 181,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "56f517fc05e4",
+      "title": "accad:Male2_A9_Lie / Male2_A9_Lie",
+      "source_sha256": "da90f046090e73dc33558e0938f1755b07a04d0d086cf2c33b616832b506c7cc",
+      "motion_sig": "afdd60d10383c1a6eb233232",
+      "frames": 94,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5813faf7821a",
+      "title": "cmu:07_10 / 07_10",
+      "source_sha256": "c97819a62bbfa56c7d6e323f0976b9057fd8e3cf5bb9ef9bce510db855b44820",
+      "motion_sig": "a9d336db72a033a561485600",
+      "frames": 75,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "585f7bab242f",
+      "title": "accad:Female1_A12_CrawlBackwards / Female1_A12_CrawlBackwards",
+      "source_sha256": "15604ac8bfad4a9773aeff5130a699ca9139201c69fe55b1ae027573627e4427",
+      "motion_sig": "660bb998f30b38f293b3a531",
+      "frames": 663,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5999731f2b5f",
+      "title": "accad:Male1_B27_SkipToWalk / Male1_B27_SkipToWalk",
+      "source_sha256": "844fb3ed65fe3459e890116005ee78bdedbf5939f9726f142ca8a63aea1819d0",
+      "motion_sig": "63a814d4cfabd86f983287b5",
+      "frames": 171,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "59bbd9d9dbc8",
+      "title": "accad:Male1_C27_CrouchToRun / Male1_C27_CrouchToRun",
+      "source_sha256": "607b398e7a8a2d541dc05af392a3fe9d3f17630c7367a137910a2e83664a7f4b",
+      "motion_sig": "1bd43241de6c3d4a12c86bc3",
+      "frames": 86,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5abd1e990f8d",
+      "title": "accad:Male2_B21_PutDownBoxToWalk / Male2_B21_PutDownBoxToWalk",
+      "source_sha256": "b8c69aaed7f02b058ce88bdddba14cdd88a742ef48742eb5551d9f91d6a83de4",
+      "motion_sig": "71e5c557f0baecb51634fba8",
+      "frames": 163,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5b35f8a6ddce",
+      "title": "cmu:07_06 / 07_06",
+      "source_sha256": "94c1f4c3208517e249f2813f8fb5e036e2e94c7cd486024f0a6bdf10a6f753f4",
+      "motion_sig": "6548825ed600599b95dabc34",
+      "frames": 104,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5bd565e26163",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Driving_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "c2de5f0a2e987a592509fb59",
+      "frames": 41,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "5c1282738c58",
+      "title": "accad:Male2_C6_StandToRunBackwards / Male2_C6_StandToRunBackwards",
+      "source_sha256": "2949339a5714ace255c245a5749ea24d80cb23b54d31180b225d505c576d42c8",
+      "motion_sig": "194b167589acc879a4c343e4",
+      "frames": 164,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5c59f8ac048b",
+      "title": "accad:Male1_C03_Run / Male1_C03_Run",
+      "source_sha256": "90bec698aea33584e4792d581946c1452d7cad0a29a4ee2656df0e04613bb95a",
+      "motion_sig": "24c1ed07c5b31aa47896e313",
+      "frames": 46,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5c680682eb57",
+      "title": "accad:Male2_E20_DodgeRight / Male2_E20_DodgeRight",
+      "source_sha256": "bf2a21299cce1d4594f74eef6c4b80400bc42cc266a632e554e698b400cb57c9",
+      "motion_sig": "b40cf4f0ec7f79e57618749b",
+      "frames": 85,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5cacfaff6153",
+      "title": "cmu:01_11 / 01_11",
+      "source_sha256": "76e58fc2879aafb852552bf4610ff0c21216cd3817e96715a6ad333328f95143",
+      "motion_sig": "59ba671e684a4a16d9e261ca",
+      "frames": 1163,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5d5440dad20b",
+      "title": "100style:Akimbo_FR / Akimbo_FR part1",
+      "source_sha256": "fd332a2aef82e3e85b7b6591c21888b3f2a5ff5e38363b96359ee827a5c39b93",
+      "motion_sig": "c1a8db6ff760cf9361817e80",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "5d6cd4110cd9",
+      "title": "cmu:06_01 / 06_01",
+      "source_sha256": "fa33f300eea425b5cab5deeafbfbcc7ee26112dec6b2b7c4f3f655d80063f596",
+      "motion_sig": "e21c399a29927e5a2ee70dd6",
+      "frames": 123,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5d74e4de191e",
+      "title": "cmu:05_03 / 05_03",
+      "source_sha256": "e754d009338bd6a7e5c7e4f5fd30375288af45c83a584de36d3d1043af52049a",
+      "motion_sig": "a8955535498fbd4510723c20",
+      "frames": 108,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5d8499e6ab62",
+      "title": "accad:Male1_A5_PickUpBox / Male1_A5_PickUpBox",
+      "source_sha256": "7df4b39eef1e003a85c2cca2cbb3fe9c508af31e22d59bb3fafee6b8b4f3764c",
+      "motion_sig": "8c3dfe511fed20401f7f69bc",
+      "frames": 142,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5e6ee6b6455b",
+      "title": "100style:Aeroplane_BW / Aeroplane_BW part1",
+      "source_sha256": "447ea7596c9f49d09f791388f8a616cf67b06d013a7b4304d1002a88dceb56bb",
+      "motion_sig": "2fe08a8c928c720be24d7128",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "5eaeb8c94074",
+      "title": "cmu:07_04 / 07_04",
+      "source_sha256": "320fceb9f8269b8d44f5142385e98e236eccc24cee3728d8227a4933abb82564",
+      "motion_sig": "bb45d6decddf2c7a3be05cfa",
+      "frames": 112,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "5fc3fa32afc0",
+      "title": "accad:Male2_E11_BackfistLeft / Male2_E11_BackfistLeft",
+      "source_sha256": "9a89f5caae02180d8ae072c86ada632643703f661a2fc4e86359d5b27f8da6d8",
+      "motion_sig": "a957fb4459c4d103aa35d580",
+      "frames": 71,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "5fd9eef8638d",
+      "title": "wave-ci-e2e",
+      "source_sha256": "d5c065999281bbdd989cb637f88f3942b85ea5fe8473698449d893d88fae5d01",
+      "motion_sig": "91f1acfde194fe7aae3ade5b",
+      "frames": 48,
+      "fps": 24.0,
+      "license": "unreviewed",
+      "family_id": null
+    },
+    {
+      "id": "602ff69fe6a1",
+      "title": "accad:Female1_C18_RunChangeDirection / Female1_C18_RunChangeDirection",
+      "source_sha256": "83cb96cfa3255531c163897760bcdbf55a0a2da68c8fcbf159138a77fcbeac12",
+      "motion_sig": "76c9e8de01b8d41ce29ebbea",
+      "frames": 126,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "609ac7fc8775",
+      "title": "accad:Male2_E10_SideStepRight / Male2_E10_SideStepRight",
+      "source_sha256": "3c3c48c4d1e46abc710e1def8b79de305679f5355624adfa37fb1aab8eea2560",
+      "motion_sig": "b2cdb927c7e423f09387665c",
+      "frames": 59,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "60a51972bfeb",
+      "title": "accad:Female1_B19_WalkToPickUpBox / Female1_B19_WalkToPickUpBox",
+      "source_sha256": "013f589191b93340caa181b8d4745bded2e69c05af2a43c24d1a598c0f153a6f",
+      "motion_sig": "ffe8ca4772f2aa6dd9a9faa1",
+      "frames": 208,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "60c4b48d3181",
+      "title": "cmu:05_19 / 05_19",
+      "source_sha256": "cea3da317a68b534cf9274a8dd8cce7d7a12e7963a8c78c20089220cbc8ce926",
+      "motion_sig": "2cc73feb39f8d587e0e795b1",
+      "frames": 215,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "619875019cd5",
+      "title": "cmu:09_12 / 09_12",
+      "source_sha256": "1e1f2d1468fba783cedf4c42a6de60d5113e891a91566b6da1d77c5a1a3a2238",
+      "motion_sig": "8278b2122f5e6480454f8d82",
+      "frames": 479,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "61b627816edc",
+      "title": "accad:Male2_E8_Bounce / Male2_E8_Bounce",
+      "source_sha256": "aed685fc753f8d260002fe4b75f615e4f4638029fc48ccf5ae1c2bfcdeaa6438",
+      "motion_sig": "6d7e11b5746375349ad51372",
+      "frames": 227,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "624aaa9d3e31",
+      "title": "accad:Female1_C23_PutDownBoxToRun / Female1_C23_PutDownBoxToRun",
+      "source_sha256": "7b6ecacf1c4a44fd4c3a6c74cae6154b18950c66f495d21adbf860a2c27dcd2b",
+      "motion_sig": "1a4e889868023c5ff67ee488",
+      "frames": 87,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "629f387b0409",
+      "title": "accad:Male2_E4_CrossRight / Male2_E4_CrossRight",
+      "source_sha256": "d218e221170a04b06cfda704470a62100c1bbe751807f28026c0f3ece5aa6cd7",
+      "motion_sig": "88e328efa0452cfab33d189e",
+      "frames": 74,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "636884cfda0e",
+      "title": "cmu:01_07 / 01_07",
+      "source_sha256": "be90a4cf92b188a917899b875b3192c748a15fb61b6758fce9fffbe6ab12e9c9",
+      "motion_sig": "00c7efa6381f6f588abbb00e",
+      "frames": 1207,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "63c2bebd4cd8",
+      "title": "accad:Male2_A2_Sway / Male2_A2_Sway",
+      "source_sha256": "1e33b5fab47db37d88f2c79a3e0fcae58aec2bb431932ee8b04af941b8197f86",
+      "motion_sig": "1a455ba8c97757fc31db9185",
+      "frames": 320,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "65b8d6351c22",
+      "title": "100style:Akimbo_SW / Akimbo_SW part2",
+      "source_sha256": "571a9458898a35cb0ccccf8ab862ab20c47886d0f70a3b6027969a5c835d1fa7",
+      "motion_sig": "97a948e92e9342f28c54b7db",
+      "frames": 1574,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "65d8dfc2ecb1",
+      "title": "accad:Male2_A15_SkipToStand / Male2_A15_SkipToStand",
+      "source_sha256": "0e2631b1250348974dcddde9482054f3a703fdd5b75dc4b8a604ce2f06b42c8a",
+      "motion_sig": "5e27fa18e7c6e3996bd42d98",
+      "frames": 101,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "664918572f76",
+      "title": "accad:Male2_Extended_2 / Male2_Extended_2",
+      "source_sha256": "4e224d2d372427a2d137c04cfde09295501b439c30da073484931959bc4c5f50",
+      "motion_sig": "b0f40c37076eb50c8b345e8b",
+      "frames": 533,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "670252d070ec",
+      "title": "100style:Aeroplane_BW / Aeroplane_BW part3",
+      "source_sha256": "447ea7596c9f49d09f791388f8a616cf67b06d013a7b4304d1002a88dceb56bb",
+      "motion_sig": "92dd1afd5bfa0c8ea1c0fc4b",
+      "frames": 1162,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "6751fb6ee5aa",
+      "title": "100style:Aeroplane_BR / Aeroplane_BR part1",
+      "source_sha256": "09b8b07d8e01b5c372ccb669880a529cdc588800d7124ed684b5f8fc8097022f",
+      "motion_sig": "f0bf4371a2e29a313bd2979b",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "679ea13163e4",
+      "title": "accad:Female1_B22_SideStepLeft / Female1_B22_SideStepLeft",
+      "source_sha256": "2a9fb8426852c85b897fe4d4578dae805485b7ba5e426b31e76f16e0b31037c2",
+      "motion_sig": "a38ac62cbc9434e05c5c61fa",
+      "frames": 266,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "68584c7a0b8a",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Hit_Chest",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "f3c9de58c3cc02872a899836",
+      "frames": 9,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "686f4e46138a",
+      "title": "cmu:07_07 / 07_07",
+      "source_sha256": "04f8d964aa7c21f60434a5f7d114b2f27756ac91a2ee32f3935b704d025177db",
+      "motion_sig": "d80dd592cbedd6a89e11becd",
+      "frames": 94,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "68b6ec0ffdee",
+      "title": "accad:Male1_C14_RunTurnRight90 / Male1_C14_RunTurnRight90",
+      "source_sha256": "61617fc4741b329b918eab61fe42d93976a95f53a994bb1da57b5c35cb159120",
+      "motion_sig": "a410e42d2bfae3fd87a74228",
+      "frames": 70,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "68bd0d6112f5",
+      "title": "accad:Female1_B17_WalkToHopToWalk1 / Female1_B17_WalkToHopToWalk1",
+      "source_sha256": "49c9e9fef685a9111ea7991a46cafb4e182e6a785fd98b840c14fc4031ead61a",
+      "motion_sig": "f60e70f73ef73594f923f5a2",
+      "frames": 189,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "69171b36581d",
+      "title": "accad:Male2_B13_WalkTurnRight135 / Male2_B13_WalkTurnRight135",
+      "source_sha256": "f36810e55b7f19f1b63acd6bbfd7ba10581e52262c217fe8b8cf7f1699685d26",
+      "motion_sig": "bcbe5b06ef025fa561c17f54",
+      "frames": 191,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "69a59f62c0fe",
+      "title": "cmu:08_05 / 08_05",
+      "source_sha256": "b77577ba28fb1772f381caf02082d53030cbfd53de802a113b151f37a8f87eca",
+      "motion_sig": "aa0de78cc25c37c2a8a6485e",
+      "frames": 74,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "69af5e8a98f8",
+      "title": "accad:Male1_B5_WalkBackToStand / Male1_B5_WalkBackToStand",
+      "source_sha256": "1a01ea5f34de7dcb03f1df2768b069b6b52bb76f7983640d3ba5b1b11786da64",
+      "motion_sig": "1aee1fad174401c9de56c56d",
+      "frames": 242,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "69f5ae64d67d",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Jump_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "aabcfda29a4fb54eb99a5a57",
+      "frames": 61,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "6a016922ca4b",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Death01",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "e31610e871b068a14fb51d02",
+      "frames": 58,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "6ab4586e6368",
+      "title": "accad:Male1_A7_Crouch / Male1_A7_Crouch",
+      "source_sha256": "f0e269e53fb931394f915b4c555f0695bc708aada4aebfb7794181b250f9490f",
+      "motion_sig": "185455e2c744c03913b66a52",
+      "frames": 180,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6aefa72bf01f",
+      "title": "cmu:06_03 / 06_03",
+      "source_sha256": "927a5b26d33227f5a0ae9e63af29e8ba9ea108f35cdc8c7b7c6f3b08c810356b",
+      "motion_sig": "b0c5389251ebabe61e3e6c9f",
+      "frames": 131,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "6b595b961ec3",
+      "title": "accad:Female1_C21_S2_RunToPickUpBox / Female1_C21_S2_RunToPickUpBox",
+      "source_sha256": "c6fbd5d40f23c07b4d9f8cf9a085259e7c6840ec5d15145171ca09bdecdf4ba0",
+      "motion_sig": "e58a18d288de39dceac89585",
+      "frames": 64,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6be19d57bcbb",
+      "title": "cmu:06_11 / 06_11",
+      "source_sha256": "c51be61d58998d2f6414206915a8feb81111423a1fe69eb210c33db72ce82808",
+      "motion_sig": "b4cd22a065ff79ed1572ef5c",
+      "frames": 286,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "6bf9290e835f",
+      "title": "cmu:03_01 / 03_01",
+      "source_sha256": "116bdcb9ac81d39098389097fbfe4a0ee988b183b78badd338862b48ddb8b5a6",
+      "motion_sig": "30e13ea1972e19449b442a78",
+      "frames": 108,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "6c0933df664b",
+      "title": "accad:Male1_B24_WalkToCrouch / Male1_B24_WalkToCrouch",
+      "source_sha256": "0970dfdcb13de7fb621ab06fbd9b55057a292b5c183d40176a7b9b0895aff204",
+      "motion_sig": "9db0ecedcc7e6c95587960a4",
+      "frames": 256,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6ca16bef94a0",
+      "title": "accad:Male1_C24_QuickSideStepLeft / Male1_C24_QuickSideStepLeft",
+      "source_sha256": "3c2735262b071ce3008b31b488f57a3ba7a51fdec965fd0a9fb590137cf135c9",
+      "motion_sig": "8a3bcc4e36a7cea08679bb54",
+      "frames": 90,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6e0572e92e77",
+      "title": "accad:Male1_C20_Run2Jump2Walk / Male1_C20_Run2Jump2Walk",
+      "source_sha256": "8c5c81c1bd1d78f0e0a34907e9e9a84b9f296c55a698fd619f006ca41ff8ef44",
+      "motion_sig": "569d12fb75b08e72067bd508",
+      "frames": 105,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6e22c80fb521",
+      "title": "accad:Female1_D4_RandomStuff / Female1_D4_RandomStuff",
+      "source_sha256": "7d46f3c3271358c5a0f28d1af7e2edf44b99a67876875b1ae40e0108548e490a",
+      "motion_sig": "f66039ded96b68f3e3674a84",
+      "frames": 603,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "6e3950fc8581",
+      "title": "cmu:01_13 / 01_13",
+      "source_sha256": "02f610150605226d5057f741753839ac36ee8d79ed35b87a73a29622a9447b39",
+      "motion_sig": "654a5292181055478dfa3b64",
+      "frames": 846,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "6f27099e74a1",
+      "title": "accad:Male2_A12_CrawlBackwards / Male2_A12_CrawlBackwards",
+      "source_sha256": "58ee3478add442ff981cbbccf269559651123bdecd3bbe921f95ea25f7d06525",
+      "motion_sig": "38b0dce01b3cff775ab92739",
+      "frames": 484,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "70d1cfe1b218",
+      "title": "accad:Male1_A15_SkipToStand_Take_001 / Male1_A15_SkipToStand_Take_001",
+      "source_sha256": "caf16d04c0eb13abf70360c573c6280a89860b7b9facebf8e2ab7a66c2aec935",
+      "motion_sig": "5e7332a31037c48b9762ee38",
+      "frames": 163,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "74a2e31f4981",
+      "title": "cmu:12_02 / 12_02",
+      "source_sha256": "73d56017e8dedb971503ea99c267254615114a520cdcbd62c783b266f7edb249",
+      "motion_sig": "55ae90cbb79cd33ebfa43ac0",
+      "frames": 168,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "74c573f60736",
+      "title": "accad:Male2_A10_LieToCrouch / Male2_A10_LieToCrouch",
+      "source_sha256": "1d1b6000f3afe112024ba61f079bcb327af5bbf4d061c6a755b3b35bdcd6c7a7",
+      "motion_sig": "077d9ae796109ea9b6379778",
+      "frames": 138,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "74fca6eab16e",
+      "title": "accad:Male1_B18_Walk2Leap2Walk / Male1_B18_Walk2Leap2Walk",
+      "source_sha256": "1b9f29cf341ce65c444d63af6e68d3f267793596d2e636a4322d5345371d71ce",
+      "motion_sig": "320b7083d306d21064c634d2",
+      "frames": 206,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "7558151c44b8",
+      "title": "accad:Male2_E12_BlockLeftLow / Male2_E12_BlockLeftLow",
+      "source_sha256": "c373d563f19be20d0fc17f96d56fcc0494aa5357c609ffde0caae8e992003dee",
+      "motion_sig": "f01978bd10a1af556d5513e4",
+      "frames": 75,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "758d21e375c9",
+      "title": "cmu:11_01 / 11_01",
+      "source_sha256": "edbc755b10237a9eb3b51076665531766db19eb5ad9f570ffd251395ab0572bd",
+      "motion_sig": "2950ec862967b3ea1d2154fe",
+      "frames": 149,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "75f1569531cb",
+      "title": "accad:Female1_C03_Run / Female1_C03_Run",
+      "source_sha256": "5d7cc9d93b44eccd6082f53a487b977d82c8fa8e3018a145d10480f3cad012c0",
+      "motion_sig": "0e2409dbe8d0437bb869a947",
+      "frames": 36,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "763565c6d7ca",
+      "title": "accad:Male2_B24_WalkToCrouch / Male2_B24_WalkToCrouch",
+      "source_sha256": "4aca6ac17fe8d3996862a474a43c48f85445d8060ab820ab2a3418eedc614e5f",
+      "motion_sig": "1eb885c35e204d2654ae72ae",
+      "frames": 135,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "76475e5f4077",
+      "title": "accad:Male2_E18_BlockMiddleLow / Male2_E18_BlockMiddleLow",
+      "source_sha256": "3c6e5509c5c90a125ac6bae67553ea4c44d785f61dc9e39065474fa83f4aa82e",
+      "motion_sig": "9ab24d9627d8b9374cf72701",
+      "frames": 90,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "76a092decc73",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Cross",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "d0070bdc4554e2e5367ce2ff",
+      "frames": 25,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "77b0212312d3",
+      "title": "accad:Male1_A10_LieToCrouch / Male1_A10_LieToCrouch",
+      "source_sha256": "58466b40f71df7292bd7aca32733a97d76453083ab4c3a3b929486bed8b70cd6",
+      "motion_sig": "34a07a2385a13267b3a1b990",
+      "frames": 196,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "7866a114c634",
+      "title": "cmu:01_03 / 01_03",
+      "source_sha256": "54f298c2ce0f833320166a97c5f6b500d07dfc28ac1ba7c0953311df4a1bd1a8",
+      "motion_sig": "208cfc4a51948dcd016bb850",
+      "frames": 1127,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "791504c078f9",
+      "title": "accad:Female1_B13_WalkTurnRight45 / Female1_B13_WalkTurnRight45",
+      "source_sha256": "8f6045b52163fa6d731c67ff5e2409b38325537f9d2d14ed86e207d55a162dc7",
+      "motion_sig": "e3e2694fb3cddee907f586bf",
+      "frames": 250,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "797c79fd3d45",
+      "title": "accad:Male2_B4_StandToWalkBackwards / Male2_B4_StandToWalkBackwards",
+      "source_sha256": "b0eea124202d7e923c985f01eac0b5d339c8ab4ed1b2b130c3a1db6653150867",
+      "motion_sig": "bedb95e27f6c7288b137b81d",
+      "frames": 139,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "79acde5de0e8",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Shoot",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "80eb68810469e64d30a0d007",
+      "frames": 16,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "7b5fb23c92ec",
+      "title": "100style:Aeroplane_FR / Aeroplane_FR part1",
+      "source_sha256": "d499dcadc6278114430debc2cc8205bc9786679d2bb82265f1091a8e1ba25931",
+      "motion_sig": "30b152374d302105a5302eb5",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "7b736a531452",
+      "title": "accad:Male2_B17_WalkToHopToWalk / Male2_B17_WalkToHopToWalk",
+      "source_sha256": "984eba23bbfaa8265d3241bb0de70b5528a0a944fccb53298fed71aa99fa38ad",
+      "motion_sig": "51cba15e8bcb72ee07a99ea8",
+      "frames": 113,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "7c08e85b23d5",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Shoot",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "180d66cc48d0acea6244b817",
+      "frames": 15,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "7cd7fc037d2b",
+      "title": "cmu:10_03 / 10_03",
+      "source_sha256": "f958f4a745c3bba254f006ce8fb78448d8ff71a3559ae9638703008fb84a2611",
+      "motion_sig": "688ed5992243956d577cae6a",
+      "frames": 90,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "7cef416123b3",
+      "title": "accad:Female1_B20_WalkWithBox / Female1_B20_WalkWithBox",
+      "source_sha256": "4f2e81111e6f08b8509ff36cea6d75b1ffc46c779878255fe3699fd98a0ecfeb",
+      "motion_sig": "29d58c714ab9a18973195b9d",
+      "frames": 129,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "7d2db4c4c9f2",
+      "title": "accad:Male1_B6_WalkBackwards / Male1_B6_WalkBackwards",
+      "source_sha256": "f1503327bb4cb7d67997a4d18bb27d528eaa1eb1c4c685bc97f2b6df684f8922",
+      "motion_sig": "b1fc7f82d2299c117c6fe9f0",
+      "frames": 251,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "7e6e9ff47d4f",
+      "title": "100style:Aeroplane_SW / Aeroplane_SW part1",
+      "source_sha256": "416db9af5bbdcf5e8e796a06f7efe1b9b74f488ff1a794af9ece4512c76a22f0",
+      "motion_sig": "ee0e96cb9c5f929a9aae25f2",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "7e841e18b07d",
+      "title": "accad:Female1_B16_WalkTurnChangeDirection / Female1_B16_WalkTurnChangeDirection",
+      "source_sha256": "c35bf35d5a82ba1ebd3eeb29e12763da16b308b20da9f56480f12092aa786b13",
+      "motion_sig": "91c3426b30bef419326bf676",
+      "frames": 326,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "801add563821",
+      "title": "cmu:05_06 / 05_06",
+      "source_sha256": "75efb43842bd4c847a411749b00516a1aec69483f4b14a6cf2d1298670d78a7d",
+      "motion_sig": "3d26c7e210c497b4e1b1c0d8",
+      "frames": 221,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "808c1462c988",
+      "title": "accad:Male2_D5_ReadyToWalkAway / Male2_D5_ReadyToWalkAway",
+      "source_sha256": "b004429ec6587b6fe546804bc5352de6eb426675bb4c3790be28667b2a867fba",
+      "motion_sig": "5330e266e5e6b3baaea8cd42",
+      "frames": 134,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "84405a789418",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "ebeeda72a0bf8fb73f004606",
+      "frames": 41,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "845feb112507",
+      "title": "accad:Male2_E3_CrossLeft / Male2_E3_CrossLeft",
+      "source_sha256": "d1c2644a40e10b70d09a9de65db65fa8bc77c49d54f32be708e71f83adc9e94d",
+      "motion_sig": "b9c08920db0552aa1dcf74de",
+      "frames": 99,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "84b77206712a",
+      "title": "accad:Male2_B1_StandToWalk / Male2_B1_StandToWalk",
+      "source_sha256": "deb6cf43aa2faaaccd734853dff8567736a49126e1263aee532478d49beea7c6",
+      "motion_sig": "ec08d763462d68ed0bfcb3f4",
+      "frames": 109,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "85408e9fb480",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sword_Attack_RM",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "d58ec7629f354cdaa435546e",
+      "frames": 37,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "86288325af8a",
+      "title": "accad:Female1_A03_Swing / Female1_A03_Swing",
+      "source_sha256": "5fe887cd4c60081e9341afd08ef04604aee85b3f56030abf44cb09bb56738895",
+      "motion_sig": "7e681d054682d173b3419ca3",
+      "frames": 436,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "86b21ede88df",
+      "title": "cmu:01_04 / 01_04",
+      "source_sha256": "9a6551e29f9dd18242269282ebf78e7a38e2d505edb1e985fb598be47d7ffacb",
+      "motion_sig": "4fc81c8d1cc7f175c6b325c5",
+      "frames": 1074,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "8781d524dbe4",
+      "title": "accad:Female1_B21_PutDownBoxToWalk / Female1_B21_PutDownBoxToWalk",
+      "source_sha256": "3091e8b15a589f53bd52e71e9dfa6916aab577a3e2f09156c0c4263b2ffeaf73",
+      "motion_sig": "65833f279bab88f78f088ab8",
+      "frames": 284,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "881343255019",
+      "title": "accad:Male1_C07_RunBack / Male1_C07_RunBack",
+      "source_sha256": "2acfe7c5997985404b8b4cf43db08fdf253202361131f2a0a9fe1d0dd328df90",
+      "motion_sig": "5936168de6699c41e82098af",
+      "frames": 76,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "88475a06429c",
+      "title": "cmu:10_06 / 10_06",
+      "source_sha256": "338ef1adcf47bfd684b3474006829e2148b1cb31f424f9010e6f418a36caad04",
+      "motion_sig": "435ec1b078ee4c3fdbfad503",
+      "frames": 143,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "889bb48e7512",
+      "title": "accad:Male1_B1_StandToWalk / Male1_B1_StandToWalk",
+      "source_sha256": "6841f6e6182068dda2df766998fbeecd6fdc441fa997531455ac8f9f3ec5e9a4",
+      "motion_sig": "2bd44f9995976e708d20f129",
+      "frames": 286,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "89baf6d45865",
+      "title": "100style:Aeroplane_FW / Aeroplane_FW part2",
+      "source_sha256": "6d0210a3417e0f6d590d371e7b194c1ba892a62b7ee9de8285cdbe384d2df8e1",
+      "motion_sig": "e15b1f8f7ae463dd526a3e4b",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "8a51c2c7c7c6",
+      "title": "accad:Male2_C24_QuickSidestepLeft / Male2_C24_QuickSidestepLeft",
+      "source_sha256": "e40839b876aec615f351e2658c45e2fbaad6707a772c29dc0737127318e31278",
+      "motion_sig": "541ec884c766d69bb85e4094",
+      "frames": 61,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8a533812cd0c",
+      "title": "accad:Male1_B2_WalkToStand / Male1_B2_WalkToStand",
+      "source_sha256": "8a96ee08904cb1c97da4054d0bc08aabfd70d1cb3d4c52710241f49ef4cc84e6",
+      "motion_sig": "7079d68b3e4e68d284104b7d",
+      "frames": 227,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8bdc138fd9ce",
+      "title": "accad:Male1_A3_SwingArms / Male1_A3_SwingArms",
+      "source_sha256": "c60f4da38dfc551dfa649030547e9a2aee85324bb0beceea33d494d6c71d953c",
+      "motion_sig": "f094d8a35b2f3e0936a9c6fc",
+      "frames": 173,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8bf1850ee0a5",
+      "title": "accad:Female1_C20_RunToJumpToWalk / Female1_C20_RunToJumpToWalk",
+      "source_sha256": "a2f8efc0e32b091c602bd66ad6345babf55cd11cfbd9b8d08523e3f2dea0c5d2",
+      "motion_sig": "66caaefb44e2380f34356f63",
+      "frames": 121,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8c3a9201f766",
+      "title": "accad:Male2_B16_WalkTurnChange / Male2_B16_WalkTurnChange",
+      "source_sha256": "abf3e89b89ffe595002cb6c3eb06c1b0220843ef90f62de739678b0e91634656",
+      "motion_sig": "c6d7f1740ea886f908770fb1",
+      "frames": 216,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8cfb18d6b842",
+      "title": "accad:Male2_G17_PushKickLeft / Male2_G17_PushKickLeft",
+      "source_sha256": "400caebbd55732462ad93bab20cc34024fe9e6bde399b3e9395beade3c79986c",
+      "motion_sig": "f26e6e238ee436800e73ce20",
+      "frames": 137,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "8d6a9a5fee97",
+      "title": "accad:Female1_B01_StandToWalk / Female1_B01_StandToWalk",
+      "source_sha256": "457380654d973564439a1fb356d0d9b3b40b7fef050e9acee7335c5a6fe9ca99",
+      "motion_sig": "bb9348954bd593e5f92d0fe6",
+      "frames": 188,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "90543ec44200",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Jump_Land",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "6b078aaec0c6435ad581627c",
+      "frames": 30,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "905919bff4c6",
+      "title": "accad:Female1_B10_WalkTurnLeft45 / Female1_B10_WalkTurnLeft45",
+      "source_sha256": "b42b1f60a27ab93b2e333f35f91fedad0fa78b0415efeb85afee764715b833b4",
+      "motion_sig": "09e3ecf1bc74429fd7f4ea7c",
+      "frames": 231,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "907c854abd2b",
+      "title": "cmu:06_02 / 06_02",
+      "source_sha256": "eee115a4d646fe07caa23807d5d42d59d0a9d018f989c67bdc1a294cf0d04812",
+      "motion_sig": "cec4e255c8cfd593c4f44a52",
+      "frames": 180,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "91cb4635b965",
+      "title": "accad:Female1_B21_S2_PutDownBoxToWalk / Female1_B21_S2_PutDownBoxToWalk",
+      "source_sha256": "75336f46f4845fa4f93a003856da9ad1e79ee9347ddb6e49c886daa5f606cb25",
+      "motion_sig": "b051d467a082ad85a717e77d",
+      "frames": 265,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "91de2173919c",
+      "title": "accad:Female1_C04_RunToWalk1 / Female1_C04_RunToWalk1",
+      "source_sha256": "11cce2f962ae1bbce280fa19ecd6b9807dae00d5ace6f48e203a2b94b7417247",
+      "motion_sig": "e2a258f2c1dffc9d06d5cc24",
+      "frames": 99,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "925736ac1d0d",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sprint_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "94097e94baed1d3c1457348b",
+      "frames": 17,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "9270b1646d6d",
+      "title": "accad:Male2_B12_WalkTurnRight90 / Male2_B12_WalkTurnRight90",
+      "source_sha256": "215db16d8845535b03200ae1b0da1c41a747ce9169bb3bedc7319762d6573823",
+      "motion_sig": "0b8a2f1257663032ea74de8b",
+      "frames": 162,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "928ce13723e9",
+      "title": "accad:Male1_A11_CrawlForward / Male1_A11_CrawlForward",
+      "source_sha256": "a8def10aabf194976d0714d44080a314ea1c73669f884889eed420c6a55194ad",
+      "motion_sig": "cd854c222e6ec7bf5434de59",
+      "frames": 321,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9359bb2e9d43",
+      "title": "100style:Akimbo_BW / Akimbo_BW part1",
+      "source_sha256": "d4abff283e38857d81eb8686db6baded7f83912f51014063744ffa9e1b13f692",
+      "motion_sig": "7f12f82e93950b08db41cb8b",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "936e7f43e6bb",
+      "title": "accad:Female1_A15_SkipToStand / Female1_A15_SkipToStand",
+      "source_sha256": "d836db1bfeb129165d92013be962ef9b5a9d8695a2baac5fd1d813db1d8d91c8",
+      "motion_sig": "19b634c7f508c1c57ce953bf",
+      "frames": 129,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9374baa8353d",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "0410632b7b1681e696a06451",
+      "frames": 61,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "94575e58a1fa",
+      "title": "accad:Male1_B21_PutDownBoxToWalk / Male1_B21_PutDownBoxToWalk",
+      "source_sha256": "329d60481270d73b7aeefaa82542e55cfd333e7c13bb5880f5f82148cf692fcb",
+      "motion_sig": "11cad66a0e11358f269170e0",
+      "frames": 210,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "96210ce2b44c",
+      "title": "cmu:06_09 / 06_09",
+      "source_sha256": "9d775a21a02beda083ceb2911030fa603eed55ea31785a53eca6ca6060d5154a",
+      "motion_sig": "5bf8e83390c58f971cfdec13",
+      "frames": 75,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "962fd86f6f1f",
+      "title": "cmu:13_03 / 13_03",
+      "source_sha256": "90a36a4e5386adf80fa0872c800dcdde6865084862369c2090258a52eaddc276",
+      "motion_sig": "b2f920ef748b35b58d34e0b8",
+      "frames": 928,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "96574edb74a0",
+      "title": "cmu:02_10 / 02_10",
+      "source_sha256": "793098a88b92c1420a9d7da6c640441e7d7fd8899af6dab81169aecf6e03e9e9",
+      "motion_sig": "c699e321c726e1c72b59c34e",
+      "frames": 661,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "9706d4d76f3d",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Idle_Torch_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "ae02ede5566cdbc6f36e09a5",
+      "frames": 31,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "9732449acc98",
+      "title": "accad:Female1_C10_RunBackwardsStopRunForward / Female1_C10_RunBackwardsStopRunForward",
+      "source_sha256": "a84853f4975e3717ebc890598e5fa5077eebd012435cd01d95e565f41675b5c7",
+      "motion_sig": "84934ef0b76ec70e75a34862",
+      "frames": 153,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "97e27c3232f9",
+      "title": "cmu:08_06 / 08_06",
+      "source_sha256": "ec6bf95c1c05f3d6eb74b4755db13615efb34e7054065f5e2c241917cc5ec3ce",
+      "motion_sig": "b61211035e6c026df775c853",
+      "frames": 74,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "9838cffb4c4a",
+      "title": "accad:Male1_A9_LieDown / Male1_A9_LieDown",
+      "source_sha256": "eb359fc3db1c19d0168cbfb0f2c11b9b36fef83521d860227dffb8111e657552",
+      "motion_sig": "8924a3577fed96c92a74a4d4",
+      "frames": 249,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "98ce3b9312db",
+      "title": "100style:Akimbo_FW / Akimbo_FW part2",
+      "source_sha256": "fcdcae6ee54983ff5cfef50aae0a1ae0fb7474cb72c1dd8518dd2babc83d5710",
+      "motion_sig": "f4731a301813cae73b5e312e",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "98fbadab2faf",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Aim_Neutral",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "3fcc5f75a15526f82ab6971a",
+      "frames": 5,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "994738d506c9",
+      "title": "accad:Male1_A14_StandToSkip / Male1_A14_StandToSkip",
+      "source_sha256": "1ced4398d8dc947aae2174c904cc2568369a4b4dce5f419b652b495b581af292",
+      "motion_sig": "a7f117629796eb8283a5ecf1",
+      "frames": 143,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "994c113230ba",
+      "title": "accad:Female1_A14_StandToSkip / Female1_A14_StandToSkip",
+      "source_sha256": "80241e4d760fe68892821009745fd0f39458b714b5758899bdf3fa1201129618",
+      "motion_sig": "c5542c840221e248158a9fac",
+      "frames": 136,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9984f6fdaaeb",
+      "title": "accad:Male2_B19_WalkToPickUpBox / Male2_B19_WalkToPickUpBox",
+      "source_sha256": "b38366081a22c1523008babd4c00340d54a6f526523f3487af3989f05e639eb1",
+      "motion_sig": "0c35ad2560fa3b73ea48644c",
+      "frames": 165,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "99bf7754c308",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Jump_Start",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "3fa8f8d26783d695f69eb64f",
+      "frames": 32,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "9a5dc855c2aa",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Spell_Simple_Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "1179c1271f652c65329ed15e",
+      "frames": 51,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "9aaeb0fb832a",
+      "title": "accad:Male1_A4_LookAround / Male1_A4_LookAround",
+      "source_sha256": "0b758b20f06f9fe34e285edfb7f631913e1131941ced51e577e21a1cfc7b2d0f",
+      "motion_sig": "5a887472b12d17e116ae2c7e",
+      "frames": 479,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9af2f380b157",
+      "title": "cmu:13_07 / 13_07",
+      "source_sha256": "80942a3a49d4fc84988093545cee0a37f6c17777213284b2c051a2da4405be8b",
+      "motion_sig": "326f9bfa5d47487778229ae0",
+      "frames": 363,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "9b15891b03bb",
+      "title": "accad:Male1_C11_RunTurnLeft90 / Male1_C11_RunTurnLeft90",
+      "source_sha256": "6d376fb649e99ca7c19240edd41182b5d79f6e514c47eb12fe163d93aa81fcdf",
+      "motion_sig": "d67d072b8eb9f205914fcc8a",
+      "frames": 67,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9c04b1d9a5b8",
+      "title": "accad:Male2_D10_Victory2 / Male2_D10_Victory2",
+      "source_sha256": "2ee7a13ebee290eade9f3b66a04f00bb8615bdba429d00285b32db79472ad536",
+      "motion_sig": "2ce2cfa8948ef1e70f406b99",
+      "frames": 320,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9c985284d9b1",
+      "title": "accad:Male1_C17_RunTurnAround / Male1_C17_RunTurnAround",
+      "source_sha256": "0bd09c31d909c2c2887adaf14890ecff1706f02feaae8b351191b476edf00fd8",
+      "motion_sig": "cd546015e0559b5d4176be84",
+      "frames": 101,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "9e4ca8bba2cb",
+      "title": "cmu:13_06 / 13_06",
+      "source_sha256": "11875a4458cd833efe6207fdaea00381da07d9433d43506f4e8088425bc166df",
+      "motion_sig": "9d766b88cabe20f586d36b1c",
+      "frames": 1103,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "9e7605c89b77",
+      "title": "accad:Female1_B23_SideStepRight / Female1_B23_SideStepRight",
+      "source_sha256": "98ae147551d32125361e071e509d7d7fe03c845ef1212124915844e3a34794a3",
+      "motion_sig": "820adc13e076f1c7bee77763",
+      "frames": 251,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a12c2dae2642",
+      "title": "100style:Aeroplane_SW / Aeroplane_SW part2",
+      "source_sha256": "416db9af5bbdcf5e8e796a06f7efe1b9b74f488ff1a794af9ece4512c76a22f0",
+      "motion_sig": "eb1ecfa9527ac5c52ff8ce09",
+      "frames": 1467,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "a193a45ec8b8",
+      "title": "100style:Aeroplane_SR / Aeroplane_SR",
+      "source_sha256": "b161964fa08aad8b68801b14bf2f31fa3aef1f3c99d355f93058286b20079fd9",
+      "motion_sig": "163a4b8dc29af0c59f050ff8",
+      "frames": 1606,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "a1a759dd0844",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Walk_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "9e66353e32675bd151d99965",
+      "frames": 33,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "a1d22a12a6e4",
+      "title": "accad:Male1_B14_WalkTurnRight135 / Male1_B14_WalkTurnRight135",
+      "source_sha256": "b2ece2d5ea2b356d735aa93ee0663d0a67544d36fefcf4dc4a6ec28fb6b81730",
+      "motion_sig": "e2b56b73bc44b01019d1802e",
+      "frames": 221,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a1dcf0def505",
+      "title": "cmu:12_03 / 12_03",
+      "source_sha256": "db9b1dd803c9fa2eb7fe2d92a81d38e362a462c1f6c1df4a97c82cd76e0fbe83",
+      "motion_sig": "ae5a09bdec984969944422af",
+      "frames": 141,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "a2c3ff712694",
+      "title": "accad:Female1_A13_Skipping / Female1_A13_Skipping",
+      "source_sha256": "fff4acaafb1cc4355d050331d6d703a5de12ac8a3cee7a0d9362410f33e91db2",
+      "motion_sig": "2c7a9efebc4fa8f680d4886f",
+      "frames": 136,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a4d479177380",
+      "title": "accad:Male2_B9_WalkTurnLeft90 / Male2_B9_WalkTurnLeft90",
+      "source_sha256": "2eb61cd24219ecc6b523b886cfb58ab718046c348ddff28472f86615b2ca39ec",
+      "motion_sig": "a514679ac9dd3b23edb6a10f",
+      "frames": 152,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a6fa8dd52635",
+      "title": "cmu:07_03 / 07_03",
+      "source_sha256": "7add58b286725ea158be374a0b20db57c37e1ed25a93a30451ff17aabc30e1cb",
+      "motion_sig": "d1fbab2ef949782866a1c5b6",
+      "frames": 103,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "a70ddf2af7a9",
+      "title": "accad:Male1_B16_WalkTrunChange / Male1_B16_WalkTrunChange",
+      "source_sha256": "50649e1ebb3db4b42a88cf28da0aca68fe246601272eff6f48a84ff59666d51b",
+      "motion_sig": "988ca2f2f89846f3d1838a33",
+      "frames": 315,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a7754779f04f",
+      "title": "accad:Male1_C26_RunToCrouch / Male1_C26_RunToCrouch",
+      "source_sha256": "2ea5561ea95de3bad834f9e91e095ff37fcc9e14f53208737f1d11a0f1f2998e",
+      "motion_sig": "94c8446c091de0a4f5661496",
+      "frames": 126,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a81e3085f1ba",
+      "title": "cmu:03_02 / 03_02",
+      "source_sha256": "6081d9ff5b08fa750e974328dc56b450ba799abaeae7b94905237e9b505b50fe",
+      "motion_sig": "9affdf178366e8683436e3ab",
+      "frames": 90,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "a99dba9e2e2a",
+      "title": "cmu:01_02 / 01_02",
+      "source_sha256": "0086a96afe641d30af6c285e93ccf3bb9bb95630b31f91ee6a761b293219545f",
+      "motion_sig": "788247c73e1218fe520748f7",
+      "frames": 1086,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "a9b1b4ad40a4",
+      "title": "accad:Male2_B8_WalkBackwardsStopForward / Male2_B8_WalkBackwardsStopForward",
+      "source_sha256": "e8c121b8a723870352c51a58435b6182a2835cd86d9fbf7c0ad71a6d98530269",
+      "motion_sig": "4612e8a41384b784fca6597f",
+      "frames": 193,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "a9bb027f27a6",
+      "title": "accad:Male1_B25_CrouchToWalk / Male1_B25_CrouchToWalk",
+      "source_sha256": "2a8fe466e0fead2f2d5464ad20bf3b18444b3515c2f0fc1edb24e52330d8e530",
+      "motion_sig": "27a0a551d2271386234e0234",
+      "frames": 261,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "aa2957007514",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sword_Idle",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "23be7b02786d34ec31650350",
+      "frames": 41,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "aaa4d39260fd",
+      "title": "accad:Male2_E16_BlockRightMiddle / Male2_E16_BlockRightMiddle",
+      "source_sha256": "63daa170be1cf7492592052f897981013a053df8e7fe72f6b2702ae024e4a7ba",
+      "motion_sig": "eb5abdd36761cceefb256d0f",
+      "frames": 76,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "aae37eea32ca",
+      "title": "cmu:13_05 / 13_05",
+      "source_sha256": "3a17d74e693a258acddcd1cb89c19c569a6a533aa7b2d82c0a29f2255a404a82",
+      "motion_sig": "a8f07531208f9a698ffef2b0",
+      "frames": 1100,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "aafdc5741eb1",
+      "title": "accad:Female1_C19_RunToHopToWalk / Female1_C19_RunToHopToWalk",
+      "source_sha256": "87bf833dade048ecc9292944dd180918d12ff937d6de4d046bd08edfc7cb1ec8",
+      "motion_sig": "1d4ca350b663f516c6807f19",
+      "frames": 122,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ab6cc999c93e",
+      "title": "100style:Akimbo_BW / Akimbo_BW part3",
+      "source_sha256": "d4abff283e38857d81eb8686db6baded7f83912f51014063744ffa9e1b13f692",
+      "motion_sig": "6a63975ffcdf5165937213a7",
+      "frames": 529,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "ac148e3890b3",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Idle_Talking_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "d04c58417c988f93e1166672",
+      "frames": 71,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "ac3ede4d0b84",
+      "title": "accad:Male1_A12_CrawlBackward / Male1_A12_CrawlBackward",
+      "source_sha256": "4d89aa76ac78be45a15f22ff1ba73d3c34718114311cc721aaf16fe219cf1de9",
+      "motion_sig": "d339be64f256508d6777019e",
+      "frames": 494,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ac8e3e235c32",
+      "title": "cmu:07_05 / 07_05",
+      "source_sha256": "9931ac3f7582786117876b64afb2f73a9ef45776d81ff3460c861a9d7d82ae1e",
+      "motion_sig": "b165b194bc1f2430af7889aa",
+      "frames": 129,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "acd33cf8421d",
+      "title": "cmu:10_05 / 10_05",
+      "source_sha256": "0bd83cf7231eb631bf07117ba7fd9c9007afdf13ea8ab4ac9ce7e90e8501e15f",
+      "motion_sig": "d02f9387a7fb7d0f0f5fd309",
+      "frames": 109,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "ae3b30c16545",
+      "title": "cmu:12_04 / 12_04 part2",
+      "source_sha256": "5af1a866848ea5b82a2539a69e3b93a786b795174dacc01afad11b6a28fc2f8a",
+      "motion_sig": "ff741b63f9cbd16b7a77261d",
+      "frames": 1800,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "aec64356c770",
+      "title": "accad:Male1_C25_QuickSideStepRight / Male1_C25_QuickSideStepRight",
+      "source_sha256": "362e141b331266061937c4ef342abe55a40974931a4ecec521e2bb6c1fef9f75",
+      "motion_sig": "f89e0299307ef45a15b8aee3",
+      "frames": 100,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "aec97904ff7d",
+      "title": "accad:Female1_C05_WalkToRun / Female1_C05_WalkToRun",
+      "source_sha256": "fea16616e263897a193fbf0aa6c7c1749778704cdbb74222d0cc6cdc09373edb",
+      "motion_sig": "19849267c569cb6466494fae",
+      "frames": 156,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "af05ff43bfdc",
+      "title": "accad:Male1_B12_WalkTurnRight90 / Male1_B12_WalkTurnRight90",
+      "source_sha256": "452d8a43e8cfc14080b0195bf7eaa10b341903bed092330a0d1633c4db4e4fa3",
+      "motion_sig": "ec02ccfd6b45a38c26f015cd",
+      "frames": 271,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "afb720942158",
+      "title": "100style:Aeroplane_BW / Aeroplane_BW part2",
+      "source_sha256": "447ea7596c9f49d09f791388f8a616cf67b06d013a7b4304d1002a88dceb56bb",
+      "motion_sig": "a91bf2a7c26bc3a7bdd2738f",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "b0b39494f9e1",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Enter",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "b36d3b68824d540ea1540825",
+      "frames": 21,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "b0e4d0861327",
+      "title": "accad:Female1_A08_CrouchToLie / Female1_A08_CrouchToLie",
+      "source_sha256": "5a889b714e9c91800c60c8cb4fd64a2935f0a72fb2a47737ebf2694e8d286fc8",
+      "motion_sig": "a5dc66b12a7862e0cbf0217e",
+      "frames": 194,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b11c57cd02b3",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Roll_RM",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "fc75680cc41235074467f5e7",
+      "frames": 36,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "b20af708aecc",
+      "title": "accad:Male2_A14_StandToSkip / Male2_A14_StandToSkip",
+      "source_sha256": "b50fb4462c26d4d6efe4700c377ef1cf9c6a1e9a59328a53d899788c44c66bac",
+      "motion_sig": "9aae06a558f8827e02261068",
+      "frames": 124,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b2a4234306d5",
+      "title": "accad:Male1_B26_WalkToSkip / Male1_B26_WalkToSkip",
+      "source_sha256": "0ebbb7367ad2ac259df7980fad08cdfa811d2072c72228f9f263ffb3c1b01eb8",
+      "motion_sig": "68e86cd02a36bb2a8cda625d",
+      "frames": 146,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b31f4e213550",
+      "title": "accad:Male2_E19_DodgeLeft / Male2_E19_DodgeLeft",
+      "source_sha256": "6939bd3ce70ee223ccc416cf34e0036e54337d64b9485e6b53bb91b07b30a7c2",
+      "motion_sig": "a85be6363184c0edc838b77e",
+      "frames": 78,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b42118d5a83e",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Aim_Down",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "1ea0db71de4db7751cd5200f",
+      "frames": 5,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "b5a053eb4908",
+      "title": "accad:Female1_D2_Wait / Female1_D2_Wait",
+      "source_sha256": "8084ba7e67dd1e5c7188ab3ec6b1bc9935818aefb65fff6bf44587a20acf23bc",
+      "motion_sig": "46de3e5189a4b9ec6b4377c5",
+      "frames": 1157,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b7ff09f61a4f",
+      "title": "accad:Female1_A02_SwayT2 / Female1_A02_SwayT2",
+      "source_sha256": "65555d3750f85fd76613143f0c3a6db5e6618b5942b6926bb69ccd191dc822ab",
+      "motion_sig": "5a4bb798076653a701abb53f",
+      "frames": 479,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b8747ff0963c",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Idle_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "a828bed67f5aa6c8f5f30273",
+      "frames": 41,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "b903915f49ae",
+      "title": "accad:Female1_D1_Urban / Female1_D1_Urban",
+      "source_sha256": "bf948f0550734de70f7e5ae251c42600e3a267060a7b78cc84e35c7327742807",
+      "motion_sig": "f0a2aed7ec22c157c5e1f63b",
+      "frames": 462,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "b9a13806dc10",
+      "title": "cmu:13_01 / 13_01",
+      "source_sha256": "f9e1fa1da61569a14ca8ecd7bd7782e02a55e6189351148e958c9b75ab89889f",
+      "motion_sig": "9e22cf473607a861d38ca491",
+      "frames": 577,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "ba056d8b548a",
+      "title": "accad:Male1_A2_Sway / Male1_A2_Sway",
+      "source_sha256": "621e81232f23337b7f5942126b3d00801b1f1cbd1dc9c3cd7b86cf1b93295df1",
+      "motion_sig": "5f3554bbd6c8e779b04f1504",
+      "frames": 282,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ba37230cc112",
+      "title": "accad:Male1_B19_WalkToPickUpBox_Working / Male1_B19_WalkToPickUpBox_Working",
+      "source_sha256": "19e879741ea853031f4bcb5d1a6ed57e2c942fc3bd62bb984a97f97c59b27d50",
+      "motion_sig": "88557c694d6424e4bc5217ab",
+      "frames": 276,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "bbb222c388f0",
+      "title": "accad:Male1_B23_SideStepRight / Male1_B23_SideStepRight",
+      "source_sha256": "cbf9ecdfc4728c1051ce3ac7b0b659af8bd530b003af21414c1dcbd33876bbb3",
+      "motion_sig": "5e760a28dada3ed82f5016b1",
+      "frames": 108,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "bc8e964fef1b",
+      "title": "cmu:13_04 / 13_04",
+      "source_sha256": "e3170b370d5615604448ed7b5caa2e9f3733a323d71ae383fe5f8f9ad6d4c8b1",
+      "motion_sig": "744c998a3ed70fe68e3f962a",
+      "frames": 1189,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "bd51d838973f",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Crouch_Fwd_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "98f9ecd54cc1086242eadbcd",
+      "frames": 49,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "bda9f0229eb0",
+      "title": "accad:Female1_B05_WalkBackwards / Female1_B05_WalkBackwards",
+      "source_sha256": "b60e407af42c758d7dee611796ff2de2d5904d0765bd60e343cd5f64a0e8efb5",
+      "motion_sig": "e4c683c5f73d7bc6615921d1",
+      "frames": 347,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "be458a868cdb",
+      "title": "cmu:08_01 / 08_01",
+      "source_sha256": "4e6cc1e0aa8b6b112be25b6aab5db8f176094181280b2c8ebcf903ede66e6e98",
+      "motion_sig": "d54eea426211fb55d3ef4918",
+      "frames": 69,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "be922ba53c7d",
+      "title": "cmu:01_06 / 01_06",
+      "source_sha256": "8882922f6d51ab25cf7c44ac31e23ad21b5deaebc3332c74b01e2a61cb751b1a",
+      "motion_sig": "6129a9c921a779338f4c2db8",
+      "frames": 1283,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "bed2f7dc4b3f",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Jab",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "fc1c4bc2b05b87f8c2784aeb",
+      "frames": 21,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "bf0e98b0c91f",
+      "title": "accad:Female1_B03_Walk1 / Female1_B03_Walk1",
+      "source_sha256": "10acc687217a734ed2cb06e4f8d8e842a86a0f5f6946c03db7a93f07eba5edd3",
+      "motion_sig": "f9f5d9abd4475fa20eb632c3",
+      "frames": 230,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "bf96a3879be5",
+      "title": "100style:Aeroplane_FW / Aeroplane_FW part3",
+      "source_sha256": "6d0210a3417e0f6d590d371e7b194c1ba892a62b7ee9de8285cdbe384d2df8e1",
+      "motion_sig": "e69c1fac9fb307a702c1ecfb",
+      "frames": 333,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "c060752ed274",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / A_TPose",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "b241862c04112b276634ce8d",
+      "frames": 5,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "c093aaf05bc2",
+      "title": "cmu:09_09 / 09_09",
+      "source_sha256": "d90acf71e38651648559c653a9bfc46e7ec6123f6b17fc7b619fccf37d79c211",
+      "motion_sig": "c52bafa684e23cf9e6f62e5d",
+      "frames": 38,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c0dca29a1ebf",
+      "title": "cmu:13_10 / 13_10",
+      "source_sha256": "0cae88c2ae622232040f4ea7a8251ea9b2c02f4c9e0d88610f6f5e05368a838d",
+      "motion_sig": "347266413c96e474ea7198f5",
+      "frames": 599,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c0ddcf2abdb7",
+      "title": "accad:Female1_B21_S3_PutDownBoxToWalk / Female1_B21_S3_PutDownBoxToWalk",
+      "source_sha256": "38701de489c9d1794ff0c1318bfc9c5a315e985cfaf7fb04d8b508968b64a2b9",
+      "motion_sig": "200ff30b4c8d48bbf5a844be",
+      "frames": 323,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c0f5868172ff",
+      "title": "accad:Female1_A06_LiftBoxT2 / Female1_A06_LiftBoxT2",
+      "source_sha256": "9e72c91b24b218fefa5f4e3fb2424c2e1646ee239211f38e09938ebbd46fb775",
+      "motion_sig": "9670c0c498b7338d36319958",
+      "frames": 213,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c1e79b388afb",
+      "title": "accad:Male1_C19_Run2Hop2Walk / Male1_C19_Run2Hop2Walk",
+      "source_sha256": "4d96ed0fccfe9671a892a4593cc9ba787208620a3b04d79731f82d17c27d5d2d",
+      "motion_sig": "92239a81ed83a0802df0f827",
+      "frames": 114,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c2ed79cfacf9",
+      "title": "accad:Male1_C05_WalkToRun / Male1_C05_WalkToRun",
+      "source_sha256": "91eeb473862d4eb1fb02a545b32fac14b422bfabb56abf1d6509b2f449f01cb4",
+      "motion_sig": "371bd67ca6132209c060bdbf",
+      "frames": 81,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c3bbaaa4c10b",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Roll",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "086744c75ef798b161e00bd7",
+      "frames": 36,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "c3cbd675abaf",
+      "title": "cmu:10_04 / 10_04",
+      "source_sha256": "c122373324397290e7cdc230e0d9b41389473226dbf2021c939320bdb1b6ef3a",
+      "motion_sig": "d18aad9499e3f319f0d8b705",
+      "frames": 137,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c3cd75aa649e",
+      "title": "cmu:05_13 / 05_13",
+      "source_sha256": "05a9667caac6d52cbfc5471b4e3823b159e72761d5443ee65e9d5615fb64a077",
+      "motion_sig": "57441fbbebcb3d058d1471da",
+      "frames": 273,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c57eaeeeaab3",
+      "title": "cmu:08_03 / 08_03",
+      "source_sha256": "341df8c3b8d99976e8fe320ddc3e1cd764f55ecac3165e69df07ef0e439b5ca5",
+      "motion_sig": "ea370526f4960312dc2f70a5",
+      "frames": 88,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c5b5515d07c2",
+      "title": "accad:Male2_E13_BlockRightHigh / Male2_E13_BlockRightHigh",
+      "source_sha256": "96f498f3a35ac48f5ff39a5a0e8d710a53f30d33b08c96408768f3fa2cea6c4f",
+      "motion_sig": "c92b6f80e8852681801020e4",
+      "frames": 94,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c68352954486",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Dance_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "edc45db03dade329654a6db1",
+      "frames": 25,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "c6d16c1c53f7",
+      "title": "cmu:07_01 / 07_01",
+      "source_sha256": "f8d82ea6ed1aab0cb7d9ee680f476b65471e2322e1da84add8a8527a2cb0b9a2",
+      "motion_sig": "f026f80dd21bf81a8657e967",
+      "frames": 79,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c72464df3d1f",
+      "title": "accad:Female1_C09_RunBackwardsTurnRunForward / Female1_C09_RunBackwardsTurnRunForward",
+      "source_sha256": "00634dedd1e2739b9f56f975c8cd585f24f174a119659fa1ccf01e610813a47a",
+      "motion_sig": "5b5b89cdf5ecbd598fea3a12",
+      "frames": 60,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c76ade75fa15",
+      "title": "accad:Male1_C15_RunTurnRight45 / Male1_C15_RunTurnRight45",
+      "source_sha256": "c5478e7b4d94531f7d08a5b8eacfbeb5b7e012aae27692a0722dfa8a28c363b2",
+      "motion_sig": "de49f8fadd2aeab71967cda3",
+      "frames": 52,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c77944fb147e",
+      "title": "accad:Female1_A11_CrawlForward / Female1_A11_CrawlForward",
+      "source_sha256": "696771079cc0e9600605ad9f505e9456ef98fee345144a6578e684fdfa0df5e3",
+      "motion_sig": "951250aeb7f6e09004622413",
+      "frames": 601,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c7b3123f6236",
+      "title": "accad:Male1_A13_Skipping / Male1_A13_Skipping",
+      "source_sha256": "8066e4cedb1002f1045dd3ad6d4aeacbc3361240f792b7c54cf83e3d5b45d554",
+      "motion_sig": "d6f9efc39341be30ce163906",
+      "frames": 114,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c8304eb83800",
+      "title": "cmu:01_09 / 01_09",
+      "source_sha256": "2efceb3dc8bbce5933f96867c982a5de4007e872bb6614d9a0073dd62973babd",
+      "motion_sig": "df3e242e6427faa75ec0df42",
+      "frames": 1060,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "c8d90cf6b2bc",
+      "title": "accad:Female1_C14_RunTurnRight90 / Female1_C14_RunTurnRight90",
+      "source_sha256": "da6a1baef22bd07eeb4232ae54047dfb42a99daccfbb68998f24f765a17a6d34",
+      "motion_sig": "42252ca54234fdcd3d99d438",
+      "frames": 129,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "c969d019aed8",
+      "title": "cmu:01_14 / 01_14",
+      "source_sha256": "2cc06d975654001fd63aa8f0e17d41c3171dcbd653bde8b61dc45ea0ea3b5553",
+      "motion_sig": "9b25b2be0abf1741a7dcd0c6",
+      "frames": 584,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "ca91a0f45f45",
+      "title": "accad:Male2_E17_BlockMiddleHigh / Male2_E17_BlockMiddleHigh",
+      "source_sha256": "c76ee127d998606d1491bfdd83aca5223291c56e78003b80ece30d741f88f2a3",
+      "motion_sig": "72636220547dc585abc07f00",
+      "frames": 77,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "cb2fc52e0ebd",
+      "title": "accad:Female1_C17_RunTurnAround / Female1_C17_RunTurnAround",
+      "source_sha256": "69afa1856a16b2bfc850663dfab8a9f60da83d95346354c0130bc60e4b561e3c",
+      "motion_sig": "d828baa6297d17735474bb35",
+      "frames": 141,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "cc5d33f50004",
+      "title": "accad:Male2_B14_WalkTurnRight45 / Male2_B14_WalkTurnRight45",
+      "source_sha256": "ee8e591f03c85da89a5093cb91315fe7b6d6557a41f303589ff9167b177df5dd",
+      "motion_sig": "7ca5639aaab3cdcea1483209",
+      "frames": 149,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ccc7751cf943",
+      "title": "accad:Male2_B7_WalkBackwardsTurnForward / Male2_B7_WalkBackwardsTurnForward",
+      "source_sha256": "7d2a3bc6c27f2bad77385b63338af779e3577bfb9241ee8735dae6d94c766f84",
+      "motion_sig": "75cdf8c91cc844f2301b6d05",
+      "frames": 183,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "cd89bc793459",
+      "title": "accad:Male2_D13_CrouchToReady / Male2_D13_CrouchToReady",
+      "source_sha256": "77842e2b613ab7aefade8cb270c4204f7c8f946d2eaf4b1a368bd8f13cf90163",
+      "motion_sig": "6be972fbc1b0ed716373176e",
+      "frames": 113,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "cdcda95063b6",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Enter",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "e7cf0c485f2f63a0ef4ef7ed",
+      "frames": 32,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "cefaccf2f5d5",
+      "title": "accad:Female1_C11_RunTurnLeft90 / Female1_C11_RunTurnLeft90",
+      "source_sha256": "3d57b622a5818875ecf40d99e1a16a828da3c89e1208cf4d0075dc18f05770f1",
+      "motion_sig": "c0dab1a9447a2d11fdcafc06",
+      "frames": 64,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d003c92bf7f7",
+      "title": "100style:Akimbo_SW / Akimbo_SW part1",
+      "source_sha256": "571a9458898a35cb0ccccf8ab862ab20c47886d0f70a3b6027969a5c835d1fa7",
+      "motion_sig": "b34dfa61ae92f66b34a48b0b",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "d046ba9e3136",
+      "title": "accad:Female1_B02_WalkToStandT2 / Female1_B02_WalkToStandT2",
+      "source_sha256": "39860644791f5731aaf8ab5613a4aae642f6c0a0bafe472bb3786d41be038e10",
+      "motion_sig": "3ef23b480f9e8c75361c41fe",
+      "frames": 148,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d0a0a6698a2a",
+      "title": "accad:Female1_B14_WalkTurnRight135 / Female1_B14_WalkTurnRight135",
+      "source_sha256": "48b2cc585897cc57d2a1c89d209dd405b08982c6ff65976241eb52ef079642df",
+      "motion_sig": "2f0a1d61aec1ddf1c58a6156",
+      "frames": 270,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d136bf6d9ebb",
+      "title": "100style:Akimbo_FW / Akimbo_FW part1",
+      "source_sha256": "fcdcae6ee54983ff5cfef50aae0a1ae0fb7474cb72c1dd8518dd2babc83d5710",
+      "motion_sig": "cba078cb0dee0a823d66b963",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "d1f2d8b9155e",
+      "title": "accad:Male2_A11_Crawl / Male2_A11_Crawl",
+      "source_sha256": "7635caa500a480c8fbd6c9d135a638c9478f5361dca9024ff51400ca17a5671a",
+      "motion_sig": "5eacfaf2b5f214ed51b20922",
+      "frames": 373,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d204732d0e65",
+      "title": "accad:Female1_B08_WalkBackwardsStopForwards / Female1_B08_WalkBackwardsStopForwards",
+      "source_sha256": "fcfe5eb5fc1d0732dd34a6710f62b0cad96e9ab270c788e4b8398164b1d6ea02",
+      "motion_sig": "d5646c7f70c8fadbf06020ca",
+      "frames": 321,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d265a8494810",
+      "title": "cmu:05_15 / 05_15",
+      "source_sha256": "bd697dbcb86075ecebefd60993887c97c94d5ab278ae32bdc2d428389ad9c31b",
+      "motion_sig": "c8153381cda045d9df32d3de",
+      "frames": 135,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "d28c55a86c2e",
+      "title": "accad:Male1_B9_WalkToTurnLeft90 / Male1_B9_WalkToTurnLeft90",
+      "source_sha256": "1d876747a5d8bd6498d72ddcdcc1b604cae5fe8aea3e724bbd66a653a031df65",
+      "motion_sig": "861bc20c74edd1ce82007712",
+      "frames": 258,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d2e52813b00c",
+      "title": "accad:Male2_D9_WarmUpToReadyToWarmUp / Male2_D9_WarmUpToReadyToWarmUp",
+      "source_sha256": "21baf94fb92750d7353356667c207186a2f04c43feca20da1bd665da97cd8995",
+      "motion_sig": "a9c4a7fd8468f7fad2743a6f",
+      "frames": 261,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d515d5fcb5de",
+      "title": "cmu:05_02 / 05_02",
+      "source_sha256": "e0ed825644ba91538e1931673e24e0b7095c6caffe03cd647bf2df7de6a5e5fc",
+      "motion_sig": "5b4723d02b4e147faccf9f04",
+      "frames": 280,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "d5c719b0422d",
+      "title": "accad:Male1_B15_WalkTurnAround / Male1_B15_WalkTurnAround",
+      "source_sha256": "3634f1c7a6eee0e0cfdfe9912b6ec6408188716de2e7471f6da2809312b64785",
+      "motion_sig": "a289323fa92cdb4ef3cb1387",
+      "frames": 306,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d64ccdd789b2",
+      "title": "accad:Male1_C12_RunTurnLeft45 / Male1_C12_RunTurnLeft45",
+      "source_sha256": "ca392a39e1c859a596827ee5c93915e95a788083ffc1589da70e99d31ac9276b",
+      "motion_sig": "694c9702ec445505737e80e0",
+      "frames": 62,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d6b87e4c78ca",
+      "title": "accad:Male1_B7_WalkBackTurnForward / Male1_B7_WalkBackTurnForward",
+      "source_sha256": "a63409528636d48ebf0968640b60113aaab25c69322e7760a220ad513f4346e0",
+      "motion_sig": "53ad726304ebfc117e145ce7",
+      "frames": 238,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d6d7325c36a6",
+      "title": "accad:Male2_E15_BlockLeftMiddle / Male2_E15_BlockLeftMiddle",
+      "source_sha256": "9eee39120ea28845c7a144cb25d50761d1e8da34ab6111ef5a633978398ac5c8",
+      "motion_sig": "b9e4ca10d4bf7947616a34b3",
+      "frames": 70,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d7335cf331a0",
+      "title": "cmu:09_05 / 09_05",
+      "source_sha256": "d2841178b030656661f8e05810487c269563ce2e7cf03799c0129fbf02d935e5",
+      "motion_sig": "98b556b9a8ef2e7373439ad7",
+      "frames": 36,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "d777dcc1bf50",
+      "title": "accad:Female1_D3_ConversationGestures / Female1_D3_ConversationGestures",
+      "source_sha256": "e04a5dfb68f58ef0d47bbbe062c7e021965b53d7d84c32fd43e7f0251256df66",
+      "motion_sig": "5c4aa0109112a9ce826b53c5",
+      "frames": 1522,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d7cfb8354da5",
+      "title": "cmu:13_11 / 13_11",
+      "source_sha256": "52ce2d122aab299d0abed89dcb202be6cc431cb42fc038b3efd3169ce52a0f79",
+      "motion_sig": "50007cf6a9ac4fcadca52cc3",
+      "frames": 103,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "d88c985482f7",
+      "title": "accad:Male1_C21_RunToPickupBox / Male1_C21_RunToPickupBox",
+      "source_sha256": "041d39838566222ab6ed7d86605db8e1b52ea10364067113014a2be0d535208e",
+      "motion_sig": "f492a420e1d736f8e5f0bda8",
+      "frames": 59,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "d96806dac34f",
+      "title": "100style:Aeroplane_FR / Aeroplane_FR part2",
+      "source_sha256": "d499dcadc6278114430debc2cc8205bc9786679d2bb82265f1091a8e1ba25931",
+      "motion_sig": "40f0a03491c9136f18069fe3",
+      "frames": 553,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "d9f35e157b51",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Talking_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "9a67d0678e1b18044a5cc8d4",
+      "frames": 71,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "da71eac8daf8",
+      "title": "cmu:02_04 / 02_04",
+      "source_sha256": "1b9f80f045608eaf50e2912c2f9180e97cffc708ce717c227f52ce1bc6fe091b",
+      "motion_sig": "6176c3c87e371122b7ee285e",
+      "frames": 120,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "da87c71378c7",
+      "title": "cmu:09_01 / 09_01",
+      "source_sha256": "90641ccca814b9d8d59f63576a548bb5612477364462d142a9f741268fbe3b78",
+      "motion_sig": "5e5183f5911a7657326adfbc",
+      "frames": 38,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "daf6164e1ca4",
+      "title": "accad:Male2_D1_StandToReady / Male2_D1_StandToReady",
+      "source_sha256": "1aeebbc888da69fb55128aabff7138e351d0677b3d1ebefb20aa5383aab61e93",
+      "motion_sig": "91f1fe7af199357c1a119373",
+      "frames": 89,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "db01357ccaa3",
+      "title": "accad:Male2_A7_Crouch / Male2_A7_Crouch",
+      "source_sha256": "b121aae29ca3b12753ffd001ff265b6a97c1e605b9c92a643da8d9e329785987",
+      "motion_sig": "5cac95d696fdc3378c9644f2",
+      "frames": 133,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "dc1136df58e4",
+      "title": "cmu:06_07 / 06_07",
+      "source_sha256": "72bf88c4ba67c7d3076ecd95af61c1fe6d2a461fb0969d71b18fa76dff605000",
+      "motion_sig": "427b20cbfe0e6b4c71382698",
+      "frames": 144,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "dcbb19c0d0cd",
+      "title": "accad:Female1_A07_Crouch / Female1_A07_Crouch",
+      "source_sha256": "a1639e579ed0948f6d5c1fb30e916bfa643baa426db4ee4c1fc1a51af2c72b85",
+      "motion_sig": "4e9419f0580322028767c7ba",
+      "frames": 153,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "dd045f4ec97f",
+      "title": "accad:Male2_E2_JabRight / Male2_E2_JabRight",
+      "source_sha256": "8a56bfb4422138f061a0e36148354a43dd62a5b9645cbdf6cee8122e5c40fde8",
+      "motion_sig": "60866c52f3cdcc68a654fd86",
+      "frames": 86,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "dd7bd02ce86f",
+      "title": "accad:Male1_B10_WalkTurnLeft45 / Male1_B10_WalkTurnLeft45",
+      "source_sha256": "6185cec7ffd99e5c1e7ab8f7a4c9bfdd2d4eb6795d86c686436ae99faf49b9aa",
+      "motion_sig": "496298b51f259e8ee43a4de4",
+      "frames": 223,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "dd9a6cfd5006",
+      "title": "accad:Male1_C01_StandToRun / Male1_C01_StandToRun",
+      "source_sha256": "fa6b27ef00d00b238300898287f7cbb559b28ec0cc94b773a51827fb728349aa",
+      "motion_sig": "91af1187ccd7c95a7fc6bb2e",
+      "frames": 106,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ddaca4b1d54f",
+      "title": "100style:Aeroplane_FW / Aeroplane_FW part1",
+      "source_sha256": "6d0210a3417e0f6d590d371e7b194c1ba892a62b7ee9de8285cdbe384d2df8e1",
+      "motion_sig": "b157bf7bc64fb2fa845cc131",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "ddf870166ebd",
+      "title": "accad:Male1_C10_RunBackStopRunForward / Male1_C10_RunBackStopRunForward",
+      "source_sha256": "5de155cf9bfea9b419315ec3763e58d3a76b8c8c311e2ac451c66c5200d98967",
+      "motion_sig": "5937f4e8b5790b97ea0acbe7",
+      "frames": 145,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "deb7c4f2f11a",
+      "title": "accad:Male2_E13_BodyCrossLeft / Male2_E13_BodyCrossLeft",
+      "source_sha256": "2044f0e61b7ff4b9d42487ddf2222128643857f0e7a97e15e0b14215f2f54d18",
+      "motion_sig": "57d896a9b4c679e283184706",
+      "frames": 66,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "df32f2e71638",
+      "title": "accad:Female1_B24_WalkToCrouch / Female1_B24_WalkToCrouch",
+      "source_sha256": "176a965c406458367862d149ac857ecfb6708594538157223bf8d6c48812d24a",
+      "motion_sig": "f72a3a70ecb478fe12fccb9a",
+      "frames": 213,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e00797bbd7cd",
+      "title": "accad:Female1_C15_RunTurnRight45 / Female1_C15_RunTurnRight45",
+      "source_sha256": "0192020de8e3535e1bb9a27f20b021a6a5dbfee704af099d66428d9c635df304",
+      "motion_sig": "d2335bebebf79508c8681038",
+      "frames": 64,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e0690fe31bc6",
+      "title": "accad:Male1_A6_LiftBox / Male1_A6_LiftBox",
+      "source_sha256": "b2383fb417ab80b3752cdc392181d6205771f068b0938ba56638c05b348efa4b",
+      "motion_sig": "2c5c897751b641aa4a47b069",
+      "frames": 149,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e0bc164901ff",
+      "title": "accad:Male1_C22_RunWithBox / Male1_C22_RunWithBox",
+      "source_sha256": "6bf3509f59d9c89ecefd9219886f94fa4bae582b174156ea12d97b41493abeeb",
+      "motion_sig": "84a2905603d72b61a6ea6fd5",
+      "frames": 36,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e0df7591f183",
+      "title": "accad:Male2_E21_DuckLeft / Male2_E21_DuckLeft",
+      "source_sha256": "6ed6da46bbedea16d69cb84fc3f1c9b08bc397a7dc7260eae3b2425a1bafa9d0",
+      "motion_sig": "1bddb69275714634fe7ab929",
+      "frames": 83,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e0e41862ea3c",
+      "title": "accad:Female1_B06_WalkBackwardsToStand / Female1_B06_WalkBackwardsToStand",
+      "source_sha256": "39be0978bf62a040c86cb6ef101bbf45fdba4dabd663c4c61004e06f2c272bbd",
+      "motion_sig": "e7968e417cd148a6dc3f99b5",
+      "frames": 246,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e21526961c6c",
+      "title": "cmu:01_12 / 01_12",
+      "source_sha256": "90f247374acd8f39b2fd41fa6da689f1180600825347e5e7c3e133434c6c07e5",
+      "motion_sig": "6a0d232a0774041c35f6a1d7",
+      "frames": 1027,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e2295d882aca",
+      "title": "cmu:08_08 / 08_08",
+      "source_sha256": "acd574f300ef4866e74182f1a5284113c206c8f3dea76d85016db91827464812",
+      "motion_sig": "b37fc1e28c5107c55653d8f1",
+      "frames": 70,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e29a3a91fa58",
+      "title": "accad:Male2_E14_BlockRightLow / Male2_E14_BlockRightLow",
+      "source_sha256": "0787ff815f31ae680906f6011f3dfb500946c68e8b6d18682f863f0b1e17d27d",
+      "motion_sig": "a711ff54c67584eb74d57b55",
+      "frames": 89,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e35f0b022ddb",
+      "title": "accad:Female1_C21_RunToPickUpBox / Female1_C21_RunToPickUpBox",
+      "source_sha256": "4c49e4515d50f7d40218f8a74d4dbd1195636862e9e96cafff74eb8684353ea7",
+      "motion_sig": "2e1a23c1c4e832cbd4e33a6f",
+      "frames": 145,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e3dd51281037",
+      "title": "accad:Male2_B26_WalkToSkip / Male2_B26_WalkToSkip",
+      "source_sha256": "22ea5cbd2843e93dd2b3cbb83570552603bdbd37d3dcb1587251eca24f232eb5",
+      "motion_sig": "69664aebcc0aa90ae534fbe3",
+      "frames": 119,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e4885260179a",
+      "title": "cmu:09_03 / 09_03",
+      "source_sha256": "275d24814053eb17d6c46e00f396c4138d98c62fe5d68940447fb4ec29c4c042",
+      "motion_sig": "ac6fb167484f1573ed226984",
+      "frames": 32,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e57a04d28f61",
+      "title": "accad:Male1_A8_CrouchToLie / Male1_A8_CrouchToLie",
+      "source_sha256": "dd08692482d2ed24e761294e67bc8aa0a176883f8b2bd4afc82c713a8dfea0fb",
+      "motion_sig": "13bc00e77589cfbe823db9d0",
+      "frames": 199,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e68d4032fc07",
+      "title": "cmu:02_08 / 02_08",
+      "source_sha256": "6b0e2dfc0d3f5085851952673c295057e3586961ec91a78f8ea52ec7b2ba85da",
+      "motion_sig": "cf3dc917d77b1ccb134506c8",
+      "frames": 375,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e7007dd565c9",
+      "title": "100style:Akimbo_BR / Akimbo_BR part1",
+      "source_sha256": "4d6913929828c3a64b4e29b0e1322743c8975bc7d695a6cb5a91d185ef862d04",
+      "motion_sig": "0a93fc48f25393e864d3374b",
+      "frames": 1801,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "e7d028ed8477",
+      "title": "cmu:01_01 / 01_01",
+      "source_sha256": "305cc58cba2314e2686b7207ffb433946d7bbfd0a396ac8110df8f57b54f8481",
+      "motion_sig": "1bed64a126e25fa654730d68",
+      "frames": 687,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e812cdd82ba0",
+      "title": "cmu:07_08 / 07_08",
+      "source_sha256": "c4244d9115e2a3d35eecc4bdffff2c7e9c067a73b06475b7cb3cfad90b2a76e4",
+      "motion_sig": "04c1e17f6a800d8b92622be7",
+      "frames": 90,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e8852fea3c4b",
+      "title": "cmu:01_05 / 01_05",
+      "source_sha256": "e4b67068c9ee49b6fa58e9b61864307e5f8648e35dc715ac088e47062e8e07a7",
+      "motion_sig": "a3e852a9148c9030e9f198fe",
+      "frames": 1094,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "e8ea20367ffc",
+      "title": "accad:Male1_C08_RunBackToStand / Male1_C08_RunBackToStand",
+      "source_sha256": "e64218050c9bafaf664bc1ad4a495885ef5b6c7c5faee4e8bc44556de7b0f21e",
+      "motion_sig": "d22d8cd52d68efcec00a48d0",
+      "frames": 166,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "e91e376859b4",
+      "title": "cmu:06_08 / 06_08",
+      "source_sha256": "ab4fc21dcac6ba4f313e116248d901a7f61cfe09892b865a0d365eeaeabc4f0d",
+      "motion_sig": "3f55982f1407c585319f40a9",
+      "frames": 85,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "eabd793a20f7",
+      "title": "cmu:12_01 / 12_01",
+      "source_sha256": "14b0b93891225d3589c6e495a901d388952ab078776adff6c5d10b09c7416d88",
+      "motion_sig": "91c6660a01c90f5d323ae7c8",
+      "frames": 130,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "eaf9940247b3",
+      "title": "accad:Male2_D4_ReadyToRelax / Male2_D4_ReadyToRelax",
+      "source_sha256": "9a2324c7ce58a6d83c457e96d381bac432171c4ff195a467112e6038baec7dd6",
+      "motion_sig": "528947771f2972d0ee77ad0a",
+      "frames": 123,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ecf43fa053b1",
+      "title": "cmu:06_10 / 06_10",
+      "source_sha256": "f200ef89a69a795dcb21ef27cd5fdb2aad793b9b62a1b5e6aaf591466f092095",
+      "motion_sig": "763d83775756a965f5a9d775",
+      "frames": 278,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "ee030d2b3b18",
+      "title": "accad:Male2_A5_PickUpBox / Male2_A5_PickUpBox",
+      "source_sha256": "fca7415d3ab684423a911e855fc0990683621bcafc04ce84230082ba5473611f",
+      "motion_sig": "46d1a9fe7014b48b41f9dec5",
+      "frames": 180,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ee3330dbe1a9",
+      "title": "cmu:07_02 / 07_02",
+      "source_sha256": "c733525de3ebc2353de93afdabee85e30604447da5f68f7a552c5f0a64fe9318",
+      "motion_sig": "aeef3a4e0238584d6a0900b4",
+      "frames": 82,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "ee8774a0add8",
+      "title": "accad:Male2_D16_SwitchStanceMore / Male2_D16_SwitchStanceMore",
+      "source_sha256": "c9e1d29b3c698139e91169446dce28f4678a180ba00eb552a4429bc14b700c80",
+      "motion_sig": "162338ef62c76e7039e87f37",
+      "frames": 147,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ef7a896d9e91",
+      "title": "cmu:05_08 / 05_08",
+      "source_sha256": "64f79aa471dadfcdd7176c432f6efee0ca46dd9f1cc20c03e247cd78c88c17ff",
+      "motion_sig": "1fe8df2dcce4c34de85913e3",
+      "frames": 180,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "efa254cd7c14",
+      "title": "cmu:08_04 / 08_04",
+      "source_sha256": "1acf07634f97a864cb764f4adf22e5ef950ccff32748ea2f62b772bd81010176",
+      "motion_sig": "2ab24bf6169babddf4072976",
+      "frames": 121,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "f03026d8f106",
+      "title": "accad:Female1_D6_CartWheel / Female1_D6_CartWheel",
+      "source_sha256": "f7218310c17c8e40479a1140addd2d74a2b696949b0b947d6cd649f8d742ee01",
+      "motion_sig": "02f723c6fc6ecd02781b8f0f",
+      "frames": 144,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f04fa8e5228c",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Hit_Head",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "0adb81e945d26e10020da4c7",
+      "frames": 11,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "f0fc836888fd",
+      "title": "100style:Aeroplane_BR / Aeroplane_BR part2",
+      "source_sha256": "09b8b07d8e01b5c372ccb669880a529cdc588800d7124ed684b5f8fc8097022f",
+      "motion_sig": "889241d97e8bb46fde3ab1a5",
+      "frames": 1375,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "f10b18424f4b",
+      "title": "accad:Male1_C06_StandToRunBack / Male1_C06_StandToRunBack",
+      "source_sha256": "586ae7d4c7ceeecc5a0830cd62bde802a71a8c4678474ee746ceb7fac0cced23",
+      "motion_sig": "19c14cc91b47b7b8bac47bef",
+      "frames": 211,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f1ac4bf0db84",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Punch_Enter",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "78331bc03a4f991da371f318",
+      "frames": 20,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "f228e2801a95",
+      "title": "accad:Male2_B3_Walk / Male2_B3_Walk",
+      "source_sha256": "6cf2fcba98c7dc5c827896edccc16a8a9444350a8833a24e8ac7f6267c81cab3",
+      "motion_sig": "cf193b669e4b508c0c434beb",
+      "frames": 133,
+      "fps": 30.0000120000048,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f2feb5cdd971",
+      "title": "cmu:08_10 / 08_10",
+      "source_sha256": "ffbe5c67235e820389ea1f26bdd90840420f25efee64d495a2335827d7166d73",
+      "motion_sig": "7a3614104612b181a402753d",
+      "frames": 68,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "f31f0791d6f5",
+      "title": "accad:Male2_A1_Stand / Male2_A1_Stand",
+      "source_sha256": "c73f9f931ee72a5241fe8537ba48a6e70a8fa7f7f011431e3012d5247fb1d077",
+      "motion_sig": "302eb7fefc74c450f24e3abd",
+      "frames": 115,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f38b8c732aa1",
+      "title": "accad:Male1_B11_WalkTurnLeft135 / Male1_B11_WalkTurnLeft135",
+      "source_sha256": "d2b0811bd9a7aee6aeb55c8ace2ad5b11006c10c2f20dfed45e59661e76ccfaf",
+      "motion_sig": "d45f9e6758711fae51216d3c",
+      "frames": 231,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f3b7fa664002",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Jog_Fwd_Loop",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "e1280aff491905f376353a5b",
+      "frames": 23,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "f4196870a1aa",
+      "title": "accad:Female1_C22_RunWithBox / Female1_C22_RunWithBox",
+      "source_sha256": "dd7f052754ac3c02f240cbff7c829d58aac9b8a586bc34a9567c62a81b4935c0",
+      "motion_sig": "6b6b08af32a92e406132e634",
+      "frames": 52,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f454cc1f0a76",
+      "title": "accad:Female1_C25_SideStepRight / Female1_C25_SideStepRight",
+      "source_sha256": "bfc871e41354b7f4bc31a1057d086abcef9ad121ac8c138edfa1b4c775c1d7fa",
+      "motion_sig": "2d0811f49d49387320149916",
+      "frames": 130,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f5b8aab2098e",
+      "title": "100style:Akimbo_BR / Akimbo_BR part2",
+      "source_sha256": "4d6913929828c3a64b4e29b0e1322743c8975bc7d695a6cb5a91d185ef862d04",
+      "motion_sig": "b75e02e512110d648ad16be4",
+      "frames": 763,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "f62b10876f32",
+      "title": "accad:Male2_E6_QuickRetreat / Male2_E6_QuickRetreat",
+      "source_sha256": "b67b409845fb006998ae76f04fe8c83be116fc82442adb47060aa23068cf3dfd",
+      "motion_sig": "6ff5eb953cfb0a3ed43b7059",
+      "frames": 162,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f70e600077e5",
+      "title": "accad:Male2_E1_JabLeft / Male2_E1_JabLeft",
+      "source_sha256": "4decf021c38de4ba56120ffe4013964a12e34db1fbcd64c33a4cd5861370e91c",
+      "motion_sig": "0ddd6c722d371ad951ea8620",
+      "frames": 101,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f7669d67fc0b",
+      "title": "accad:Female1_B18_WalkToLeapToWalk / Female1_B18_WalkToLeapToWalk",
+      "source_sha256": "95fb1252517c17a23ebed20b8d2df619c01f85ea4da5590731ebde3dc7783915",
+      "motion_sig": "1a2dc5ac0fa2fad33e298df9",
+      "frames": 172,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "f7b93b5445f9",
+      "title": "quaternius:AnimationLibrary_Godot_Standard / Pistol_Aim_Up",
+      "source_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+      "motion_sig": "3fcc5f75a15526f82ab6971a",
+      "frames": 5,
+      "fps": 24.0,
+      "license": "Quaternius-CC0",
+      "family_id": null
+    },
+    {
+      "id": "f7baaf922bc5",
+      "title": "cmu:08_07 / 08_07",
+      "source_sha256": "1cee2ea0728d61b44a06d0d686c8a20631f8900b424de47bc30834c24816da7f",
+      "motion_sig": "f809d6cbbd727cfde6f0f982",
+      "frames": 75,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "f9fd895f68c8",
+      "title": "accad:Male1_C23_PutDownBoxToRun / Male1_C23_PutDownBoxToRun",
+      "source_sha256": "9f1b3f0729605a3380320b8788ee88be2b0e54c95c568484a181417d410a9b3d",
+      "motion_sig": "49a7549a82e5bd4e198523dd",
+      "frames": 111,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "fb59cec4a0fc",
+      "title": "cmu:07_11 / 07_11",
+      "source_sha256": "cec13f1b6039085fd60b5689dc478894a187bcdc268215b334d0a7f473446222",
+      "motion_sig": "953f25d2f710e2b845693f9c",
+      "frames": 78,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "fbdc684edafc",
+      "title": "cmu:05_14 / 05_14",
+      "source_sha256": "5511ea1303723125e38e7019aaa2db8bbe83e8294bc95e539694e9d7cf2bb9e2",
+      "motion_sig": "d69f682cfbf6b7f5aa872251",
+      "frames": 160,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "fbdda141f89c",
+      "title": "accad:Female1_A10_LieToCrouch / Female1_A10_LieToCrouch",
+      "source_sha256": "2bfeba5e4904feb107f154861de8558f574f02be4aea8d875df7f85233e09fd0",
+      "motion_sig": "cc4aebad3482a44dcd0cf546",
+      "frames": 132,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "fc43f76d2a04",
+      "title": "cmu:13_04 / 13_04",
+      "source_sha256": "e3170b370d5615604448ed7b5caa2e9f3733a323d71ae383fe5f8f9ad6d4c8b1",
+      "motion_sig": "744c998a3ed70fe68e3f962a",
+      "frames": 1189,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "fd917f73b232",
+      "title": "100style:Akimbo_SR / Akimbo_SR",
+      "source_sha256": "9620014dade1544034bb0091f94c47a1b788e2ba4465c269748bc57a57498a25",
+      "motion_sig": "399f70e84ad5ef9d406b8129",
+      "frames": 1507,
+      "fps": 29.999400011999757,
+      "license": "100STYLE",
+      "family_id": null
+    },
+    {
+      "id": "fe034c14c839",
+      "title": "cmu:12_04 / 12_04 part3",
+      "source_sha256": "5af1a866848ea5b82a2539a69e3b93a786b795174dacc01afad11b6a28fc2f8a",
+      "motion_sig": "55b256ef36342d663986a942",
+      "frames": 848,
+      "fps": 30.000120000480003,
+      "license": "CMU-MOCAP",
+      "family_id": null
+    },
+    {
+      "id": "fe2c1f4f48d6",
+      "title": "accad:Male2_B25_CrouchToWalk / Male2_B25_CrouchToWalk",
+      "source_sha256": "2b7fa39d7b51d55b9e09d99ad2ce17c8409c73544b9091a01168fd024067f77d",
+      "motion_sig": "5d74c5589bb1259c107d07c7",
+      "frames": 150,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "fee6bc27d26c",
+      "title": "accad:Female1_C02_RunToStand / Female1_C02_RunToStand",
+      "source_sha256": "471db4d65fe7f4c2015be84f79d360a32ecce657c4e1ebe321b94949affe72cd",
+      "motion_sig": "f82467ffc6d4dec75fa123bb",
+      "frames": 150,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "fef146de2b6c",
+      "title": "accad:Male2_C8_RunBackwardsToStand / Male2_C8_RunBackwardsToStand",
+      "source_sha256": "c7ca309daa8afc3b2e101d87c01512750d08b890c042bdf21bc51b2785f4e180",
+      "motion_sig": "e4aa25cb5f27a0caa08fc375",
+      "frames": 97,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    },
+    {
+      "id": "ff583b3d229d",
+      "title": "accad:Male2_E12_BackfistRight / Male2_E12_BackfistRight",
+      "source_sha256": "7d7fa25ab473df8157c3aaced8b9921331fcf5f4370b801970ee07ca4a02b8ee",
+      "motion_sig": "045da38141ae035d2def177c",
+      "frames": 72,
+      "fps": 30.000030000029998,
+      "license": "ACCAD-OMP",
+      "family_id": null
+    }
+  ],
+  "families": [
+    {
+      "kind": "identical_file",
+      "ids": [
+        "0ceef9a0265d",
+        "5d5440dad20b"
+      ],
+      "key": "fd332a2aef82e3e85b7b6591c21888b3f2a5ff5e38363b96359ee827a5c39b93"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "0f459a56783c",
+        "1a52199c050e",
+        "21a9e0336b0e",
+        "29b2670b5211",
+        "2cacc3fcff3a",
+        "2cd5134fba11",
+        "2dc317d4e1f8",
+        "321ae400e1a0",
+        "360702706404",
+        "3c3e6600e455",
+        "3da67077ad0e",
+        "4275c38ae0df",
+        "4bb18d4c3e54",
+        "4c5e56fd1851",
+        "5bd565e26163",
+        "68584c7a0b8a",
+        "69f5ae64d67d",
+        "6a016922ca4b",
+        "76a092decc73",
+        "79acde5de0e8",
+        "7c08e85b23d5",
+        "84405a789418",
+        "85408e9fb480",
+        "90543ec44200",
+        "925736ac1d0d",
+        "9374baa8353d",
+        "9706d4d76f3d",
+        "98fbadab2faf",
+        "99bf7754c308",
+        "9a5dc855c2aa",
+        "a1a759dd0844",
+        "aa2957007514",
+        "ac148e3890b3",
+        "b0b39494f9e1",
+        "b11c57cd02b3",
+        "b42118d5a83e",
+        "b8747ff0963c",
+        "bd51d838973f",
+        "bed2f7dc4b3f",
+        "c060752ed274",
+        "c3bbaaa4c10b",
+        "c68352954486",
+        "cdcda95063b6",
+        "d9f35e157b51",
+        "f04fa8e5228c",
+        "f1ac4bf0db84",
+        "f3b7fa664002",
+        "f7b93b5445f9"
+      ],
+      "key": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "1d89f8445bab",
+        "359c47822de8"
+      ],
+      "key": "8f8f800b8a363d1fbc93b02a1c4d2c9e8f71073e2fc3ab28fb072f84cca6c7cd"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "29c7477ed4c8",
+        "ae3b30c16545",
+        "fe034c14c839"
+      ],
+      "key": "5af1a866848ea5b82a2539a69e3b93a786b795174dacc01afad11b6a28fc2f8a"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "3bd5bb81adca",
+        "5fd9eef8638d"
+      ],
+      "key": "d5c065999281bbdd989cb637f88f3942b85ea5fe8473698449d893d88fae5d01"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "3c4986666e34",
+        "9359bb2e9d43",
+        "ab6cc999c93e"
+      ],
+      "key": "d4abff283e38857d81eb8686db6baded7f83912f51014063744ffa9e1b13f692"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "3ee4290f296a",
+        "98ce3b9312db",
+        "d136bf6d9ebb"
+      ],
+      "key": "fcdcae6ee54983ff5cfef50aae0a1ae0fb7474cb72c1dd8518dd2babc83d5710"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "5e6ee6b6455b",
+        "670252d070ec",
+        "afb720942158"
+      ],
+      "key": "447ea7596c9f49d09f791388f8a616cf67b06d013a7b4304d1002a88dceb56bb"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "65b8d6351c22",
+        "d003c92bf7f7"
+      ],
+      "key": "571a9458898a35cb0ccccf8ab862ab20c47886d0f70a3b6027969a5c835d1fa7"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "6751fb6ee5aa",
+        "f0fc836888fd"
+      ],
+      "key": "09b8b07d8e01b5c372ccb669880a529cdc588800d7124ed684b5f8fc8097022f"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "7b5fb23c92ec",
+        "d96806dac34f"
+      ],
+      "key": "d499dcadc6278114430debc2cc8205bc9786679d2bb82265f1091a8e1ba25931"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "7e6e9ff47d4f",
+        "a12c2dae2642"
+      ],
+      "key": "416db9af5bbdcf5e8e796a06f7efe1b9b74f488ff1a794af9ece4512c76a22f0"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "89baf6d45865",
+        "bf96a3879be5",
+        "ddaca4b1d54f"
+      ],
+      "key": "6d0210a3417e0f6d590d371e7b194c1ba892a62b7ee9de8285cdbe384d2df8e1"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "bc8e964fef1b",
+        "fc43f76d2a04"
+      ],
+      "key": "e3170b370d5615604448ed7b5caa2e9f3733a323d71ae383fe5f8f9ad6d4c8b1"
+    },
+    {
+      "kind": "identical_file",
+      "ids": [
+        "e7007dd565c9",
+        "f5b8aab2098e"
+      ],
+      "key": "4d6913929828c3a64b4e29b0e1322743c8975bc7d695a6cb5a91d185ef862d04"
+    },
+    {
+      "kind": "motion_signature",
+      "ids": [
+        "98fbadab2faf",
+        "f7b93b5445f9"
+      ],
+      "key": "3fcc5f75a15526f82ab6971a"
+    },
+    {
+      "kind": "motion_signature",
+      "ids": [
+        "bc8e964fef1b",
+        "fc43f76d2a04"
+      ],
+      "key": "744c998a3ed70fe68e3f962a"
+    }
+  ],
+  "duplicate_file_groups": 15,
+  "duplicate_sig_groups": 2
+}

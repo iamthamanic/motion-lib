@@ -14,8 +14,8 @@
 
 | WP | Name | Status |
 |---|---|---|
-| WP09 | Integration | **IN PROGRESS** (catalog index fix) |
-| WP10 | Complete motion library | PENDING |
+| WP09 | Integration | **COMPLETE** (index fix `eee5fb0` + CI gate) |
+| WP10 | Complete motion library | **IN PROGRESS** |
 | WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
 | WP12 | StoryPipe real motion transfer | PENDING |
 | WP13 | GitHub productive library E2E | PENDING |
@@ -37,20 +37,40 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:45:30Z |
-| Branch | `goal/wp09-integration` |
-| HEAD | `eee5fb013056ff261561b30cbb425c77b3bebdc1` |
-| PR | Coordinator: merge integration; open #9–#16 |
-| Working tree | WP09 catalog index integrity (393 unique rows) |
+| Updated (UTC) | 2026-12-19T09:48:00Z |
+| Branch | `goal/wp10-complete` |
+| HEAD | *(rebase in progress)* |
+| Worktree | `/tmp/motion-lib-wp10` |
+| WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` (index dedupe + CI integrity gate) |
 
 ## Current task
 
-WP09: push catalog index integrity
+**WP10 IN PROGRESS** — rebase onto WP09 index fix; finish CMU + 100STYLE ingest → finalize → dedup → catalog build. **No WP08 mono work.**
+
+## WP10 (complete motion library)
+
+| Item | Value |
+|---|---|
+| Status | **IN PROGRESS** |
+| Catalog | **449** assets; index **449/449** unique rows; orphans **0** (rebuilt, no 872-row regression) |
+| ACCAD | **304** discovered → **113** processed (batch done); finalize partial |
+| Quaternius UAL1 | **6** processed (**40** dupes); UAL2 **SKIPPED** |
+| 100STYLE | Zenodo fetched (**~1620** BVH); import **pending/resume** |
+| CMU | **2548** BVH manifest; import **pending** |
+| SKIPPED | `library/reports/import-skipped-wp10.json` |
+
+## Coordinator interrupt (WP08 mono)
+
+| Item | Value |
+|---|---|
+| Action | **STOP** mono optimization / `real_benchmark` / wrist retrain |
+| WP08 | **PARTIAL** @ **53.80 mm** — non-blocking; thresholds unchanged |
+
 ## WP09 (integration)
 
 | Item | Value |
 |---|---|
-| Status | **IN PROGRESS** — prior CI green missed corrupt index (**872** rows / **393** IDs) |
+| Status | **COMPLETE** — corrupt **872**-row index fixed @ `eee5fb0` |
 | Base | `feature/motion-library-bootstrap` + merges/cherry-picks per `docs/WP09_INTEGRATION.md` |
 | Catalog | **393** assets, **1** row per ID; `test_catalog_index_integrity.py` |
 | Tests | **106** unittest OK (pre-fix); +5 integrity tests locally |
@@ -71,10 +91,10 @@ WP09: push catalog index integrity
 - [x] WP09: consolidate #9–#16 onto `goal/wp09-integration`
 - [x] Conflict resolution (bootstrap mono + WP04 catalog v2 + WP06 finalize)
 - [x] Local CI parity: unittest + starter regression
-- [x] WP09: remote CI green (runs 50469461423, 50469461390) — **before** index audit
-- [x] WP09: rebuild `library/index.json` (393/393); `catalog_integrity` + CI test
-- [x] WP09: push `eee5fb0` + CI MotionLib run **50472190119** green
-- [ ] WP10: 100STYLE remaining ingest
+- [x] WP09: `eee5fb0` index **393/393** + CI **50472190119** green
+- [x] WP10: rebase onto WP09 catalog integrity tip
+- [ ] WP10: CMU + 100STYLE ingest + finalize + dedup
+- [x] WP10: catalog index **449** unique rows (no orphans)
 
 ## Quality matrix
 
@@ -91,8 +111,7 @@ WP09: push catalog index integrity
 
 - Integration: `python -m unittest discover` → **106 OK** (3 skipped)
 - Starter: `motionlib catalog starter regression` → **9/9 passed**
-- Catalog: `motionlib.library.index/2`, **393** unique IDs; quality: TV **175**, PVA **194**, FAIL **24**
-- `test_catalog_index_integrity` → **5 OK** (local)
+- Catalog (WP10 branch): **449** assets; `count == len(assets)`; `test_catalog_index_integrity` from WP09 base
 
 ## Errors
 
@@ -102,23 +121,20 @@ WP09: push catalog index integrity
 
 | WP | Blocker |
 |---|---|
-| WP10 | 100STYLE **1215** BVH inbox → batch catalog |
-| WP11 | Real validation-derived statuses; structured search |
-| WP12 | Starter motions + adapter beyond Katulu poses |
-| WP13 | Integration CI + coordinator merge to `main` |
-| WP14 | Fresh-checkout smoke tests + docs |
+| WP10 | CMU + 100STYLE batch runtime |
+| WP11 | Coordinator merge after WP10 |
+| WP12 | Katulu visual sign-off |
+| WP13 | Fresh-checkout E2E |
+| WP14 | SKIPPED sources unchanged |
 
 ## Next step
 
-Verify CI on goal/wp09-integration
+Finish CMU + 100STYLE → per-source `import-finalize` → `dedup-scan` → `catalog build` → push WIP.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T09:45:30Z | pushed `eee5fb0`; CI 50472190119 success |
-| 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
-| 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
-| 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
-| 2026-12-19T09:18:00Z | WP09 CI fix `98c7b15`: gitignore negation order + library motion binaries |
-| 2026-12-19T09:12:00Z | WP09 integration `c957339` on `70582c6`: merges wp06+wp04, cherry-picks wp01/wp02/wp08 |
+| 2026-12-19T09:48:00Z | WP10: rebase onto `eee5fb0`; keep rebuilt index 449/449 |
+| 2026-12-19T09:45:30Z | WP09: pushed `eee5fb0`; CI 50472190119 success |
+| 2026-12-19T09:40:00Z | WP10: mono halted by coordinator; partial ACCAD/quaternius pushed `6b671d1` |
 | 2026-12-19T09:06:26Z | (prior) WP08 PARTIAL mono 53.80 on bootstrap |

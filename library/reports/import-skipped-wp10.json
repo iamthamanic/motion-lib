@@ -1,0 +1,24 @@
+{
+  "schema": "motionlib.wp10_skipped/1",
+  "generated_at": "2026-12-19T09:40:00Z",
+  "sources": {
+    "mixamo": {
+      "status": "SKIPPED",
+      "reason": "policy: local FBX only under private/mixamo/; no files in inbox"
+    },
+    "meshy": {
+      "status": "SKIPPED",
+      "reason": "policy: MESHY_BUDGET_CREDITS=0 and no MESHY_API_KEY"
+    },
+    "kinemiq": {
+      "status": "SKIPPED",
+      "reason": "itch.io interactive download gate; place packs under library/_inbox/kinemiq manually",
+      "primary_url": "https://kinemiq.itch.io/free-game-animations"
+    },
+    "quaternius_ual2": {
+      "status": "SKIPPED",
+      "reason": "itch.io name-your-price / session gate for Universal Animation Library 2",
+      "primary_url": "https://quaternius.itch.io/universal-animation-library-2"
+    }
+  }
+}
