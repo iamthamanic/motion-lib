@@ -46,6 +46,14 @@ def proc_running(needle: str) -> bool:
         return False
 
 
+def proc_count(needle: str) -> int:
+    try:
+        out = subprocess.check_output(["pgrep", "-f", needle], text=True)
+        return len([ln for ln in out.splitlines() if ln.strip()])
+    except subprocess.CalledProcessError:
+        return 0
+
+
 def spawn_import(source: str, workers: int, report: Path, log_name: str) -> None:
     cmd = [
         str(ML),
@@ -124,8 +132,11 @@ def main() -> int:
             if not proc_running("import-source accad"):
                 spawn_import("accad", 2, accad_rep, "import-accad-rerun.log")
         if not cmu_rep.is_file():
-            if not proc_running("import-source cmu"):
-                spawn_import("cmu", 8, cmu_rep, "import-cmu.log")
+            n_cmu = proc_count("motionlib.cli import-source cmu")
+            if n_cmu == 0:
+                spawn_import("cmu", 12, cmu_rep, "import-cmu.log")
+            elif n_cmu > 1:
+                log(f"WARN multiple cmu importers ({n_cmu}); not spawning another")
         log(f"heartbeat cmu={ingest_done('cmu')} accad={ingest_done('accad')}")
         if cmu_rep.is_file() and accad_rep.is_file():
             log("import reports ready")

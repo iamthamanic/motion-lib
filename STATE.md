@@ -37,7 +37,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T17:55:00Z |
+| Updated (UTC) | 2026-12-19T18:55:00Z |
 | Branch | `goal/wp10-complete` (PR target: `origin/goal/release-candidate-99` @ `f508d58`) |
 | HEAD | `ececab3`+ flock state fix pushed; catalog **1606** published pending full CMU |
 | Worktree | `/tmp/motion-lib-wp10` |
@@ -58,7 +58,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **~160/2548** ingest `done` (recovered); **123** pub; **12 workers** + `wp10_supervisor.py`; ETA many hours |
+| CMU | **160/2548** ingest; **123** pub; **131** staging; single **12-worker** import + supervisor restarted |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | Next | CMU complete → finalize staging → dedup → catalog build → integrity → rebase RC → PR |
 
