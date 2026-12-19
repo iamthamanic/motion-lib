@@ -62,14 +62,9 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, pathlib, sys
-          from motionlib.acceptance import (
-              FAIL, NOT_APPLICABLE, applicability_from_validation, evaluate, from_validation
-          )
-          from motionlib.core import validate, read
-          from motionlib.quality import audit
-          from motionlib.rig import fk
-          import numpy as np
+          import json, os, pathlib
+          from motionlib.acceptance import FAIL
+          from motionlib.tech_validate import validate_asset, validate_package_integrity
 
           roots = []
           art = pathlib.Path("/tmp/validate-asset")
@@ -78,61 +73,40 @@ jobs:
           aid = os.environ.get("ASSET_ID") or ""
           if aid:
               roots.append(pathlib.Path("library/assets") / aid)
-          # Always validate golden + any library assets on PR/push
           roots.extend(sorted(pathlib.Path("golden").glob("00000000000*")))
           roots.extend(sorted(pathlib.Path("library/assets").glob("*")))
           seen = set()
           reports = []
-          failed = False
+          integrity_failed = False
+          acceptance_failed = False
           for path in roots:
               path = path.resolve()
               if path in seen or not (path / "manifest.json").exists():
                   continue
               seen.add(path)
-              # Reject raw video in package
               if any(path.glob("source.*")):
                   reports.append({"id": path.name, "error": "source video must not ship in library asset"})
-                  failed = True
+                  integrity_failed = True
                   continue
-              try:
-                  q = validate(path)
-              except Exception as e:
-                  reports.append({"id": path.name, "error": str(e), "status": FAIL})
-                  failed = True
-                  continue
-              motion = read(path / "motion.json")
-              root = np.asarray(motion["root"])
-              rot = np.asarray(motion["rotations"])
-              pts = fk(root, rot)
-              anatomical = audit(pts, motion["fps"], None)
-              measured = from_validation(q if isinstance(q, dict) else read(path / "validation.json"))
-              # Package-local quality without external GT → declare GT N/A for library smoke
-              app = applicability_from_validation(q if isinstance(q, dict) else {})
-              for k in ("synthetic_3d_mpjpe_mm", "real_mono_mpjpe_mm", "real_multicam_mpjpe_mm"):
-                  app.setdefault(k, "NOT_APPLICABLE")
-              # Required contact metrics: if unmeasured, mark NOT_APPLICABLE for synthetic demos
-              for k in ("hand_object_contact_mm", "unintended_penetration_mm", "person_id_swaps"):
-                  if measured.get(k) is None:
-                      app.setdefault(k, "NOT_APPLICABLE")
-              if measured.get("implausible_joint_jumps") is None and "jump_count" not in (q or {}):
-                  measured["implausible_joint_jumps"] = int(len(anatomical.get("jump_frames") or []))
-              acc = evaluate({"package_valid": True}, measured, applicability=app)
-              row = {
-                  "id": path.name,
-                  "acceptance": acc,
-                  "anatomical": {
-                      "jump_frames": anatomical.get("jump_frames"),
-                      "below_floor": anatomical.get("below_floor"),
-                  },
-                  "releasable": acc["status"] != FAIL and not anatomical.get("jump_frames"),
-              }
-              if acc["status"] == FAIL:
-                  failed = True
+              pkg = validate_package_integrity(path)
+              row = validate_asset(path) if pkg.get("package_valid") else pkg
+              row["integrity"] = "PASS" if pkg.get("package_valid") else "FAIL"
               reports.append(row)
-          pathlib.Path("/tmp/validation-report.json").write_text(json.dumps(reports, indent=2))
-          print(json.dumps(reports, indent=2)[:8000])
-          if failed:
-              sys.exit(1)
+              if not pkg.get("package_valid"):
+                  integrity_failed = True
+              elif row.get("acceptance_enforced") and row.get("acceptance", {}).get("status") == FAIL:
+                  acceptance_failed = True
+          out = {
+              "assets": reports,
+              "summary": {
+                  "integrity_failed": integrity_failed,
+                  "acceptance_failed": acceptance_failed,
+              },
+          }
+          pathlib.Path("/tmp/validation-report.json").write_text(json.dumps(out, indent=2))
+          print(json.dumps(out, indent=2)[:8000])
+          if integrity_failed or acceptance_failed:
+              raise SystemExit(1)
           PY
 
       - name: Upload validation report

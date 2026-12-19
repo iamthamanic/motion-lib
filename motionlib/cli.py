@@ -81,6 +81,25 @@ def run():
     a.add_argument("--out", type=Path)
     a = sub.add_parser("anime-check")
     a.add_argument("file", type=Path)
+    a = sub.add_parser("extract-clips")
+    a.add_argument("file", type=Path)
+    a.add_argument("--asf", type=Path)
+    a = sub.add_parser("import-source")
+    a.add_argument("source", choices=[
+        "cmu", "100style", "quaternius", "accad", "kinemiq", "meshy", "mixamo", "all"
+    ])
+    a.add_argument("--cache", type=Path, default=Path("library/_inbox"))
+    a.add_argument("--library", type=Path, default=Path("library"))
+    a.add_argument("--max-files", type=int)
+    a.add_argument("--workers", type=int, default=1)
+    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--semantic", action="store_true")
+    a.add_argument("--no-resume", action="store_true")
+    a.add_argument("--report", type=Path, default=Path("library/reports/import-latest.json"))
+    a = sub.add_parser("dedup-scan")
+    a.add_argument("root", type=Path, nargs="?", default=Path("library"))
+    a = sub.add_parser("license-gate")
+    a.add_argument("license")
     a = sub.add_parser("models")
     models_sub = a.add_subparsers(dest="models_cmd", required=True)
     models_sub.add_parser("download").add_argument(
@@ -147,6 +166,70 @@ def run():
         from .anime import detect_anime_style
 
         return detect_anime_style(args.file)
+    if cmd == "extract-clips":
+        from .importers import extract_file
+
+        report = extract_file(args.file, companion_asf=args.asf)
+        return {
+            "path": str(report.path),
+            "format": report.format,
+            "clip_count": len(report.clips),
+            "clips": [
+                {
+                    "name": c.name,
+                    "fps": c.fps,
+                    "frames": 0 if c.points is None else len(c.points),
+                    "format": c.source_format,
+                    "meta": c.meta,
+                }
+                for c in report.clips
+            ],
+            "warnings": report.warnings,
+            "errors": report.errors,
+        }
+    if cmd == "import-source":
+        from .batch_ingest import run_all, run_source, write_summary
+
+        if args.source == "all":
+            summary = run_all(
+                cache_dir=args.cache,
+                library_root=args.library,
+                max_files=args.max_files,
+                workers=args.workers,
+                resume=not args.no_resume,
+                semantic=args.semantic,
+                dry_run=args.dry_run,
+            )
+        else:
+            summary = {
+                "schema": "motionlib.import_report/1",
+                "sources": {
+                    args.source: run_source(
+                        args.source,
+                        cache_dir=args.cache,
+                        library_root=args.library,
+                        max_files=args.max_files,
+                        workers=args.workers,
+                        resume=not args.no_resume,
+                        semantic=args.semantic,
+                        dry_run=args.dry_run,
+                    )
+                },
+            }
+        write_summary(summary, args.report)
+        summary["report_path"] = str(args.report)
+        return summary
+    if cmd == "dedup-scan":
+        from .dedup import scan_library
+
+        return scan_library(args.root)
+    if cmd == "license-gate":
+        from .license_gate import classify, gate_for_publish, build_provenance
+
+        p = build_provenance(
+            source="cli", original_id="check", license=args.license
+        )
+        return {"classify": classify(args.license), "gate": gate_for_publish(p)}
     if cmd == "acceptance":
         from .acceptance import (
             FAIL,
@@ -230,7 +313,9 @@ def run():
         except Exception:
             from motionlib import __version__ as ver
 
+        from .ollama_cloud import status as ollama_cloud_status
         from .semantic import tagging_status
+        from .sources import list_sources
 
         return dict(
             home=str(HOME),
@@ -245,6 +330,9 @@ def run():
             backends=available_backends(),
             modes=[m["name"] for m in list_modes()],
             tagging=tagging_status(),
+            ollama_cloud=ollama_cloud_status(),
+            library_sources=list_sources(),
+            meshy_key_set=bool(os.environ.get("MESHY_API_KEY")),
         )
     if cmd == "search":
         return list(search(args.query))

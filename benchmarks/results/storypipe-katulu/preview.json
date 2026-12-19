@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "command": "preview",
+  "engine_version": "0.8.1",
+  "status": "ok",
+  "run": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c",
+  "run_id": "R20261218T183723Z-42f20c",
+  "production_id": "001.en.7c42622c",
+  "language": "en",
+  "trace": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/trace.jsonl",
+  "production_log": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/production_log.md",
+  "production_report": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/production_report.md",
+  "bundle": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/deliver/001_en_R20261218T183723Z-42f20c_production_bundle.zip",
+  "run_manifest": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/run_manifest.json",
+  "until": "storyboard",
+  "error": null,
+  "lineage": null,
+  "storyboard": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/001/R20261218T183723Z-42f20c/review/storyboard.png"
+}
