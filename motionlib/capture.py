@@ -689,6 +689,14 @@ def analyze(src, features, progress):
                     alpha=features.get("pose2sim_pose_pca_alpha"),
                 )
                 frames[0]["pose2sim_pose_pca"] = True
+            # Elbow-relative wrist pull toward pre-FK ensemble (MP-blended) wrists.
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.25))
+            if post_w > 0 and len(pts) == len(corrected):
+                for wr, el in ((7, 6), (11, 10)):
+                    corrected[:, wr] = (1.0 - post_w) * corrected[:, wr] + post_w * (
+                        corrected[:, el] + (pts[:, wr] - pts[:, el])
+                    )
+                frames[0]["pose2sim_post_wrist_mp"] = post_w
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
