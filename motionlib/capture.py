@@ -1108,14 +1108,21 @@ def analyze(src, features, progress):
 
                 af = features.get("pose2sim_tip_forearm_alpha")
                 if af is None:
-                    _cam_af = (0.85, 0.50, 0.50, 0.75)
+                    _cam_af = (0.75, 0.50, 0.50, 0.65)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_af):
                         af = _cam_af[int(cam_index)]
                     else:
                         af = 0.5
                 af = float(af)
                 ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
-                au = float(features.get("pose2sim_tip_upperarm_alpha", 0.2))
+                au = features.get("pose2sim_tip_upperarm_alpha")
+                if au is None:
+                    _cam_au = (0.40, 0.20, 0.20, 0.35)
+                    if cam_index is not None and 0 <= int(cam_index) < len(_cam_au):
+                        au = _cam_au[int(cam_index)]
+                    else:
+                        au = 0.2
+                au = float(au)
                 at = float(features.get("pose2sim_tip_thigh_alpha", 0.3))
                 corrected = apply_tip_length_snap(
                     corrected,
