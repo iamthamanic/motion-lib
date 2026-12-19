@@ -62,7 +62,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | CMU | **DONE** — **2233** published; `import-cmu-wp10.json` |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | WP10-PERF | SQLite dedupe, lean interchange, benchmarks → `benchmarks/results/wp10-perf/` |
-| Next | PR `goal/wp10-perf` → `goal/release-candidate-99` |
+| RC PR | https://github.com/iamthamanic/motion-lib/pull/20 |
 
 ## Coordinator interrupt (WP08 mono)
 
