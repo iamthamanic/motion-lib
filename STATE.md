@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:57:50Z |
+| Updated (UTC) | 2026-12-19T05:01:31Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a4b7a067ce68320cf1de27c23a4ccbae63cfdd2f` |
+| HEAD | `9ba9e5b591ae6104657d195b8e1a3ba826725643` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-postfk03 58.24 recorded
+retune2 57.95 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-continue mono ≤50 search
+continue mono ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:01:31Z | retune2 full: mono 57.95 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:57:50Z | WIP: ens σ1.25 + bone α0.55 + wrist σ1.0 proxy~57.67; starting full bench |
 | 2026-12-19T04:57:22Z | heartbeat: best 58.24 postfk03; extremity retrain rejected (restored); continuing |
 | 2026-12-19T04:57:00Z | postfk03 full: mono 58.24 FAIL multicam 21.27 PASS (new best) |
