@@ -39,7 +39,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Updated (UTC) | 2026-12-19T13:12:00Z |
 | Branch | `goal/release-candidate-99` |
-| HEAD | `f5653b8` |
+| HEAD | `eeaa7c7` |
 | RC worktree | `/tmp/motion-lib-rc99` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
@@ -137,7 +137,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Next step
 
-Push RC `f5653b8`; monitor CI; draft PR to `main`.
+Push RC `eeaa7c7`; monitor CI; draft PR to `main`.
 ## Push / sync log
 
 | UTC | Event |
