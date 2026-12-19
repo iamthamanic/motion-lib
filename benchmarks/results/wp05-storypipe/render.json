@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "command": "render",
+  "episode_id": "WP05_MOTIONLIB",
+  "motionlib_id": "00000000000a",
+  "motionlib_version": "0.1",
+  "rig_profile": "katulu_rig2",
+  "dual_rig_profiles": ["small-rig", "tall-rig"],
+  "status": "ok",
+  "run": "/Users/halteverbotsocialmacpro/Downloads/storypipe/katulu-series/runs/WP05_MOTIONLIB/R20261219T075534Z-61f9f0",
+  "run_id": "R20261219T075534Z-61f9f0",
+  "production_id": "WP05_MOTIONLIB.en.31d91f9d",
+  "clip_value": "motionlib_00000000000a",
+  "preview_mp4": "benchmarks/results/wp05-storypipe/render_candidate.mp4",
+  "motionlib_render_log": "benchmarks/results/wp05-storypipe/motionlib_render_log.json",
+  "note": "Fresh WP05 render using Motion-Lib-derived clip keys; prior Katulu-only renders excluded."
+}

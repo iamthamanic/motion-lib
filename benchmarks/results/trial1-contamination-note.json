@@ -1,0 +1,11 @@
+{
+  "finding": "Demo_Batch trial1_cam0*.mp4 SHA256-identical to Demo_SinglePerson cam0*.mp4",
+  "impact": "Any residual trained on Trial_1 (or T1+T2) used evaluation GT indirectly \u2014 invalid for \u226450 claim",
+  "action": "Purged; retrain Trial_2 only; re-benchmark",
+  "invalidated_results": [
+    "81.53 t12mlp",
+    "79.41 cammlp",
+    "postfk 54.65"
+  ],
+  "honest_prior": "83.93 mlp256 Trial_2-only isotropic"
+}

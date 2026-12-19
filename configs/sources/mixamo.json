@@ -1,0 +1,8 @@
+{
+  "source": "mixamo",
+  "license": "Mixamo-Restricted",
+  "publish": "private",
+  "local_only": true,
+  "paths": ["private/mixamo", "~/.motionlib/private/mixamo", "library/_inbox/mixamo"],
+  "notes": "Batch import of already-downloaded FBX only. No auth bypass. Restricted redistribution."
+}

@@ -1,0 +1,4384 @@
+{
+  "ok": true,
+  "command": "preflight",
+  "engine_version": "0.8.1",
+  "status": "ok",
+  "schema_version": "1.1",
+  "kind": "storypipe.preflight",
+  "episode_id": "001",
+  "language": "en",
+  "counts": {
+    "present": 231,
+    "compatible": 1,
+    "approved": 3
+  },
+  "optin_3d": {
+    "checked": 0,
+    "opt_in_assets": []
+  },
+  "render_ready": true,
+  "final_ready": false,
+  "blocking": [],
+  "items": [
+    {
+      "requirement": "background/pharma_lab/low_counter/back",
+      "kind": "background",
+      "requested": "pharma_lab",
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B02_S01",
+        "B03_S01",
+        "B04_S01",
+        "B05_S01",
+        "B06_S01",
+        "B07_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/pharma_lab/low_counter/back",
+      "version": "r1+083e9ba1fd6a",
+      "sha256": "083e9ba1fd6a12f00404e32ee4abc4da413cffc7bf7f6834e02edf385335ae71",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "background/pharma_lab/low_counter/foreground",
+      "kind": "background_layer",
+      "requested": "pharma_lab",
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B02_S01",
+        "B03_S01",
+        "B04_S01",
+        "B05_S01",
+        "B06_S01",
+        "B07_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/pharma_lab/low_counter/foreground",
+      "version": "r1+c30ee54b0e94",
+      "sha256": "c30ee54b0e94080b714043fb510c59da6b0f11263639479398799448ae9e8a35",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "background/private_office/establishing/back",
+      "kind": "background",
+      "requested": "private_office",
+      "shots": [
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/private_office/establishing/back",
+      "version": "r1+51a1f756a347",
+      "sha256": "51a1f756a347c1fb5a0ea246ac2b3dac711d973d29f56c45aeba083a4afc62b7",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "background/private_office/establishing/foreground",
+      "kind": "background_layer",
+      "requested": "private_office",
+      "shots": [
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/private_office/establishing/foreground",
+      "version": "r1+c411be37dedb",
+      "sha256": "c411be37dedbd497e8157b545d3d06e0a32d4e0385435ae7a14f779c297afcbe",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "background/stage/establishing/back",
+      "kind": "background",
+      "requested": "stage",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/stage/establishing/back",
+      "version": "r1+997c81a366fc",
+      "sha256": "997c81a366fcf943afbf7265e7b3e8fb399c1958e7b723180a6b1f803442b3a4",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "background/stage/establishing/foreground",
+      "kind": "background_layer",
+      "requested": "stage",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "background/stage/establishing/foreground",
+      "version": "r1+883168bb52e9",
+      "sha256": "883168bb52e9c9e9d3b1f7d8f5618b88d9ac46587a885539a77fca929a3b98ba",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "camera/cu",
+      "kind": "camera",
+      "requested": "cu",
+      "shots": [
+        "B04_S01",
+        "B05_S01",
+        "B07_S01",
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'cu' available"
+    },
+    {
+      "requirement": "camera/cu_low",
+      "kind": "camera",
+      "requested": "cu_low",
+      "shots": [
+        "B01_S02",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'cu_low' available"
+    },
+    {
+      "requirement": "camera/direct_close",
+      "kind": "camera",
+      "requested": "direct_close",
+      "shots": [
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'direct_close' available"
+    },
+    {
+      "requirement": "camera/low_hero",
+      "kind": "camera",
+      "requested": "low_hero",
+      "shots": [
+        "B01_S03"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'low_hero' available"
+    },
+    {
+      "requirement": "camera/medium_push",
+      "kind": "camera",
+      "requested": "medium_push",
+      "shots": [
+        "B01_S01",
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'medium_push' available"
+    },
+    {
+      "requirement": "camera/ots",
+      "kind": "camera",
+      "requested": "ots",
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'ots' available"
+    },
+    {
+      "requirement": "camera/two_low",
+      "kind": "camera",
+      "requested": "two_low",
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'two_low' available"
+    },
+    {
+      "requirement": "camera/wide",
+      "kind": "camera",
+      "requested": "wide",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'wide' available"
+    },
+    {
+      "requirement": "character/accountant/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "accountant",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/base",
+      "version": "r1+96f1bead2881",
+      "sha256": "96f1bead2881b8e6b9679f770dafb33885570147917b45e0d1f87942e239b79a",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/accountant/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/eyes/neutral",
+      "version": "r1+0e13a0ebb8f5",
+      "sha256": "0e13a0ebb8f51613b49f3ef9ac74aba7cca86f52ff0eb0d4e942f85398040d16",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/accountant/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "accountant",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/accountant/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "designer",
+        "view": "front"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/base",
+      "version": "r1+35a6e6abbc17",
+      "sha256": "35a6e6abbc173e2ad0a1542385ec282b4fa43be8171e750a99e37eb225e18a40",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/eyes/angry",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "expression": "angry"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/eyes/angry",
+      "version": "r1+98d4ee35135e",
+      "sha256": "98d4ee35135ef6ad4be878d4e61949ffea6984c5c9aaf1f1a351dd7dec1b145b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/designer/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/eyes/disappointed",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "expression": "disappointed"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/eyes/disappointed",
+      "version": "r1+24cfc4c868ca",
+      "sha256": "24cfc4c868caa334885b18bce54e13ec7e79d3a0e692ab2905ed90f0987cadb0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/eyes/disgusted",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "expression": "disgusted"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/eyes/disgusted",
+      "version": "r1+600863c6a51f",
+      "sha256": "600863c6a51f66efb499fddfaaf858483f713311808547c2a95009615bdd945f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/base",
+      "kind": "body",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/base",
+      "version": "r1+32f3e8e9db89",
+      "sha256": "32f3e8e9db896357ad5d8b84adcea167b03439465727aa9bb4e9f7d53343e34d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/angry",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "angry"
+      },
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/angry",
+      "version": "r1+1bf3ec325da4",
+      "sha256": "1bf3ec325da40de0343a631e923748f4c8eaa3b0b891ee563f1c0d42ace67686",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "blink"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/blink",
+      "version": "r1+9eb1f42186f2",
+      "sha256": "9eb1f42186f2ef01064714158694902388ce4b1a142cdfe118183148e588e5de",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/disgusted",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "disgusted"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/disgusted",
+      "version": "r1+7821103e4b2d",
+      "sha256": "7821103e4b2d4068dd0d13639b9958e31085138905e34021e29afcb80e3f0c50",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/furious",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "furious"
+      },
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/furious",
+      "version": "r1+1f5132935c0f",
+      "sha256": "1f5132935c0ffd0580bb8c1a3b24812707535f1e7806fe279f94ef5bbfefd4fb",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/neutral",
+      "version": "r1+09792be72e39",
+      "sha256": "09792be72e39b4e12a8d5508663b135de8f82b8c260d536428b67a01c2a8db40",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/shocked",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "shocked"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/shocked",
+      "version": "r1+539723db2b1c",
+      "sha256": "539723db2b1c52b3c151eddf6527d0de71e40330a520c7cafe9518cffd8b3e86",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/eyes/worried",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "expression": "worried"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/eyes/worried",
+      "version": "r1+f7e15092ed59",
+      "sha256": "f7e15092ed5933f4fc7eb9e9a240bfdd3c866b34ebc397bec872ce3ae69e4fa7",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "A"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/A",
+      "version": "r1+adf077c8625f",
+      "sha256": "adf077c8625fe567cf0ea0df524f08a0f0e1751c5051d01ef046461876a02bb6",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "B"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/B",
+      "version": "r1+244ddff9509c",
+      "sha256": "244ddff9509cc6980bbbf6347bfa9e0e15ac7ac4aab5023b31d5003ec34b54e1",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "C"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/C",
+      "version": "r1+3d44e43d0bb4",
+      "sha256": "3d44e43d0bb4f9ee7355b836e6613a50b487265e1c4a67f8af77b93300a32f2a",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "D"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/D",
+      "version": "r1+578622e3890c",
+      "sha256": "578622e3890c1a58f7f2711984b3f808c453aba1f8320ac30fea2d06b699aa0c",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "E"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/E",
+      "version": "r1+54b3d03b629b",
+      "sha256": "54b3d03b629bf638fcc2f9dcab0cc4241a4a14db2ecaefa6ba7d71ee716491ba",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "F"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/F",
+      "version": "r1+08d43dcbea9c",
+      "sha256": "08d43dcbea9c97b9049dfcfd267bddb7542c1255b6d5f466be3f82699f407384",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "G"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/G",
+      "version": "r1+a0b63b655dfb",
+      "sha256": "a0b63b655dfba66fe6af77d71648b351289350cd861492bf277615423cca8607",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "H"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/H",
+      "version": "r1+2f4f265178a6",
+      "sha256": "2f4f265178a607f107fb79cb4388859698dce01f7af966986452b3bee15d39fb",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_left/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_left",
+        "viseme": "X"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_left/mouth/X",
+      "version": "r1+0a3e8e66197e",
+      "sha256": "0a3e8e66197e0ac2b82861f49540917dc05bb1f7acdb81f16e86b554638f3949",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/base",
+      "kind": "body",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/base",
+      "version": "r1+90b6dfce832a",
+      "sha256": "90b6dfce832af15e9411aaf70cf2c28a86139db5869e0caa8a72968b7829d63f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/eyes/angry",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "expression": "angry"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/eyes/angry",
+      "version": "r1+845a87107e32",
+      "sha256": "845a87107e3235f959c46b315e9eacc9e094226dba86295cd95f65ad3f9aaf6d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "expression": "blink"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/eyes/blink",
+      "version": "r1+c9254be83a73",
+      "sha256": "c9254be83a73147cf2d30f665bd04762f7f4c403da2315c971527b84d9e5fee1",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/eyes/furious",
+      "kind": "expression",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "expression": "furious"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/eyes/furious",
+      "version": "r1+12548eafd7ae",
+      "sha256": "12548eafd7ae131607f8647fd904c5959b067193b52dcaa4a4fcc2cfbee99a29",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "A"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/A",
+      "version": "r1+75f80918f18d",
+      "sha256": "75f80918f18d4c0a69806ae77d38b433a79b9aed3e8cf6ed42ba494ff3852514",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "B"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/B",
+      "version": "r1+5b3910572571",
+      "sha256": "5b39105725717646a4fff48e0852ae394b6b9a134b563ff7c056b050c70be31c",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "C"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/C",
+      "version": "r1+a8cd40b43c12",
+      "sha256": "a8cd40b43c12c9b72cc2d340756a57a2ca3bb884fa36c517f1de598517fa042f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "D"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/D",
+      "version": "r1+3d4fe7c82abd",
+      "sha256": "3d4fe7c82abd13fe62903a4b2096472ad26d8005e7628b4e6b4b4ece84cbc955",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "E"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/E",
+      "version": "r1+74b5a3be3d9c",
+      "sha256": "74b5a3be3d9c47d56a18ac05fe63e57761a7b1304583941e52b1c497925824c9",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "F"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/F",
+      "version": "r1+92331abc635a",
+      "sha256": "92331abc635a46aa6cda8f5d9c8a2ac86afaf88ffd5b12a1b3256544ab30f291",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "G"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/G",
+      "version": "r1+9051f9fa97d6",
+      "sha256": "9051f9fa97d61513232269481848c054291569517daf6e4d76f6c4400897caa6",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "H"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/H",
+      "version": "r1+1220d79c0266",
+      "sha256": "1220d79c0266cf3ac7a30d5815b3f006075c93e25fd190289a9e2af5693069dc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/designer/three_quarter_right/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "designer",
+        "view": "three_quarter_right",
+        "viseme": "X"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/designer/three_quarter_right/mouth/X",
+      "version": "r1+5c46824ddf64",
+      "sha256": "5c46824ddf64cb40f382dc66e14d6a954221e09f0e5de327fbed42e7f6be9142",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "executive",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/base",
+      "version": "r1+e524fb24b94f",
+      "sha256": "e524fb24b94f4179c06f3378a739ca2f9178e88c4cbf9ea6499be3881d6d513f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/executive/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/eyes/neutral",
+      "version": "r1+0e13a0ebb8f5",
+      "sha256": "0e13a0ebb8f51613b49f3ef9ac74aba7cca86f52ff0eb0d4e942f85398040d16",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/executive/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "executive",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/executive/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "investor",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/base",
+      "version": "r1+7a2d8a9d3179",
+      "sha256": "7a2d8a9d3179ce9c73f5dfb533b79ee7fc0c1a65ac01929f1c6c1837995fa09d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/eyes/angry",
+      "kind": "expression",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "expression": "angry"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/eyes/angry",
+      "version": "r1+98d4ee35135e",
+      "sha256": "98d4ee35135ef6ad4be878d4e61949ffea6984c5c9aaf1f1a351dd7dec1b145b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/investor/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/investor/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "investor",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/investor/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "judge",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/base",
+      "version": "r1+835605c11047",
+      "sha256": "835605c110472e0e36e78460c44e4d253639e0a145024ef1145d85edbe55641d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/judge/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/eyes/neutral",
+      "version": "r1+0e13a0ebb8f5",
+      "sha256": "0e13a0ebb8f51613b49f3ef9ac74aba7cca86f52ff0eb0d4e942f85398040d16",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/judge/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "judge",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/judge/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/base",
+      "version": "r1+fa610b9be165",
+      "sha256": "fa610b9be1654a27aa6437cf9536be4c05ee4bcaf7449b976a13b4820cb31da1",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/blink",
+      "version": "r1+e5a3eaacd499",
+      "sha256": "e5a3eaacd4992c7e96b3d812089a4b0620efc75ec314a61a7d7ae360b4f0e3ab",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/bored",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "bored"
+      },
+      "shots": [
+        "B05_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/bored",
+      "version": "r1+f73e69373bd4",
+      "sha256": "f73e69373bd484dba89ba80ed36d7bf9a3f1fc6744d1012fe4c8582cc64959cf",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/deadpan",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "deadpan"
+      },
+      "shots": [
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/deadpan",
+      "version": "r1+d95d846e53e4",
+      "sha256": "d95d846e53e4ccbb5ea71f373c29ac79a3978b706dcd0de144f8e7e800781aa7",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/evil_delight",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "evil_delight"
+      },
+      "shots": [
+        "B01_S03",
+        "B09_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/evil_delight",
+      "version": "r1+27576f4af881",
+      "sha256": "27576f4af881ad2c51a786d03c980dad71870cde042dcb3b570af2ec5bb9e6dd",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/fake_empathy",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "fake_empathy"
+      },
+      "shots": [
+        "B01_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/fake_empathy",
+      "version": "r1+cb09f118c751",
+      "sha256": "cb09f118c751e63b830f4ed128db784bc11eeab0ae01de8d46851275d5d36e1e",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/fake_sincerity",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "fake_sincerity"
+      },
+      "shots": [
+        "B01_S01",
+        "B09_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/fake_sincerity",
+      "version": "r1+cb09f118c751",
+      "sha256": "cb09f118c751e63b830f4ed128db784bc11eeab0ae01de8d46851275d5d36e1e",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/fascinated",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "fascinated"
+      },
+      "shots": [
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/fascinated",
+      "version": "r1+11ab9bbd8cab",
+      "sha256": "11ab9bbd8cab5a5a4335662bdb8037f98f78de40b756c15a5e689f61c11e0832",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/manic",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "manic"
+      },
+      "shots": [
+        "B01_S02"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/manic",
+      "version": "r1+10c065d543c5",
+      "sha256": "10c065d543c5cd94d409ee21c14ba97977b8afbda2803029726f6037e76bbd55",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/manic_joy_extreme",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "manic_joy_extreme"
+      },
+      "shots": [
+        "B01_S02"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/manic_joy_extreme",
+      "version": "r1+00924ef9f8b7",
+      "sha256": "00924ef9f8b778c83ea988e38cac2affcb752cb04e864e7101b59d663c3c2290",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/rage_subtle",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "rage_subtle"
+      },
+      "shots": [
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/rage_subtle",
+      "version": "r1+b178575f80f0",
+      "sha256": "b178575f80f0a6fac1e66f3514a3a974d434efec408e32ebd86c106739c82eaa",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/sarcastic",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "sarcastic"
+      },
+      "shots": [
+        "B07_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/sarcastic",
+      "version": "r1+ae05dd98a1e1",
+      "sha256": "ae05dd98a1e1a3ee6d61381648a36f580c2fe873c3db1e52b0ddfa456f7bcbf6",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/sly",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "sly"
+      },
+      "shots": [
+        "B01_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/sly",
+      "version": "r1+ae05dd98a1e1",
+      "sha256": "ae05dd98a1e1a3ee6d61381648a36f580c2fe873c3db1e52b0ddfa456f7bcbf6",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/smug",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "smug"
+      },
+      "shots": [
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/smug",
+      "version": "r1+f9b26440f212",
+      "sha256": "f9b26440f212d4b561163f24c66e32596fd1b65fa2d950e50ebc37d60872008a",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/eyes/smug_extreme",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "expression": "smug_extreme"
+      },
+      "shots": [
+        "B05_S01",
+        "B07_S01",
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/eyes/smug_extreme",
+      "version": "r1+7d73a439d50e",
+      "sha256": "7d73a439d50e8f51e574f46437fae16e4761ec895a29d65103d3597364896957",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/A",
+      "version": "r1+5dfaa2f5b902",
+      "sha256": "5dfaa2f5b902906e4c5cd181965f7fdd30fafffae3ab7349830320d6c2c4b33d",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/B",
+      "version": "r1+e8f8010ea555",
+      "sha256": "e8f8010ea555d4ea1f850935d9d1de60097f1bd837b18c846a12be85720b6745",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/C",
+      "version": "r1+5600fc3df724",
+      "sha256": "5600fc3df72483ebc7b238a83040896eec9ed971165e0283dc3cf91122092c47",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/D",
+      "version": "r1+e7f12b125c95",
+      "sha256": "e7f12b125c9509dbf66f4cbacd0cc004004c019b8539ff62c2f0e9ab46e02b05",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/E",
+      "version": "r1+3214e7d53f62",
+      "sha256": "3214e7d53f6226aef3c6fa853083105d2ab17a648ca0674fd0d363e09b1c9ece",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/F",
+      "version": "r1+c35bc6d56e3d",
+      "sha256": "c35bc6d56e3dc6cec8d26af90cf873cf8676a30fd5d827c2a2a9c8dfd9291c29",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/G",
+      "version": "r1+83a654825f66",
+      "sha256": "83a654825f66d0c64974507ae00e1ab0bb697e9b891bffdd7f48b5b219d3b8ea",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/H",
+      "version": "r1+e9edf97a1e28",
+      "sha256": "e9edf97a1e2854e5797dad2297630ae3162daa121fdfafb444ed8268d53295fd",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B05_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/front/mouth/X",
+      "version": "r1+0babfd389225",
+      "sha256": "0babfd3892256bc67aae0ffc4d4514373993708ef75a25183a793451bc3c6c4f",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/base",
+      "kind": "body",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/base",
+      "version": "r1+c1496a36f876",
+      "sha256": "c1496a36f87658d657b0ee1ad25c33933f3bcf0914f0000b6dd717323d3e03b1",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "expression": "blink"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/eyes/blink",
+      "version": "r1+c61d7f2ca172",
+      "sha256": "c61d7f2ca17247487a04fbf529f1563ce24b06fb4d4a5fabd3d5d1bb08f25bcb",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/eyes/bored",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "expression": "bored"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/eyes/bored",
+      "version": "r1+21f52dc2aecb",
+      "sha256": "21f52dc2aecb706aa401c9b6d8a48142f2a99397767364601cd7797e0963c373",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/eyes/neutral",
+      "version": "r1+e38b3797dda2",
+      "sha256": "e38b3797dda26267a829a098b9cb53b542cd4dcbda5e40b3a5dd2d6dbeb7757a",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "A"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/A",
+      "version": "r1+d495677d2b68",
+      "sha256": "d495677d2b68f457b9372fc9f3b7dbbf17482bc574f5b0c3812227a2cb761d2b",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "B"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/B",
+      "version": "r1+2c8c39615196",
+      "sha256": "2c8c396151960498304e4a985b563eb4788984170b51dfd3f43285bd5e3838a9",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "C"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/C",
+      "version": "r1+8127d2e7cd3d",
+      "sha256": "8127d2e7cd3d7551ae033f758576866f5a69e7749ece36e3f959e5880d1c523c",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "D"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/D",
+      "version": "r1+31a6021bfd6e",
+      "sha256": "31a6021bfd6e860cfe0a9f2aca51fa68b4de87cf6f5b6990bf521f39624ad752",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "E"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/E",
+      "version": "r1+59b153ec0e55",
+      "sha256": "59b153ec0e55e548222a617d05eddd836f72e3459a581a447fb7ae61d8c6768c",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "F"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/F",
+      "version": "r1+e518c84812a7",
+      "sha256": "e518c84812a7e6dba9294a3007f03eb5353add16dee7c443075f0ee95c78221b",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "G"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/G",
+      "version": "r1+b43cc7f93c1d",
+      "sha256": "b43cc7f93c1d774e7e008794e06a85a0b5a2d2e27845868d5ded316190a3ea45",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "H"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/H",
+      "version": "r1+4121324a3b90",
+      "sha256": "4121324a3b90bf00ae821b7703e3bd4968be7921785061c2f1aa582ee8220f2f",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_left/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_left",
+        "viseme": "X"
+      },
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_left/mouth/X",
+      "version": "r1+f4fce5a5a674",
+      "sha256": "f4fce5a5a674d467c02dcb92925ee94c7bb16cc4d2669845ceea9d1ae10d8f66",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/base",
+      "kind": "body",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/base",
+      "version": "r1+b035e335f4ff",
+      "sha256": "b035e335f4ff440229e8f9acf0ccb154679447e2c9bf6456d789e829209665e7",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "blink"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/blink",
+      "version": "r1+ec62b202c1b8",
+      "sha256": "ec62b202c1b882337c6388d72061ced35656f338edb969a0f15c134341cb7dd3",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/bored",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "bored"
+      },
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/bored",
+      "version": "r1+a21701c37c06",
+      "sha256": "a21701c37c06d52341bcfb5307fd655f947ff9892c39685dde7ddd9f73a0e8ef",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/evil_delight",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "evil_delight"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/evil_delight",
+      "version": "r1+d9c952c9ee52",
+      "sha256": "d9c952c9ee52e6abd23b68a577d162ceb8bc98dcfbcbe27aeb9134e9a7e67d65",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/gleeful",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "gleeful"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/gleeful",
+      "version": "r1+6d1e30e0c460",
+      "sha256": "6d1e30e0c460a84b7a80437f88241808f568e0e9ad4da111af4564f589e3695d",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/manic",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "manic"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/manic",
+      "version": "r1+d5bac745650a",
+      "sha256": "d5bac745650a3f4df2b352936fa59fc7e6d5a831df15f55c98c4ddddc4dec624",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/manic_joy_extreme",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "manic_joy_extreme"
+      },
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/manic_joy_extreme",
+      "version": "r1+534facc24a1c",
+      "sha256": "534facc24a1c1b2f7f002b5311a14a4be1c8452d47e05ea03b3fb7460fb8b092",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/eyes/neutral",
+      "version": "r1+f90e03fe863d",
+      "sha256": "f90e03fe863d772a2177d02886b939c72a4cec024170ab28a42c29845ff3d701",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "A"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/A",
+      "version": "r1+223434b671a5",
+      "sha256": "223434b671a54f0f8b4ef327500429938cf0d1fd8fe5fb555d2f40315f290159",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "B"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/B",
+      "version": "r1+6fefec657ca8",
+      "sha256": "6fefec657ca8ef92f54ec5e6fb3c743085736307dd497895b84023a97a226eee",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "C"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/C",
+      "version": "r1+3748ffe69a17",
+      "sha256": "3748ffe69a175f4f232b84524534a928e487642e457fae542822d3c47e450fb1",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "D"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/D",
+      "version": "r1+fe4f5a0805b6",
+      "sha256": "fe4f5a0805b6c6fea53107b475ea925135040d3c6767bc064faec83be98c3ca9",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "E"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/E",
+      "version": "r1+40ba58bf42bb",
+      "sha256": "40ba58bf42bbf6021af1e7a4d478012e768f56ddb06876ecc99b8c2a996766be",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "F"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/F",
+      "version": "r1+8904fe3404f8",
+      "sha256": "8904fe3404f8b88d828907ff0e51f2a2e01bf433c203f67a5931d85779322d34",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "G"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/G",
+      "version": "r1+a5d4c9f47f3d",
+      "sha256": "a5d4c9f47f3d9b4e9cddfb9fddf25fe399388ee56486516481c003c0a3dc24f5",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "H"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/H",
+      "version": "r1+de850cb84992",
+      "sha256": "de850cb849921f9a798a79af9bda0c72b8b2018d91e2d2462f85185967a2bad3",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/katulu_rig2/three_quarter_right/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "katulu_rig2",
+        "view": "three_quarter_right",
+        "viseme": "X"
+      },
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/katulu_rig2/three_quarter_right/mouth/X",
+      "version": "r1+7c95c1083ce5",
+      "sha256": "7c95c1083ce5d3057d0137119cdfc6737cf11ec522785264b9a4c5132555e0d3",
+      "asset_status": "candidate",
+      "reason": "exact asset, hash verified; not approved (status candidate)"
+    },
+    {
+      "requirement": "character/manager/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "manager",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/base",
+      "version": "r1+f7e80e61e393",
+      "sha256": "f7e80e61e393d3739471dafbcb3ef73052a4c2527cf881211e7c4f9416fb37f3",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/manager/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/eyes/neutral",
+      "version": "r1+0e13a0ebb8f5",
+      "sha256": "0e13a0ebb8f51613b49f3ef9ac74aba7cca86f52ff0eb0d4e942f85398040d16",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/manager/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "manager",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/manager/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/base",
+      "kind": "body",
+      "requested": {
+        "rig": "official",
+        "view": "front"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/base",
+      "version": "r1+0329168b5531",
+      "sha256": "0329168b5531921cf84ecded97d1267cea8386c7446220fbba0fb130277e95a5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/eyes/blink",
+      "kind": "expression",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "expression": "blink"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": true,
+      "status": "present",
+      "asset_id": "character/official/front/eyes/blink",
+      "version": "r1+13ce3676bc52",
+      "sha256": "13ce3676bc524c98719efd268dc4d92550b5770a8eff4467c5f7d4fb5c9cc3e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/eyes/greedy_excitement",
+      "kind": "expression",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "expression": "greedy_excitement"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/eyes/greedy_excitement",
+      "version": "r1+5d0c78c5db5b",
+      "sha256": "5d0c78c5db5bc480e295c049066d313ea7894cf7129908e417a7b48c0006cd6b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/eyes/neutral",
+      "kind": "expression",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "expression": "neutral"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/eyes/neutral",
+      "version": "r1+0e13a0ebb8f5",
+      "sha256": "0e13a0ebb8f51613b49f3ef9ac74aba7cca86f52ff0eb0d4e942f85398040d16",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/A",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "A"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/A",
+      "version": "r1+47d2a987343b",
+      "sha256": "47d2a987343bb479e88471ade42fa6ec8a59471246027cc5130083cae785e0cc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/B",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "B"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/B",
+      "version": "r1+ae558de894f1",
+      "sha256": "ae558de894f123dbb819d0c2d616d908e4078895d863fbc005c990fa9406b08f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/C",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "C"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/C",
+      "version": "r1+076abd7d249f",
+      "sha256": "076abd7d249f20531bbde9871f45a1d29227e491f09970ec3116c2df9971ca83",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/D",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "D"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/D",
+      "version": "r1+251adebde811",
+      "sha256": "251adebde81151e427d0872d9af5a65ccb62c5a6a7e952b08bce2c99e53b18ce",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/E",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "E"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/E",
+      "version": "r1+7e0451bbaba5",
+      "sha256": "7e0451bbaba5dc67213601bb995f2e0922820a68ca8ccab60359b286f834281b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/F",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "F"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/F",
+      "version": "r1+f617dc1b4138",
+      "sha256": "f617dc1b4138cec29456e604cdd3d553d9057c7ecf376224199caeb33d71d4bc",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/G",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "G"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/G",
+      "version": "r1+903e82e3f4a6",
+      "sha256": "903e82e3f4a6e7eb054c9c7b433b1c46c8816ece5d0d3c7a6152a3db10b96579",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/H",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "H"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/H",
+      "version": "r1+efd0dfee8e36",
+      "sha256": "efd0dfee8e369d0dd7d8a6e41407877419b5343d0caab3b1a68e01497a8102d0",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "character/official/front/mouth/X",
+      "kind": "mouth",
+      "requested": {
+        "rig": "official",
+        "view": "front",
+        "viseme": "X"
+      },
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "character/official/front/mouth/X",
+      "version": "r1+e989d5f90027",
+      "sha256": "e989d5f900272d1ecd20aa1a9018e66ab00ee6523543332ec2a03efe4c9b5ece",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "costume/accountant/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/designer/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B02_S01",
+        "B03_S01",
+        "B04_S01",
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/executive/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/investor/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/judge/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/katulu_rig2/labcoat",
+      "kind": "costume",
+      "requested": "labcoat",
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B02_S01",
+        "B03_S01",
+        "B05_S01",
+        "B06_S01",
+        "B07_S01",
+        "B09_S01",
+        "B10_S01",
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "compatible",
+      "asset_id": null,
+      "version": null,
+      "sha256": null,
+      "asset_status": null,
+      "substitution": {
+        "type": "costume",
+        "requested": "labcoat",
+        "use": "role_default",
+        "reason": "no labcoat costume overlay in starter library; Katulu keeps canon burgundy/dark role clothes",
+        "status": "draft"
+      },
+      "reason": "explicit substitution -> role_default (no labcoat costume overlay in starter library; Katulu keeps canon burgundy/dark role clothes); costume available on rig"
+    },
+    {
+      "requirement": "costume/manager/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "costume/official/role_default",
+      "kind": "costume",
+      "requested": "role_default",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'role_default' available"
+    },
+    {
+      "requirement": "effect/speedlines",
+      "kind": "effect",
+      "requested": "speedlines",
+      "shots": [
+        "B01_S02",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "effect/speedlines",
+      "version": "r1+eeaa3f99a3e3",
+      "sha256": "eeaa3f99a3e3c01b71cfb7c1ccf0c6ccd70c76a7b3d812418f7447c08d9688e5",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "pose/accountant/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/designer/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B04_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/designer/three_quarter_left/hold_phone",
+      "kind": "pose",
+      "requested": "hold_phone",
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hold_phone' available"
+    },
+    {
+      "requirement": "pose/designer/three_quarter_left/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/designer/three_quarter_left/point_other",
+      "kind": "pose",
+      "requested": "point_other",
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'point_other' available"
+    },
+    {
+      "requirement": "pose/designer/three_quarter_right/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/designer/three_quarter_right/point_other",
+      "kind": "pose",
+      "requested": "point_other",
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'point_other' available"
+    },
+    {
+      "requirement": "pose/executive/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/investor/front/cheer",
+      "kind": "pose",
+      "requested": "cheer",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'cheer' available"
+    },
+    {
+      "requirement": "pose/judge/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/explain",
+      "kind": "pose",
+      "requested": "explain",
+      "shots": [
+        "B01_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'explain' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/finger_on_chin",
+      "kind": "pose",
+      "requested": "finger_on_chin",
+      "shots": [
+        "B07_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'finger_on_chin' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/finger_up",
+      "kind": "pose",
+      "requested": "finger_up",
+      "shots": [
+        "B01_S03",
+        "B07_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'finger_up' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/hands_up",
+      "kind": "pose",
+      "requested": "hands_up",
+      "shots": [
+        "B01_S02"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hands_up' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/hold_both",
+      "kind": "pose",
+      "requested": "hold_both",
+      "shots": [
+        "B09_S01",
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hold_both' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/hold_chest",
+      "kind": "pose",
+      "requested": "hold_chest",
+      "shots": [
+        "B05_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hold_chest' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/hold_side",
+      "kind": "pose",
+      "requested": "hold_side",
+      "shots": [
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hold_side' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B05_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/point_camera",
+      "kind": "pose",
+      "requested": "point_camera",
+      "shots": [
+        "B11_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'point_camera' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/front/present",
+      "kind": "pose",
+      "requested": "present",
+      "shots": [
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'present' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/three_quarter_left/hands_on_hips",
+      "kind": "pose",
+      "requested": "hands_on_hips",
+      "shots": [
+        "B06_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hands_on_hips' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/three_quarter_right/fist_pump",
+      "kind": "pose",
+      "requested": "fist_pump",
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'fist_pump' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/three_quarter_right/hands_on_hips",
+      "kind": "pose",
+      "requested": "hands_on_hips",
+      "shots": [
+        "B02_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'hands_on_hips' available"
+    },
+    {
+      "requirement": "pose/katulu_rig2/three_quarter_right/thumbs_up",
+      "kind": "pose",
+      "requested": "thumbs_up",
+      "shots": [
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'thumbs_up' available"
+    },
+    {
+      "requirement": "pose/manager/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "pose/official/front/neutral",
+      "kind": "pose",
+      "requested": "neutral",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": null,
+      "reason": "renderer capability 'neutral' available"
+    },
+    {
+      "requirement": "prop/bank_app/front",
+      "kind": "prop",
+      "requested": "bank_app",
+      "shots": [
+        "B05_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/bank_app/front",
+      "version": "r1+b30f8611d111",
+      "sha256": "b30f8611d111f6ae849687c82c9ab319ef74c2d61c6054eb1b25273aa8ed044d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/blood_bag/front",
+      "kind": "prop",
+      "requested": "blood_bag",
+      "shots": [
+        "B09_S01",
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/blood_bag/front",
+      "version": "r1+776956214493",
+      "sha256": "776956214493a5cdafc537ecb28235376147ab163436245908badf365e96a77f",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/chair/front",
+      "kind": "prop",
+      "requested": "chair",
+      "shots": [
+        "B09_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/chair/front",
+      "version": "r1+7ddb18ab9333",
+      "sha256": "7ddb18ab9333615b709048af72bf767aa1014349271983360e8c2cf42a3f981b",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/confetti/front",
+      "kind": "prop",
+      "requested": "confetti",
+      "shots": [
+        "B08_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/confetti/front",
+      "version": "r1+6c4e9560047e",
+      "sha256": "6c4e9560047e7635f61337c56d86f4fdcc524d801664164aae916d015c6812ca",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/medicine_bottle/front",
+      "kind": "prop",
+      "requested": "medicine_bottle",
+      "shots": [
+        "B01_S01",
+        "B01_S02",
+        "B01_S03",
+        "B09_S01",
+        "B10_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/medicine_bottle/front",
+      "version": "r1+c56a65dfd887",
+      "sha256": "c56a65dfd88752c3f2cebeb19343219d69410fe436c926a548d731d02f334a8d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/phone_back/front",
+      "kind": "prop",
+      "requested": "phone_back",
+      "shots": [
+        "B05_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/phone_back/front",
+      "version": "r1+56791493410e",
+      "sha256": "56791493410ee4a2e32a972def18d925442334afd39dc695ceac5b65c269efe9",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "prop/price_list/front",
+      "kind": "prop",
+      "requested": "price_list",
+      "shots": [
+        "B02_S01",
+        "B03_S01"
+      ],
+      "optional": false,
+      "status": "present",
+      "asset_id": "prop/price_list/front",
+      "version": "r1+b2aef12ceaf1",
+      "sha256": "b2aef12ceaf1b8fc41ab4eee45ce6366b65f5c958028f5ea09b3e8a75e44719d",
+      "asset_status": "draft",
+      "reason": "exact asset, hash verified; not approved (status draft)"
+    },
+    {
+      "requirement": "voice/EMPLOYEE/en",
+      "kind": "voice",
+      "requested": {
+        "role": "EMPLOYEE",
+        "language": "en"
+      },
+      "voice_id": "support_female.en-gb.qwen3",
+      "source": "cast.voice_profile",
+      "character": {
+        "id": "pharma_employee",
+        "version": 2,
+        "approval": "candidate"
+      },
+      "shots": [],
+      "optional": false,
+      "checks": [
+        {
+          "check": "language_match",
+          "status": "ok",
+          "reason": "en-gb"
+        },
+        {
+          "check": "provider_policy",
+          "status": "ok",
+          "reason": "qwen3 (project:qwen3_tts_adapter:Qwen3TTS, local)"
+        },
+        {
+          "check": "provider_language",
+          "status": "ok",
+          "reason": "qwen3 supports en"
+        },
+        {
+          "check": "performances",
+          "status": "ok",
+          "reason": "all requested performances mapped"
+        }
+      ],
+      "warnings": [],
+      "voice_version": 2,
+      "provider": "qwen3",
+      "provider_voice": "support_female_design_v1",
+      "voice_language": "en-gb",
+      "status": "approved",
+      "reason": "voice approved"
+    },
+    {
+      "requirement": "voice/KATULU/en",
+      "kind": "voice",
+      "requested": {
+        "role": "KATULU",
+        "language": "en"
+      },
+      "voice_id": "katulu.en-gb.qwen3",
+      "source": "cast.voice_profile",
+      "character": {
+        "id": "katulu",
+        "version": 2,
+        "approval": "candidate"
+      },
+      "shots": [],
+      "optional": false,
+      "checks": [
+        {
+          "check": "language_match",
+          "status": "ok",
+          "reason": "en-gb"
+        },
+        {
+          "check": "provider_policy",
+          "status": "ok",
+          "reason": "qwen3 (project:qwen3_tts_adapter:Qwen3TTS, local)"
+        },
+        {
+          "check": "provider_language",
+          "status": "ok",
+          "reason": "qwen3 supports en"
+        },
+        {
+          "check": "performances",
+          "status": "ok",
+          "reason": "all requested performances mapped"
+        }
+      ],
+      "warnings": [],
+      "voice_version": 3,
+      "provider": "qwen3",
+      "provider_voice": "katulu_design_v1_takeb",
+      "voice_language": "en-gb",
+      "status": "approved",
+      "reason": "voice approved"
+    },
+    {
+      "requirement": "voice/SHAREHOLDERS/en",
+      "kind": "voice",
+      "requested": {
+        "role": "SHAREHOLDERS",
+        "language": "en"
+      },
+      "voice_id": "support_male.en-gb.qwen3",
+      "source": "cast.voice_profile",
+      "character": {
+        "id": "shareholders",
+        "version": 2,
+        "approval": "candidate"
+      },
+      "shots": [],
+      "optional": false,
+      "checks": [
+        {
+          "check": "language_match",
+          "status": "ok",
+          "reason": "en-gb"
+        },
+        {
+          "check": "provider_policy",
+          "status": "ok",
+          "reason": "qwen3 (project:qwen3_tts_adapter:Qwen3TTS, local)"
+        },
+        {
+          "check": "provider_language",
+          "status": "ok",
+          "reason": "qwen3 supports en"
+        },
+        {
+          "check": "performances",
+          "status": "ok",
+          "reason": "all requested performances mapped"
+        }
+      ],
+      "warnings": [],
+      "voice_version": 2,
+      "provider": "qwen3",
+      "provider_voice": "support_male_design_v1",
+      "voice_language": "en-gb",
+      "status": "approved",
+      "reason": "voice approved"
+    }
+  ],
+  "blocked_voices": [],
+  "note": "render_ready allows draft ('present') and recorded substitutions ('compatible'); final_ready requires approved assets only.",
+  "plan_warnings": [
+    "cast/SH_EXEC: no 'character' binding (contract 3.1 recommends a registered character)",
+    "cast/SH_ACCT: no 'character' binding (contract 3.1 recommends a registered character)",
+    "cast/SH_MGR: no 'character' binding (contract 3.1 recommends a registered character)",
+    "cast/SH_OFF: no 'character' binding (contract 3.1 recommends a registered character)",
+    "cast/SH_JUDGE: no 'character' binding (contract 3.1 recommends a registered character)"
+  ]
+}

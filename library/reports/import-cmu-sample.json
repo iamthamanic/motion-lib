@@ -1,0 +1,57 @@
+{
+  "schema": "motionlib.import_report/1",
+  "sources": {
+    "cmu": {
+      "source": "cmu",
+      "available": 1,
+      "downloaded": 1,
+      "clips_identified": 1,
+      "processed": 1,
+      "duplicates": 0,
+      "license_blocked": 0,
+      "tech_failed": 0,
+      "publishable": 1,
+      "pending_visual_approval": 1,
+      "quarantine": 0,
+      "blocked_reason": null,
+      "notes": [],
+      "items": [
+        {
+          "status": "ok",
+          "id": "cmu:01_01",
+          "sha256": "305cc58cba2314e2686b7207ffb433946d7bbfd0a396ac8110df8f57b54f8481",
+          "result": {
+            "file": "library/_inbox/cmu/01_01.bvh",
+            "sha256": "305cc58cba2314e2686b7207ffb433946d7bbfd0a396ac8110df8f57b54f8481",
+            "clips_identified": 1,
+            "processed": [
+              {
+                "id": "80574fcc94d7",
+                "title": "cmu:01_01 / 01_01",
+                "visibility": "public"
+              }
+            ],
+            "duplicates": [],
+            "license_blocked": [],
+            "tech_failed": [],
+            "publishable": [
+              {
+                "id": "80574fcc94d7",
+                "title": "cmu:01_01 / 01_01",
+                "visibility": "public"
+              }
+            ],
+            "quarantine": [],
+            "extract_warnings": [
+              "scaled BVH offsets/positions from cm→m"
+            ]
+          }
+        }
+      ],
+      "secrets_needed": [
+        "OLLAMA_API_KEY (optional semantic)"
+      ],
+      "dry_run": false
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Rebuild library/index.json from library/assets/*/manifest.json.
+# Safe to run after publish-motion or manual asset drops. No raw media commits.
+name: update-library-index
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit refreshed index to this branch"
+        required: false
+        default: false
+        type: boolean
+  workflow_call:
+    inputs:
+      commit:
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [main, production-readiness, feature/motion-library-bootstrap]
+    paths:
+      - "library/assets/**/manifest.json"
+      - "library/assets/**/motion.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-library-index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MotionLib
+        run: python -m pip install .
+
+      - name: Rebuild index + dedup scan
+        run: |
+          set -euo pipefail
+          mkdir -p library/reports
+          motionlib catalog build library | tee /tmp/catalog.json
+          motionlib dedup-scan library | tee library/reports/dedup-latest.json
+          python - <<'PY'
+          import json, pathlib
+          idx = json.loads(pathlib.Path("library/index.json").read_text())
+          print("count", idx.get("count"))
+          assert idx.get("schema") == "motionlib.library.index/2"
+          PY
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-index-reports
+          path: |
+            library/index.json
+            library/reports/dedup-latest.json
+          retention-days: 14
+
+      - name: Commit index (optional)
+        if: ${{ inputs.commit == true || inputs.commit == 'true' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/index.json library/reports/dedup-latest.json
+          if git diff --cached --quiet; then
+            echo "No index changes"
+            exit 0
+          fi
+          git commit -m "$(cat <<'EOF'
+          chore(library): refresh index.json [skip publish]
+
+          EOF
+          )"
+          git push

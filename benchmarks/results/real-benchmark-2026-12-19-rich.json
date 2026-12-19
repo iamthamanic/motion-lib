@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-19T01:08:44Z",
+  "commit_note": "rich ens+mix+vp Trial_2 Ridge \u03b1=5 shrink=0.175",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "prior_default_average_mm": 88.04280390905147,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 95.27784462919675,
+        "median_mm": 89.88484063331492,
+        "p95_mm": 190.710493620841
+      },
+      {
+        "mean_mm": 73.35585527932935,
+        "median_mm": 54.64502434140417,
+        "p95_mm": 188.82019003472726
+      },
+      {
+        "mean_mm": 81.63591226992607,
+        "median_mm": 71.09983190614298,
+        "p95_mm": 181.6033113272052
+      },
+      {
+        "mean_mm": 95.47529150475309,
+        "median_mm": 81.26946788416383,
+        "p95_mm": 253.08972920873256
+      }
+    ],
+    "average_mm": 86.43622592080132,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}
