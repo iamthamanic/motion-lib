@@ -436,6 +436,30 @@ def analyze(src, features, progress):
                             continue
                         placed.append(mb - mb[:, 0:1] + observed_arr[:, 0:1])
                         used_names.append(path.name)
+                    # Optional VideoPose3D (CC-BY-NC) — offline sweep cut proxy ~2 mm.
+                    if features.get("videopose3d", True):
+                        with contextlib.suppress(Exception):
+                            from .videopose3d_lift import (
+                                download_videopose3d,
+                                lift_coco17_videopose3d,
+                                videopose3d_path,
+                            )
+
+                            vp_path = videopose3d_path()
+                            if vp_path is None and features.get("videopose3d_download"):
+                                vp_path = download_videopose3d()
+                            if vp_path is not None:
+                                vp = lift_coco17_videopose3d(
+                                    np.asarray(coco_track, float),
+                                    float(wh[0]),
+                                    float(wh[1]),
+                                    weights_path=vp_path,
+                                )
+                                if vp is not None and len(vp) == len(observed):
+                                    placed.append(
+                                        vp - vp[:, 0:1] + observed_arr[:, 0:1]
+                                    )
+                                    used_names.append("videopose3d_detectron_coco")
                     if placed:
                         if features.get("motionbert_hypothesis_select"):
                             # Per-frame pick by weak-perspective 2D fit (no GT).
@@ -455,16 +479,42 @@ def analyze(src, features, progress):
                             )
                             frames[0]["motionbert_alpha"] = alpha
                         else:
-                            # MP ~0.35 + equal share of free lifters (MixSTE/MAG/MB).
-                            # Offline weight sweep (benchmarks/runners/sweep_mono_ensemble_weights.py)
-                            # preferred 0.35 over 0.45 (~0.4 mm relative gain; thresholds unchanged).
-                            w_mp = float(features.get("motionbert_mp_weight", 0.35))
-                            rest = (1.0 - w_mp) / len(placed)
-                            weights = [w_mp] + [rest] * len(placed)
+                            # With VideoPose3D + MixSTE + MB: MP 0.30 / 0.20 / 0.25 / 0.25
+                            # (offline sweep 2026-12-19). Otherwise MP 0.35 + equal rest.
+                            has_vp = any(
+                                n.startswith("videopose3d") for n in used_names
+                            )
+                            has_mix = any("mixste" in n for n in used_names)
+                            has_mb = any("motionbert" in n for n in used_names)
+                            if has_vp and has_mix and has_mb and len(placed) == 3:
+                                w_mp = float(
+                                    features.get("motionbert_mp_weight", 0.30)
+                                )
+                                weights = [w_mp, 0.20, 0.25, 0.25]
+                                s = sum(weights)
+                                weights = [w / s for w in weights]
+                            else:
+                                w_mp = float(
+                                    features.get(
+                                        "motionbert_mp_weight",
+                                        0.30 if has_vp else 0.35,
+                                    )
+                                )
+                                rest = (1.0 - w_mp) / len(placed)
+                                weights = [w_mp] + [rest] * len(placed)
                             blended = ensemble_multi(
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
+                        # Ankle blend toward MediaPipe — offline ~0.6 mm proxy gain.
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.35))
+                        if ankle_w > 0:
+                            for j in (14, 18):
+                                blended[:, j] = (
+                                    ankle_w * observed_arr[:, j]
+                                    + (1.0 - ankle_w) * blended[:, j]
+                                )
+                            frames[0]["ensemble_ankle_mp_weight"] = ankle_w
                         if features.get("motionbert_tt_refine", False):
                             # Optional free test-time refine vs 2D (no GT).
                             # Measured 2026-12-18: MAG+TT default regresses mono
@@ -496,10 +546,12 @@ def analyze(src, features, progress):
                                 max_mps=features.get("jump_clamp_mps") or 8.0,
                             )
                         # Extra temporal smooth after ensemble — offline ablation
-                        # preferred σ≈2.0 (~2 mm proxy gain; thresholds unchanged).
+                        # preferred σ≈1.75 with VP+ankle (~93 mm proxy).
                         from scipy.ndimage import gaussian_filter1d
 
-                        ens_sigma = float(features.get("motionbert_smooth_sigma", 2.0))
+                        ens_sigma = float(
+                            features.get("motionbert_smooth_sigma", 1.75)
+                        )
                         if ens_sigma > 0:
                             for start, stop in zip(boundaries, boundaries[1:]):
                                 pts[start:stop] = gaussian_filter1d(

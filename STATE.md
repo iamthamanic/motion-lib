@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:25:46Z |
+| Updated (UTC) | 2026-12-19T00:31:41Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `28ae81bcf3a4ea45063353737c6213feb5ea6d38` |
+| HEAD | `224b4d7b07f55badc1547d82b64c173e7411519d` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 95.39 FAIL; H36M-FT MB + flip TTA no gain
+VP ensemble full real_benchmark
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -49,11 +49,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 **Real mono ≤50:** 95.39 mm full; free oracle~95; PA~66.6. Do not loosen.
 ## Next step
 
-continue free search; keep multicam/synth green
+await real_benchmark VP; keep searching if FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:31:41Z | VideoPose3D COCO wired; proxy ~93.07; bench PID 23439; thresholds held |
 | 2026-12-19T00:25:46Z | PR checks glance; FT-MB/flip rejected; mono 95.39 held |
 | 2026-12-19T00:25:09Z | MotionBERT FT H36M ONNX exported; flip TTA 96.13 worse than 95.94 proxy |
 | 2026-12-19T00:17:48Z | DWPose/RTMPose-X need nondefault input shapes; L rejected |
