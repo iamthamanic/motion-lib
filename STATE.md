@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:49:56Z |
+| Updated (UTC) | 2026-12-19T06:51:53Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `337cc11093f8ce6e25ed2b75fda3f6102d800ac3` |
+| HEAD | `8866ecf0f7200a588b367231e7e4ab55eea7e70a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-limblen4 54.60 new best; keep hunting
+wrist MLP post-len full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-limblen4.json`.
 Real mono ≤50: best honest 54.60 mm (limblen4). Do not loosen.
 ## Next step
 
-more free tip methods; keep hunting to ≤50
+full real_benchmark wristmlp; keep hunting
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:51:53Z | WIP: post-limblen4 wrist MLP s=0.05 proxy~53.45; starting full bench |
 | 2026-12-19T06:49:56Z | limblen4 full: mono 54.60 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:46:15Z | WIP: limb length snap af0.5/as0.8/au0.2/at0.3 proxy~53.59; starting full bench |
 | 2026-12-19T06:45:42Z | tiplen full: mono 54.82 FAIL multicam 21.27 PASS (new best) |

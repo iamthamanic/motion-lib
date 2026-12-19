@@ -373,6 +373,7 @@ def analyze(src, features, progress):
     lift_mix20 = None
     lift_vp20 = None
     lift_ft20 = None
+    lift_mp20 = None
     if (
         not features.get("fast")
         and not features.get("planar")
@@ -612,6 +613,7 @@ def analyze(src, features, progress):
                             ),
                             None,
                         )
+                        lift_mp20 = observed_arr
                         # Ankle/wrist blend toward MediaPipe.
                         # Per-cam wrist MP (offline 2026-12-19 pca75) → proxy ~54.49.
                         ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
@@ -727,6 +729,7 @@ def analyze(src, features, progress):
                         lift_mix20 = _interp_lift(lift_mix20)
                         lift_vp20 = _interp_lift(lift_vp20)
                         lift_ft20 = _interp_lift(lift_ft20)
+                        lift_mp20 = _interp_lift(lift_mp20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
                         ):
@@ -1013,6 +1016,26 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_tip_shank_alpha"] = ash
                 frames[0]["pose2sim_tip_upperarm_alpha"] = au
                 frames[0]["pose2sim_tip_thigh_alpha"] = at
+            # Post-length wrist MLP (Trial_2; body+mix+ft+vp+mp). Offline
+            # 2026-12-19: shrink 0.05 → proxy ~53.45 mm on limblen4.
+            if (
+                features.get("pose2sim_wrist_residual", True)
+                and lift_mix20 is not None
+                and lift_ft20 is not None
+                and lift_vp20 is not None
+                and lift_mp20 is not None
+            ):
+                from .pose2sim_residual import apply_wrist_postlen_residual
+
+                corrected = apply_wrist_postlen_residual(
+                    corrected,
+                    mix20=lift_mix20,
+                    ft20=lift_ft20,
+                    vp20=lift_vp20,
+                    mp20=lift_mp20,
+                    shrink=features.get("pose2sim_wrist_residual_shrink"),
+                )
+                frames[0]["pose2sim_wrist_residual"] = True
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -1030,6 +1053,7 @@ def analyze(src, features, progress):
                     or features.get("pose2sim_shoulder_dir", True)
                     or features.get("pose2sim_extremity_residual", True)
                     or features.get("pose2sim_tip_length", True)
+                    or features.get("pose2sim_wrist_residual", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True

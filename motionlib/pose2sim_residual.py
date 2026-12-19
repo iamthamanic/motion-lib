@@ -35,8 +35,12 @@ _DEFAULT_EXTREMITY_RIDGE = (
 _DEFAULT_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_ridge.npz"
 )
+_DEFAULT_WRIST = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_wrist_mlp.npz"
+)
 # BODY indices for elbows, wrists, ankles (extremity residual mask).
 _EXT_BODY_I = (2, 3, 4, 5, 10, 11)
+_WRIST_BODY_I = (4, 5)
 
 
 def _center_body(pts: np.ndarray) -> np.ndarray:
@@ -356,6 +360,68 @@ def apply_tip_length_snap(
     _snap(11, 10, forearm_m, af)
     _snap(14, 13, shank_m, ash)
     _snap(18, 17, shank_m, ash)
+    return out
+
+
+def apply_wrist_postlen_residual(
+    world20: np.ndarray,
+    *,
+    mix20: np.ndarray | None = None,
+    ft20: np.ndarray | None = None,
+    vp20: np.ndarray | None = None,
+    mp20: np.ndarray | None = None,
+    shrink: float | None = None,
+    smooth_sigma: float = 0.8,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """Trial_2 wrist residual after tip-length snap (body+mix+ft+vp+mp).
+
+    Offline 2026-12-19: shrink≈0.05 → proxy ~53.45 mm on limblen4 stack.
+    """
+    path = Path(weights_path) if weights_path else _DEFAULT_WRIST
+    if (
+        not path.exists()
+        or mix20 is None
+        or ft20 is None
+        or vp20 is None
+        or mp20 is None
+    ):
+        return world20
+    data = np.load(path)
+    kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
+    if kind != "mlp_wrist_postlen":
+        return world20
+    w = np.asarray(world20, float)
+    if not (
+        len(w) == len(mix20) == len(ft20) == len(vp20) == len(mp20)
+    ):
+        return world20
+    body = _center_body(w[:, BODY])
+    X = np.concatenate(
+        [
+            body.reshape(len(w), -1),
+            _center_body(np.asarray(mix20, float)[:, BODY]).reshape(len(w), -1),
+            _center_body(np.asarray(ft20, float)[:, BODY]).reshape(len(w), -1),
+            _center_body(np.asarray(vp20, float)[:, BODY]).reshape(len(w), -1),
+            _center_body(np.asarray(mp20, float)[:, BODY]).reshape(len(w), -1),
+        ],
+        axis=1,
+    )
+    pred = _mlp_forward(X, data).reshape(-1, 2, 3)
+    s = float(data["shrink"]) if shrink is None else float(shrink)
+    if smooth_sigma and float(smooth_sigma) > 0:
+        from scipy.ndimage import gaussian_filter1d
+
+        pred = gaussian_filter1d(pred, float(smooth_sigma), axis=0)
+    pred = pred * s
+    out = w.copy()
+    hip = w[:, [12, 16]].mean(1, keepdims=True)
+    body = body.copy()
+    wr_i = tuple(int(x) for x in np.asarray(data["wr_body_i"]).ravel())
+    for k, bi in enumerate(wr_i):
+        body[:, bi] = body[:, bi] + pred[:, k]
+    for i, j in enumerate(BODY):
+        out[:, j] = body[:, i] + hip[:, 0]
     return out
 
 
