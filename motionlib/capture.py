@@ -513,11 +513,29 @@ def analyze(src, features, progress):
                                 for n in used_names
                             )
                             has_ft = any("motionbert_ft_h36m" in n for n in used_names)
+                            # Per-cam ens (offline 2026-12-19 softikcam): proxy ~55.14.
+                            _cam_ens = (
+                                (0.08, 0.30, 0.08),  # mp, ft, mix_f
+                                (0.15, 0.10, 0.08),
+                                (0.22, 0.10, 0.25),
+                                (0.25, 0.10, 0.08),
+                            )
+                            _def_mp = (
+                                0.18 if has_ft else (0.30 if has_vp else 0.35)
+                            )
+                            _def_ft = 0.18
+                            _def_mix = 0.12
+                            _cam_raw = features.get("pose2sim_residual_cam")
+                            if (
+                                _cam_raw is not None
+                                and has_ft
+                                and 0 <= int(_cam_raw) < len(_cam_ens)
+                            ):
+                                _def_mp, _def_ft, _def_mix = _cam_ens[
+                                    int(_cam_raw)
+                                ]
                             w_mp = float(
-                                features.get(
-                                    "motionbert_mp_weight",
-                                    0.18 if has_ft else (0.30 if has_vp else 0.35),
-                                )
+                                features.get("motionbert_mp_weight", _def_mp)
                             )
                             if (
                                 has_vp
@@ -527,16 +545,19 @@ def analyze(src, features, progress):
                                 and len(placed) == 4
                             ):
                                 w_ft = float(
-                                    features.get("motionbert_ft_weight", 0.18)
+                                    features.get("motionbert_ft_weight", _def_ft)
+                                )
+                                mix_f = float(
+                                    features.get(
+                                        "motionbert_mix_frac", _def_mix
+                                    )
                                 )
                                 rem = max(1e-6, 1.0 - w_mp - w_ft)
                                 # Place lifts in used_names order: mix, mb81, vp, ft
                                 # Weights must follow [MP] + placed order.
-                                # Offline 2026-12-19: MP0.18/FT0.18/Mix0.12 of rem
-                                # (den=0.62) → proxy ~57.39 mm.
-                                _den = 0.12 + 0.25 + 0.25
+                                _den = mix_f + 0.25 + 0.25
                                 w_by = {
-                                    "mixste": rem * 0.12 / _den,
+                                    "mixste": rem * mix_f / _den,
                                     "motionbert3d_81": rem * 0.25 / _den,
                                     "videopose3d": rem * 0.25 / _den,
                                     "motionbert_ft_h36m": w_ft,
