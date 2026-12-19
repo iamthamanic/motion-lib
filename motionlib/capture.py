@@ -1312,6 +1312,59 @@ def analyze(src, features, progress):
                                     ankle_alpha=a,
                                 )
                                 frames[0]["pose2sim_ankle_mag_blend"] = True
+                        # Extra MixSTE elbow + VP/MixSTE wrist limb_dir after MAG ankles.
+                        # Offline 2026-12-19 magank FK: elb(0.3,0,0,0.15)+vpw(0.15,0.2,0,0.1)
+                        # +mw(0,0,0.05,0.2) → proxy ~52.37 mm (thresholds unchanged).
+                        if features.get("pose2sim_postzamp_limb_dir", True):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _el = features.get("pose2sim_postzamp_elbow_cam")
+                            if _el is None:
+                                _el = (0.30, 0.0, 0.0, 0.15)
+                            _vw = features.get("pose2sim_postzamp_vp_wrist_cam")
+                            if _vw is None:
+                                _vw = (0.15, 0.20, 0.0, 0.10)
+                            _mw = features.get("pose2sim_postzamp_mix_wrist_cam")
+                            if _mw is None:
+                                _mw = (0.0, 0.0, 0.05, 0.20)
+                            if (
+                                lift_mix20 is not None
+                                and len(lift_mix20) == len(cur)
+                                and cam_index is not None
+                                and 0 <= int(cam_index) < 4
+                            ):
+                                ea = float(_el[int(cam_index)])
+                                if ea > 0:
+                                    cur = apply_limb_dir_blend(
+                                        cur,
+                                        lift_mix20,
+                                        wrist_alpha=0.0,
+                                        ankle_alpha=0.0,
+                                        elbow_alpha=ea,
+                                    )
+                                mwa = float(_mw[int(cam_index)])
+                                if mwa > 0:
+                                    cur = apply_limb_dir_blend(
+                                        cur,
+                                        lift_mix20,
+                                        wrist_alpha=mwa,
+                                        ankle_alpha=0.0,
+                                    )
+                                frames[0]["pose2sim_postzamp_limb_dir"] = True
+                            if (
+                                lift_vp20 is not None
+                                and len(lift_vp20) == len(cur)
+                                and cam_index is not None
+                                and 0 <= int(cam_index) < 4
+                            ):
+                                vwa = float(_vw[int(cam_index)])
+                                if vwa > 0:
+                                    cur = apply_limb_dir_blend(
+                                        cur,
+                                        lift_vp20,
+                                        wrist_alpha=vwa,
+                                        ankle_alpha=0.0,
+                                    )
                         off = calibrate_offsets(cur)
                         q = solve(cur, off)
                         bone_offsets = off

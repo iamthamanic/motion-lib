@@ -16,14 +16,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:04:22Z |
+| Updated (UTC) | 2026-12-19T10:04:48Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | magank 53.73 new best |
 
 ## Current task
 
-MAG27 ankle limb_dir; full bench
+postzamp limb_dir; full bench
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Merge goal/* PRs to main via coordinator
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T10:04:48Z | magank 53.73 best; postzamp elb+vpw+mw proxy~52.37; starting full |
 | 2026-12-19T09:22:36Z | T2 wrist rejected; MAG27 ankle proxy~52.69; starting full |
 | 2026-12-19T09:22:04Z | T2 wrist ridge hurts SP (domain gap T2~200mm); vpwri noop; best kneesho 53.80; next MAG27 ankle dir |
 | 2026-12-19T09:06:26Z | vpwri FULL identical 53.801 rejected; keep kneesho best; T2 wrist ridge training started |
