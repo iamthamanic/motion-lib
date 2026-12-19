@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:09:08Z |
+| Updated (UTC) | 2026-12-19T03:12:02Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a8d97181e539f94d5df3b70273df1523e2e3172c` |
+| HEAD | `5607b74f9c446ede5a7186449633e4f4b37ebbed` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-post ankle+wrist bench
+mono 67.57; continue free attacks
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ post ankle+wrist bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **67.98 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **67.57 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-postwrist.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb.json`.
 
 ## Test results
 
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postwrist.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-record number
+bigger wrist/Z methods
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:12:02Z | postlimb full: mono 67.57 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:09:08Z | WIP: post_w=0.35 post_a=0.20; bench starting |
 | 2026-12-19T03:08:43Z | postwrist full: mono 67.98 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:06:00Z | WIP: post_wrist_mp=0.25; starting bench |
