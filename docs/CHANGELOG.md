@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Wrist Z amplify (per-cam 0/0/0.15/0.15 post soft-IK): real mono **54.43 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-zamp.json`. Elbow-drag residual rejected (full 70.28; proxy false positive).
 - Post-length wrist MLP (s=0.05): real mono **54.57 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-wristmlp.json`.
 - Limb length snap 4-seg (af0.5/as0.8/au0.2/at0.3): real mono **54.60 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-limblen4.json`.
 - Tip length snap (forearm/shank α0.5): real mono **54.82 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-tiplen.json`.
