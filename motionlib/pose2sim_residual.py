@@ -503,8 +503,9 @@ def apply_extremity_residual(
 ) -> np.ndarray:
     """Cam-matched Trial_2 Ridge on elbows/wrists/ankles only (body+mix+ft).
 
-    Applied after post-limb residual. Default shrink≈0.08 → offline proxy
-    ~59.04 mm on SinglePerson (thresholds unchanged). Does not touch hips/
+    Applied after post-limb residual. Prefer per-cam ``cam_shrink``
+    (default [0.12, 0.07, 0.02, 0.09] → offline proxy ~58.86 mm); else
+    isotropic shrink≈0.08. Thresholds unchanged. Does not touch hips/
     shoulders/knees so torso stays anchored to the LOO subspace.
     """
     path = Path(weights_path) if weights_path else _DEFAULT_EXTREMITY
@@ -516,8 +517,12 @@ def apply_extremity_residual(
     kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
     if kind != "ridge_extremity_cam":
         return world20
+    ci = int(cam_index)
     if shrink is None:
-        shrink = float(data["shrink"]) if "shrink" in data.files else 0.08
+        if "cam_shrink" in data.files:
+            shrink = float(np.asarray(data["cam_shrink"], float).ravel()[ci])
+        else:
+            shrink = float(data["shrink"]) if "shrink" in data.files else 0.08
     w = np.asarray(world20, float)
     if len(w) != len(mix20) or len(w) != len(ft20):
         return world20
@@ -532,7 +537,6 @@ def apply_extremity_residual(
         ],
         axis=1,
     )
-    ci = int(cam_index)
     coef = np.asarray(data[f"cam{ci}_coef"], float)
     intercept = np.asarray(data[f"cam{ci}_intercept"], float)
     if X.shape[1] != coef.shape[1]:

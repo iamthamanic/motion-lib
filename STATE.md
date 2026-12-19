@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:32:30Z |
+| Updated (UTC) | 2026-12-19T04:34:02Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `d37a390216b7c6f83f8a4bd83a29bc199974f845` |
+| HEAD | `95752ecaed7334a2a29585191bff201ebe962552` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ wrist/ankle attacks toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:34:02Z | WIP: per-cam extremity shrink [0.12,0.07,0.02,0.09] proxy~58.86; starting full bench |
 | 2026-12-19T04:32:30Z | extremity full: mono 59.36 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:28:44Z | WIP: FT-elbow/knee + MixSTE wr/an + extremity Ridge s=0.08 proxy~59.04; starting full bench |
 | 2026-12-19T04:26:35Z | heartbeat: best 60.16; geometric Z-search / knee rejected; continuing |
