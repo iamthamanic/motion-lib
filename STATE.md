@@ -16,7 +16,7 @@
 |---|---|---|
 | WP09 | Integration | **IN PROGRESS** (catalog index fix) |
 | WP10 | Complete motion library | PENDING |
-| WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
+| WP11 | Agent usability (real quality → DEV/SERIES paths) | **COMPLETE** (local) |
 | WP12 | StoryPipe real motion transfer | PENDING |
 | WP13 | GitHub productive library E2E | PENDING |
 | WP14 | Fresh-checkout E2E (prod + dev agents) | PENDING |
@@ -37,15 +37,24 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:45:30Z |
-| Branch | `goal/wp09-integration` |
-| HEAD | `eee5fb013056ff261561b30cbb425c77b3bebdc1` |
-| PR | Coordinator: merge integration; open #9–#16 |
-| Working tree | WP09 catalog index integrity (393 unique rows) |
+| Updated (UTC) | 2026-12-19T09:46:41Z |
+| Branch | `goal/wp11-agent-usability` |
+| HEAD | (updated on push) |
+| PR | WP11 → `goal/wp09-integration` |
+| Working tree | WP11 quality audit + catalog search paths |
+
+## WP11 (agent usability)
+
+| Item | Value |
+|---|---|
+| Doc | [`docs/WP11_AGENT_USABILITY.md`](docs/WP11_AGENT_USABILITY.md) |
+| Audit | `TECHNICALLY_VALIDATED` **313**, `FAIL` **80**, `PRODUCTION_READY` **0** |
+| DEV CLI | `motionlib catalog search … --dev` |
+| SERIES CLI | `motionlib catalog search …` (default; empty until `visual_approved`) |
 
 ## Current task
 
-WP09: push catalog index integrity
+Push WP11 branch; PR to `goal/wp09-integration`
 ## WP09 (integration)
 
 | Item | Value |
@@ -91,7 +100,8 @@ WP09: push catalog index integrity
 
 - Integration: `python -m unittest discover` → **106 OK** (3 skipped)
 - Starter: `motionlib catalog starter regression` → **9/9 passed**
-- Catalog: `motionlib.library.index/2`, **393** unique IDs; quality: TV **175**, PVA **194**, FAIL **24**
+- Catalog: `motionlib.library.index/2`, **393** unique IDs; quality: TV **313**, FAIL **80**, PROD **0**
+- WP11: `test_wp11_agent_usability` green
 - `test_catalog_index_integrity` → **5 OK** (local)
 
 ## Errors
@@ -103,7 +113,7 @@ WP09: push catalog index integrity
 | WP | Blocker |
 |---|---|
 | WP10 | 100STYLE **1215** BVH inbox → batch catalog |
-| WP11 | Real validation-derived statuses; structured search |
+| WP11 | — (delivered on `goal/wp11-agent-usability`) |
 | WP12 | Starter motions + adapter beyond Katulu poses |
 | WP13 | Integration CI + coordinator merge to `main` |
 | WP14 | Fresh-checkout smoke tests + docs |
@@ -116,6 +126,7 @@ Verify CI on goal/wp09-integration
 | UTC | Event |
 |---|---|
 | 2026-12-19T09:45:30Z | pushed `eee5fb0`; CI 50472190119 success |
+| 2026-12-19T09:46:41Z | WP11: audit 313 TV / 80 FAIL / 0 PROD; CLI --dev + stats |
 | 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
 | 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
 | 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |

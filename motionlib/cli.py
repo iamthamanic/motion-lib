@@ -41,6 +41,11 @@ def run():
         action="store_true",
         help="Include non-production assets (default: production_ready only)",
     )
+    a.add_argument(
+        "--dev",
+        action="store_true",
+        help="Development path: TECHNICALLY_VALIDATED only (engine/IK/regression refs)",
+    )
     a.add_argument("--min-duration", type=float, dest="min_duration_s")
     a.add_argument("--max-duration", type=float, dest="max_duration_s")
     a.add_argument("--min-intensity", type=float)
@@ -59,6 +64,8 @@ def run():
     a.add_argument("--quality", action="append", dest="quality_status", default=[])
     a.add_argument("--filter-json", type=Path, dest="filter_json")
     a.add_argument("--limit", type=int, default=0)
+    stats_p = cat.add_parser("stats")
+    stats_p.add_argument("--index", type=Path, default=Path("library/index.json"))
     a = cat.add_parser("show")
     a.add_argument("id")
     a.add_argument("--index", type=Path, default=Path("library/index.json"))
@@ -198,6 +205,18 @@ def run():
 
         if args.catalog_cmd == "build":
             return write_index(args.root)
+        if args.catalog_cmd == "stats":
+            from .catalog_quality import quality_status_counts
+
+            idx = json.loads(Path(args.index).read_text(encoding="utf8"))
+            counts = quality_status_counts(idx)
+            return {
+                "schema": idx.get("schema"),
+                "count": idx.get("count"),
+                "quality_status": counts,
+                "production_ready": counts.get("PRODUCTION_READY", 0),
+                "technically_validated": counts.get("TECHNICALLY_VALIDATED", 0),
+            }
         if args.catalog_cmd == "starter":
             from .starter_catalog import run_starter_regression, write_starter_catalog
 
@@ -239,6 +258,11 @@ def run():
                 if args.mirrorable:
                     flt_kwargs["mirrorable"] = True
             production_only = not getattr(args, "all", False)
+            if getattr(args, "dev", False):
+                production_only = False
+                flt_kwargs.setdefault("quality_status", [])
+                if "TECHNICALLY_VALIDATED" not in flt_kwargs["quality_status"]:
+                    flt_kwargs["quality_status"].append("TECHNICALLY_VALIDATED")
             hits = search_index(
                 idx,
                 args.query,

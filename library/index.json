@@ -179,7 +179,7 @@
           "has_object_proxy": false
         },
         "validation_summary": {
-          "jump_count": null,
+          "jump_count": 0,
           "coverage": 1.0
         }
       },
@@ -145403,7 +145403,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -145452,7 +145452,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
