@@ -288,6 +288,62 @@
       );
       box-shadow: 0 0 40px var(--mint-dim);
     }
+    main.studio-upload {
+      grid-template-columns: 1fr;
+      max-width: 920px;
+    }
+    main.studio-upload aside {
+      border-right: none;
+      min-height: calc(100vh - var(--header-h));
+      padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 36px) 48px;
+    }
+    #aside-upload {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    main.studio-upload #drop {
+      flex-shrink: 0;
+      min-height: clamp(220px, 36vh, 400px);
+      padding: clamp(32px, 5vw, 52px) 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-width: 2px;
+      border-style: dashed;
+    }
+    main.studio-upload #drop b {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    main.studio-upload #drop small {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  .upload-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+      align-items: start;
+    }
+    .upload-options details {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px 18px;
+      background: var(--surface);
+      margin: 0;
+    }
+    .upload-options details summary {
+      margin-bottom: 4px;
+    }
+    #aside-upload > #msg,
+    #aside-upload > progress {
+      margin: 0;
+    }
     h1 {
       font-family: var(--font-display);
       font-size: clamp(22px, 3vw, 28px);
@@ -616,8 +672,12 @@
       #empty {
         margin: 24px 0;
       }
-      #drop {
-        padding: 16px;
+      main.studio-upload #drop {
+        min-height: 200px;
+        padding: 24px 16px;
+      }
+      .upload-options {
+        grid-template-columns: 1fr;
       }
       nav.transport #seek {
         min-width: 90px;
@@ -660,12 +720,13 @@
         accept=".mov,.mp4,.webm,.mkv,.avi,.glb,.bvh,.fbx"
       />
       <div id="aside-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
-      <button id="drop">
-        <b>+ Datei wählen oder ablegen</b><br /><small
-          >Video · GLB · BVH · FBX</small
-        >
+      <div class="kicker">Neue Aufnahme</div>
+      <button type="button" id="drop" aria-label="Datei wählen oder per Drag-and-Drop ablegen">
+        <b>+ Datei wählen oder ablegen</b>
+        <small>Video · GLB · BVH · FBX — hierher ziehen</small>
       </button>
-      <details>
+      <div class="upload-options">
+      <details open>
         <summary>Analyse einstellen</summary>
         <label>Personen pro Aufnahme</label
         ><select id="people">
@@ -698,7 +759,7 @@
           geladen.
         </p>
       </details>
-      <details>
+      <details open>
         <summary>Mehrere Kameras</summary>
         <p class="muted">
           Synchronisierte Einzelaufnahmen in der Reihenfolge der aktiven
@@ -708,6 +769,7 @@
           >QCA-Kalibrierung<input type="file" id="qca" /></label
         ><button id="combine">3D kombinieren</button>
       </details>
+      </div>
       <div id="msg" role="status"></div>
       <progress hidden id="progress" max="1"></progress>
       </div>
@@ -723,7 +785,7 @@
       <button id="demos">10 Testbewegungen laden</button>
       </div>
     </aside>
-    <section>
+    <section id="viewer" aria-hidden="false">
       <div id="empty">
         <div class="kicker">Motion Capture / 01</div>
         <h1>Vom Video zum beweglichen Skelett</h1>
@@ -839,6 +901,9 @@
       }
       $("aside-upload").hidden = !upload;
       $("aside-library").hidden = upload;
+      document.querySelector("main").classList.toggle("studio-upload", upload);
+      $("viewer").hidden = upload;
+      $("viewer").setAttribute("aria-hidden", upload);
     }
     $("tab-upload").onclick = () => setStudioTab("upload");
     $("tab-library").onclick = () => setStudioTab("library");

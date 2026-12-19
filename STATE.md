@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:51:20Z |
+| Updated (UTC) | 2026-12-19T23:53:44Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-Studio premium UI redesign
+Studio Upload tab UX
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:53:44Z | Upload: full-width drop zone, hide viewer, 2-col options |
 | 2026-12-19T23:51:20Z | STATE.md snapshot refreshed |
 | 2026-12-19T23:49:47Z | ensft5 53.197 best; ankle MAG 0.38/0.05 with FT stack |
 | 2026-12-19T23:48:33Z | studio: Upload|Library header tabs in index.html |
