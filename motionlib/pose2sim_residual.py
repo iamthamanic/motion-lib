@@ -306,9 +306,11 @@ _DEFAULT_BONE_SCALES: dict[int, float] = {
 }
 
 
-# Trial_2 median tip segment lengths (hip-centered BODY), metres.
+# Trial_2 median segment lengths (hip-centered BODY), metres.
 _T2_FOREARM_M = 0.24714610854034158
 _T2_SHANK_M = 0.38239484584125844
+_T2_UPPERARM_M = 0.2692039427269516
+_T2_THIGH_M = 0.40660454878034463
 
 
 def apply_tip_length_snap(
@@ -316,35 +318,44 @@ def apply_tip_length_snap(
     *,
     forearm_m: float = _T2_FOREARM_M,
     shank_m: float = _T2_SHANK_M,
+    upperarm_m: float = _T2_UPPERARM_M,
+    thigh_m: float = _T2_THIGH_M,
     forearm_alpha: float = 0.5,
-    shank_alpha: float = 0.5,
+    shank_alpha: float = 0.8,
+    upperarm_alpha: float = 0.2,
+    thigh_alpha: float = 0.3,
 ) -> np.ndarray:
-    """Soft-snap wrists/ankles to Trial_2 median forearm/shank lengths.
+    """Soft-snap limb segments to Trial_2 median lengths.
 
     Keeps parent→child direction; blends toward fixed length. Offline
-    2026-12-19 on anisobone stack: af=0.5/as=0.5 → proxy ~53.78 mm.
+    2026-12-19 on anisobone: af0.5/as0.8/au0.2/at0.3 → proxy ~53.59 mm.
     """
     af = float(forearm_alpha)
     ash = float(shank_alpha)
-    if af <= 0.0 and ash <= 0.0:
+    au = float(upperarm_alpha)
+    at = float(thigh_alpha)
+    if af <= 0.0 and ash <= 0.0 and au <= 0.0 and at <= 0.0:
         return world20
     out = np.asarray(world20, float).copy()
-    if af > 0.0:
-        Lf = float(forearm_m)
-        for wr, el in ((7, 6), (11, 10)):
-            v = out[:, wr] - out[:, el]
-            n = np.linalg.norm(v, axis=-1, keepdims=True)
-            n = np.maximum(n, 1e-6)
-            target = out[:, el] + (v / n) * Lf
-            out[:, wr] = (1.0 - af) * out[:, wr] + af * target
-    if ash > 0.0:
-        Ls = float(shank_m)
-        for an, kn in ((14, 13), (18, 17)):
-            v = out[:, an] - out[:, kn]
-            n = np.linalg.norm(v, axis=-1, keepdims=True)
-            n = np.maximum(n, 1e-6)
-            target = out[:, kn] + (v / n) * Ls
-            out[:, an] = (1.0 - ash) * out[:, an] + ash * target
+
+    def _snap(child: int, parent: int, length: float, alpha: float) -> None:
+        if alpha <= 0.0:
+            return
+        v = out[:, child] - out[:, parent]
+        n = np.linalg.norm(v, axis=-1, keepdims=True)
+        n = np.maximum(n, 1e-6)
+        target = out[:, parent] + (v / n) * float(length)
+        out[:, child] = (1.0 - alpha) * out[:, child] + alpha * target
+
+    # Proximal first so tip snaps see updated mids.
+    _snap(6, 5, upperarm_m, au)
+    _snap(10, 9, upperarm_m, au)
+    _snap(13, 12, thigh_m, at)
+    _snap(17, 16, thigh_m, at)
+    _snap(7, 6, forearm_m, af)
+    _snap(11, 10, forearm_m, af)
+    _snap(14, 13, shank_m, ash)
+    _snap(18, 17, shank_m, ash)
     return out
 
 

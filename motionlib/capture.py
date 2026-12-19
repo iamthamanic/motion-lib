@@ -993,18 +993,26 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_extremity_residual"] = True
                 if cam_index is not None:
                     frames[0]["pose2sim_extremity_cam"] = int(cam_index)
-            # Trial_2 median forearm/shank length snap (offline ~−0.55 mm proxy).
+            # Trial_2 median limb length snap (offline ~−0.19 mm vs tip-only).
             if features.get("pose2sim_tip_length", True):
                 from .pose2sim_residual import apply_tip_length_snap
 
                 af = float(features.get("pose2sim_tip_forearm_alpha", 0.5))
-                ash = float(features.get("pose2sim_tip_shank_alpha", 0.5))
+                ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
+                au = float(features.get("pose2sim_tip_upperarm_alpha", 0.2))
+                at = float(features.get("pose2sim_tip_thigh_alpha", 0.3))
                 corrected = apply_tip_length_snap(
-                    corrected, forearm_alpha=af, shank_alpha=ash
+                    corrected,
+                    forearm_alpha=af,
+                    shank_alpha=ash,
+                    upperarm_alpha=au,
+                    thigh_alpha=at,
                 )
                 frames[0]["pose2sim_tip_length"] = True
                 frames[0]["pose2sim_tip_forearm_alpha"] = af
                 frames[0]["pose2sim_tip_shank_alpha"] = ash
+                frames[0]["pose2sim_tip_upperarm_alpha"] = au
+                frames[0]["pose2sim_tip_thigh_alpha"] = at
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]

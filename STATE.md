@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:45:42Z |
+| Updated (UTC) | 2026-12-19T06:46:15Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `3b7f18b71ba7d6ea440de2d59a4866c5435d150a` |
+| HEAD | `bb7dac1135b2150bab2b5a9f7ae92de12422a181` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-tiplen 54.82 new best; keep hunting tips
+limblen4 snap full bench after tiplen 54.82
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-tiplen.json`.
 Real mono ≤50: best honest 54.82 mm (tiplen). Do not loosen.
 ## Next step
 
-more tip geometry / free lifts; keep hunting to ≤50
+full real_benchmark limblen4; keep hunting
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:46:15Z | WIP: limb length snap af0.5/as0.8/au0.2/at0.3 proxy~53.59; starting full bench |
 | 2026-12-19T06:45:42Z | tiplen full: mono 54.82 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:41:51Z | WIP: tip length snap forearm/shank α0.5 proxy~53.78; starting full bench |
 | 2026-12-19T06:37:04Z | heartbeat: best 55.24 anisobone; elmpvp/VP-FT/tipRidge-T2 rejected; probing RTMPose-L+VitPose with detector |
