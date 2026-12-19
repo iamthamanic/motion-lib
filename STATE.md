@@ -16,7 +16,7 @@
 |---|---|---|
 | WP09 | Integration | **COMPLETE** (index fix `eee5fb0` + CI gate) |
 | WP10 | Complete motion library | **IN PROGRESS** (CMU **paused** — WP10-PERF) |
-| WP10-PERF | Ingest throughput | **IN PROGRESS** (`goal/wp10-perf`) |
+| WP10-PERF | Ingest throughput | **ACCEPTED** (~21/min cap); Phase C resume |
 | WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
 | WP12 | StoryPipe real motion transfer | PENDING |
 | WP13 | GitHub productive library E2E | PENDING |
@@ -38,7 +38,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T19:45:00Z |
+| Updated (UTC) | 2026-12-19T20:00:00Z |
 | Branch | `goal/wp10-perf` (from `goal/wp10-complete`; RC target `origin/goal/release-candidate-99` @ `4f7602e`) |
 | HEAD | Phase A checkpoint + perf branch |
 | Worktree | `/tmp/motion-lib-wp10` |
@@ -46,7 +46,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Current task
 
-**WP10-PERF** — CMU **halted** at **176/2548** checksums; performance work on `goal/wp10-perf`. **P0:** no mono. Resume marker: `library/_inbox/cmu/WP10_PERF_RESUME.json`. Docs: `docs/WP10_PERF.md`.
+**Phase C** — CMU **resumed** from **176/2548** on `goal/wp10-perf` (`MOTIONLIB_LEAN_IMPORT=1`, SQLite dedupe, **8 workers**, stuck-aware supervisor). **P0:** no mono.
 
 ## WP10 (complete motion library)
 

@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ML = ROOT / ".venv" / "bin" / "python"
 LOG = ROOT / "library" / "reports" / "wp10-supervisor.log"
+CMU_WORKERS = int(os.environ.get("WP10_CMU_WORKERS", "8"))
+STUCK_HEARTBEATS = int(os.environ.get("WP10_STUCK_HEARTBEATS", "6"))  # ~12 min @ 120s
 
 
 def utc() -> str:
@@ -54,7 +56,20 @@ def proc_count(needle: str) -> int:
         return 0
 
 
+def kill_cmu_importers() -> None:
+    try:
+        out = subprocess.check_output(["pgrep", "-f", "motionlib.cli import-source cmu"], text=True)
+        for pid in out.split():
+            subprocess.call(["kill", "-TERM", pid.strip()])
+        time.sleep(5)
+    except subprocess.CalledProcessError:
+        pass
+
+
 def spawn_import(source: str, workers: int, report: Path, log_name: str) -> None:
+    env = os.environ.copy()
+    env["MOTIONLIB_LEAN_IMPORT"] = "1"
+    env["PYTHONUNBUFFERED"] = "1"
     cmd = [
         str(ML),
         "-m",
@@ -76,11 +91,12 @@ def spawn_import(source: str, workers: int, report: Path, log_name: str) -> None
         subprocess.Popen(
             cmd,
             cwd=ROOT,
+            env=env,
             stdout=lf,
             stderr=subprocess.STDOUT,
             start_new_session=True,
         )
-    log(f"spawned import-source {source} workers={workers}")
+    log(f"spawned import-source {source} workers={workers} lean=1")
 
 
 def run_pipeline() -> None:
@@ -126,18 +142,33 @@ def run_pipeline() -> None:
 def main() -> int:
     cmu_rep = ROOT / "library/reports/import-cmu-wp10.json"
     accad_rep = ROOT / "library/reports/import-accad-wp10-rerun.json"
-    log("supervisor start")
+    log(f"supervisor start PhaseC workers={CMU_WORKERS}")
+    last_cmu = -1
+    stagnant = 0
     while True:
         if not accad_rep.is_file():
             if not proc_running("import-source accad"):
                 spawn_import("accad", 2, accad_rep, "import-accad-rerun.log")
         if not cmu_rep.is_file():
             n_cmu = proc_count("motionlib.cli import-source cmu")
+            if n_cmu > 1:
+                log(f"WARN multiple cmu importers ({n_cmu}); SIGTERM all")
+                kill_cmu_importers()
+                n_cmu = 0
+            cur = ingest_done("cmu")
+            if n_cmu > 0 and cur == last_cmu and cur >= 0:
+                stagnant += 1
+            else:
+                stagnant = 0
+            if n_cmu > 0 and stagnant >= STUCK_HEARTBEATS:
+                log(f"STUCK cmu_done={cur} unchanged {stagnant} heartbeats; restart importer")
+                kill_cmu_importers()
+                stagnant = 0
+                n_cmu = 0
             if n_cmu == 0:
-                spawn_import("cmu", 12, cmu_rep, "import-cmu.log")
-            elif n_cmu > 1:
-                log(f"WARN multiple cmu importers ({n_cmu}); not spawning another")
-        log(f"heartbeat cmu={ingest_done('cmu')} accad={ingest_done('accad')}")
+                spawn_import("cmu", CMU_WORKERS, cmu_rep, "import-cmu.log")
+            last_cmu = cur if cur >= 0 else last_cmu
+        log(f"heartbeat cmu={ingest_done('cmu')}/2548 stagnant={stagnant}")
         if cmu_rep.is_file() and accad_rep.is_file():
             log("import reports ready")
             break
