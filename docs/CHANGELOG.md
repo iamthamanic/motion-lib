@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Post-PCA elbow-relative wrist blend 0.25: real mono **67.98 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postwrist.json`.
 - Wrist MP blend 0.5 / ankle 0.1 + PCA/offsets: real mono **68.56 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-wrist.json`.
 - Trial_2 PCA prior + offset recalibrate: real mono **69.00 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-pcaoff.json`.
 - Trial_2 cam-matched PCA pose prior (k=3, α=0.8, T2-tuned): real mono **71.81 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-pca.json`.
