@@ -527,7 +527,8 @@ def analyze(src, features, progress):
                             )
                             frames[0]["motionbert_weights"] = weights
                         # Ankle blend toward MediaPipe — offline ~0.6 mm proxy gain.
-                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.35))
+                        # Offline 2026-12-19: ankle_pre 0.2 + cam MLP → ~78.9 proxy.
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.20))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
@@ -535,15 +536,14 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        # Cross-sequence Pose2Sim Trial_2 residual (rich ens+mix+vp).
+                        # Cross-sequence Pose2Sim Trial residual (rich ens+mix+vp).
                         if features.get("pose2sim_residual", True):
                             with contextlib.suppress(Exception):
                                 from .pose2sim_residual import apply_pose2sim_residual
 
                                 shrink = float(
-                                    features.get("pose2sim_residual_shrink", 0.18)
+                                    features.get("pose2sim_residual_shrink", 0.25)
                                 )
-                                # Anisotropic shrink (T1+T2 MLP proxy 2026-12-19: 0.25/0.25).
                                 shrink_xy = features.get("pose2sim_residual_shrink_xy")
                                 shrink_z = features.get("pose2sim_residual_shrink_z")
                                 if shrink_xy is None:
@@ -552,6 +552,10 @@ def analyze(src, features, progress):
                                     shrink_z = 0.25
                                 shrink_xy = float(shrink_xy)
                                 shrink_z = float(shrink_z)
+                                cam_raw = features.get("pose2sim_residual_cam")
+                                cam_index = (
+                                    int(cam_raw) if cam_raw is not None else None
+                                )
                                 mix_pts = next(
                                     (
                                         placed[i]
@@ -575,10 +579,13 @@ def analyze(src, features, progress):
                                     shrink=shrink,
                                     shrink_xy=shrink_xy,
                                     shrink_z=shrink_z,
+                                    cam_index=cam_index,
                                 )
                                 frames[0]["pose2sim_residual_shrink"] = shrink
                                 frames[0]["pose2sim_residual_shrink_xy"] = shrink_xy
                                 frames[0]["pose2sim_residual_shrink_z"] = shrink_z
+                                if cam_index is not None:
+                                    frames[0]["pose2sim_residual_cam"] = cam_index
                         if features.get("motionbert_tt_refine", False):
                             # Optional free test-time refine vs 2D (no GT).
                             # Measured 2026-12-18: MAG+TT default regresses mono

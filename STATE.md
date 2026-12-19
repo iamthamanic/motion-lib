@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:30:12Z |
+| Updated (UTC) | 2026-12-19T01:31:48Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `9acd2944e361f8743c13a9add496a4899978cccc` |
+| HEAD | `90f9c1cc13cfa8969d19ad5f6831989344497e58` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 81.53 FAIL new best (T1+T2 MLP); drive toward 50
+cam-matched MLP residual + ankle0.2; full bench starting
 ## Progress
 
 - [x] T1+T2 MLP full **81.53 mm** FAIL (was 83.93)
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 81.53 mm full; wrists/ankles dominate error. Do not loosen.
 ## Next step
 
-wrist/ankle residual + per-joint shrink + more free lifts
+record cam MLP full number; continue free mono if >50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:31:48Z | 2026-12-19T01:32:00Z cam MLP proxy 78.87; calib match; ankle_pre 0.2 |
 | 2026-12-19T01:30:12Z | 2026-12-19T01:30:08Z T1+T2 MLP full: mono 81.53 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:25:58Z | 2026-12-19T01:25:56Z aniso full 86.37 FAIL (regression vs 83.93); T1+T2 MLP proxy 81.32 saved |
 | 2026-12-19T01:22:40Z | 2026-12-19T01:22:38Z aniso WIP pushed; real_benchmark PID 34715 |

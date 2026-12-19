@@ -1,7 +1,8 @@
-"""Optional Pose2Sim Trial_2 → residual corrector (cross-sequence, free data).
+"""Optional Pose2Sim Trial residual corrector (cross-sequence, free data).
 
-Trained offline on Demo_Batch Trial_2 (no SinglePerson GT). Supports Ridge
-(legacy) and MLP residuals with ens+mix+vp BODY features. Thresholds unchanged.
+Trained offline on Demo_Batch Trial_1+Trial_2 (no SinglePerson GT). Supports
+Ridge (legacy), global MLP, and per-camera MLP heads when the QCA camera index
+is known (same Calib.qca as Pose2Sim SinglePerson). Thresholds unchanged.
 """
 
 from __future__ import annotations
@@ -21,16 +22,19 @@ def _center_body(pts: np.ndarray) -> np.ndarray:
     return pts - pts[..., 6:8, :].mean(-2, keepdims=True)
 
 
-def _mlp_forward(X: np.ndarray, data) -> np.ndarray:
+def _mlp_forward_named(X: np.ndarray, data, prefix: str, n_layers: int) -> np.ndarray:
     a = X
-    n = int(data["n_layers"])
-    for i in range(n):
-        a = a @ np.asarray(data[f"coef_{i}"], float) + np.asarray(
-            data[f"intercept_{i}"], float
+    for i in range(n_layers):
+        a = a @ np.asarray(data[f"{prefix}coef_{i}"], float) + np.asarray(
+            data[f"{prefix}intercept_{i}"], float
         )
-        if i < n - 1:
+        if i < n_layers - 1:
             a = np.maximum(a, 0.0)
     return a
+
+
+def _mlp_forward(X: np.ndarray, data) -> np.ndarray:
+    return _mlp_forward_named(X, data, "", int(data["n_layers"]))
 
 
 def apply_pose2sim_residual(
@@ -42,12 +46,13 @@ def apply_pose2sim_residual(
     shrink: float | None = None,
     shrink_xy: float | None = None,
     shrink_z: float | None = None,
+    cam_index: int | None = None,
 ) -> np.ndarray:
     """Apply residual on BODY joints; optional anisotropic XY/Z shrink.
 
-    When ``shrink_xy`` / ``shrink_z`` are set (or present in the NPZ), they
-    scale the residual axes independently. Otherwise a single ``shrink`` is
-    applied to all axes (legacy).
+    When ``cam_index`` is 0–3 and the NPZ is ``mlp_cam``, use that camera head
+    (Demo_Batch / SinglePerson share Calib.qca). Otherwise use the global MLP
+    (or legacy Ridge / plain MLP).
     """
     if weights_path is not None:
         path = Path(weights_path)
@@ -69,10 +74,14 @@ def apply_pose2sim_residual(
     centered = _center_body(body)
     feats = [centered.reshape(len(w), -1)]
     kind = str(data["kind"]) if "kind" in data.files else "ridge"
-    if kind == "mlp":
+
+    if kind == "mlp_cam":
+        n_in = int(np.asarray(data["global_coef_0"]).shape[0])
+    elif kind == "mlp":
         n_in = int(np.asarray(data["coef_0"]).shape[0])
     else:
         n_in = int(np.asarray(data["coef"]).shape[1])
+
     if n_in >= 108 and mix20 is not None and vp20 is not None:
         feats.append(
             _center_body(np.asarray(mix20, float)[:, BODY]).reshape(len(w), -1)
@@ -83,12 +92,22 @@ def apply_pose2sim_residual(
     X = np.concatenate(feats, axis=1)
     if X.shape[1] != n_in:
         return world20
-    if kind == "mlp":
+
+    if kind == "mlp_cam":
+        if cam_index is not None and 0 <= int(cam_index) < int(data["n_cams"]):
+            prefix = f"cam{int(cam_index)}_"
+            n_layers = int(data["n_layers"])
+        else:
+            prefix = "global_"
+            n_layers = int(data["global_n_layers"])
+        resid = _mlp_forward_named(X, data, prefix, n_layers).reshape(-1, 12, 3)
+    elif kind == "mlp":
         resid = _mlp_forward(X, data).reshape(-1, 12, 3)
     else:
         coef = np.asarray(data["coef"], float)
         intercept = np.asarray(data["intercept"], float)
         resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
+
     if shrink_xy is not None or shrink_z is not None:
         sxy = float(shrink if shrink_xy is None else shrink_xy)
         sz = float(shrink if shrink_z is None else shrink_z)
@@ -98,6 +117,7 @@ def apply_pose2sim_residual(
         resid[..., 2] *= sz
     else:
         resid = resid * float(shrink)
+
     out = w.copy()
     hip = w[:, [12, 16]].mean(1, keepdims=True)
     for i, j in enumerate(BODY):
