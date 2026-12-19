@@ -6,20 +6,19 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:52:00Z |
+| Updated (UTC) | 2026-12-19T01:54:47Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `cbc6541447cdf006fddd505790f8ca37ef03e084` |
+| HEAD | `ed358e1f43f0a2843f74ee848b7585393a3f410d` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-PURGED Trial_1≡SP leak; Trial_2-only cam MLP; full re-bench
+mono 81.96 FAIL honest (T2-only cam MLP); drive toward 50
 ## Progress
 
-- [x] Discovered Trial_1≡SinglePerson — purged from training
-- [x] Retrained Trial_2-only cam MLP (proxy ~82.2)
-- [ ] Full real_benchmark honest number
+- [x] Trial_1≡SP purged; honest T2-only full **81.96 mm** FAIL
+- [x] Multicam 21.27 held
 - [ ] Continue free mono toward ≤50
 ## Quality matrix
 
@@ -47,14 +46,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Blockers
 
-**Real mono ≤50:** re-bench after leak purge; do not loosen. Prior T1-trained numbers invalid.
+**Real mono ≤50:** 81.96 mm honest; wrists/ankles dominate. Do not loosen.
 ## Next step
 
-record honest full mono; continue free methods toward ≤50
+more free Trial_2-safe methods toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:54:47Z | 2026-12-19T01:54:42Z honest T2-only full: mono 81.96 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:52:00Z | 2026-12-19T01:52:00Z CRITICAL: Trial_1==SP; invalidated 79.41/81.53; Trial_2-only cam proxy 82.2; re-bench |
 | 2026-12-19T01:45:31Z | 2026-12-19T01:45:00Z heartbeat: camMLP 79.41 held; 144d/FT/temporal flat; continue |
 | 2026-12-19T01:34:38Z | 2026-12-19T01:34:33Z camMLP full: mono 79.41 FAIL multicam 21.27 PASS (new best) |
