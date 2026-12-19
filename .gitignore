@@ -1,15 +1,3 @@
-!community/*.zip
-!golden/**/*.bvh
-!golden/**/*.glb
-!golden/**/*.mp4
-!golden/bootstrap/**
-!library/assets/**/*.bvh
-!library/assets/**/*.glb
-!library/assets/**/*.mp4
-!library/assets/**/*.webp
-!library/reports/*.json
-!library/reports/.gitkeep
-!library/reports/README.md
 # Never commit raw source videos into the versioned library
 *.amc
 *.asf
@@ -49,15 +37,6 @@ benchmarks/categories/**/*.avi
 benchmarks/categories/**/*.mov
 benchmarks/categories/**/*.mp4
 benchmarks/results/*
-# Re-include committed benchmark evidence (negate after results/*)
-!benchmarks/categories/**/README.md
-!benchmarks/results/**/
-!benchmarks/results/**/*.json
-!benchmarks/results/**/*.md
-!benchmarks/results/storypipe-katulu-bundle/**
-!benchmarks/results/wp05-storypipe/**
-!benchmarks/results/storypipe-katulu/*.mp4
-!benchmarks/results/storypipe-katulu/*.png
 build/
 dist/
 exports/
@@ -73,3 +52,25 @@ private/mixamo/
 .motionlib-bench-fix5/
 .motionlib-bench-fix6/
 .motionlib-bench-fix7/
+
+# Re-include versioned library / golden / evidence binaries (after global ignores)
+!community/*.zip
+!golden/**/*.bvh
+!golden/**/*.glb
+!golden/**/*.mp4
+!golden/bootstrap/**
+!library/assets/**/*.bvh
+!library/assets/**/*.glb
+!library/assets/**/*.mp4
+!library/assets/**/*.webp
+!library/reports/.gitkeep
+!library/reports/README.md
+!library/reports/*.json
+!benchmarks/categories/**/README.md
+!benchmarks/results/**/
+!benchmarks/results/**/*.json
+!benchmarks/results/**/*.md
+!benchmarks/results/storypipe-katulu-bundle/**
+!benchmarks/results/wp05-storypipe/**
+!benchmarks/results/storypipe-katulu/*.mp4
+!benchmarks/results/storypipe-katulu/*.png
