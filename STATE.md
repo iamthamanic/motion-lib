@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:07:38Z |
+| Updated (UTC) | 2026-12-19T13:12:22Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-kn_w per-cam FULL (STC wired but off)
+knw rejected; STCFormer wrist FULL next
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T13:12:22Z | knw 53.544 ≈noop/worse; magwri 53.54 best; enabling STC wrist |
 | 2026-12-19T13:07:38Z | magwri 53.54 best; testing soft_ik kn_w 7/5/5/6.5 |
 | 2026-12-19T13:07:19Z | magwri 53.54 best FAIL; magwri2 53.67 WORSE; multi 21.27 |
 | 2026-12-19T13:01:58Z | magwri FULL 53.539 FAIL (new best); multi 21.27 PASS; next magwri2 (0.35,0.05,0,0.12) |

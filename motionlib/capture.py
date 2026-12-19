@@ -1193,18 +1193,7 @@ def analyze(src, features, progress):
                         else:
                             hip_w = 0.5
                     hip_w = float(hip_w)
-                    kn_w = features.get("pose2sim_soft_ik_kn_w")
-                    if kn_w is None:
-                        # Per-cam knee pull (mono hunt 2026-12-19) — cam0/3 still high.
-                        _cam_kn = (7.0, 5.0, 5.0, 6.5)
-                        if (
-                            cam_index is not None
-                            and 0 <= int(cam_index) < len(_cam_kn)
-                        ):
-                            kn_w = _cam_kn[int(cam_index)]
-                        else:
-                            kn_w = 5.0
-                    kn_w = float(kn_w)
+                    kn_w = float(features.get("pose2sim_soft_ik_kn_w", 5.0))
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 16))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
