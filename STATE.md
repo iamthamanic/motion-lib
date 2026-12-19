@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:34:38Z |
+| Updated (UTC) | 2026-12-19T01:45:31Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `6760ea5896df134f09ed10ae4b01e6faab583e1d` |
+| HEAD | `3bfd6d86c46bde36d05dcb13179e30049c725db9` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 79.41 FAIL new best (cam MLP); drive toward 50
+mono 79.41 best; exploring post-FK residual + more free lifts
 ## Progress
 
 - [x] cam-matched MLP full **79.41 mm** FAIL (was 81.53)
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 79.41 mm full; wrists/ankles dominate. Do not loosen.
 ## Next step
 
-temporal cam MLP + bone constraints + more free lifts
+post-FK Trial residual; keep searching toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:45:31Z | 2026-12-19T01:45:00Z heartbeat: camMLP 79.41 held; 144d/FT/temporal flat; continue |
 | 2026-12-19T01:34:38Z | 2026-12-19T01:34:33Z camMLP full: mono 79.41 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:31:48Z | 2026-12-19T01:32:00Z cam MLP proxy 78.87; calib match; ankle_pre 0.2 |
 | 2026-12-19T01:30:12Z | 2026-12-19T01:30:08Z T1+T2 MLP full: mono 81.53 FAIL multicam 21.27 PASS (new best) |
