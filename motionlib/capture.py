@@ -725,7 +725,7 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        _cam_wr = (0.35, 0.42, 0.35, 0.75)
+                        _cam_wr = (0.20, 0.42, 0.35, 0.70)
                         _cam_raw_wr = features.get("pose2sim_residual_cam")
                         _def_wr = 0.42
                         if (
@@ -1117,7 +1117,7 @@ def analyze(src, features, progress):
                 ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
                 au = features.get("pose2sim_tip_upperarm_alpha")
                 if au is None:
-                    _cam_au = (0.40, 0.20, 0.20, 0.35)
+                    _cam_au = (0.45, 0.20, 0.20, 0.38)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_au):
                         au = _cam_au[int(cam_index)]
                     else:
