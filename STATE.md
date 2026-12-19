@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T02:24:44Z |
+| Updated (UTC) | 2026-12-19T02:34:28Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `21b5945839b439378ee0ef1886853b30d054d74c` |
+| HEAD | `5bec15939df711bae6a502e9f1096126c086ed36` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 80.87 held; T2-tuned postfk shrink rejected; keep searching
+mono 80.87 FAIL best honest; FT-MB probe running; tests 69 OK
 ## Progress
 
 - [x] Honest post-FK full **80.87 mm** FAIL (was 81.86)
@@ -49,11 +49,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-RTMW3D / more free lifts toward ≤50
+finish FT probe; more free methods toward ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T02:34:28Z | 2026-12-19T02:28:00Z heartbeat: 80.87 held; 69 tests OK; FT-MB probe in flight |
 | 2026-12-19T02:24:44Z | 2026-12-19T02:25:00Z postfk s=0.05 held 80.87; T2-min shrink 0.2 hurts SP |
 | 2026-12-19T02:20:53Z | 2026-12-19T02:20:46Z postfk full: mono 80.87 FAIL multicam 21.27 PASS (new honest best) |
 | 2026-12-19T02:17:55Z | 2026-12-19T02:18:00Z postfk residual shrink0.05; proxy ~81.24 |
