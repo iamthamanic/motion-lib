@@ -127,6 +127,61 @@ def load_motion(
     )
 
 
+def retrieve_published_motion(
+    motion_id: str,
+    *,
+    cache_library: Path,
+    github_ref: str = "main",
+    github_repo: str = "iamthamanic/motion-lib",
+    local_mirror_root: Path | None = None,
+    library_root: Path | None = None,
+    version: str | None = None,
+    require_quality: str | None = None,
+) -> LoadedMotion:
+    """Load from checkout; on miss fetch published GitHub asset then validate (WP13)."""
+    use_remote = local_mirror_root is not None or github_ref != "main" or github_repo != "iamthamanic/motion-lib"
+    if not use_remote:
+        try:
+            return load_motion(
+                motion_id,
+                version=version,
+                library_root=library_root,
+                require_quality=require_quality,
+            )
+        except StoryPipeAdapterError as exc:
+            if exc.code != "MOTION_NOT_FOUND":
+                raise
+    from .github_catalog import GitHubCatalogError, fetch_published_asset
+
+    cache_library = Path(cache_library)
+    try:
+        meta = fetch_published_asset(
+            motion_id,
+            cache_library,
+            repo=github_repo,
+            ref=github_ref,
+            local_root=local_mirror_root,
+        )
+    except GitHubCatalogError as exc:
+        raise StoryPipeAdapterError(exc.code, str(exc)) from exc
+    loaded = load_motion(
+        motion_id,
+        version=version,
+        library_root=cache_library,
+        require_quality=require_quality,
+    )
+    loaded.manifest.setdefault("retrieval", {})
+    loaded.manifest["retrieval"].update(
+        {
+            "source": "github",
+            "ref": github_ref,
+            "repo": github_repo,
+            "idempotent_fetch": meta.get("idempotent"),
+        }
+    )
+    return loaded
+
+
 def assess_rig_profile(profile: dict[str, Any]) -> dict[str, Any]:
     """Check MotionLib 20-joint FK compatibility; returns status + missing fields."""
     offsets = profile.get("offsets") or {}
@@ -356,6 +411,339 @@ def run_storypipe(
         payload["_stderr_tail"] = err_tail
         payload["_stdout_tail"] = out_tail
     return payload
+
+
+# WP12 production motion types (starter roles + combined transition proof).
+WP12_MOTION_TYPES = (
+    "walk",
+    "sit",
+    "stand_up",
+    "wave",
+    "point",
+    "dialogue_gesture",
+    "grasp",
+    "motion_transitions",
+)
+
+WP12_ROLE_ALIAS = {
+    "motion_transitions": "regression_transition",
+    "stand-up": "stand_up",
+    "standup": "stand_up",
+    "dialogue": "dialogue_gesture",
+}
+
+
+def _normalize_wp12_role(role: str) -> str:
+    key = role.strip().casefold().replace("-", "_").replace(" ", "_")
+    return WP12_ROLE_ALIAS.get(key, key)
+
+
+def load_pose_sets(path: Path | None = None) -> dict[str, Any]:
+    default = Path(__file__).resolve().parents[1] / "benchmarks/wp12/katulu_pose_sets.json"
+    return read(Path(path) if path else default)
+
+
+def auto_mapping_from_motion(
+    loaded: LoadedMotion,
+    pose_names: list[str],
+    *,
+    joints: list[str] | None = None,
+    fps: int = 24,
+) -> dict[str, Any]:
+    """Curate clip pose keys from frames along the motion (same motion id for each pose)."""
+    if not pose_names:
+        raise StoryPipeAdapterError("NO_POSES", "Mindestens eine Pose erforderlich")
+    n = max(1, loaded.frames)
+    if len(pose_names) == 1:
+        frames = [0]
+    else:
+        frames = [0, n // 2, n - 1][: len(pose_names)]
+        while len(frames) < len(pose_names):
+            frames.append(min(n - 1, frames[-1] + 1))
+    jid = loaded.motion_id
+    return {
+        "fps": int(fps),
+        "joints": list(
+            joints
+            or [
+                "LeftForeArm",
+                "LeftHand",
+                "RightForeArm",
+                "RightHand",
+                "LeftUpLeg",
+                "RightUpLeg",
+            ]
+        ),
+        "poses": {name: {"id": jid, "frame": int(f)} for name, f in zip(pose_names, frames, strict=False)},
+    }
+
+
+def discover_rig_profiles(rig_dir: Path | None = None) -> list[dict[str, Any]]:
+    root = Path(rig_dir or Path(__file__).resolve().parents[1] / "rig_profiles")
+    rows: list[dict[str, Any]] = []
+    for path in sorted(root.glob("*.json")):
+        profile = read(path)
+        profile.setdefault("name", path.stem)
+        assess = assess_rig_profile(profile)
+        rows.append(
+            {
+                "path": str(path.resolve()),
+                "name": profile["name"],
+                "compatible": assess["compatible"],
+                "missing_joints": assess.get("missing_joints") or [],
+                "root_scale_ok": assess.get("root_scale_ok"),
+            }
+        )
+    return rows
+
+
+def pick_compatible_rig_profile(
+    profiles: list[Path] | list[dict[str, Any]],
+    *,
+    prefer: str | None = None,
+) -> tuple[dict[str, Any], Path]:
+    """Select first compatible rig profile; optional name preference."""
+    loaded: list[tuple[dict[str, Any], Path]] = []
+    for item in profiles:
+        if isinstance(item, Path):
+            prof = read(item)
+            prof.setdefault("name", item.stem)
+            loaded.append((prof, item))
+        else:
+            path = Path(item.get("path") or item.get("_path") or "")
+            prof = dict(item)
+            if "offsets" not in prof and path.is_file():
+                prof = read(path)
+                prof.setdefault("name", path.stem)
+            loaded.append((prof, path))
+    compatible = [(p, path) for p, path in loaded if assess_rig_profile(p)["compatible"]]
+    if not compatible:
+        raise StoryPipeAdapterError("NO_COMPATIBLE_RIG", "Kein kompatibles Rig-Profil gefunden")
+    if prefer:
+        for prof, path in compatible:
+            if prof.get("name") == prefer:
+                return prof, path
+    return compatible[0]
+
+
+def select_motion_for_role(
+    role: str,
+    *,
+    library_root: Path | None = None,
+    query: str | None = None,
+    require_quality: str | None = None,
+) -> dict[str, Any]:
+    """Agent search→select: starter catalog pin, else catalog index search."""
+    from .starter_catalog import ROLE_SEARCH, load_starter_entry
+
+    norm = _normalize_wp12_role(role)
+    starter_role = norm
+    if norm == "motion_transitions":
+        starter_role = "regression_transition"
+    root = Path(library_root or "library")
+    try:
+        entry = load_starter_entry(starter_role, library_root=root)
+        loaded = load_motion(
+            entry["motion_id"],
+            library_root=root,
+            require_quality=require_quality,
+        )
+        return {
+            "role": norm,
+            "source": "starter_catalog",
+            "search_query": query or norm,
+            "starter_role": starter_role,
+            "motion_id": loaded.motion_id,
+            "version": loaded.version,
+            "quality_status": loaded.quality_status,
+            "description": entry.get("description"),
+        }
+    except (FileNotFoundError, ValueError):
+        pass
+    patterns = ROLE_SEARCH.get(starter_role) or ROLE_SEARCH.get(norm) or [norm]
+    hits = search_motions(query or norm, index_path=root / "index.json")
+    for row in hits:
+        blob = f"{row.get('description') or ''} {' '.join(row.get('tags') or [])}".casefold()
+        if not any(re.search(pat, blob, re.I) for pat in patterns):
+            continue
+        loaded = load_motion(
+            row["id"],
+            library_root=root,
+            require_quality=require_quality,
+        )
+        return {
+            "role": norm,
+            "source": "index_search",
+            "search_query": query or norm,
+            "motion_id": loaded.motion_id,
+            "version": loaded.version,
+            "quality_status": loaded.quality_status,
+            "description": row.get("description"),
+        }
+    raise StoryPipeAdapterError("MOTION_NOT_SELECTED", f"Keine Motion für Rolle {role!r}")
+
+
+def _motion_kinematics_summary(retarget: dict[str, Any]) -> dict[str, Any]:
+    import numpy as np
+
+    pos = retarget.get("retarget", {}).get("positions") or []
+    if not pos:
+        return {"frames": 0}
+    pts = np.array(pos, dtype=float)
+    hip = pts[:, 0]
+    wrist_l, wrist_r = pts[:, 7], pts[:, 11]
+    return {
+        "frames": int(pts.shape[0]),
+        "hip_displacement_m": round(float(np.linalg.norm(hip[-1] - hip[0])), 5),
+        "hip_y_range_m": round(float(hip[:, 1].max() - hip[:, 1].min()), 5),
+        "wrist_span_mean_m": round(float(np.linalg.norm(wrist_l - wrist_r, axis=-1).mean()), 5),
+    }
+
+
+def _loaded_from_motion_dict(base: LoadedMotion, motion: dict[str, Any]) -> LoadedMotion:
+    import shutil
+    import tempfile
+
+    from .core import file_digests
+
+    tmp = Path(tempfile.mkdtemp(prefix="ml_sp_motion_"))
+    shutil.copytree(base.path, tmp / base.motion_id, dirs_exist_ok=True)
+    work = tmp / base.motion_id
+    merged = dict(read(work / "motion.json"))
+    merged.update(motion)
+    save(work / "motion.json", merged)
+    man = read(work / "manifest.json")
+    man["frames"] = motion["frames"]
+    man["fps"] = motion["fps"]
+    man["files"] = file_digests(work)
+    save(work / "manifest.json", man)
+    return load_motion(base.motion_id, library_root=tmp)
+
+
+def build_transition_motion(
+    role_a: str,
+    role_b: str,
+    *,
+    library_root: Path | None = None,
+) -> tuple[LoadedMotion, dict[str, Any]]:
+    """Concatenate two starter motions for transition proof (sit→stand-up, etc.)."""
+    from .retarget import combine_motions
+
+    sel_a = select_motion_for_role(role_a, library_root=library_root)
+    sel_b = select_motion_for_role(role_b, library_root=library_root)
+    la = load_motion(sel_a["motion_id"], library_root=library_root)
+    lb = load_motion(sel_b["motion_id"], library_root=library_root)
+    combo = combine_motions(
+        read(la.path / "motion.json"),
+        read(lb.path / "motion.json"),
+    )
+    combined = _loaded_from_motion_dict(la, combo)
+    meta = {
+        "segments": [
+            {"role": _normalize_wp12_role(role_a), **sel_a},
+            {"role": _normalize_wp12_role(role_b), **sel_b},
+        ],
+        "combined_frames": combo["frames"],
+        "combined_fps": combo["fps"],
+    }
+    return combined, meta
+
+
+def agent_shot_pipeline(
+    role: str,
+    *,
+    actor: str,
+    line_id: str,
+    actor_instance: str,
+    library_root: Path | None = None,
+    rig_profile: dict[str, Any] | Path | None = None,
+    pose_set_rig: str = "katulu_rig2",
+    require_quality: str | None = None,
+    mirror: bool = False,
+    transition_pair: tuple[str, str] | None = None,
+) -> dict[str, Any]:
+    """Production agent path: search→select→retarget→clip shot event."""
+    norm = _normalize_wp12_role(role)
+    root = Path(library_root or "library")
+    transition_meta: dict[str, Any] | None = None
+    if norm == "motion_transitions":
+        pair = transition_pair or ("sit", "stand_up")
+        loaded, transition_meta = build_transition_motion(
+            pair[0],
+            pair[1],
+            library_root=root,
+        )
+        selection = {
+            "role": norm,
+            "source": "combined",
+            "motion_id": loaded.motion_id,
+            "version": loaded.version,
+            "quality_status": loaded.quality_status,
+            "transition": transition_meta,
+        }
+    else:
+        selection = select_motion_for_role(
+            norm,
+            library_root=root,
+            require_quality=require_quality,
+        )
+        loaded = load_motion(selection["motion_id"], library_root=root)
+
+    pose_cfg = load_pose_sets()
+    rig_block = pose_cfg.get(pose_set_rig) or {}
+    role_poses = (rig_block.get("roles") or {}).get(norm)
+    if norm == "wave" and loaded.motion_id == "00000000000a":
+        mapping = json.loads(
+            (Path(__file__).resolve().parents[1] / "benchmarks/wp05/wave-katulu-map.json").read_text(
+                encoding="utf8"
+            )
+        )
+    elif role_poses:
+        mapping = auto_mapping_from_motion(
+            loaded,
+            list(role_poses["poses"]),
+            joints=rig_block.get("default_joints"),
+            fps=int(role_poses.get("fps") or 24),
+        )
+    else:
+        mapping = auto_mapping_from_motion(loaded, ["neutral", "explain", "neutral"])
+
+    if rig_profile is None:
+        prof, prof_path = pick_compatible_rig_profile(
+            [
+                Path(__file__).resolve().parents[1] / "rig_profiles/small-rig.json",
+                Path(__file__).resolve().parents[1] / "rig_profiles/tall-rig.json",
+            ],
+            prefer="small-rig",
+        )
+    elif isinstance(rig_profile, Path):
+        prof = read(rig_profile)
+        prof.setdefault("name", rig_profile.stem)
+        prof_path = rig_profile
+    else:
+        prof = dict(rig_profile)
+        prof_path = Path(prof.get("_path") or "")
+
+    retarget_row = retarget_motion(loaded, prof, mirror=mirror)
+    frag = build_clip_from_mapping(loaded, mapping, actor=actor, line=line_id, mirror=mirror)
+    clip_ev = build_clip_event(frag, actor_instance=actor_instance, line_id=line_id)
+    prov = motionlib_provenance(loaded, rig=pose_set_rig)
+    prov["wp12_role"] = norm
+    prov["selection"] = selection
+    prov["fk_rig_profile"] = prof.get("name")
+    prov["clip_pose_names"] = sorted({k["pose"] for k in clip_ev.get("keys") or []})
+    return {
+        "role": norm,
+        "selection": selection,
+        "mapping": mapping,
+        "retarget": retarget_row,
+        "kinematics": _motion_kinematics_summary(retarget_row),
+        "clip_fragment": frag,
+        "clip_event": clip_ev,
+        "provenance": prov,
+        "rig_profile_path": str(prof_path) if prof_path else None,
+        "transition": transition_meta,
+    }
 
 
 def dual_rig_retarget_report(

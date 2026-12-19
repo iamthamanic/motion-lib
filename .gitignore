@@ -28,6 +28,7 @@
 .motionlib-local/
 .motionlib-sp/
 .motionlib-synth-check/
+.venv-wp13/
 .motionlib/
 .ruff_cache/
 .venv-benchmark/

@@ -1,0 +1,51 @@
+# WP13: unittest + local mirror StoryPipe retrieve proof (no raw video commits).
+name: wp13-github-e2e
+on:
+  workflow_dispatch:
+    inputs:
+      motion_id:
+        description: Starter motion id for retrieve proof
+        required: false
+        default: "00000000000a"
+        type: string
+  pull_request:
+    paths:
+      - "motionlib/github_catalog.py"
+      - "motionlib/storypipe_adapter.py"
+      - "test_wp13_github.py"
+      - "scripts/wp13_github_proof.py"
+      - ".github/workflows/wp13-github-e2e.yml"
+  push:
+    branches: [goal/wp13-github]
+
+permissions:
+  contents: read
+
+jobs:
+  wp13:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libportaudio2 libgl1
+
+      - name: Install MotionLib
+        run: python -m pip install . && python -m pip check
+
+      - name: WP13 unit tests
+        run: |
+          python -m unittest test_wp13_github test_import_finalize test_wp12_storypipe test_catalog_index_integrity -v
+
+      - name: Local mirror E2E proof
+        run: python scripts/wp13_github_proof.py --motion-id "${{ inputs.motion_id || '00000000000a' }}"
+
+      - name: Upload proof artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp13-github-e2e-proof
+          path: benchmarks/results/wp13-github/e2e_proof.json
