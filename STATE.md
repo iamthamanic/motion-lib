@@ -6,23 +6,21 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:25:58Z |
+| Updated (UTC) | 2026-12-19T01:30:12Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `2f919977b47bc0358445519434f08aff76edb67a` |
+| HEAD | `9acd2944e361f8743c13a9add496a4899978cccc` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-T1+T2 MLP(256,128,64) saved; aniso0.25/0.30 rejected 86.37; starting full bench
+mono 81.53 FAIL new best (T1+T2 MLP); drive toward 50
 ## Progress
 
-- [x] MLP(256,128) shrink=0.18 full real_benchmark **83.93 mm** FAIL (was 84.99)
-- [x] Multicam **21.27** held; synth 6.60 prior
-- [x] Rejected: MAG/TT/DA/STC/geo/L/X/FT-MB/flip-TTA/soft2d/YOLO
-- [ ] Per-joint shrink + Trial_1 residual + temporal features
-- [ ] Keep searching free levers toward ≤50
-
+- [x] T1+T2 MLP full **81.53 mm** FAIL (was 83.93)
+- [x] Aniso 0.25/0.30 rejected 86.37
+- [x] unit tests 65 OK (3 skipped)
+- [ ] wrist/ankle + per-joint + more free methods toward ≤50
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -49,15 +47,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 83.93 mm full (MLP256+VP+ankle); free PA~66–80. Do not loosen.
-
+**Real mono ≤50:** 81.53 mm full; wrists/ankles dominate error. Do not loosen.
 ## Next step
 
-full real_benchmark T1+T2 MLP; continue if still >50
+wrist/ankle residual + per-joint shrink + more free lifts
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:30:12Z | 2026-12-19T01:30:08Z T1+T2 MLP full: mono 81.53 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:25:58Z | 2026-12-19T01:25:56Z aniso full 86.37 FAIL (regression vs 83.93); T1+T2 MLP proxy 81.32 saved |
 | 2026-12-19T01:22:40Z | 2026-12-19T01:22:38Z aniso WIP pushed; real_benchmark PID 34715 |
 | 2026-12-19T01:20:50Z | MLP256 full: mono **83.93** FAIL multicam 21.27 PASS (new best) |
