@@ -23,6 +23,9 @@ _DEFAULT_PCA = (
 _DEFAULT_POSTPCA = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postpca_ridge.npz"
 )
+_DEFAULT_POSTLIMB = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postlimb_ridge.npz"
+)
 _DEFAULT_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_ridge.npz"
 )
@@ -371,4 +374,59 @@ def apply_limb_dir_blend(
                 bl = float(np.linalg.norm(out[t, an] - out[t, kn]))
                 alt[t, an] = out[t, kn] + (d / dn) * max(bl, 1e-4)
             out[:, an] = (1.0 - aa) * out[:, an] + aa * alt[:, an]
+    return out
+
+
+def apply_postlimb_residual(
+    world20: np.ndarray,
+    *,
+    mix20: np.ndarray | None = None,
+    vp20: np.ndarray | None = None,
+    shrink: float | None = None,
+    smooth_sigma: float = 0.8,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """BODY residual after bone-scale + limb-dir (Trial_2 lift-only Ridge).
+
+    Trained on Demo_Batch Trial_2 only. Default shrink≈0.08 (offline proxy
+    ~60.89 mm with wrist temporal σ=1.25; thresholds unchanged).
+    """
+    path = Path(weights_path) if weights_path else _DEFAULT_POSTLIMB
+    if not path.exists() or mix20 is None or vp20 is None:
+        return world20
+    data = np.load(path)
+    kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
+    if kind != "ridge_postlimb":
+        return world20
+    if shrink is None:
+        shrink = float(data["shrink"]) if "shrink" in data.files else 0.08
+    w = np.asarray(world20, float)
+    if len(w) != len(mix20) or len(w) != len(vp20):
+        return world20
+    body = _center_body(w[:, BODY])
+    mix_b = _center_body(np.asarray(mix20, float)[:, BODY])
+    vp_b = _center_body(np.asarray(vp20, float)[:, BODY])
+    X = np.concatenate(
+        [
+            body.reshape(len(w), -1),
+            mix_b.reshape(len(w), -1),
+            vp_b.reshape(len(w), -1),
+        ],
+        axis=1,
+    )
+    coef = np.asarray(data["coef"], float)
+    intercept = np.asarray(data["intercept"], float)
+    if X.shape[1] != coef.shape[1]:
+        return world20
+    resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
+    if smooth_sigma and float(smooth_sigma) > 0:
+        from scipy.ndimage import gaussian_filter1d
+
+        resid = gaussian_filter1d(resid, float(smooth_sigma), axis=0)
+    resid = resid * float(shrink)
+    out = w.copy()
+    hip = w[:, [12, 16]].mean(1, keepdims=True)
+    for i, j in enumerate(BODY):
+        out[:, j] = body[:, i] + resid[:, i] + hip[:, 0]
+    out[:, 0] = out[:, [12, 16]].mean(1)
     return out

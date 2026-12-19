@@ -13,9 +13,11 @@ from motionlib.pose2sim_residual import (
     apply_limb_dir_blend,
     apply_pose2sim_residual,
     apply_pose_pca,
+    apply_postlimb_residual,
     apply_postpca_residual,
     _DEFAULT_MLP,
     _DEFAULT_PCA,
+    _DEFAULT_POSTLIMB,
     _DEFAULT_POSTPCA,
 )
 
@@ -91,6 +93,16 @@ class Pose2SimResidual(unittest.TestCase):
         world = np.random.randn(t, 20, 3).astype(float) * 0.05
         src = world + np.random.randn(t, 20, 3) * 0.01
         out = apply_limb_dir_blend(world, src, wrist_alpha=0.2, ankle_alpha=0.2)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+
+    def test_postlimb_residual_shape(self):
+        self.assertTrue(_DEFAULT_POSTLIMB.exists(), msg=str(_DEFAULT_POSTLIMB))
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        mix = world + 0.01
+        vp = world - 0.01
+        out = apply_postlimb_residual(world, mix20=mix, vp20=vp)
         self.assertEqual(out.shape, world.shape)
         self.assertTrue(np.isfinite(out).all())
 

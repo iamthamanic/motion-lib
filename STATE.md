@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:07:05Z |
+| Updated (UTC) | 2026-12-19T04:11:27Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `305e0f6e1b001720dba56aa60eec28afc5061fa3` |
+| HEAD | `48bca5d0aa416b842e234969aa9e1b91f36779a3` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | retune 61.16 recorded |
 
 ## Current task
 
-retune 61.16; keep attacking mono
+postlimb residual full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,8 @@ bigger free methods toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:11:27Z | WIP: postlimb Ridge + wrist smooth σ1.25; proxy~60.89; starting full bench |
+| 2026-12-19T04:10:56Z | heartbeat: best 61.16 retune; RTMW2D/bilat probes in flight |
 | 2026-12-19T04:07:05Z | retune full: mono 61.16 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:03:21Z | WIP: retune limb-dir 0.15 + ft0.28 + wmp0.42 proxy~61.05; starting full bench |
 | 2026-12-19T04:02:15Z | limbdir full: mono 61.22 FAIL multicam 21.27 PASS (new best) |

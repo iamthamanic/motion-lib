@@ -835,6 +835,33 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_limb_dir"] = True
                     frames[0]["pose2sim_limb_dir_wrist"] = wr_a
                     frames[0]["pose2sim_limb_dir_ankle"] = an_a
+            # Light temporal smooth on wrists, then Trial_2 post-limb Ridge.
+            wrist_sig = float(features.get("pose2sim_wrist_smooth", 1.25))
+            if wrist_sig > 0 and len(corrected) > 2:
+                from scipy.ndimage import gaussian_filter1d
+
+                corrected = corrected.copy()
+                corrected[:, [7, 11]] = gaussian_filter1d(
+                    corrected[:, [7, 11]], wrist_sig, axis=0
+                )
+                frames[0]["pose2sim_wrist_smooth"] = wrist_sig
+            if (
+                features.get("pose2sim_postlimb_residual", True)
+                and lift_mix20 is not None
+                and lift_vp20 is not None
+            ):
+                from .pose2sim_residual import apply_postlimb_residual
+
+                corrected = apply_postlimb_residual(
+                    corrected,
+                    mix20=lift_mix20,
+                    vp20=lift_vp20,
+                    shrink=features.get("pose2sim_postlimb_shrink"),
+                    smooth_sigma=float(
+                        features.get("pose2sim_postlimb_smooth", 0.8)
+                    ),
+                )
+                frames[0]["pose2sim_postlimb_residual"] = True
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -847,6 +874,8 @@ def analyze(src, features, progress):
                     or features.get("pose2sim_postfk_residual", True)
                     or features.get("pose2sim_postpca_residual", True)
                     or features.get("pose2sim_bone_scale", True)
+                    or features.get("pose2sim_limb_dir", True)
+                    or features.get("pose2sim_postlimb_residual", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True
