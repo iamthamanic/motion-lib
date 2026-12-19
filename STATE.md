@@ -6,18 +6,18 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T02:17:55Z |
+| Updated (UTC) | 2026-12-19T02:20:53Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `f1ee62b742196258b07609f740395f6b98908039` |
+| HEAD | `e5c239f02b16dfbce0bbb24fdf766c6ff96e7031` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-post-FK residual wired (T2-only s=0.05); full bench
+mono 80.87 FAIL honest best (post-FK); continue toward 50
 ## Progress
 
-- [x] Honest T2aug full **81.86 mm** FAIL (was 81.96)
+- [x] Honest post-FK full **80.87 mm** FAIL (was 81.86)
 - [x] Trial_1≡SP purged
 - [ ] Continue free mono toward ≤50
 ## Quality matrix
@@ -46,14 +46,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 81.86 mm honest. Do not loosen.
+**Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-record postfk full; continue if >50
+tune postfk shrink; more free methods
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T02:20:53Z | 2026-12-19T02:20:46Z postfk full: mono 80.87 FAIL multicam 21.27 PASS (new honest best) |
 | 2026-12-19T02:17:55Z | 2026-12-19T02:18:00Z postfk residual shrink0.05; proxy ~81.24 |
 | 2026-12-19T02:00:01Z | 2026-12-19T01:59:54Z T2aug full: mono 81.86 FAIL multicam 21.27 PASS (honest best) |
 | 2026-12-19T01:57:17Z | 2026-12-19T01:58:00Z aug-distill cam MLP proxy 81.84; starting full bench |

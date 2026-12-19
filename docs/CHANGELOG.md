@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Trial_2 post-FK residual (s=0.05): real mono **80.87 mm** FAIL; multicam PASS. Evidence: `real-benchmark-2026-12-19-postfk.json`.
 - Trial_2 aug-distill cam MLP: real mono **81.86 mm** FAIL; multicam PASS. Evidence: `real-benchmark-2026-12-19-t2aug.json`.
 - Honest Trial_2-only cam MLP residual: real mono **81.96 mm** FAIL; multicam PASS. Evidence: `real-benchmark-2026-12-19-t2only.json`.
 - **Integrity:** Demo_Batch `trial1_*` SHA256-identical to SinglePerson eval videos — purged from residual training; invalidated T1+T2 results (81.53 / 79.41). Retrain Trial_2-only.
