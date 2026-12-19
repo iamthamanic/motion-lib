@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Post-limb Ridge (s=0.08) + wrist smooth σ=1.25: real mono **60.95 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimb2.json`.
 - Retune limb-dir α=0.15 + FT 0.28 + wrist_mp 0.42: real mono **61.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-retune.json`.
 - MixSTE limb-dir (fore/ankle α=0.2) + wrist_mp=0.4 + bone-scale: real mono **61.22 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-limbdir.json`.
 - Trial_2 bone-chain scale (α=0.75) + tip-restore iter: real mono **61.41 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-bonescale.json`. VP-FT-Trial2 / Depth-Anything Z rejected (domain mismatch).
