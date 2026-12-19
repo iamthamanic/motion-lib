@@ -4,7 +4,7 @@
 
 ## Native Goal
 
-**Motion-Lib Production Readiness & Integration (WP09–WP14)**
+**Final Production Release 99%** (interrupts prior WP10 session)
 
 | Field | Value |
 |---|---|
@@ -15,7 +15,8 @@
 | WP | Name | Status |
 |---|---|---|
 | WP09 | Integration | **COMPLETE** (`eee5fb0` integrity gate) |
-| WP10 | Complete motion library | **INCOMPLETE** — partial on RC; ingest may continue off-RC |
+| WP10 | Complete motion library | **COMPLETE** — **3716** unique @ merge `goal/wp10-perf` → RC |
+| WP10-PERF | Ingest throughput | **ACCEPTED** (~21/min); 1000/min target **unmet** |
 | WP11 | Agent usability | **RC merged** |
 | WP12 | StoryPipe real motion transfer | **RC merged** |
 | WP13 | GitHub productive library E2E | **RC merged** |
@@ -38,17 +39,17 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T14:10:00Z |
+| Updated (UTC) | 2026-12-19T22:55:00Z |
 | Branch | `goal/release-candidate-99` |
-| RC HEAD | `3a15555` |
-| PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) draft RC→`main`; [#19](https://github.com/iamthamanic/motion-lib/pull/19) merged |
-| RC worktree | `/tmp/motion-lib-rc99` |
+| RC HEAD | (post WP10 merge — push pending) |
+| PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) RC→`main`; [#20](https://github.com/iamthamanic/motion-lib/pull/20) WP10→RC merging |
+| RC worktree | `/private/tmp/motion-lib-rc99` |
 | WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**P7 PREP (ACTIVE)** — `validate-motion` **PASS** @ CI [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) (`3a15555`); **no merge to `main`** until WP10 corpus DoD + release notes + remote retest. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
+**P7 PREP (ACTIVE)** — merge PR #20 (WP10 **3716** assets); re-run catalog integrity + CI; **no merge to `main`** until full DoD + audit. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
 
 ## WP13 remote fetch (strict)
 
@@ -60,7 +61,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Doc | `docs/WP13_REMOTE.md` |
 | Proof | `checksum_ok` — motions `c013abad0001`, `00000000000a` (main); evidence `benchmarks/results/wp13-remote/` |
 | Main publish | branch-protection — use fetchable publish branch, not direct `main` push |
-| WP11 | `SERIES_CANDIDATE` on RC; index audit **310** series / **450** unique |
+| WP11 | tier search on RC; re-count after WP10 merge |
 
 ## RC merge log (goal/release-candidate-99)
 
@@ -70,18 +71,26 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | FF | `origin/goal/wp10-complete` @ `bfcdee3` | 449-asset index; ingest assets |
 | Merge | `origin/goal/wp11-agent-usability` | **Keep WP10 `library/index.json`**; WP11 catalog quality + `--dev` search |
 | Merge | `origin/goal/wp14-e2e` @ `cdbf9d6` | WP12+WP13+WP14 harness |
-| Merge | `origin/goal/wp11-three-tiers` @ `8faeb25` | SERIES_CANDIDATE; **keep RC index rows** |
+| Merge | `origin/goal/wp11-three-tiers` | SERIES_CANDIDATE; **keep RC index rows** until WP10 |
 | Merge | `origin/goal/wp12-real-render` @ `454abe1` | FK render modules + wp12-real-render evidence |
 | Merge | `origin/goal/wp13-remote-fetch` @ `2dab2d8` | HTTP remote fetch proof |
+| Merge | `origin/goal/wp10-perf` | WP10 **3716** catalog; conflicts: **wp10 lean index + derived** for 56 assets |
 
 ## WP10 (complete motion library)
 
 | Item | Value |
 |---|---|
-| Status | **INCOMPLETE** — partial merge on RC |
-| Catalog | **450** assets; **450/450** unique; **100STYLE/CMU** full ingest **not** evidenced |
-| Doc | `docs/WP10_COMPLETE.md` |
-| Off-RC | CMU/100STYLE batch ingest may continue on `goal/wp10-complete` |
+| Status | **PIPELINE COMPLETE** @ marker 2026-12-19T22:38:05Z |
+| Catalog | **3716** assets; index **3716**; orphans **0** |
+| Published by source | cmu **2233**, 100style **1187**, accad **245**, quaternius **48**, unknown **3** |
+| Staging | **0** (post-finalize) |
+| ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`) |
+| Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
+| 100STYLE | **DONE** — `import-100style-wp10.json` |
+| CMU | **DONE** — **2233** published; `import-cmu-wp10.json` |
+| SKIPPED | `library/reports/import-skipped-wp10.json` |
+| WP10-PERF | SQLite dedupe, lean interchange → `docs/WP10_PERF.md`; ~**21/min** ingest |
+| RC PR | [#20](https://github.com/iamthamanic/motion-lib/pull/20) |
 
 ## Coordinator interrupt (WP08 mono)
 
@@ -96,10 +105,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Status | **COMPLETE** — corrupt **872**-row index fixed @ `eee5fb0` |
 | Base | `feature/motion-library-bootstrap` + merges/cherry-picks per `docs/WP09_INTEGRATION.md` |
-| Catalog | RC **449** assets on integrity gate `eee5fb0` |
-| Tests | **106** unittest OK (pre-fix); +5 integrity tests locally |
-| Mono | **53.80 mm** FAIL (threshold 50 unchanged) |
-| Strategy | Prefer newer WP04/06/08; reject wp02/wp01 mono bleed |
+| Tests | integrity + agent usability gates on RC |
 
 ## WP08 (video recognition)
 
@@ -113,14 +119,12 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 ## Progress
 
 - [x] WP09: consolidate #9–#16 onto `goal/wp09-integration`
-- [x] Conflict resolution (bootstrap mono + WP04 catalog v2 + WP06 finalize)
-- [x] Local CI parity: unittest + starter regression
-- [x] WP09: `eee5fb0` index **393/393** + CI **50472190119** green
-- [x] WP10: rebase onto WP09 catalog integrity tip
 - [x] RC: wp10 → wp11 → wp14 merged on `goal/release-candidate-99`
-- [x] WP10: catalog index **449** unique rows (no orphans)
 - [x] P7: `docs/FINAL_RELEASE_AUDIT.md` drafted
-- [x] CI green on RC — `validate-motion` **PASS** @ [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) (fix `3a15555`; prior FAIL @ 50491492221)
+- [x] CI green on RC (pre-WP10) — `validate-motion` **PASS** @ `3a15555`
+- [x] WP10: full catalog **3716** on `goal/wp10-perf`
+- [ ] WP10 → RC merge pushed; CI re-run on PR #18
+- [ ] Release notes + remote retest after `main` merge
 
 ## Quality matrix
 
@@ -135,42 +139,29 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Test results
 
-- RC local: `python -m unittest discover` → **132 OK** (4 skipped) @ `/tmp/motion-lib-rc99`
-- `test_catalog_index_integrity` + `test_wp11_agent_usability` → **10 OK**
-- Index: **449/449** unique; rebuilt-index parity OK
+- Post-merge smoke: `python -m unittest discover` + `test_catalog_index_integrity` (pending push)
 
 ## Errors
 
-- None blocking integration. Cherry-picks `f3046eb` / `5919d6f` empty (already on bootstrap).
+- None blocking. PR #20 add/add conflicts on **56** derived triples resolved → wp10-perf.
 
-## Blockers (WP10–14)
+## Blockers (P7)
 
-| WP | Blocker |
+| Blocker | Notes |
 |---|---|
-| P2 | Katulu **visual sign-off** (PENDING_VISUAL_APPROVAL) |
-| P3 | WP08 mono ≤50 mm still FAIL (**53.80**); non-blocking for library RC |
-| P4 | `PRODUCTION_READY` count **0** until visual approval workflow |
-| P5 | CMU/100STYLE full ingest not on RC index yet |
-| P6 | Close/rebase open PRs #9–#17 after RC review |
-| P7 | Merge RC → `main` only after full DoD — see `docs/FINAL_RELEASE_AUDIT.md` |
+| WP08 mono | **53.80 mm** FAIL — document; no threshold gaming |
+| Katulu visual | PENDING_VISUAL_APPROVAL |
+| `PRODUCTION_READY` | **0** by design |
+| `main` merge | After RC CI green + release notes + remote retest |
 
 ## Next step
 
-Complete or document WP10 gap; release notes + remote retest on publish branch. No merge to `main`.
+Push RC tip; wait CI; update audit SHA; merge #18 if DoD met (except mono/visual).
+
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T14:10:00Z | validate-motion PASS 50496569322; fix 3a15555 — 56 assets missing derived binaries restored |
-| 2026-12-19T13:14:23Z | STATE.md snapshot refreshed |
-| 2026-12-19T13:15:00Z | P7 PREP: `FINAL_RELEASE_AUDIT.md` + STATE; branch `goal/final-audit-draft` |
-| 2026-12-19T13:12:00Z | RC tip `f508d58`; validate-motion FAIL on PR #18; wp13/wp14 PASS |
-| 2026-12-19T13:05:00Z | Merge wp14-e2e (wp12+wp13+wp14); cli fetch from wp14 |
-| 2026-12-19T13:02:00Z | Merge wp11; kept WP10 index 449/449 |
-| 2026-12-19T13:00:00Z | RC base wp09 + ff wp10 @ `bfcdee3` |
-| 2026-12-19T10:00:00Z | WP10: index 449/449 on `goal/wp10-complete` |
-| 2026-12-19T09:50:00Z | WP10: rebase complete onto `eee5fb0`; batch script started |
-| 2026-12-19T09:48:00Z | WP10: rebase onto `eee5fb0`; keep rebuilt index 449/449 |
-| 2026-12-19T09:45:30Z | WP09: pushed `eee5fb0`; CI 50472190119 success |
-| 2026-12-19T09:40:00Z | WP10: mono halted by coordinator; partial ACCAD/quaternius pushed `6b671d1` |
-| 2026-12-19T09:06:26Z | (prior) WP08 PARTIAL mono 53.80 on bootstrap |
+| 2026-12-19T22:55:00Z | Merging `goal/wp10-perf` → RC; wp10 index **3716**; 56 asset conflicts → theirs |
+| 2026-12-19T14:10:00Z | validate-motion PASS 50496569322; fix 3a15555 |
+| 2026-12-19T13:15:00Z | P7 PREP: `FINAL_RELEASE_AUDIT.md` |

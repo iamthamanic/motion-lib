@@ -6,8 +6,10 @@ Location: motionlib/batch_ingest.py
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -23,14 +25,55 @@ def _state_path(cache_dir: Path, source: str) -> Path:
 
 
 def _load_state(path: Path) -> dict[str, Any]:
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf8"))
-    return {"done": {}, "failed": {}}
+    path = Path(path)
+    if not path.is_file():
+        return {"done": {}, "failed": {}}
+    with path.open("r", encoding="utf8") as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        try:
+            return json.loads(f.read() or "{}")
+        except json.JSONDecodeError:
+            return {"done": {}, "failed": {}}
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def _save_state(path: Path, state: dict[str, Any]) -> None:
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf8")
+    if not path.exists():
+        path.write_text(json.dumps({"done": {}, "failed": {}}, indent=2) + "\n", encoding="utf8")
+    with path.open("r+", encoding="utf8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            raw = f.read()
+            on_disk = json.loads(raw) if raw.strip() else {"done": {}, "failed": {}}
+            for key in ("done", "failed"):
+                state.setdefault(key, {})
+                if isinstance(on_disk.get(key), dict):
+                    state[key] = {**on_disk[key], **state[key]}
+            f.seek(0)
+            f.truncate()
+            f.write(json.dumps(state, indent=2) + "\n")
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def _done_by_original_id(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Map source original_id → done row (avoids re-fetch on resume)."""
+    out: dict[str, dict[str, Any]] = {}
+    for checksum, meta in (state.get("done") or {}).items():
+        if not isinstance(meta, dict):
+            continue
+        oid = meta.get("original_id")
+        if not oid:
+            continue
+        row = {**meta, "sha256": checksum}
+        out[str(oid)] = row
+        # CMU stores cmu:subject::filename while discover yields cmu:filename stems.
+        base = str(oid).split("::", 1)[0]
+        out.setdefault(base, row)
+    return out
 
 
 def run_source(
@@ -76,6 +119,7 @@ def run_source(
         report.notes.extend(prep_notes)
     items = list(connector.discover(cache_dir))
     report.available = len(items)
+    done_by_id = _done_by_original_id(state) if (resume and skip_unchanged) else {}
     if not items:
         report.blocked_reason = (
             f"No items discovered for {source}. "
@@ -89,6 +133,15 @@ def run_source(
         return out
 
     def handle(item):
+        if done_by_id:
+            prior = done_by_id.get(item.original_id)
+            if prior:
+                return {
+                    "status": "skipped_unchanged",
+                    "id": item.original_id,
+                    "sha256": prior.get("sha256"),
+                    "existing": prior,
+                }
         local = None
         try:
             fetched = connector.fetch(item, cache_dir)
@@ -111,7 +164,11 @@ def run_source(
         result = process_source_file(
             local,
             provenance=prov,
-            features={"storypipe_hooks": True, "allow_quarantine_process": True},
+            features={
+                "storypipe_hooks": True,
+                "allow_quarantine_process": True,
+                "skip_derived_interchange": os.getenv("MOTIONLIB_LEAN_IMPORT", "1") == "1",
+            },
             dest_lib=dest_lib,
             library_index_root=library_root,
             semantic=semantic and bool(os.environ.get("OLLAMA_API_KEY")),
@@ -124,18 +181,32 @@ def run_source(
             "result": result,
         }
 
-    results = []
-    if workers <= 1:
-        for item in items:
-            results.append(handle(item))
-    else:
-        with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = {ex.submit(handle, it): it for it in items}
-            for fut in as_completed(futs):
-                results.append(fut.result())
+    if done_by_id and items:
+        pending = [it for it in items if it.original_id not in done_by_id]
+        skipped_n = len(items) - len(pending)
+        if skipped_n:
+            report.duplicates += skipped_n
+            report.notes.append(f"resume: skipped {skipped_n} already ingested by original_id")
+        items = pending
 
-    for row in results:
-        report.items.append(row)
+    state_lock = threading.Lock()
+
+    def _slim_item_row(row: dict[str, Any]) -> dict[str, Any]:
+        entry = {k: row[k] for k in ("status", "id", "sha256", "error") if k in row}
+        res = row.get("result") or {}
+        if isinstance(res, dict):
+            entry["clips_identified"] = res.get("clips_identified")
+            entry["processed_ids"] = [
+                p.get("id") for p in (res.get("processed") or []) if p.get("id")
+            ]
+            entry["duplicates_count"] = len(res.get("duplicates") or [])
+            entry["tech_failed_count"] = len(res.get("tech_failed") or [])
+        if row.get("status") == "skipped_unchanged":
+            entry["existing"] = row.get("existing")
+        return entry
+
+    def record_row(row: dict[str, Any]) -> None:
+        report.items.append(_slim_item_row(row))
         st = row.get("status")
         if st == "ok":
             report.downloaded += 1
@@ -159,8 +230,17 @@ def run_source(
             state.setdefault("failed", {})[row.get("id", "?")] = row.get("error") or st
         elif st == "dry_run":
             report.notes.append(f"dry_run {row['id']}")
+        with state_lock:
+            _save_state(state_file, state)
 
-    _save_state(state_file, state)
+    if workers <= 1:
+        for item in items:
+            record_row(handle(item))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(handle, it): it for it in items}
+            for fut in as_completed(futs):
+                record_row(fut.result())
     out = {
         **report.to_dict(),
         "secrets_needed": _secrets_needed(source),

@@ -133,6 +133,8 @@ def collect_candidate_ids(import_report: dict[str, Any]) -> list[str]:
                 for entry in (item.get("result") or {}).get("processed") or []:
                     if entry.get("id"):
                         ids.append(str(entry["id"]))
+                for aid in item.get("processed_ids") or []:
+                    ids.append(str(aid))
     return list(dict.fromkeys(ids))
 
 

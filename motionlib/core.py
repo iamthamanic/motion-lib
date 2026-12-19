@@ -84,6 +84,15 @@ REQUIRED_PACKAGE_FILES = frozenset(
     }
 )
 
+# WP10-PERF: lean rig imports — derived interchange generated on demand.
+LEAN_PACKAGE_FILES = frozenset(
+    {
+        "motion.json",
+        "validation.json",
+        "contacts.json",
+    }
+)
+
 
 def file_digests(path: Path, *, exclude: set[str] | frozenset[str] | None = None) -> dict[str, str]:
     """SHA-256 digests for package files. Never includes manifest.json."""
@@ -314,9 +323,10 @@ def write_motion(
         rotations=np.asarray(q).round(7).tolist(),
     )
     save(path / "motion.json", motion)
-    glb(path / "motion.glb", root, q, fps)
-    bvh(path / "motion.bvh", root, q, fps)
-    frames_video(path / "preview.mp4", pts, fps)
+    if not features.get("skip_derived_interchange"):
+        glb(path / "motion.glb", root, q, fps)
+        bvh(path / "motion.bvh", root, q, fps)
+        frames_video(path / "preview.mp4", pts, fps)
     jump_n = count_jumps(pts, fps)
     contact_stats = summarize_contacts(contacts)
     from .quality_status import map_validation_report_status
@@ -369,6 +379,8 @@ def write_motion(
         # manifest.json must never appear in files digests (circular checksum).
         files=file_digests(path),
     )
+    if features.get("skip_derived_interchange"):
+        m["package"] = {**(m.get("package") or {}), "profile": "lean"}
     if features.get("mode"):
         m["mode"] = features["mode"]
     save(path / "manifest.json", m)
@@ -381,7 +393,9 @@ def validate(path):
     if "manifest.json" in m.get("files", {}):
         raise ValueError("manifest.json darf keine eigene Prüfsumme enthalten")
     top_files = {k for k in m["files"] if "/" not in k}
-    if not REQUIRED_PACKAGE_FILES <= top_files:
+    profile = (m.get("package") or {}).get("profile") or "full"
+    required = LEAN_PACKAGE_FILES if profile == "lean" else REQUIRED_PACKAGE_FILES
+    if not required <= top_files:
         raise ValueError("Paket unvollständig")
     for k, h in m["files"].items():
         if k == "manifest.json":
