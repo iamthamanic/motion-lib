@@ -339,19 +339,32 @@ def apply_limb_dir_blend(
     *,
     wrist_alpha: float = 0.2,
     ankle_alpha: float = 0.2,
+    elbow_alpha: float = 0.0,
 ) -> np.ndarray:
-    """Blend end-effector toward ``src`` bone directions, keeping local lengths.
+    """Blend limbs toward ``src`` bone directions, keeping local lengths.
 
-    Offline 2026-12-19 with bone-scale: MixSTE forearm α=0.2 + shank α=0.2
-    and ensemble wrist_mp=0.4 → proxy ~61.11 mm (thresholds unchanged).
+    Offline 2026-12-19: MixSTE forearm/shank α=0.15 + elbow α=0.25 with
+    cam postlimb → proxy ~60.32 mm (thresholds unchanged).
     """
     w = np.asarray(world20, float)
     s = np.asarray(src20, float)
     if len(w) != len(s):
         return world20
     out = w.copy()
+    ea = float(elbow_alpha)
     wa = float(wrist_alpha)
     aa = float(ankle_alpha)
+    if ea > 0:
+        for el, sh in ((6, 5), (10, 9)):
+            alt = out.copy()
+            for t in range(len(out)):
+                d = s[t, el] - s[t, sh]
+                dn = float(np.linalg.norm(d))
+                if dn < 1e-6:
+                    continue
+                bl = float(np.linalg.norm(out[t, el] - out[t, sh]))
+                alt[t, el] = out[t, sh] + (d / dn) * max(bl, 1e-4)
+            out[:, el] = (1.0 - ea) * out[:, el] + ea * alt[:, el]
     if wa > 0:
         for wr, el in ((7, 6), (11, 10)):
             alt = out.copy()

@@ -825,16 +825,19 @@ def analyze(src, features, progress):
 
                 wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.15))
                 an_a = float(features.get("pose2sim_limb_dir_ankle", 0.15))
-                if wr_a > 0 or an_a > 0:
+                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.25))
+                if wr_a > 0 or an_a > 0 or el_a > 0:
                     corrected = apply_limb_dir_blend(
                         corrected,
                         lift_mix20,
                         wrist_alpha=wr_a,
                         ankle_alpha=an_a,
+                        elbow_alpha=el_a,
                     )
                     frames[0]["pose2sim_limb_dir"] = True
                     frames[0]["pose2sim_limb_dir_wrist"] = wr_a
                     frames[0]["pose2sim_limb_dir_ankle"] = an_a
+                    frames[0]["pose2sim_limb_dir_elbow"] = el_a
             # Light temporal smooth on wrists, then Trial_2 post-limb Ridge.
             wrist_sig = float(features.get("pose2sim_wrist_smooth", 1.25))
             if wrist_sig > 0 and len(corrected) > 2:

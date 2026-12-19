@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:20:57Z |
+| Updated (UTC) | 2026-12-19T04:21:13Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `e8d7673c22a89c107c3289319b04e72528e37a06` |
+| HEAD | `a263d16c26ef6a975b6d72796278f9475b8ba26b` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | postlimbcam 60.46 recorded |
 
 ## Current task
 
-postlimbcam 60.46; keep attacking
+elbow dir full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,7 @@ cut below 60.46 toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:21:13Z | WIP: elbow MixSTE dir α0.25; proxy~60.32; starting full bench |
 | 2026-12-19T04:20:57Z | heartbeat: best 60.46 postlimbcam; joint/cam-shrink probes |
 | 2026-12-19T04:20:48Z | postlimbcam full: mono 60.46 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:17:03Z | WIP: cam postlimb heads s=0.12; proxy~60.69; starting full bench |
