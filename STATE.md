@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:36:53Z |
-| Branch | `feature/motion-library-bootstrap` |
-| HEAD | `83f4b661960fb53db1a36ce64aec1fd736397d33` |
+| Updated (UTC) | 2026-12-19T07:49:22Z |
+| Branch | `goal/wp01-wp03-quality` |
+| HEAD | `542400f18cafef89376937b6b2d7d75513dbd16b` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-ablating soft_ik/wrist; hunting tips
+ankle+wrist Zamp; full bench
 ## Progress
 
 - [x] zamp 54.43 new best
@@ -47,11 +47,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-zamp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-ablate results; next free tip method
+full bench tipz; keep hunting
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T07:49:22Z | WIP: ankle Zamp (0.05,-0.05,0.10,0.15) + wrist Zamp; fullingest ~54.07; starting full bench |
 | 2026-12-19T07:36:53Z | heartbeat: best 54.43 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
 | 2026-12-19T07:25:03Z | zamp full: mono 54.43 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T07:21:22Z | WIP: wrist Z amplify (0,0,0.15,0.15) fullingest -0.30mm; starting full real_benchmark |
