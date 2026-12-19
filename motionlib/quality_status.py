@@ -1,7 +1,10 @@
-"""Distinct library motion quality lifecycle statuses (WP03).
+"""Distinct library motion quality lifecycle statuses (WP03 / WP11 three tiers).
 
-Statuses: IMPORTED → TECHNICALLY_VALIDATED → PRODUCTION_READY / PENDING_VISUAL_APPROVAL,
-or QUARANTINED / FAIL. Do not conflate with acceptance PASS/FAIL/NOT_TESTED.
+Lifecycle: IMPORTED → TECHNICALLY_VALIDATED → SERIES_CANDIDATE → PRODUCTION_READY,
+or QUARANTINED / FAIL. Legacy ``PENDING_VISUAL_APPROVAL`` / ``needs_review`` map to
+``SERIES_CANDIDATE`` (automated render path without simulated ``visual_approved``).
+
+Do not conflate with acceptance PASS/FAIL/NOT_TESTED.
 Location: motionlib/quality_status.py
 """
 
@@ -11,6 +14,7 @@ from typing import Any
 
 IMPORTED = "IMPORTED"
 TECHNICALLY_VALIDATED = "TECHNICALLY_VALIDATED"
+SERIES_CANDIDATE = "SERIES_CANDIDATE"
 PRODUCTION_READY = "PRODUCTION_READY"
 PENDING_VISUAL_APPROVAL = "PENDING_VISUAL_APPROVAL"
 QUARANTINED = "QUARANTINED"
@@ -20,6 +24,7 @@ ALL_STATUSES = frozenset(
     {
         IMPORTED,
         TECHNICALLY_VALIDATED,
+        SERIES_CANDIDATE,
         PRODUCTION_READY,
         PENDING_VISUAL_APPROVAL,
         QUARANTINED,
@@ -34,9 +39,10 @@ def _norm_legacy(status: str | None) -> str | None:
     if not status:
         return None
     s = str(status).strip()
-    if s == _LEGACY_NEEDS_REVIEW:
-        return PENDING_VISUAL_APPROVAL
-    return s.upper().replace("-", "_").replace(" ", "_")
+    norm = s.upper().replace("-", "_").replace(" ", "_")
+    if s == _LEGACY_NEEDS_REVIEW or norm == PENDING_VISUAL_APPROVAL:
+        return SERIES_CANDIDATE
+    return norm
 
 
 def technical_checks(validation: dict[str, Any]) -> dict[str, Any]:
@@ -48,7 +54,6 @@ def technical_checks(validation: dict[str, Any]) -> dict[str, Any]:
     )
     below = list(validation.get("below_floor") or [])
     fk_max = validation.get("fk_max_error_m")
-    # solve() vs raw mocap points; motion acceptance uses FK trajectory smoothness.
     fk_bad = fk_max is not None and float(fk_max) > 1.25
     return {
         "implausible_joint_jumps": jumps,
@@ -67,6 +72,7 @@ def classify_quality_status(
     prior: str | None = None,
 ) -> str:
     """Assign a single catalog status from validation + optional acceptance."""
+    _ = prior
     pub = publication or {}
     if pub.get("visibility") == "quarantine" or pub.get("status") == "quarantine":
         return QUARANTINED
@@ -75,24 +81,12 @@ def classify_quality_status(
     if not tech["passed"]:
         return FAIL
 
-    # Series pipeline queue: explicit flag only (never inferred from legacy needs_review).
-    if (
-        tech["passed"]
-        and acceptance_passed is True
-        and pub.get("visual_review_required")
-        and not visual_approved
-    ):
-        return PENDING_VISUAL_APPROVAL
-
-    if prior in (PRODUCTION_READY, PENDING_VISUAL_APPROVAL) and visual_approved:
-        if acceptance_passed is True:
-            return PRODUCTION_READY
-        return PENDING_VISUAL_APPROVAL
-
     if acceptance_passed is True and visual_approved:
         return PRODUCTION_READY
 
-    # Tech-clean imports without full production acceptance stay validated, not releasable.
+    if acceptance_passed is True and not visual_approved:
+        return SERIES_CANDIDATE
+
     if tech["passed"]:
         return TECHNICALLY_VALIDATED
 
@@ -100,13 +94,22 @@ def classify_quality_status(
 
 
 def is_production_selectable(status: str | None) -> bool:
-    """Catalog / StoryPipe gate: only explicit production-ready assets."""
     return _norm_legacy(status) == PRODUCTION_READY
 
 
+def is_series_candidate_selectable(status: str | None) -> bool:
+    return _norm_legacy(status) == SERIES_CANDIDATE
+
+
 def is_development_selectable(status: str | None) -> bool:
-    """Agent dev path: technically validated motions (not series production)."""
     return _norm_legacy(status) == TECHNICALLY_VALIDATED
+
+
+def usage_tier(status: str | None) -> str | None:
+    s = _norm_legacy(status)
+    if s in (TECHNICALLY_VALIDATED, SERIES_CANDIDATE, PRODUCTION_READY):
+        return s
+    return None
 
 
 def map_validation_report_status(
@@ -115,9 +118,14 @@ def map_validation_report_status(
     publication: dict[str, Any] | None = None,
     source_engine: str | None = None,
 ) -> str:
-    """Status string stored on validation.json for imports and reprocess."""
     prior = _norm_legacy(validation.get("status"))
-    if source_engine == "motionlib-importer" and prior in (None, IMPORTED, PENDING_VISUAL_APPROVAL, _LEGACY_NEEDS_REVIEW):
+    if source_engine == "motionlib-importer" and prior in (
+        None,
+        IMPORTED,
+        SERIES_CANDIDATE,
+        PENDING_VISUAL_APPROVAL,
+        _LEGACY_NEEDS_REVIEW,
+    ):
         prior = None
     return classify_quality_status(
         validation,

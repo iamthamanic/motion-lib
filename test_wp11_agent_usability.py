@@ -9,7 +9,7 @@ from pathlib import Path
 
 from motionlib import catalog
 from motionlib.catalog_quality import audit_library, quality_status_counts
-from motionlib.quality_status import PRODUCTION_READY, TECHNICALLY_VALIDATED
+from motionlib.quality_status import PRODUCTION_READY, SERIES_CANDIDATE, TECHNICALLY_VALIDATED
 
 
 class CatalogSearchPaths(unittest.TestCase):
@@ -26,6 +26,13 @@ class CatalogSearchPaths(unittest.TestCase):
                     "intensity": 0.5,
                     "duration_s": 2.0,
                 },
+                {
+                    "id": "series",
+                    "description": "punch gesture",
+                    "quality_status": SERIES_CANDIDATE,
+                    "body_regions": ["hands"],
+                    "duration_s": 1.5,
+                },
                 {"id": "fail", "description": "broken", "quality_status": "FAIL"},
             ],
         }
@@ -39,6 +46,17 @@ class CatalogSearchPaths(unittest.TestCase):
         hits = catalog.search_index(self._idx(), "wave", filters=flt)
         self.assertEqual([h["id"] for h in hits], ["dev"])
 
+    def test_series_path_non_empty_without_production_ready(self):
+        flt = catalog.CatalogFilter(
+            quality_status=[SERIES_CANDIDATE],
+            series_candidate_only=True,
+            production_only=False,
+        )
+        hits = catalog.search_index(self._idx(), "punch", filters=flt)
+        self.assertEqual([h["id"] for h in hits], ["series"])
+        prod = catalog.search_index(self._idx(), "", production_only=True)
+        self.assertEqual(prod, [])
+
 
 class QualityAuditSmoke(unittest.TestCase):
     def test_audit_golden_subset(self):
@@ -50,8 +68,7 @@ class QualityAuditSmoke(unittest.TestCase):
         self.assertEqual(report["asset_count"], len(list((lib / "assets").glob("*/manifest.json"))))
         self.assertIn("counts_by_status", report)
         counts = report["counts_by_status"]
-        self.assertGreater(counts.get(TECHNICALLY_VALIDATED, 0), 0)
-        # No invented production-ready without human visual_approved.
+        self.assertGreater(counts.get(SERIES_CANDIDATE, 0), 0)
         self.assertEqual(counts.get(PRODUCTION_READY, 0), 0)
 
 

@@ -15,12 +15,13 @@ from motionlib.core import write_motion
 from motionlib.golden import sample
 from motionlib.quality_status import (
     FAIL as Q_FAIL,
-    PENDING_VISUAL_APPROVAL,
     PRODUCTION_READY,
+    SERIES_CANDIDATE,
     TECHNICALLY_VALIDATED,
     classify_quality_status,
     is_development_selectable,
     is_production_selectable,
+    is_series_candidate_selectable,
     technical_checks,
 )
 from motionlib.tech_validate import measure_motion_acceptance, validate_asset, validate_package_integrity
@@ -47,15 +48,16 @@ class QualityStatusTests(unittest.TestCase):
 
     def test_development_selectable_gate(self):
         self.assertTrue(is_development_selectable(TECHNICALLY_VALIDATED))
-        self.assertFalse(is_development_selectable(PENDING_VISUAL_APPROVAL))
+        self.assertFalse(is_development_selectable(SERIES_CANDIDATE))
 
-    def test_visual_review_required_queue_not_simulated_approval(self):
+    def test_series_candidate_without_visual_approval(self):
         v = {"jump_count": 0, "below_floor": [], "fk_max_error_m": 0.05}
         pub = {"visual_review_required": True}
         self.assertEqual(
             classify_quality_status(v, publication=pub, acceptance_passed=True),
-            PENDING_VISUAL_APPROVAL,
+            SERIES_CANDIDATE,
         )
+        self.assertTrue(is_series_candidate_selectable(SERIES_CANDIDATE))
         self.assertEqual(
             classify_quality_status(
                 v, publication=pub, acceptance_passed=True, visual_approved=True
