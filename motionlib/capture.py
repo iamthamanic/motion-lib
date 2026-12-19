@@ -1393,7 +1393,6 @@ def analyze(src, features, progress):
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
 
                         if features.get("pose2sim_tip_ema", True):
-                            import numpy as np
                             from scipy.ndimage import gaussian_filter1d
 
                             _sig = float(features.get("pose2sim_tip_ema_sigma", 0.85))
