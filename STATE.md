@@ -6,31 +6,30 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:49:22Z |
+| Updated (UTC) | 2026-12-19T08:11:53Z |
 | Branch | `goal/wp01-wp03-quality` |
-| HEAD | `542400f18cafef89376937b6b2d7d75513dbd16b` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | elbowdir 60.16 recorded |
+| Working tree | tipz 54.27 recorded |
 
 ## Current task
 
 ankle+wrist Zamp; full bench
 ## Progress
 
-- [x] zamp 54.43 new best
+- [x] zamp 54.27 new best
 ## Quality matrix
 
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **54.43 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **54.27 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-zamp.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-tipz.json`.
 
 ## Test results
 
@@ -52,9 +51,10 @@ full bench tipz; keep hunting
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:11:53Z | tipz full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T07:49:22Z | WIP: ankle Zamp (0.05,-0.05,0.10,0.15) + wrist Zamp; fullingest ~54.07; starting full bench |
-| 2026-12-19T07:36:53Z | heartbeat: best 54.43 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
-| 2026-12-19T07:25:03Z | zamp full: mono 54.43 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T07:36:53Z | heartbeat: best 54.27 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
+| 2026-12-19T07:25:03Z | zamp full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T07:21:22Z | WIP: wrist Z amplify (0,0,0.15,0.15) fullingest -0.30mm; starting full real_benchmark |
 | 2026-12-19T07:14:09Z | restore full mono 54.57 multicam 21.27; elbowdrag rejected 70.28; full-path tip sweeps running |
 | 2026-12-19T07:05:01Z | elbowdrag full 70.28 WORSE than wristmlp 54.57; reverted defaults+wiring; rebench restore |
