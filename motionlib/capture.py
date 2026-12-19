@@ -1021,6 +1021,7 @@ def analyze(src, features, progress):
                     or features.get("pose2sim_postlimb_residual", True)
                     or features.get("pose2sim_shoulder_dir", True)
                     or features.get("pose2sim_extremity_residual", True)
+                    or features.get("pose2sim_tip_length", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True

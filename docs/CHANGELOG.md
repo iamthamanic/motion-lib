@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Tip length snap (forearm/shank α0.5): real mono **54.82 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-tiplen.json`.
 - Aniso residual 0.08/0.12 + bone/sh per-cam: real mono **55.24 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-anisobone.json`.
 - Per-cam wrist_mp + postpca CS: real mono **55.38 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-wristcam.json`.
 - PCA α=0.75 + soft-IK n=12: real mono **55.73 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-pca75.json`.

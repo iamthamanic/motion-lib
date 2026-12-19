@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:41:51Z |
+| Updated (UTC) | 2026-12-19T06:45:42Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `289804fbfd7d4bbc8d5a9072529675d6a806b843` |
+| HEAD | `3b7f18b71ba7d6ea440de2d59a4866c5435d150a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-tiplen snap af0.5/as0.5 full bench
+tiplen 54.82 new best; keep hunting tips
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ tiplen snap af0.5/as0.5 full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **55.24 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **54.82 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-anisobone.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-tiplen.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-anisobone.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 55.24 mm (anisobone). Do not loosen.
+Real mono ≤50: best honest 54.82 mm (tiplen). Do not loosen.
 ## Next step
 
-full real_benchmark tiplen; keep hunting if FAIL
+more tip geometry / free lifts; keep hunting to ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:45:42Z | tiplen full: mono 54.82 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:41:51Z | WIP: tip length snap forearm/shank α0.5 proxy~53.78; starting full bench |
 | 2026-12-19T06:37:04Z | heartbeat: best 55.24 anisobone; elmpvp/VP-FT/tipRidge-T2 rejected; probing RTMPose-L+VitPose with detector |
 | 2026-12-19T06:32:17Z | elmpvp full 55.40 WORSE than anisobone 55.24; reverted elbow_mp+vp_wr; best remains 55.24 |
