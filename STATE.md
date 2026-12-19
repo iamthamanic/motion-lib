@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T22:26:36Z |
+| Updated (UTC) | 2026-12-19T22:31:09Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipua NEW BEST 53.421; tipua2 FULL
+tipua2 rejected; restore tipua; tipthigh FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T22:31:09Z | tipua 53.421 best; tipua2 worse; thigh alpha cam0/3 |
 | 2026-12-19T22:26:36Z | tipua 53.421 FAIL (new best); af 0.70 + au 0.50/0.45 |
 | 2026-12-19T22:20:29Z | tipua 53.421 FAIL (new best); af 0.70 + au 0.50/0.45 |
 | 2026-12-19T22:15:23Z | tipfore 53.424 best; forearm 0.75 + upperarm cam0/3 |
