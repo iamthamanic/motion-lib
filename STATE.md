@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:48:33Z |
+| Updated (UTC) | 2026-12-19T23:49:47Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ensft6 rejected; ensft72 FULL
+ensft72 rejected; restore ensft5; magank3 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -48,7 +48,7 @@ ensft6 rejected; ensft72 FULL
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.415 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.20 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:49:47Z | ensft5 53.197 best; ankle MAG 0.38/0.05 with FT stack |
 | 2026-12-19T23:48:33Z | studio: Upload|Library header tabs in index.html |
 | 2026-12-19T23:45:36Z | ensft5 53.197 best; probe FT 0.72/0.55 |
 | 2026-12-19T23:40:31Z | ensft5 53.197 FAIL (new best); FT 0.78/0.60 |
