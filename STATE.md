@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:51:01Z |
+| Updated (UTC) | 2026-12-19T05:52:12Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `57f841ec70f43d750ae619912e3cf8916dfb0294` |
+| HEAD | `b1db954ae12241fdfd80714a117feb9f44df10c7` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-enscam 56.30 recorded
+wrist/ankle/sigma/post_w retune
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-continue mono ≤50
+full bench retune4
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:52:12Z | WIP: wrist0.35 ankle0.15 sigma1.1 post_w0.48 proxy~55.08; starting full bench |
 | 2026-12-19T05:51:01Z | enscam full: mono 56.30 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:47:20Z | WIP: per-cam ens weights + soft-IK; proxy~55.14; starting full bench |
 | 2026-12-19T05:42:32Z | softikcam full: mono 56.63 FAIL multicam 21.27 PASS (new best) |

@@ -614,7 +614,8 @@ def analyze(src, features, progress):
                         )
                         # Ankle/wrist blend toward MediaPipe.
                         # Offline 2026-12-19 bonescale+dir: wrist_w=0.4 → ~61.11 proxy.
-                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
+                        # Offline 2026-12-19 enscam: ankle 0.15 / wrist 0.35 → proxy ~55.08.
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.15))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
@@ -622,7 +623,7 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.42))
+                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.35))
                         if wrist_w > 0:
                             for j in (7, 11):
                                 blended[:, j] = (
@@ -801,7 +802,7 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
             # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.55))
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.48))
             post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
