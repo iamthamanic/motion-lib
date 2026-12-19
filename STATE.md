@@ -18,7 +18,7 @@
 |---|---|
 | Updated (UTC) | 2026-12-19T09:18:00Z |
 | Branch | `goal/wp09-integration` |
-| HEAD | `98c7b15` |
+| HEAD | `394f2c0` |
 | PR | Coordinator: merge integration; open #9–#16 |
 | Working tree | WP09 integration complete (local tests green) |
 
