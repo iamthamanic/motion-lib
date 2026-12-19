@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:38:02Z |
+| Updated (UTC) | 2026-12-19T03:38:16Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `c1ac8f0c98b96403fd890507a21ef0ef692b5c98` |
+| HEAD | `1b84328792ee7854525517435115e309dd32b25f` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-shrink15 full 64.16 FAIL; continue
+aniso sxy0.1 sz0.15; full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -53,6 +53,7 @@ keep cutting mono below 64.16
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:38:16Z | WIP: aniso residual sxy=0.10 sz=0.15 proxy~64.26; starting full bench |
 | 2026-12-19T03:38:02Z | shrink15 full: mono 64.16 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:35:49Z | WIP: pose2sim_residual_shrink 0.15 proxy~64.43; starting full bench |
 | 2026-12-19T03:35:34Z | pca07 full: mono 65.14 FAIL multicam 21.27 PASS (new best) |
