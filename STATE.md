@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:19:10Z |
+| Updated (UTC) | 2026-12-19T23:23:07Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ensmix rejected; ensft FULL
+ensft NEW BEST 53.351; ensft2 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:23:07Z | ensft 53.351 FAIL (new best); FT 0.42/0.25 next |
 | 2026-12-19T23:19:10Z | bone110 53.415 best; MixSTE mix worse; raise FT weight cam0/3 |
 | 2026-12-19T23:14:56Z | bone110 53.415 best; MixSTE mix_f cam0/3 raised |
 | 2026-12-19T23:10:34Z | bone110 53.415 best; probe 1.15 |
