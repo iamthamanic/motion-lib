@@ -6,6 +6,7 @@
 
 | Field | Value |
 |---|---|
+| 2026-12-19T12:09:22Z | az2 FULL mono 53.616 FAIL multicam 21.27 PASS (new best; ankle Zamp2) |
 | 2026-12-19T11:48:52Z | sik16 FULL mono 53.703 FAIL multicam 21.27 PASS (≈softtip; keep iters=16) |
 | 2026-12-19T11:07:57Z | softtip FULL mono 53.705 FAIL multicam 21.27 PASS (new best; soft_ik tip_w cam0/1) |
 | 2026-12-19T10:04:22Z | magank FULL mono 53.734 FAIL multicam 21.27 PASS (new best; MAG27 ankle limb_dir) |
@@ -18,10 +19,10 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T11:49:09Z |
+| Updated (UTC) | 2026-12-19T12:09:22Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | sik16 53.70 best |
+| Working tree | az2 53.62 new best |
 
 ## Current task
 
@@ -47,7 +48,7 @@ ankle Zamp2; full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.70 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.62 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |

@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Ankle Z amplify pass-2 (per-cam -0.05/-0.05/0.10/-0.05): real mono **53.62 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-az2.json`.
 - Soft-IK iters=16 on softtip stack: real mono **53.70 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-sik16.json`.
 - Soft-IK tip_w cam0/1 (8/6) on magank: real mono **53.70 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softtip.json`.
 - MAG-27 ankle limb_dir (per-cam 0.3/0.2/0.1/0): real mono **53.73 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-magank.json`.
