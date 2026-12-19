@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:02:15Z |
+| Updated (UTC) | 2026-12-19T04:03:21Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `36be896f4f6001123df21316375f30726fef0ab7` |
+| HEAD | `53b775e810153db98ec66de92ccdb35505e58d39` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | limbdir 61.22 recorded |
 
 ## Current task
 
-limbdir 61.22; next free mono attacks
+retune limbdir/ft/wmp full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,7 @@ keep cutting below 61.22 toward ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:03:21Z | WIP: retune limb-dir 0.15 + ft0.28 + wmp0.42 proxy~61.05; starting full bench |
 | 2026-12-19T04:02:15Z | limbdir full: mono 61.22 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:58:24Z | WIP: wrist_mp=0.4 + MixSTE limb-dir fore/ankle 0.2; proxy~61.11; starting full bench |
 | 2026-12-19T03:57:54Z | heartbeat: best 61.41 bonescale; RTMW/DA/VP-FT/temporal residual rejected; searching |

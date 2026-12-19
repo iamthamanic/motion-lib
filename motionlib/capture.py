@@ -526,7 +526,7 @@ def analyze(src, features, progress):
                                 and len(placed) == 4
                             ):
                                 w_ft = float(
-                                    features.get("motionbert_ft_weight", 0.25)
+                                    features.get("motionbert_ft_weight", 0.28)
                                 )
                                 rem = max(1e-6, 1.0 - w_mp - w_ft)
                                 # Place lifts in used_names order: mix, mb81, vp, ft
@@ -589,7 +589,7 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.40))
+                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.42))
                         if wrist_w > 0:
                             for j in (7, 11):
                                 blended[:, j] = (
@@ -823,8 +823,8 @@ def analyze(src, features, progress):
             ):
                 from .pose2sim_residual import apply_limb_dir_blend
 
-                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.20))
-                an_a = float(features.get("pose2sim_limb_dir_ankle", 0.20))
+                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.15))
+                an_a = float(features.get("pose2sim_limb_dir_ankle", 0.15))
                 if wr_a > 0 or an_a > 0:
                     corrected = apply_limb_dir_blend(
                         corrected,
