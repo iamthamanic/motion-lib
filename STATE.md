@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:14:09Z |
+| Updated (UTC) | 2026-12-19T05:17:48Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `865e391ecf22d59d46b494de4bc7cc72af29466a` |
+| HEAD | `94a44c14ac883f54e8764c54e6b45ff5861aafdf` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-retune3 57.91 recorded
+ens2 57.69 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -54,6 +54,7 @@ continue mono ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:17:48Z | ens2 full: mono 57.69 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:14:09Z | WIP: ens MP0.15 FT0.22 Mix0.15 proxy~57.44; starting full bench |
 | 2026-12-19T05:14:01Z | heartbeat: best full 57.91 retune3; ankle/aniso rejected; ens weight sweep |
 | 2026-12-19T05:13:45Z | aniso2 full 58.01 worse than 57.91; reverted aniso+ext shrink; best remains retune3 |

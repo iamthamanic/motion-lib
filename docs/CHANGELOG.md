@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Ensemble MP0.15/FT0.22/Mix0.15: real mono **57.69 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ens2.json`.
 - Post-wrist 0.6 + elbow-dir 0.25: real mono **57.91 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-retune3.json`.
 - Ens σ1.25 + bone α0.55 + wrist σ1.0: real mono **57.95 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-retune2.json`.
 - Postfk cam shrink [0.05,0,0.03,0.02] + per-cam shoulder: real mono **58.24 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postfk03.json`.
