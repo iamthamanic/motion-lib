@@ -8,7 +8,7 @@
 |---|---|
 | Updated (UTC) | 2026-12-19T13:05:00Z |
 | Branch | `goal/wp12-real-render` |
-| HEAD | (see `render_matrix.json` → `git.motion_lib`) |
+| HEAD | `5124e1f` |
 | Task | WP12 real StoryPipe FK renders — **COMPLETE** (local proof) |
 | StoryPipe integration | `integration/motionlib-wp12` @ `91d5228` |
 
