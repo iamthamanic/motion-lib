@@ -158,6 +158,7 @@ if __name__ == "__main__":
                 "pose2sim_wrist_vp_blend": True,
                 "pose2sim_ankle_mag_blend": True,
                 "pose2sim_postzamp_limb_dir": False,
+                "pose2sim_soft_ik_iters": 16,
             }
             if mode == "fast":
                 feats["fast"] = True
