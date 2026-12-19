@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:06:01Z |
+| Updated (UTC) | 2026-12-19T05:09:41Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `cf854da65028980191798aeee27fc51697ab1a6f` |
+| HEAD | `5bd14871d56fb64711c8d254a340110f882c04bb` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ continue mono ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:09:41Z | ankle_mp 0.2 full 57.92 worse than 57.91; reverted to 0.10; continuing |
 | 2026-12-19T05:06:01Z | WIP: ankle_mp 0.2 proxy~57.54; starting full bench |
 | 2026-12-19T05:05:43Z | retune3 full: mono 57.91 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:02:03Z | WIP: post_w0.6 + elbow α0.25 proxy~57.60; starting full bench |
