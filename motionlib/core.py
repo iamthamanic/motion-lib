@@ -379,6 +379,8 @@ def write_motion(
         # manifest.json must never appear in files digests (circular checksum).
         files=file_digests(path),
     )
+    if features.get("skip_derived_interchange"):
+        m["package"] = {**(m.get("package") or {}), "profile": "lean"}
     if features.get("mode"):
         m["mode"] = features["mode"]
     save(path / "manifest.json", m)

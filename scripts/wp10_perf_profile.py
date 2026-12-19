@@ -11,6 +11,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / "benchmarks" / "results" / "wp10-perf"
 
 
