@@ -16,14 +16,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:04:48Z |
+| Updated (UTC) | 2026-12-19T10:46:11Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | magank 53.73 new best |
 
 ## Current task
 
-postzamp limb_dir; full bench
+postzamp rejected 53.86; best magank 53.73
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -69,11 +69,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
 ## Next step
 
-Merge goal/* PRs to main via coordinator
+next free mono tip method
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T10:46:11Z | postzamp FULL 53.864 WORSE than magank 53.73; disabled; keep hunting wrists |
 | 2026-12-19T10:04:48Z | magank 53.73 best; postzamp elb+vpw+mw proxy~52.37; starting full |
 | 2026-12-19T09:22:36Z | T2 wrist rejected; MAG27 ankle proxy~52.69; starting full |
 | 2026-12-19T09:22:04Z | T2 wrist ridge hurts SP (domain gap T2~200mm); vpwri noop; best kneesho 53.80; next MAG27 ankle dir |

@@ -1315,7 +1315,7 @@ def analyze(src, features, progress):
                         # Extra MixSTE elbow + VP/MixSTE wrist limb_dir after MAG ankles.
                         # Offline 2026-12-19 magank FK: elb(0.3,0,0,0.15)+vpw(0.15,0.2,0,0.1)
                         # +mw(0,0,0.05,0.2) → proxy ~52.37 mm (thresholds unchanged).
-                        if features.get("pose2sim_postzamp_limb_dir", True):
+                        if features.get("pose2sim_postzamp_limb_dir", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
                             _el = features.get("pose2sim_postzamp_elbow_cam")
