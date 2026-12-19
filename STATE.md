@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T15:00:54Z |
+| Updated (UTC) | 2026-12-19T15:40:17Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-postw rejected; magwri2b FULL (0.28/0.08)
+magwri2b NEW BEST 53.44; tip_ema FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T15:40:17Z | magwri2b 53.442 FAIL (new best); tip gaussian EMA next |
 | 2026-12-19T15:00:54Z | postw 53.47 WORSE; midw 53.45 best; mag wrist bump with midw stack |
 | 2026-12-19T14:56:09Z | magank2 53.50 WORSE; midw 53.45 best; post_wrist_mp cam0/3 raised |
 | 2026-12-19T14:51:37Z | softtip3 53.50 WORSE; midw 53.45 best; ankle MAG (0.45,0.2,0.1,0.05) |

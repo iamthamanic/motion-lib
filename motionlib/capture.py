@@ -1391,6 +1391,18 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
+
+                        if features.get("pose2sim_tip_ema", True):
+                            import numpy as np
+                            from scipy.ndimage import gaussian_filter1d
+
+                            _sig = float(features.get("pose2sim_tip_ema_sigma", 0.85))
+                            if _sig > 0:
+                                for j in (7, 11, 14, 18):
+                                    cur[:, j] = gaussian_filter1d(
+                                        cur[:, j], _sig, axis=0
+                                    )
+                                frames[0]["pose2sim_tip_ema"] = _sig
                         if features.get("pose2sim_wrist_ft_blend", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
