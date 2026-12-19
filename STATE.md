@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:29:55Z |
+| Updated (UTC) | 2026-12-19T08:35:36Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elz 54.14; knee+sho wired |
 
 ## Current task
 
-knee+sho full bench running
+restart knee+sho full bench (defaults True)
 ## Progress
 
 - [x] tipz 54.27 → elz **54.14** new best (multicam 21.27 held)
@@ -52,6 +52,7 @@ record knee+sho; keep hunting mono tips
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:35:36Z | restored knee/sho defaults after WP08 flipped False; kill stale bench; restart |
 | 2026-12-19T08:29:56Z | heartbeat: elz 54.14 best; kneesho proxy~52.93 in flight; Trial_2 wrist retrain next |
 | 2026-12-19T08:29:01Z | elz FULL 54.140 recorded; knee+sho wired proxy~52.93; starting full |
 | 2026-12-19T08:29:00Z | elz FULL mono 54.140 FAIL multicam 21.27 PASS (new best); start knee+sho full |
