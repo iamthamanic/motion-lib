@@ -1,8 +1,8 @@
 # Final release audit (P7 PREP)
 
-**Audit UTC:** 2026-12-19T13:15:00Z  
+**Audit UTC:** 2026-12-19T14:10:00Z  
 **Scope:** Pre-merge honesty check for `goal/release-candidate-99` → `main` ([PR #18](https://github.com/iamthamanic/motion-lib/pull/18)).  
-**RC tip (authoritative for this audit):** `f508d584be54ec28abaec833eeee2bf0c5797f13` — includes **P6** WP14 RC E2E matrix refresh (`docs/WP14_RC_E2E.md`).  
+**RC tip (authoritative for this audit):** `3a1555578fce57ed13420cbd284af9f6f3de2d62` — **CI fix** restores 56 missing derived interchange files (`scripts/rebuild_missing_derived.py`); prior `f508d58` WP14 matrix doc.  
 **Base `main`:** `2ac14fd3e344b22f3ddfd68a5dfc2f755577b793` (production-readiness merged).
 
 ## Executive verdict
@@ -10,13 +10,13 @@
 | Question | Answer |
 |---|---|
 | Merge RC → `main` now? | **NO** — release gate not met |
-| RC CI fully green? | **NO** — `validate-motion` **FAIL** on PR #18 ([run 50491492221](https://github.com/iamthamanic/motion-lib/actions/runs/50491492221)); MotionLib Ubuntu **PASS**; wp13 **PASS**; wp14 **PASS** |
+| RC CI fully green? | **YES** @ `3a15555` — `validate-motion` **PASS** ([run 50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322)); MotionLib / wp13 / wp14 **PASS** on PR #18 |
 | WP10 corpus Definition of Done? | **INCOMPLETE** — 100STYLE / full CMU batch not proven on RC; off-RC ingest may continue on `goal/wp10-complete` |
 | WP08 real mono ≤50 mm? | **FAIL** @ **53.80 mm** — PARTIAL only; no threshold gaming |
 | Katulu visual? | **PENDING_VISUAL_APPROVAL** |
 | `UpdateGoal` / P7 complete? | **NO** — goal stays **active** |
 
-**Primary blockers before `main`:** (1) RC `validate-motion` red, (2) WP10 honest corpus gap, (3) re-run remote fetch + release notes on `main` after merge, (4) human visual gate optional for library ship but documented.
+**Primary blockers before `main`:** (1) WP10 honest corpus gap, (2) re-run remote fetch + release notes on `main` after merge, (3) human visual gate optional for library ship but documented. **`validate-motion` resolved @ `3a15555`** (56 library assets lacked committed `motion.bvh`/`motion.glb`/`preview.mp4`; manifests still checksummed them → integrity FAIL @ [50491492221](https://github.com/iamthamanic/motion-lib/actions/runs/50491492221)).
 
 ---
 
@@ -54,16 +54,14 @@ WP01–WP07 technical readiness per [`docs/GOAL_COMPLETION_AUDIT.md`](GOAL_COMPL
 
 ---
 
-## CI snapshot (PR #18, RC head)
+## CI snapshot (PR #18, RC head `3a15555`)
 
 | Workflow | Run | Result @ audit |
 |---|---|---|
-| MotionLib (`test.yml`) | [50491492287](https://github.com/iamthamanic/motion-lib/actions/runs/50491492287) | Ubuntu **PASS**; macOS pending @ audit |
-| `validate-motion` | [50491492221](https://github.com/iamthamanic/motion-lib/actions/runs/50491492221) | **FAIL** (exit 1 — library validation loop) |
-| `wp13-github-e2e` | [50491492198](https://github.com/iamthamanic/motion-lib/actions/runs/50491492198) | **PASS** |
-| `wp14-fresh-e2e` | [50491492194](https://github.com/iamthamanic/motion-lib/actions/runs/50491492194) | **PASS** |
-
-**Gap:** `validate-motion` must be **green on RC** before `main` merge claim.
+| MotionLib (`test.yml`) | [50496569252](https://github.com/iamthamanic/motion-lib/actions/runs/50496569252) | Ubuntu + macOS **PASS** |
+| `validate-motion` | [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) | **PASS** (prior **FAIL** @ [50491492221](https://github.com/iamthamanic/motion-lib/actions/runs/50491492221) — missing derived binaries) |
+| `wp13-github-e2e` | [50496576023](https://github.com/iamthamanic/motion-lib/actions/runs/50496576023) | **PASS** |
+| `wp14-fresh-e2e` | [50496575979](https://github.com/iamthamanic/motion-lib/actions/runs/50496575979) | **PASS** |
 
 ---
 

@@ -38,9 +38,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:14:23Z |
-| Branch | `goal/final-audit-draft` |
-| RC HEAD | `f508d58` |
+| Updated (UTC) | 2026-12-19T14:10:00Z |
+| Branch | `goal/release-candidate-99` |
+| RC HEAD | `3a15555` |
 | PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) draft RC→`main`; [#19](https://github.com/iamthamanic/motion-lib/pull/19) merged |
 | RC worktree | `/tmp/motion-lib-rc99` |
 | WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |
@@ -48,7 +48,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Current task
 
-**P7 PREP (ACTIVE)** — final release audit drafted; PR #18 checklist updated; **no merge to `main`** until RC CI green (incl. `validate-motion`) + WP10 corpus DoD + release notes + remote retest. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
+**P7 PREP (ACTIVE)** — `validate-motion` **PASS** @ CI [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) (`3a15555`); **no merge to `main`** until WP10 corpus DoD + release notes + remote retest. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
 
 ## WP13 remote fetch (strict)
 
@@ -120,7 +120,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 - [x] RC: wp10 → wp11 → wp14 merged on `goal/release-candidate-99`
 - [x] WP10: catalog index **449** unique rows (no orphans)
 - [x] P7: `docs/FINAL_RELEASE_AUDIT.md` drafted
-- [ ] CI green on RC ( **`validate-motion` FAIL** on PR #18 @ 50491492221 )
+- [x] CI green on RC — `validate-motion` **PASS** @ [50496569322](https://github.com/iamthamanic/motion-lib/actions/runs/50496569322) (fix `3a15555`; prior FAIL @ 50491492221)
 
 ## Quality matrix
 
@@ -156,11 +156,12 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Next step
 
-Fix `validate-motion` on RC; complete or document WP10 gap; monitor PR #18 CI. No merge to `main`.
+Complete or document WP10 gap; release notes + remote retest on publish branch. No merge to `main`.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T14:10:00Z | validate-motion PASS 50496569322; fix 3a15555 — 56 assets missing derived binaries restored |
 | 2026-12-19T13:14:23Z | STATE.md snapshot refreshed |
 | 2026-12-19T13:15:00Z | P7 PREP: `FINAL_RELEASE_AUDIT.md` + STATE; branch `goal/final-audit-draft` |
 | 2026-12-19T13:12:00Z | RC tip `f508d58`; validate-motion FAIL on PR #18; wp13/wp14 PASS |
