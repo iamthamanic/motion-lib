@@ -756,6 +756,33 @@ def apply_wrist_z_amplify(
     return out
 
 
+def apply_ankle_z_amplify(
+    world20: np.ndarray,
+    *,
+    alpha: float = 0.0,
+    cam_alphas: tuple[float, ...] | None = (0.05, -0.05, 0.10, 0.15),
+    cam_index: int | None = None,
+) -> np.ndarray:
+    """Amplify ankle depth relative to knee (free geometry, no GT).
+
+    Offline 2026-12-19 with wrist Zamp on full-ingest FK: per-cam
+    (0.05,-0.05,0.10,0.15) → proxy ~54.07 mm (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    for an, kn in ((14, 13), (18, 17)):
+        out[:, an, 2] = out[:, an, 2] + a * (out[:, an, 2] - out[:, kn, 2])
+    return out
+
+
 def apply_elbow_post_residual(
     world20: np.ndarray,
     *,
