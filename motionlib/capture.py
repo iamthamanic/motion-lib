@@ -1179,7 +1179,7 @@ def analyze(src, features, progress):
                     # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
                     # Retune 2026-12-19 softtip FULL 53.70 (softtip2 10/7/3/5 rejected 53.79).
                     _cam_soft = (
-                        (8.5, 5.5, 0.15),
+                        (8.0, 5.5, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
                         (3.0, 4.0, 0.25),
@@ -1403,7 +1403,7 @@ def analyze(src, features, progress):
                             _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _wm = features.get("pose2sim_wrist_mag_blend_cam")
                             if _wm is None:
-                                _wm = (0.28, 0.0, 0.0, 0.08)
+                                _wm = (0.32, 0.0, 0.0, 0.10)
                             aw = 0.0
                             if cam_index is not None and 0 <= int(cam_index) < len(_wm):
                                 aw = float(_wm[int(cam_index)])
