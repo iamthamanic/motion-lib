@@ -7,6 +7,7 @@ Location: motionlib/pipeline.py
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import tempfile
 import uuid
@@ -17,6 +18,7 @@ import numpy as np
 
 from .core import LIB, digest, ingest, read, save, validate, write_motion, file_digests
 from .dedup import find_duplicate, motion_signature, scan_library
+from .dedup_sqlite import DedupSqliteIndex
 from .importers import extract_file
 from .importers.bvh_native import points_to_motion
 from .license_gate import Provenance, build_provenance, gate_for_publish
@@ -55,15 +57,25 @@ def _noop(p: float, msg: str = "") -> None:
     return None
 
 
-def ingest_clip_points(*, title: str, points: np.ndarray, fps: float,
-                       provenance: Provenance, features: dict | None = None,
-                       dest_lib: Path | None = None) -> dict[str, Any]:
+def ingest_clip_points(
+    *,
+    title: str,
+    points: np.ndarray,
+    fps: float,
+    provenance: Provenance,
+    features: dict | None = None,
+    dest_lib: Path | None = None,
+    precomputed_motion: tuple[np.ndarray, np.ndarray, np.ndarray, dict] | None = None,
+) -> dict[str, Any]:
     features = dict(features or {})
     lib = Path(dest_lib) if dest_lib else LIB
     lib.mkdir(parents=True, exist_ok=True)
-    root, q, bone_offsets, import_meta = points_to_motion(
-        np.asarray(points, dtype=float), fps, return_meta=True
-    )
+    if precomputed_motion is not None:
+        root, q, bone_offsets, import_meta = precomputed_motion
+    else:
+        root, q, bone_offsets, import_meta = points_to_motion(
+            np.asarray(points, dtype=float), fps, return_meta=True
+        )
     source = {
         "kind": provenance.extra.get("format") or "rig",
         "sha256": provenance.checksum,
@@ -82,6 +94,8 @@ def ingest_clip_points(*, title: str, points: np.ndarray, fps: float,
             import_meta=import_meta,
         )
         m = read(path / "manifest.json")
+        if features.get("skip_derived_interchange"):
+            m["package"] = {**(m.get("package") or {}), "profile": "lean"}
         m["license"] = (
             provenance.license if provenance.publish_status != "quarantine" else "unreviewed"
         )
@@ -144,10 +158,15 @@ def process_source_file(
         report["tech_failed"].append({"errors": extracted.errors})
         return report
 
-    dedup_index = None
+    dedup_index: DedupSqliteIndex | dict[str, Any] | None = None
+    legacy_dedup = False
     root = library_index_root or Path("library")
     if skip_duplicates and root.exists():
-        dedup_index = scan_library(root)
+        if os.environ.get("MOTIONLIB_DEDUP_LEGACY") == "1":
+            dedup_index = scan_library(root)
+            legacy_dedup = True
+        else:
+            dedup_index = DedupSqliteIndex.for_library(root)
 
     for i, clip in enumerate(extracted.clips):
         progress(0.1 + 0.8 * (i + 1) / max(len(extracted.clips), 1), clip.name)
@@ -156,15 +175,22 @@ def process_source_file(
                 report["tech_failed"].append({"clip": clip.name, "error": "no points"})
             continue
         try:
-            root_arr, q, _, _ = points_to_motion(
+            root_arr, q, bone_offsets, import_meta = points_to_motion(
                 np.asarray(clip.points), clip.fps, return_meta=True
             )
+            motion_payload = {"root": root_arr.tolist(), "rotations": q.tolist()}
             if dedup_index and skip_duplicates:
-                hit = find_duplicate(
-                    source_sha256=report["sha256"] if len(extracted.clips) == 1 else None,
-                    motion={"root": root_arr.tolist(), "rotations": q.tolist()},
-                    index=dedup_index,
-                )
+                if legacy_dedup:
+                    hit = find_duplicate(
+                        source_sha256=report["sha256"] if len(extracted.clips) == 1 else None,
+                        motion=motion_payload,
+                        index=dedup_index,
+                    )
+                else:
+                    hit = dedup_index.find_duplicate(
+                        source_sha256=report["sha256"] if len(extracted.clips) == 1 else None,
+                        motion=motion_payload,
+                    )
                 if hit:
                     report["duplicates"].append({
                         "clip": clip.name, "existing_id": hit["id"],
@@ -194,10 +220,31 @@ def process_source_file(
                         segment=[a, b], segment_index=si,
                     )
                     seg_title = f"{title} part{si+1}"[:120]
+                precomp = None
+                if len(segments) == 1 and si == 0 and np.array_equal(seg_pts, clip.points):
+                    precomp = (root_arr, q, bone_offsets, import_meta)
                 m = ingest_clip_points(
-                    title=seg_title, points=seg_pts, fps=seg_fps,
-                    provenance=seg_prov, features=features, dest_lib=dest_lib,
+                    title=seg_title,
+                    points=seg_pts,
+                    fps=seg_fps,
+                    provenance=seg_prov,
+                    features=features,
+                    dest_lib=dest_lib,
+                    precomputed_motion=precomp,
                 )
+                if (
+                    dedup_index
+                    and m.get("id")
+                    and isinstance(dedup_index, DedupSqliteIndex)
+                ):
+                    pkg = read(Path(m.get("path") or (LIB / m["id"])) / "manifest.json")
+                    mot = read(Path(m.get("path") or (LIB / m["id"])) / "motion.json")
+                    dedup_index.register_asset(
+                        asset_id=m["id"],
+                        source_sha256=report["sha256"],
+                        motion=mot,
+                        manifest=pkg,
+                    )
                 _post_process_asset(m, seg_prov, report, semantic=semantic,
                                     library_index_root=library_index_root)
         except Exception as e:

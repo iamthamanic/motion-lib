@@ -164,7 +164,11 @@ def run_source(
         result = process_source_file(
             local,
             provenance=prov,
-            features={"storypipe_hooks": True, "allow_quarantine_process": True},
+            features={
+                "storypipe_hooks": True,
+                "allow_quarantine_process": True,
+                "skip_derived_interchange": os.getenv("MOTIONLIB_LEAN_IMPORT", "1") == "1",
+            },
             dest_lib=dest_lib,
             library_index_root=library_root,
             semantic=semantic and bool(os.environ.get("OLLAMA_API_KEY")),

@@ -15,7 +15,8 @@
 | WP | Name | Status |
 |---|---|---|
 | WP09 | Integration | **COMPLETE** (index fix `eee5fb0` + CI gate) |
-| WP10 | Complete motion library | **IN PROGRESS** |
+| WP10 | Complete motion library | **IN PROGRESS** (CMU **paused** — WP10-PERF) |
+| WP10-PERF | Ingest throughput | **IN PROGRESS** (`goal/wp10-perf`) |
 | WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
 | WP12 | StoryPipe real motion transfer | PENDING |
 | WP13 | GitHub productive library E2E | PENDING |
@@ -37,15 +38,15 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T19:30:00Z |
-| Branch | `goal/wp10-complete` (PR target: `origin/goal/release-candidate-99` @ `f508d58`) |
-| HEAD | `ececab3`+ flock state fix pushed; catalog **1606** published pending full CMU |
+| Updated (UTC) | 2026-12-19T19:45:00Z |
+| Branch | `goal/wp10-perf` (from `goal/wp10-complete`; RC target `origin/goal/release-candidate-99` @ `4f7602e`) |
+| HEAD | Phase A checkpoint + perf branch |
 | Worktree | `/tmp/motion-lib-wp10` |
 | WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
 ## Current task
 
-**WP10 / P2** — finalize pipeline blocked on **CMU import**. **P0:** no mono. **100STYLE** import+finalize **DONE**. **CMU** `import-source` running (PID 59433, 4 workers). **ACCAD** rerun started (2 workers).
+**WP10-PERF** — CMU **halted** at **176/2548** checksums; performance work on `goal/wp10-perf`. **P0:** no mono. Resume marker: `library/_inbox/cmu/WP10_PERF_RESUME.json`. Docs: `docs/WP10_PERF.md`.
 
 ## WP10 (complete motion library)
 
@@ -58,9 +59,10 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **160/2548** ingest; **123** pub; **131** staging; single **12-worker** import + supervisor restarted |
+| CMU | **PAUSED** **176/2548**; **123** pub; **147** staging — resume after WP10-PERF |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
-| Next | CMU complete → finalize staging → dedup → catalog build → integrity → rebase RC → PR |
+| WP10-PERF | SQLite dedupe, lean interchange, benchmarks → `benchmarks/results/wp10-perf/` |
+| Next | Perf sign-off → resume CMU → finalize → catalog → rebase RC → PR |
 
 ## Coordinator interrupt (WP08 mono)
 
