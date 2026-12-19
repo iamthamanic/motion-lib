@@ -370,6 +370,8 @@ def analyze(src, features, progress):
         float(frames[idx].get("planar_weight", 0.0) or 0.0) for idx in indices
     ]
     mean_planar = float(np.mean(planar_weights)) if planar_weights else 1.0
+    lift_mix20 = None
+    lift_vp20 = None
     if (
         not features.get("fast")
         and not features.get("planar")
@@ -526,6 +528,23 @@ def analyze(src, features, progress):
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
+                        # Keep MixSTE / VideoPose3D lifts for post-PCA residual.
+                        lift_mix20 = next(
+                            (
+                                placed[i]
+                                for i, n in enumerate(used_names)
+                                if "mixste" in n
+                            ),
+                            None,
+                        )
+                        lift_vp20 = next(
+                            (
+                                placed[i]
+                                for i, n in enumerate(used_names)
+                                if n.startswith("videopose3d")
+                            ),
+                            None,
+                        )
                         # Ankle/wrist blend toward MediaPipe.
                         # Offline 2026-12-19 PCA+offsets: wrist_w=0.5, ankle_w=0.1
                         # → ~68.7 mm proxy (wrists dominate residual error).
@@ -615,6 +634,20 @@ def analyze(src, features, progress):
                                 for col in flat.T
                             ]
                         ).T.reshape(len(frames), -1, 3)
+
+                        def _interp_lift(arr):
+                            if arr is None:
+                                return None
+                            flat_l = np.asarray(arr, float).reshape(len(indices), -1)
+                            return np.array(
+                                [
+                                    np.interp(np.arange(len(frames)), indices, col)
+                                    for col in flat_l.T
+                                ]
+                            ).T.reshape(len(frames), -1, 3)
+
+                        lift_mix20 = _interp_lift(lift_mix20)
+                        lift_vp20 = _interp_lift(lift_vp20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
                         ):
@@ -661,13 +694,18 @@ def analyze(src, features, progress):
     else:
         bone_offsets = None
         q = solve(pts)
-    # Optional post-FK BODY residual + Trial_2 PCA prior. Re-solve.
+    # Optional post-FK BODY residual + Trial_2 PCA prior + post-PCA Ridge. Re-solve.
     if not features.get("planar") and (
         features.get("pose2sim_postfk_residual", True)
         or features.get("pose2sim_pose_pca", True)
+        or features.get("pose2sim_postpca_residual", True)
     ):
         with contextlib.suppress(Exception):
-            from .pose2sim_residual import apply_postfk_residual, apply_pose_pca
+            from .pose2sim_residual import (
+                apply_postfk_residual,
+                apply_pose_pca,
+                apply_postpca_residual,
+            )
             from .rig import OFFSETS, fk
 
             cam_raw = features.get("pose2sim_residual_cam")
@@ -705,6 +743,22 @@ def analyze(src, features, progress):
                             :, an
                         ] + post_a * (corrected[:, kn] + (pts[:, an] - pts[:, kn]))
                     frames[0]["pose2sim_post_ankle_mp"] = post_a
+            # Trial_2 post-PCA rich Ridge residual (wrists/ankles dominate).
+            if (
+                features.get("pose2sim_postpca_residual", True)
+                and lift_mix20 is not None
+                and lift_vp20 is not None
+            ):
+                corrected = apply_postpca_residual(
+                    corrected,
+                    mix20=lift_mix20,
+                    vp20=lift_vp20,
+                    shrink=features.get("pose2sim_postpca_shrink"),
+                    smooth_sigma=float(
+                        features.get("pose2sim_postpca_smooth", 1.0)
+                    ),
+                )
+                frames[0]["pose2sim_postpca_residual"] = True
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -712,8 +766,10 @@ def analyze(src, features, progress):
                     root[:, 1] += 0.93 - root[0, 1]
                 # Re-fit bone lengths to PCA/post-FK targets so analytical
                 # solve loses less of the Trial_2 subspace prior (~2–3 mm).
-                if features.get("pose2sim_pose_pca", True) or features.get(
-                    "pose2sim_postfk_residual", True
+                if (
+                    features.get("pose2sim_pose_pca", True)
+                    or features.get("pose2sim_postfk_residual", True)
+                    or features.get("pose2sim_postpca_residual", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True

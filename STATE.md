@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:12:47Z |
+| Updated (UTC) | 2026-12-19T03:27:29Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `96af51866439fe053abb9f380a43b3d71d655e02` |
+| HEAD | `250049baca7974f116fcdadb75c474e289aaa6ce` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-weight sweep / next attacks
+postpca Ridge residual wired; full real_benchmark
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-apply any weight win; keep searching
+record real_benchmark; keep searching mono≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:27:29Z | WIP: postpca ridge (proxy 66.09) wired; starting full bench |
 | 2026-12-19T03:12:47Z | heartbeat: best 67.57; FT-VP rejected 77.6; weight sweep in flight |
 | 2026-12-19T03:12:02Z | postlimb full: mono 67.57 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:09:08Z | WIP: post_w=0.35 post_a=0.20; bench starting |

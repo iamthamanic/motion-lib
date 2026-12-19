@@ -11,8 +11,10 @@ from motionlib.pose2sim_residual import (
     BODY,
     apply_pose2sim_residual,
     apply_pose_pca,
+    apply_postpca_residual,
     _DEFAULT_MLP,
     _DEFAULT_PCA,
+    _DEFAULT_POSTPCA,
 )
 
 
@@ -54,6 +56,18 @@ class Pose2SimResidual(unittest.TestCase):
         t = 8
         world = np.random.randn(t, 20, 3).astype(float) * 0.05
         out = apply_pose_pca(world, cam_index=0)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        other = [i for i in range(20) if i not in BODY]
+        np.testing.assert_allclose(out[:, other], world[:, other])
+
+    def test_postpca_residual_shape(self):
+        self.assertTrue(_DEFAULT_POSTPCA.exists(), msg=str(_DEFAULT_POSTPCA))
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        mix = world + 0.01
+        vp = world - 0.01
+        out = apply_postpca_residual(world, mix20=mix, vp20=vp)
         self.assertEqual(out.shape, world.shape)
         self.assertTrue(np.isfinite(out).all())
         other = [i for i in range(20) if i not in BODY]
