@@ -10,6 +10,7 @@ import numpy as np
 from motionlib.pose2sim_residual import (
     BODY,
     apply_bone_chain_scale,
+    apply_limb_dir_blend,
     apply_pose2sim_residual,
     apply_pose_pca,
     apply_postpca_residual,
@@ -84,6 +85,14 @@ class Pose2SimResidual(unittest.TestCase):
         untouched = [i for i in range(20) if i not in BODY and i != 0]
         np.testing.assert_allclose(out[:, untouched], world[:, untouched])
         np.testing.assert_array_equal(apply_bone_chain_scale(world, alpha=0.0), world)
+
+    def test_limb_dir_blend_shape(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        src = world + np.random.randn(t, 20, 3) * 0.01
+        out = apply_limb_dir_blend(world, src, wrist_alpha=0.2, ankle_alpha=0.2)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
 
 
 if __name__ == "__main__":

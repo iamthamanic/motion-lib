@@ -6,16 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:55:21Z |
+| Updated (UTC) | 2026-12-19T03:58:24Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `pending` |
+| HEAD | `52554ccb18b086d55606fafb091430f710f59d7a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | bonescale 61.41 recorded |
 
 ## Current task
 
-bonescale 61.41 best; searching wrist/ankle free methods
-
+limb-dir blend wired; full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +48,14 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-bonescale.json`.
 Real mono ≤50: best honest 61.41 mm. Do not loosen.
 ## Next step
 
-cam0 wrist attack; geometric ankle; new free lifts
+record limbdir JSON
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:58:24Z | WIP: wrist_mp=0.4 + MixSTE limb-dir fore/ankle 0.2; proxy~61.11; starting full bench |
+| 2026-12-19T03:57:54Z | heartbeat: best 61.41 bonescale; RTMW/DA/VP-FT/temporal residual rejected; searching |
+| 2026-12-19T03:55:23Z | pushed bonescale 61.41 evidence |
 | 2026-12-19T03:55:21Z | bonescale full: mono 61.41 FAIL multicam 21.27 PASS (new best); VP-FT/DA rejected |
 | 2026-12-19T03:51:02Z | pushed WIP bonescale+tip-restore; starting real_benchmark |
 | 2026-12-19T03:50:50Z | WIP: Trial_2 bone-chain scale α0.75 + tip-restore iters=1; proxy~61.56; starting full bench |

@@ -328,3 +328,47 @@ def apply_bone_chain_scale(
         out[:, j] = body[:, i] + hip[:, 0]
     out[:, 0] = out[:, [12, 16]].mean(1)
     return out
+
+
+def apply_limb_dir_blend(
+    world20: np.ndarray,
+    src20: np.ndarray,
+    *,
+    wrist_alpha: float = 0.2,
+    ankle_alpha: float = 0.2,
+) -> np.ndarray:
+    """Blend end-effector toward ``src`` bone directions, keeping local lengths.
+
+    Offline 2026-12-19 with bone-scale: MixSTE forearm α=0.2 + shank α=0.2
+    and ensemble wrist_mp=0.4 → proxy ~61.11 mm (thresholds unchanged).
+    """
+    w = np.asarray(world20, float)
+    s = np.asarray(src20, float)
+    if len(w) != len(s):
+        return world20
+    out = w.copy()
+    wa = float(wrist_alpha)
+    aa = float(ankle_alpha)
+    if wa > 0:
+        for wr, el in ((7, 6), (11, 10)):
+            alt = out.copy()
+            for t in range(len(out)):
+                d = s[t, wr] - s[t, el]
+                dn = float(np.linalg.norm(d))
+                if dn < 1e-6:
+                    continue
+                bl = float(np.linalg.norm(out[t, wr] - out[t, el]))
+                alt[t, wr] = out[t, el] + (d / dn) * max(bl, 1e-4)
+            out[:, wr] = (1.0 - wa) * out[:, wr] + wa * alt[:, wr]
+    if aa > 0:
+        for an, kn in ((14, 13), (18, 17)):
+            alt = out.copy()
+            for t in range(len(out)):
+                d = s[t, an] - s[t, kn]
+                dn = float(np.linalg.norm(d))
+                if dn < 1e-6:
+                    continue
+                bl = float(np.linalg.norm(out[t, an] - out[t, kn]))
+                alt[t, an] = out[t, kn] + (d / dn) * max(bl, 1e-4)
+            out[:, an] = (1.0 - aa) * out[:, an] + aa * alt[:, an]
+    return out
