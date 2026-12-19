@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:14:01Z |
+| Updated (UTC) | 2026-12-19T05:14:09Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `131631960fa1a1b151850bb532474fc97e187e59` |
+| HEAD | `865e391ecf22d59d46b494de4bc7cc72af29466a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ continue mono ≤50
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:14:09Z | WIP: ens MP0.15 FT0.22 Mix0.15 proxy~57.44; starting full bench |
 | 2026-12-19T05:14:01Z | heartbeat: best full 57.91 retune3; ankle/aniso rejected; ens weight sweep |
 | 2026-12-19T05:13:45Z | aniso2 full 58.01 worse than 57.91; reverted aniso+ext shrink; best remains retune3 |
 | 2026-12-19T05:10:05Z | WIP: aniso 0.08/0.12 + ext cam_shrink retune proxy~57.47; starting full bench |
