@@ -6,18 +6,18 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:14:09Z |
+| Updated (UTC) | 2026-12-19T07:21:22Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1b1ba93e8935c0f9f35ecf38d50e8a12d61b3b7a` |
+| HEAD | `95c3e14116f63ac5666f04b5b62e17cb95c99362` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-mono best 54.57 restored; hunting
+wrist Zamp per-cam; full bench
 ## Progress
 
-- [x] restore confirmed 54.57; elbowdrag rejected
+- [x] fullingest cache; Zamp -0.30 on FK; elbowdrag rejected
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -47,11 +47,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristmlp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-full-path tip sweeps; rebuild cache from ingest; free tip methods
+full bench zamp; continue free tip hunt
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T07:21:22Z | WIP: wrist Z amplify (0,0,0.15,0.15) fullingest -0.30mm; starting full real_benchmark |
 | 2026-12-19T07:14:09Z | restore full mono 54.57 multicam 21.27; elbowdrag rejected 70.28; full-path tip sweeps running |
 | 2026-12-19T07:05:01Z | elbowdrag full 70.28 WORSE than wristmlp 54.57; reverted defaults+wiring; rebench restore |
 | 2026-12-19T07:01:06Z | STATE.md snapshot refreshed |

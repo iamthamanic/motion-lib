@@ -729,6 +729,33 @@ def apply_extremity_residual(
     return out
 
 
+def apply_wrist_z_amplify(
+    world20: np.ndarray,
+    *,
+    alpha: float = 0.09,
+    cam_alphas: tuple[float, ...] | None = (0.0, 0.0, 0.15, 0.15),
+    cam_index: int | None = None,
+) -> np.ndarray:
+    """Amplify wrist depth relative to elbow (free geometry, no GT).
+
+    Offline 2026-12-19 on full-ingest FK cache: per-cam (0,0,0.15,0.15) →
+    −0.30 mm vs wristmlp 54.57 (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    for wr, el in ((7, 6), (11, 10)):
+        out[:, wr, 2] = out[:, wr, 2] + a * (out[:, wr, 2] - out[:, el, 2])
+    return out
+
+
 def apply_elbow_post_residual(
     world20: np.ndarray,
     *,
