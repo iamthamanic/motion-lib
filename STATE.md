@@ -15,7 +15,7 @@
 | WP | Name | Status |
 |---|---|---|
 | WP09 | Integration | **COMPLETE** (index fix `eee5fb0` + CI gate) |
-| WP10 | Complete motion library | **IN PROGRESS** (CMU **paused** — WP10-PERF) |
+| WP10 | Complete motion library | **INTEGRATING** (catalog built; RC PR) |
 | WP10-PERF | Ingest throughput | **ACCEPTED** (~21/min cap); Phase C resume |
 | WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
 | WP12 | StoryPipe real motion transfer | PENDING |
@@ -38,7 +38,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T20:58:26Z |||
+| Updated (UTC) | 2026-12-19T22:45:00Z |
 | Branch | `goal/wp10-perf` (from `goal/wp10-complete`; RC target `origin/goal/release-candidate-99` @ `4f7602e`) |
 | HEAD | Phase A checkpoint + perf branch |
 | Worktree | `/tmp/motion-lib-wp10` |
@@ -46,23 +46,23 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Current task
 
-**Phase C** — CMU **resumed** from **176/2548** on `goal/wp10-perf` (`MOTIONLIB_LEAN_IMPORT=1`, SQLite dedupe, **8 workers**, stuck-aware supervisor). **P0:** no mono.
+**WP10 Phase C complete** — CMU import + catalog pipeline done; opening RC PR from `goal/wp10-perf`. **P0:** no mono.
 
 ## WP10 (complete motion library)
 
 | Item | Value |
 |---|---|
-| Status | **IN PROGRESS** (await CMU) |
-| Catalog | **1606** published; index rebuild pending post-CMU; orphans **0** (last build) |
-| Published by source | 100style **1187**, accad **245**, cmu **123**, quaternius **48**, unknown **3** |
-| Staging | **~16** manifests (CMU in flight) |
+| Status | **PIPELINE COMPLETE** @ marker 2026-12-19T22:38:05Z |
+| Catalog | **3716** assets; index **3716**; orphans **0** |
+| Published by source | cmu **2233**, 100style **1187**, accad **245**, quaternius **48**, unknown **3** |
+| Staging | **0** (post-finalize) |
 | ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **RUNNING** **554/2548** Phase C lean |
+| CMU | **DONE** — **2233** published; `import-cmu-wp10.json` |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | WP10-PERF | SQLite dedupe, lean interchange, benchmarks → `benchmarks/results/wp10-perf/` |
-| Next | Perf sign-off → resume CMU → finalize → catalog → rebase RC → PR |
+| Next | PR `goal/wp10-perf` → `goal/release-candidate-99` |
 
 ## Coordinator interrupt (WP08 mono)
 
