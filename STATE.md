@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T02:52:01Z |
+| Updated (UTC) | 2026-12-19T02:54:58Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `e53a05ebedd812e3768877becb0ac0932b33edb4` |
+| HEAD | `4ed59f2ecb8a423fd5bf6a6c0cfdba9c3ceb63b9` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-PCA prior full real_benchmark
+PCA 71.81 held; attack next 20mm
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ PCA prior full real_benchmark
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **83.93 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **71.81 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-pca.json`.
 
 ## Test results
 
@@ -48,11 +48,13 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-record PCA mono number; keep iterating if FAIL
+resolve-aware PCA / soft IK / limb subspaces
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T02:54:58Z | PCA full: mono 71.81 FAIL multicam 21.27 PASS (new best) |
+| 2026-12-19T02:52:18Z | real_benchmark PCA PID 48073 running; proxy ~64.2 |
 | 2026-12-19T02:52:01Z | WIP: Trial_2 cam PCA prior wired; proxy ~64.2 mm; starting full bench |
 | 2026-12-19T02:38:06Z | 2026-12-19T02:38:02Z postfk04 80.95 worse than 80.87; restored s=0.05 |
 | 2026-12-19T02:34:28Z | 2026-12-19T02:28:00Z heartbeat: 80.87 held; 69 tests OK; FT-MB probe in flight |

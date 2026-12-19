@@ -685,6 +685,13 @@ def analyze(src, features, progress):
                 root[:, [0, 2]] -= root[0, [0, 2]]
                 if root[0, 1] < 0.5:
                     root[:, 1] += 0.93 - root[0, 1]
+                # Re-fit bone lengths to PCA/post-FK targets so analytical
+                # solve loses less of the Trial_2 subspace prior (~2–3 mm).
+                if features.get("pose2sim_pose_pca", True) or features.get(
+                    "pose2sim_postfk_residual", True
+                ):
+                    bone_offsets = calibrate_offsets(corrected)
+                    frames[0]["pose2sim_recalibrate_offsets"] = True
                 if bone_offsets is not None:
                     q = solve(corrected, bone_offsets)
                 else:
