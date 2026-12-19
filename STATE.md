@@ -16,14 +16,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:46:53Z |
+| Updated (UTC) | 2026-12-19T10:47:11Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | magank 53.73 new best |
 
 ## Current task
 
-postzamp rejected; rtmw3d tips reject; hunt continues
+soft_ik tip_w retune full bench
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T10:47:11Z | magank 53.73 best; soft tip_w cam0/1 raised 8/6; starting full |
 | 2026-12-19T10:46:53Z | heartbeat: best magank 53.73; rtmw3d ~236 alone; tip PCA/smooth next; still FAIL vs ≤50 |
 | 2026-12-19T10:46:11Z | postzamp FULL 53.864 WORSE than magank 53.73; disabled; keep hunting wrists |
 | 2026-12-19T10:04:48Z | magank 53.73 best; postzamp elb+vpw+mw proxy~52.37; starting full |
