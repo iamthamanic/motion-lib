@@ -57,6 +57,12 @@ def run_source(
 
     connector = get_connector(source, **kwargs)
     report = SourceReport(source=source)
+    prep_notes: list[str] = []
+    try:
+        prep_notes = list(connector.prepare_cache(cache_dir) or [])
+    except Exception as e:
+        prep_notes = [f"prepare_cache failed: {e}"]
+        report.notes.extend(prep_notes)
     state_file = _state_path(cache_dir, source)
     state = _load_state(state_file) if resume else {"done": {}, "failed": {}}
     library_root = Path(library_root)
@@ -66,6 +72,8 @@ def run_source(
     dest_lib = Path(dest_lib)
     dest_lib.mkdir(parents=True, exist_ok=True)
 
+    if prep_notes:
+        report.notes.extend(prep_notes)
     items = list(connector.discover(cache_dir))
     report.available = len(items)
     if not items:

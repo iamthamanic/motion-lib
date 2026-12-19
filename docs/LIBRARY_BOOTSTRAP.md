@@ -22,11 +22,11 @@ motionlib catalog build library
 
 | Source | Connector | Default license | How to supply data |
 |---|---|---|---|
-| CMU | `cmu` | CMU-MOCAP | GitHub mirror `una-dinosauria/cmu-mocap` BVH (no CMU site crawl) |
-| 100STYLE | `100style` | 100STYLE | Local cache + optional `frame_cuts.json` |
-| Quaternius UAL 1/2 | `quaternius` | Quaternius-CC0 | Extract free FBX packs under `library/_inbox/quaternius/` |
-| ACCAD | `accad` | ACCAD-OMP | Local archives + optional `metadata.json` |
-| KinemIQ | `kinemiq` | KinemIQ-Free | Free packs locally; overlaps flagged for dedup |
+| CMU | `cmu` | CMU-MOCAP | Auto: GitHub mirror `una-dinosauria/cmu-mocap` BVH (no CMU site crawl) |
+| 100STYLE | `100style` | 100STYLE | Auto: Zenodo record `8127870` (`100STYLE.zip`); optional local `frame_cuts.json` |
+| Quaternius UAL 1/2 | `quaternius` | Quaternius-CC0 | Auto: UAL1 glTF CC0 mirror (see `motionlib/sources/quaternius.py`); UAL2 itch gated → manual inbox |
+| ACCAD | `accad` | ACCAD-OMP | Auto: BVH zips from `accad.osu.edu` Open Motion page; optional `metadata.json` |
+| KinemIQ | `kinemiq` | KinemIQ-Free | Manual inbox (itch direct-download gate); overlaps flagged for dedup |
 | Meshy | `meshy` | Meshy-API (private) | `MESHY_API_KEY` + `MESHY_BUDGET_CREDITS` (fail-closed at 0) |
 | Mixamo | `mixamo` | Mixamo-Restricted (private) | Already-downloaded FBX only under `private/mixamo/` |
 

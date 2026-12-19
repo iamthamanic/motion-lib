@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:57:30Z |
+| Updated (UTC) | 2026-12-19T08:09:12Z |
 | Branch | `goal/wp05-storypipe` |
-| HEAD | (WP05 commit pending) |
+| HEAD | `58253d4338a6caf304bf7458475810ff0b68aeea` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -24,7 +24,7 @@
 
 ## Current task
 
-WP05 complete; resume mono ≤50 on `feature/motion-library-bootstrap`
+WP02 acquire: catalog 363 (accad/quaternius/cmu); 100STYLE batch import
 ## Progress
 
 - [x] zamp 54.43 new best
@@ -57,11 +57,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-zamp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-merge WP05 branch; continue mono benchmark on feature branch
+finish 100STYLE import; optional kinemiq manual inbox
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:09:13Z | WP02: see docs/WP02_ACQUIRE.md |
 | 2026-12-19T07:57:30Z | WP05: adapter + dual-rig tests + StoryPipe render R20261219T075534Z-61f9f0 |
 | 2026-12-19T07:36:53Z | heartbeat: best 54.43 zamp; depth/WP/elbowdrag rejected; soft_ik ablate running |
 | 2026-12-19T07:25:03Z | zamp full: mono 54.43 FAIL multicam 21.27 PASS (new best) |
