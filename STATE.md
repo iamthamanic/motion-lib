@@ -6,18 +6,18 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T07:05:01Z |
+| Updated (UTC) | 2026-12-19T07:14:09Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a1cf8c8b115cb6e7ad9496b5986f56941284c612` |
+| HEAD | `1b1ba93e8935c0f9f35ecf38d50e8a12d61b3b7a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-reverted elbowdrag (full 70.28 WORSE)
+mono best 54.57 restored; hunting
 ## Progress
 
-- [x] elbowdrag rejected 70.28; reverted
+- [x] restore confirmed 54.57; elbowdrag rejected
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -47,11 +47,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristmlp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-confirm restore ~54.57 then new free tip approach
+full-path tip sweeps; rebuild cache from ingest; free tip methods
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T07:14:09Z | restore full mono 54.57 multicam 21.27; elbowdrag rejected 70.28; full-path tip sweeps running |
 | 2026-12-19T07:05:01Z | elbowdrag full 70.28 WORSE than wristmlp 54.57; reverted defaults+wiring; rebench restore |
 | 2026-12-19T07:01:06Z | STATE.md snapshot refreshed |
 | 2026-12-19T06:56:33Z | heartbeat: best 54.57 wristmlp; ankle residual rejected; still FAIL vs ≤50; multicam 21.27 PASS |
