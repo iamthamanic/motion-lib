@@ -36,9 +36,40 @@ def run():
     a = cat.add_parser("search")
     a.add_argument("query", nargs="?", default="")
     a.add_argument("--index", type=Path, default=Path("library/index.json"))
+    a.add_argument(
+        "--all",
+        action="store_true",
+        help="Include non-production assets (default: production_ready only)",
+    )
+    a.add_argument("--min-duration", type=float, dest="min_duration_s")
+    a.add_argument("--max-duration", type=float, dest="max_duration_s")
+    a.add_argument("--min-intensity", type=float)
+    a.add_argument("--max-intensity", type=float)
+    a.add_argument("--region", action="append", dest="body_regions", default=[])
+    a.add_argument("--has-hands", action="store_true", default=None)
+    a.add_argument("--no-hands", action="store_true")
+    a.add_argument("--finger-tracks", action="store_true", dest="has_finger_tracks")
+    a.add_argument("--locomotion", action="store_true", default=None)
+    a.add_argument("--in-place", action="store_true", dest="in_place")
+    a.add_argument("--loopable", action="store_true", default=None)
+    a.add_argument("--mirrorable", action="store_true", default=None)
+    a.add_argument("--license")
+    a.add_argument("--source")
+    a.add_argument("--action-class", dest="action_class")
+    a.add_argument("--quality", action="append", dest="quality_status", default=[])
+    a.add_argument("--filter-json", type=Path, dest="filter_json")
+    a.add_argument("--limit", type=int, default=0)
     a = cat.add_parser("show")
     a.add_argument("id")
     a.add_argument("--index", type=Path, default=Path("library/index.json"))
+    starter = cat.add_parser("starter")
+    st = starter.add_subparsers(dest="starter_cmd", required=True)
+    st.add_parser("build").add_argument(
+        "root", type=Path, nargs="?", default=Path("library")
+    )
+    a = st.add_parser("regression")
+    a.add_argument("--library", type=Path, default=Path("library"))
+    a.add_argument("--catalog", type=Path, default=Path("library/starter-catalog.json"))
     a = sub.add_parser("people")
     a.add_argument("file", type=Path)
     a.add_argument("--limit", type=int, default=3)
@@ -111,6 +142,14 @@ def run():
     a.add_argument("--report", type=Path, default=Path("library/reports/import-latest.json"))
     a = sub.add_parser("dedup-scan")
     a.add_argument("root", type=Path, nargs="?", default=Path("library"))
+    a = sub.add_parser("import-finalize")
+    a.add_argument("--library", type=Path, default=Path("library"))
+    a.add_argument("--report", type=Path, default=Path("library/reports/import-latest.json"))
+    a.add_argument("--asset-id", action="append", dest="asset_ids", default=[])
+    a = sub.add_parser("release-manifest")
+    a.add_argument("--library", type=Path, default=Path("library"))
+    a.add_argument("--finalize-report", type=Path, default=Path("library/reports/import-finalize-latest.json"))
+    a.add_argument("--label", type=str, default="")
     a = sub.add_parser("license-gate")
     a.add_argument("license")
     a = sub.add_parser("models")
@@ -155,13 +194,60 @@ def run():
 
         return available_backends()
     if cmd == "catalog":
-        from .catalog import build_index, search_index, write_index
+        from .catalog import CatalogFilter, build_index, search_index, write_index
 
         if args.catalog_cmd == "build":
             return write_index(args.root)
+        if args.catalog_cmd == "starter":
+            from .starter_catalog import run_starter_regression, write_starter_catalog
+
+            if args.starter_cmd == "build":
+                return write_starter_catalog(args.root)
+            return run_starter_regression(args.catalog, library_root=args.library)
         idx = json.loads(Path(args.index).read_text(encoding="utf8"))
         if args.catalog_cmd == "search":
-            return search_index(idx, args.query)
+            flt_kwargs: dict = {}
+            if getattr(args, "filter_json", None):
+                flt_kwargs = json.loads(Path(args.filter_json).read_text(encoding="utf8"))
+            else:
+                for key in (
+                    "min_duration_s",
+                    "max_duration_s",
+                    "min_intensity",
+                    "max_intensity",
+                    "body_regions",
+                    "license",
+                    "source",
+                    "action_class",
+                    "quality_status",
+                ):
+                    val = getattr(args, key, None)
+                    if val:
+                        flt_kwargs[key] = val
+                if args.has_hands:
+                    flt_kwargs["has_hands"] = True
+                if args.no_hands:
+                    flt_kwargs["has_hands"] = False
+                if args.has_finger_tracks:
+                    flt_kwargs["has_finger_tracks"] = True
+                if args.locomotion:
+                    flt_kwargs["locomotion"] = True
+                if args.in_place:
+                    flt_kwargs["in_place"] = True
+                if args.loopable:
+                    flt_kwargs["loopable"] = True
+                if args.mirrorable:
+                    flt_kwargs["mirrorable"] = True
+            production_only = not getattr(args, "all", False)
+            hits = search_index(
+                idx,
+                args.query,
+                production_only=production_only,
+                filters=CatalogFilter.from_dict(flt_kwargs) if flt_kwargs else None,
+            )
+            if getattr(args, "limit", 0) > 0:
+                hits = hits[: args.limit]
+            return hits
         hits = [a for a in idx.get("assets") or [] if a.get("id") == args.id]
         if not hits:
             raise ValueError("Unbekannte Motion im Katalog")
@@ -236,6 +322,23 @@ def run():
         from .dedup import scan_library
 
         return scan_library(args.root)
+    if cmd == "import-finalize":
+        from .import_finalize import finalize_import_batch
+
+        report_path = args.report if args.report.is_file() else None
+        return finalize_import_batch(
+            args.library,
+            import_report=report_path,
+            candidate_ids=args.asset_ids or None,
+        )
+    if cmd == "release-manifest":
+        from .release_manifest import build_release_manifest, write_release_manifest
+
+        fin = args.finalize_report if args.finalize_report.is_file() else None
+        man = build_release_manifest(args.library, import_finalize_report=fin)
+        path = write_release_manifest(args.library, man, label=args.label or None)
+        man["written_path"] = str(path)
+        return man
     if cmd == "license-gate":
         from .license_gate import classify, gate_for_publish, build_provenance
 

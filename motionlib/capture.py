@@ -1148,25 +1148,79 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_soft_ik_hip_w"] = hip_w
                     frames[0]["pose2sim_soft_ik_kn_w"] = kn_w
                     frames[0]["pose2sim_recalibrate_offsets"] = True
-                    # Wrist Z amplify (full-ingest −0.30 mm with per-cam alphas).
-                    if features.get("pose2sim_wrist_z_amplify", True):
-                        from .pose2sim_residual import apply_wrist_z_amplify
-
-                        _zamp = features.get("pose2sim_wrist_z_amplify_cam")
-                        if _zamp is None:
-                            _zamp = (0.0, 0.0, 0.15, 0.15)
-                        cur = apply_wrist_z_amplify(
-                            cur,
-                            alpha=float(
-                                features.get("pose2sim_wrist_z_amplify_alpha", 0.09)
-                            ),
-                            cam_alphas=tuple(_zamp),
-                            cam_index=cam_index,
+                    # Wrist/ankle Z amplify (full-ingest FK; free geometry).
+                    if features.get("pose2sim_wrist_z_amplify", True) or features.get(
+                        "pose2sim_ankle_z_amplify", True
+                    ):
+                        from .pose2sim_residual import (
+                            apply_ankle_z_amplify,
+                            apply_wrist_z_amplify,
                         )
+
+                        if features.get("pose2sim_wrist_z_amplify", True):
+                            _zamp = features.get("pose2sim_wrist_z_amplify_cam")
+                            if _zamp is None:
+                                _zamp = (0.0, 0.0, 0.15, 0.15)
+                            cur = apply_wrist_z_amplify(
+                                cur,
+                                alpha=float(
+                                    features.get(
+                                        "pose2sim_wrist_z_amplify_alpha", 0.09
+                                    )
+                                ),
+                                cam_alphas=tuple(_zamp),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_wrist_z_amplify"] = True
+                        if features.get("pose2sim_ankle_z_amplify", True):
+                            _az = features.get("pose2sim_ankle_z_amplify_cam")
+                            if _az is None:
+                                _az = (0.05, -0.05, 0.10, 0.15)
+                            cur = apply_ankle_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_az),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_ankle_z_amplify"] = True
+                        if features.get("pose2sim_elbow_z_amplify", True):
+                            from .pose2sim_residual import apply_elbow_z_amplify
+
+                            _ez = features.get("pose2sim_elbow_z_amplify_cam")
+                            if _ez is None:
+                                _ez = (-0.10, -0.10, 0.15, 0.10)
+                            cur = apply_elbow_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_ez),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_elbow_z_amplify"] = True
+                        if features.get("pose2sim_knee_z_amplify", True):
+                            from .pose2sim_residual import apply_knee_z_amplify
+
+                            _kz = features.get("pose2sim_knee_z_amplify_cam")
+                            if _kz is None:
+                                _kz = (0.25, -0.20, 0.05, 0.10)
+                            cur = apply_knee_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_kz),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_knee_z_amplify"] = True
+                        if features.get("pose2sim_shoulder_z_amplify", True):
+                            from .pose2sim_residual import apply_shoulder_z_amplify
+
+                            _sz = features.get("pose2sim_shoulder_z_amplify_cam")
+                            if _sz is None:
+                                _sz = (0.20, 0.05, 0.10, 0.05)
+                            cur = apply_shoulder_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_sz),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_shoulder_z_amplify"] = True
                         off = calibrate_offsets(cur)
                         q = solve(cur, off)
                         bone_offsets = off
-                        frames[0]["pose2sim_wrist_z_amplify"] = True
                 else:
                     # Classic tip-restore: FK → snap BODY to target → re-solve.
                     tip_iters = int(features.get("pose2sim_tip_restore_iters", 1))

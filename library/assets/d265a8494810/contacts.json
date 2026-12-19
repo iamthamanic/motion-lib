@@ -1,1 +1,1 @@
-[{"joint":"LeftToeBase","start":124,"stop":136,"type":"estimated_ground"},{"joint":"RightToeBase","start":124,"stop":136,"type":"estimated_ground"}]
+[{"joint":"LeftToeBase","start":116,"stop":135,"type":"estimated_ground"},{"joint":"RightToeBase","start":94,"stop":97,"type":"estimated_ground"},{"joint":"RightToeBase","start":108,"stop":111,"type":"estimated_ground"},{"joint":"RightToeBase","start":118,"stop":135,"type":"estimated_ground"}]

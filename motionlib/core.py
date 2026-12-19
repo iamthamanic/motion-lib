@@ -235,6 +235,7 @@ def write_motion(
     features=None,
     image_size=None,
     offsets=None,
+    import_meta=None,
 ):
     if len(root) < 2 or len(root) > 1801 or not 1 <= fps <= 240:
         raise ValueError("Zeitachse ungültig")
@@ -318,9 +319,11 @@ def write_motion(
     frames_video(path / "preview.mp4", pts, fps)
     jump_n = count_jumps(pts, fps)
     contact_stats = summarize_contacts(contacts)
+    from .quality_status import map_validation_report_status
+
+    anatomical = audit(pts, fps, tracks)
     report = dict(
-        **audit(pts, fps, tracks),
-        status="needs_review",
+        **anatomical,
         missing=missing,
         low_visibility=low,
         peak_joint_step_m=float(np.linalg.norm(np.diff(pts, axis=0), axis=2).max()),
@@ -328,6 +331,17 @@ def write_motion(
         jump_count=jump_n,
         root_z_range_m=float(np.ptp(np.asarray(root)[:, 2])),
         **{k: v for k, v in contact_stats.items() if v is not None},
+    )
+    if import_meta:
+        report["import"] = dict(import_meta)
+        if import_meta.get("fk_max_error_m") is not None:
+            report["fk_max_error_m"] = import_meta["fk_max_error_m"]
+        if import_meta.get("fk_mean_error_m") is not None:
+            report["fk_mean_error_m"] = import_meta["fk_mean_error_m"]
+    engine = (source or {}).get("engine")
+    report["status"] = map_validation_report_status(
+        report,
+        source_engine=engine,
     )
     save(path / "validation.json", report)
     m = dict(
