@@ -327,15 +327,15 @@ def apply_tip_length_snap(
     shank_m: float = _T2_SHANK_M,
     upperarm_m: float = _T2_UPPERARM_M,
     thigh_m: float = _T2_THIGH_M,
-    forearm_alpha: float = 0.55,
-    shank_alpha: float = 1.0,
-    upperarm_alpha: float = 0.25,
-    thigh_alpha: float = 0.35,
+    forearm_alpha: float = 0.5,
+    shank_alpha: float = 0.8,
+    upperarm_alpha: float = 0.2,
+    thigh_alpha: float = 0.3,
 ) -> np.ndarray:
     """Soft-snap limb segments to Trial_2 median lengths.
 
     Keeps parent→child direction; blends toward fixed length. Offline
-    2026-12-19: af0.55/as1.0/au0.25/at0.35 → proxy ~53.42 mm on wristmlp.
+    2026-12-19 on anisobone: af0.5/as0.8/au0.2/at0.3 → proxy ~53.59 mm.
     """
     af = float(forearm_alpha)
     ash = float(shank_alpha)
