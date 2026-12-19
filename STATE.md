@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:27:29Z |
+| Updated (UTC) | 2026-12-19T03:31:15Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `250049baca7974f116fcdadb75c474e289aaa6ce` |
+| HEAD | `240d265d53909c3fa9f606fc411cdce707b326a9` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-postpca Ridge residual wired; full real_benchmark
+postpca full bench 65.56 FAIL; continue mono attack
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ postpca Ridge residual wired; full real_benchmark
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **67.57 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **65.56 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-postpca.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimb.json`.
 
 ## Blockers
 
-**Real mono ≤50:** 80.87 mm honest. Do not loosen.
+Real mono ≤50: best honest 65.56 mm. Do not loosen.
 ## Next step
 
-record real_benchmark; keep searching mono≤50
+next free mono approach after postpca 65.56
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:31:15Z | postpca full: mono 65.56 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:27:29Z | WIP: postpca ridge (proxy 66.09) wired; starting full bench |
 | 2026-12-19T03:12:47Z | heartbeat: best 67.57; FT-VP rejected 77.6; weight sweep in flight |
 | 2026-12-19T03:12:02Z | postlimb full: mono 67.57 FAIL multicam 21.27 PASS (new best) |

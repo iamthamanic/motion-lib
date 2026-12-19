@@ -49,7 +49,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
 | Synth spatial MPJPE | 6.60 mm | ≤10 | PASS |
-| Real mono (default) | 67.57 mm | ≤50 | FAIL |
+| Real mono (default) | 65.56 mm | ≤50 | FAIL |
 | Real multicam | 21.27 mm | ≤25 | PASS |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
@@ -59,11 +59,11 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 → … → 67.98 mm | **67.57 mm** | + post-PCA wrist 0.35 + ankle 0.20 |
+| Real mono | 171.78 → … → 67.57 mm | **65.56 mm** | + Trial_2 post-PCA rich Ridge (α=0.3, s=0.25) |
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
-**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Free tooling ceiling (frame-oracle across MixSTE/MAG/MB/STC ≈95 mm; PA-MPJPE ≈68 mm) remains above 50. Tried and rejected or flat: MAG+TT (127 mm regression), Depth-Anything Z blend, QCA-intrinsics geometric lift, STCFormer, LOO linear residuals, mirror avg. Latest: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Oracle wrists+ankles under FK resolve ≈49 mm (path exists). Soft-IK ray/sphere rejected. Latest: `benchmarks/results/real-benchmark-2026-12-19-postpca.json`.
 
 ## Example assets
 

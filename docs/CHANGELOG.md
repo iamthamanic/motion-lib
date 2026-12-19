@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Trial_2 post-PCA rich Ridge residual (α=0.3, s=0.25, σ=1): real mono **65.56 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postpca.json`. Soft-IK ray/sphere rejected (scale-fixed still regresses).
 - Post-PCA wrist 0.35 + ankle 0.20 limb blend: real mono **67.57 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimb.json`.
 - Post-PCA elbow-relative wrist blend 0.25: real mono **67.98 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postwrist.json`.
 - Wrist MP blend 0.5 / ankle 0.1 + PCA/offsets: real mono **68.56 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-wrist.json`.
