@@ -17,14 +17,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T11:08:02Z |
+| Updated (UTC) | 2026-12-19T11:28:31Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | softtip 53.70 new best |
 
 ## Current task
 
-softtip2 tip_w push; full bench
+softtip2 rejected; best softtip 53.70
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T11:28:31Z | softtip2 53.792 WORSE; reverted tip_w to 8/6/3/3; keep hunting |
 | 2026-12-19T11:08:02Z | softtip 53.70 best; tip_w 10/7/3/5 next |
 | 2026-12-19T10:47:11Z | magank 53.73 best; soft tip_w cam0/1 raised 8/6; starting full |
 | 2026-12-19T10:46:53Z | heartbeat: best magank 53.73; rtmw3d ~236 alone; tip PCA/smooth next; still FAIL vs ≤50 |
