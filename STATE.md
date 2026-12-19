@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T22:00:52Z |
+| Updated (UTC) | 2026-12-19T22:05:49Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-magwri275 rejected; midw3b cam3 mid 4.5 FULL
+midw3b noop; tipfore FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T22:05:49Z | magwri27 53.4366 best; tip forearm alpha cam0 0.70 |
 | 2026-12-19T22:00:52Z | magwri27 53.4366 best; cam3 mid 4→4.5; 79 tests OK |
 | 2026-12-19T21:55:38Z | magwri27 53.4366 FAIL (new best); multi 21.27; probe 0.275 |
 | 2026-12-19T21:50:51Z | midw510 53.4367 best; mag 0.27/0.075 |
