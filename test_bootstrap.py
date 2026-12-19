@@ -169,6 +169,24 @@ class TestSourcesRegistry(unittest.TestCase):
             self.assertIn(s, names)
 
 
+class TestStudioItems(unittest.TestCase):
+    def test_cryptic_title_enrichment(self):
+        from motionlib.studio_items import display_title, duplicate_key, is_cryptic_title
+
+        self.assertTrue(is_cryptic_title("cam01"))
+        m = {
+            "title": "cam01",
+            "tags": ["humanoid", "Beinarbeit"],
+            "frames": 90,
+            "fps": 30,
+            "source": {"kind": "video"},
+        }
+        self.assertIn("Beinarbeit", display_title(m))
+        k1 = duplicate_key(m, display=display_title(m))
+        m2 = {**m, "id": "bbbbbbbbbbbb"}
+        self.assertEqual(k1, duplicate_key(m2, display=display_title(m2)))
+
+
 class TestBatchDryRun(unittest.TestCase):
     def test_empty_cache_reports_blocked(self):
         from motionlib.batch_ingest import run_source

@@ -439,6 +439,83 @@
       line-height: 1.4;
       font-weight: 400;
     }
+    #list .list-title {
+      display: block;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    #list .list-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    #list .dup-badge {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 184, 122, 0.14);
+      color: var(--warn);
+      vertical-align: middle;
+    }
+    #list button.is-dup-hidden {
+      opacity: 0.85;
+    }
+    .library-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .library-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      width: 100%;
+    }
+    #search-field {
+      flex: 0 0 auto;
+      width: 7.5rem;
+      max-width: 38%;
+      font-size: 12px;
+      padding: 10px 28px 10px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235c6670' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.596C1.885 4.837 2.494 4 3.436 4h9.128c.942 0 1.551.837.985 1.596L9.753 11.14a1.25 1.25 0 0 1-2.506 0z'/%3E%3C/svg%3E")
+        no-repeat right 10px center;
+      color: var(--text);
+      appearance: none;
+      cursor: pointer;
+    }
+    .library-search-row #search {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+    }
+    .library-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .library-filters label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .library-filters input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--mint);
+    }
     #search {
       border-radius: var(--radius-md);
       padding: 11px 14px 11px 36px;
@@ -639,12 +716,69 @@
     }
     #files {
       margin-top: 12px;
-      gap: 8px;
+      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
     }
-    #files a {
+    #files .file-chip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    #files .file-name {
       font-family: var(--font-mono);
       font-size: 12px;
-      padding: 8px 12px;
+      color: var(--text);
+      flex: 1;
+      min-width: 120px;
+    }
+    #files .file-dl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-raised);
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    #files .file-dl:hover {
+      background: var(--mint-dim);
+      border-color: rgba(158, 232, 200, 0.35);
+    }
+    #files .file-json {
+      flex-basis: 100%;
+      margin: 4px 0 0;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    #files .file-json summary {
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-muted);
+      list-style: none;
+    }
+    #files .file-json summary::-webkit-details-marker {
+      display: none;
+    }
+    #files .file-json pre {
+      margin: 10px 0 0;
+      max-height: 280px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--line);
+      color: var(--text-muted);
     }
     [hidden] {
       display: none !important;
@@ -774,13 +908,25 @@
       <progress hidden id="progress" max="1"></progress>
       </div>
       <div id="aside-library" role="tabpanel" aria-labelledby="tab-library">
+      <div class="library-toolbar">
+        <div class="library-search-row">
+          <select id="search-field" aria-label="Suchen in">
+            <option value="all">Alle Felder</option>
+          </select>
+          <input
+            type="search"
+            id="search"
+            placeholder="Bibliothek durchsuchen …"
+            aria-label="Suche"
+          />
+        </div>
+        <div class="library-filters">
+          <label
+            ><input id="show-dup" type="checkbox" />Duplikate anzeigen</label
+          >
+        </div>
+      </div>
       <h2>Bibliothek <small id="count"></small></h2>
-      <input
-        type="search"
-        id="search"
-        placeholder="Titel oder Tags suchen"
-        aria-label="Suche"
-      />
       <div id="list"></div>
       <button id="demos">10 Testbewegungen laden</button>
       </div>
@@ -1047,23 +1193,134 @@
       draw();
     }
     $("source").onclick = () => source(vid.hidden);
+    function formatImported(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return d.toLocaleDateString("de-DE", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+    }
+    function fieldBlob(i, field) {
+      const src = i.source || {};
+      if (field === "title")
+        return (i.title || "") + " " + (i.display_title || i.title || "");
+      if (field === "tags") return (i.tags || []).join(" ");
+      if (field === "body_region") return (i.body_regions || []).join(" ");
+      if (field === "quality_status") return i.quality_status || "";
+      if (field === "source")
+        return [
+          i.source_kind,
+          src.engine,
+          src.estimator,
+          src.mode,
+        ]
+          .filter(Boolean)
+          .join(" ");
+      if (field === "duration")
+        return (
+          (i.duration_s ?? i.frames / i.fps) +
+          " " +
+          i.frames +
+          " fps " +
+          i.fps
+        );
+      if (field === "typ")
+        return (
+          "humanoid " +
+          (i.mode || "") +
+          " " +
+          (i.tags || []).join(" ")
+        );
+      return [
+        i.title,
+        i.display_title,
+        (i.tags || []).join(" "),
+        i.semantic_description,
+        i.action_class,
+        i.quality_status,
+        i.source_kind,
+        (i.body_regions || []).join(" "),
+        i.duration_s,
+        i.mode,
+        i.id,
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
+    function filteredItems() {
+      const words = $("search").value
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      const field = $("search-field").value || "all";
+      return items.filter((i) => {
+        if (!words.length) return true;
+        const blob = fieldBlob(i, field).toLowerCase();
+        return words.every((w) => blob.includes(w));
+      });
+    }
     function list() {
-      const words = $("search").value.toLowerCase().split(/\s+/);
-      const all = items.filter((i) =>
-        words.every((w) =>
-          (i.title + " " + i.tags.join(" ")).toLowerCase().includes(w),
-        ),
-      );
-      $("count").textContent = all.length;
+      const all = filteredItems();
+      const showDup = $("show-dup").checked;
+      const groups = new Map();
+      for (const i of all) {
+        const k = i.duplicate_key || i.id;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(i);
+      }
+      const visible = [];
+      if (showDup) {
+        for (const i of all) visible.push({ item: i, dupCount: 0 });
+      } else {
+        for (const grp of groups.values())
+          visible.push({
+            item: grp[0],
+            dupCount: Math.max(0, grp.length - 1),
+          });
+      }
+      const shown = visible.length;
+      $("count").textContent =
+        shown +
+        (all.length !== shown ? " · " + all.length + " mit Duplikaten" : "");
       $("list").replaceChildren();
-      for (let i of all) {
-        let b = document.createElement("button"),
-          s = document.createElement("small");
-        b.textContent = i.title;
-        s.textContent =
-          (i.frames / i.fps).toFixed(1) +
-          " s · " +
-          i.tags.slice(0, 3).join(" · ");
+      for (const { item: i, dupCount } of visible) {
+        const b = document.createElement("button");
+        const titleEl = document.createElement("span");
+        titleEl.className = "list-title";
+        titleEl.textContent = i.display_title || i.title;
+        b.append(titleEl);
+        if (dupCount > 0 && !showDup) {
+          const badge = document.createElement("span");
+          badge.className = "dup-badge";
+          badge.textContent =
+            dupCount === 1 ? "+1 Duplikat" : "+" + dupCount + " Duplikate";
+          b.append(badge);
+        }
+        if (
+          i.display_title &&
+          i.title &&
+          i.display_title !== i.title &&
+          !/^[a-f0-9]{12}$/i.test(i.title)
+        ) {
+          const sub = document.createElement("span");
+          sub.className = "list-sub";
+          sub.textContent = i.title;
+          b.append(sub);
+        }
+        const motionTags = (i.tags || []).filter((t) => t !== "humanoid");
+        const s = document.createElement("small");
+        s.textContent = [
+          formatImported(i.imported_at),
+          (i.duration_s ?? i.frames / i.fps).toFixed(1) + " s",
+          i.quality_status,
+          i.source_kind !== "unknown" ? i.source_kind : "",
+          motionTags.slice(0, 4).join(" · "),
+        ]
+          .filter(Boolean)
+          .join(" · ");
         b.append(s);
         b.onclick = () => select(i);
         b.classList.toggle("active", i.id === m?.id);
@@ -1071,6 +1328,8 @@
       }
     }
     $("search").oninput = list;
+    $("search-field").onchange = list;
+    $("show-dup").onchange = list;
     const url = (k) => "/items/" + m.id + "/" + k;
     async function select(item) {
       const n = ++seq;
@@ -1099,7 +1358,8 @@
       $("seek").max = pts.length - 1;
       $("panel").hidden = false;
       $("empty").hidden = true;
-      $("name").textContent = $("title").value = m.title;
+      $("name").textContent = m.display_title || m.title;
+      $("title").value = m.title;
       $("tags").value = m.tags.join(", ");
       $("meta").textContent =
         m.source.kind + " / " + m.fps.toFixed(2) + " FPS / " + m.id;
@@ -1130,19 +1390,78 @@
       if (src) vid.src = url(src);
       source(!!src);
       $("files").replaceChildren();
-      for (let k of [
+      const fileKeys = new Set(Object.keys(m.files || {}));
+      const srcKey = Object.keys(m.files || {}).find((k) =>
+        k.startsWith("source."),
+      );
+      const order = [
         "package.zip",
         "motion.glb",
         "motion.bvh",
         "motion.json",
         "preview.mp4",
         "validation.json",
-      ]) {
-        const a = document.createElement("a");
-        a.textContent = k;
-        a.href = url(k);
-        a.download = m.id + "-" + k;
-        $("files").append(a);
+        "hands.json",
+        "face.json",
+        "contacts.json",
+        "reference.json",
+        "observations.json",
+        "storypipe-hook.json",
+      ];
+      if (srcKey) order.push(srcKey);
+      const seen = new Set();
+      const names = [
+        ...order.filter((k) => fileKeys.has(k)),
+        ...[...fileKeys].filter((k) => !order.includes(k)).sort(),
+      ];
+      for (const k of names) {
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const chip = document.createElement("div");
+        chip.className = "file-chip";
+        const label = document.createElement("span");
+        label.className = "file-name";
+        label.textContent = k;
+        const dl = document.createElement("a");
+        dl.className = "file-dl";
+        dl.textContent = "Download";
+        dl.href = url(k);
+        dl.download = m.id + "-" + k;
+        chip.append(label, dl);
+        if (k.endsWith(".json")) {
+          const det = document.createElement("details");
+          det.className = "file-json";
+          const sum = document.createElement("summary");
+          sum.textContent = "JSON anzeigen";
+          const pre = document.createElement("pre");
+          det.append(sum, pre);
+          det.addEventListener("toggle", async () => {
+            if (!det.open || det.dataset.loaded) return;
+            try {
+              const raw = await fetch(url(k)).then((r) => {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.text();
+              });
+              pre.textContent = JSON.stringify(JSON.parse(raw), null, 2);
+              det.dataset.loaded = "1";
+            } catch (err) {
+              pre.textContent = String(err.message || err);
+            }
+          });
+          chip.append(det);
+        }
+        $("files").append(chip);
+      }
+      if (!names.length) {
+        const zip = document.createElement("div");
+        zip.className = "file-chip";
+        zip.innerHTML =
+          '<span class="file-name">package.zip</span><a class="file-dl" href="' +
+          url("package.zip") +
+          '" download="' +
+          m.id +
+          '-package.zip">Download</a>';
+        $("files").append(zip);
       }
       draw();
     }
@@ -1259,6 +1578,24 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       };
     }
+    async function loadSearchFields() {
+      try {
+        const fields = await api("/items/search-fields");
+        const sel = $("search-field");
+        const cur = sel.value;
+        sel.replaceChildren();
+        for (const f of fields) {
+          const o = document.createElement("option");
+          o.value = f.id;
+          o.textContent = f.label;
+          sel.append(o);
+        }
+        if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+      } catch {
+        /* defaults in HTML */
+      }
+    }
+    loadSearchFields();
     refresh();
   </script>
 </html>

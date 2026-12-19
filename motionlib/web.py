@@ -18,7 +18,6 @@ from .core import (
     pack,
     read,
     save,
-    search,
     shutil,
     story,
     tempfile,
@@ -79,8 +78,17 @@ def index():
 
 
 @app.get("/items")
-def items(q: str = ""):
-    return list(search(q))
+def items(q: str = "", field: str = "all"):
+    from .studio_items import SEARCH_FIELDS, list_items
+
+    return list_items(q, field)
+
+
+@app.get("/items/search-fields")
+def items_search_fields():
+    from .studio_items import SEARCH_FIELDS
+
+    return SEARCH_FIELDS
 
 
 def job(func):
