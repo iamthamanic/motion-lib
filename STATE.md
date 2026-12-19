@@ -6,16 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:20:50Z |
+| Updated (UTC) | 2026-12-19T01:22:40Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `8a46c88` |
+| HEAD | `8ac4e63afca2d26652b1423370754907949d1825` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono **83.93 mm** FAIL (new best); drive toward ≤50 with free methods
-
+aniso residual full real_benchmark running (sxy=0.25 sz=0.30)
 ## Progress
 
 - [x] MLP(256,128) shrink=0.18 full real_benchmark **83.93 mm** FAIL (was 84.99)
@@ -54,12 +53,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp256.json`.
 
 ## Next step
 
-per-joint shrink + Trial_1 DLT residual features; continue free mono search
-
+record aniso result; Trial_1 residual + more free mono attacks
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:22:40Z | 2026-12-19T01:22:38Z aniso WIP pushed; real_benchmark PID 34715 |
 | 2026-12-19T01:20:50Z | MLP256 full: mono **83.93** FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T01:15:29Z | MLP residual full: mono 84.99 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:12:14Z | rich014 full 86.44 flat vs prior; MLP residual sweep |
