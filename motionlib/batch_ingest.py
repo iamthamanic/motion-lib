@@ -34,6 +34,23 @@ def _save_state(path: Path, state: dict[str, Any]) -> None:
     path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf8")
 
 
+def _done_by_original_id(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Map source original_id → done row (avoids re-fetch on resume)."""
+    out: dict[str, dict[str, Any]] = {}
+    for checksum, meta in (state.get("done") or {}).items():
+        if not isinstance(meta, dict):
+            continue
+        oid = meta.get("original_id")
+        if not oid:
+            continue
+        row = {**meta, "sha256": checksum}
+        out[str(oid)] = row
+        # CMU stores cmu:subject::filename while discover yields cmu:filename stems.
+        base = str(oid).split("::", 1)[0]
+        out.setdefault(base, row)
+    return out
+
+
 def run_source(
     source: str,
     *,
@@ -77,6 +94,7 @@ def run_source(
         report.notes.extend(prep_notes)
     items = list(connector.discover(cache_dir))
     report.available = len(items)
+    done_by_id = _done_by_original_id(state) if (resume and skip_unchanged) else {}
     if not items:
         report.blocked_reason = (
             f"No items discovered for {source}. "
@@ -90,6 +108,15 @@ def run_source(
         return out
 
     def handle(item):
+        if done_by_id:
+            prior = done_by_id.get(item.original_id)
+            if prior:
+                return {
+                    "status": "skipped_unchanged",
+                    "id": item.original_id,
+                    "sha256": prior.get("sha256"),
+                    "existing": prior,
+                }
         local = None
         try:
             fetched = connector.fetch(item, cache_dir)
@@ -125,10 +152,32 @@ def run_source(
             "result": result,
         }
 
+    if done_by_id and items:
+        pending = [it for it in items if it.original_id not in done_by_id]
+        skipped_n = len(items) - len(pending)
+        if skipped_n:
+            report.duplicates += skipped_n
+            report.notes.append(f"resume: skipped {skipped_n} already ingested by original_id")
+        items = pending
+
     state_lock = threading.Lock()
 
+    def _slim_item_row(row: dict[str, Any]) -> dict[str, Any]:
+        entry = {k: row[k] for k in ("status", "id", "sha256", "error") if k in row}
+        res = row.get("result") or {}
+        if isinstance(res, dict):
+            entry["clips_identified"] = res.get("clips_identified")
+            entry["processed_ids"] = [
+                p.get("id") for p in (res.get("processed") or []) if p.get("id")
+            ]
+            entry["duplicates_count"] = len(res.get("duplicates") or [])
+            entry["tech_failed_count"] = len(res.get("tech_failed") or [])
+        if row.get("status") == "skipped_unchanged":
+            entry["existing"] = row.get("existing")
+        return entry
+
     def record_row(row: dict[str, Any]) -> None:
-        report.items.append(row)
+        report.items.append(_slim_item_row(row))
         st = row.get("status")
         if st == "ok":
             report.downloaded += 1

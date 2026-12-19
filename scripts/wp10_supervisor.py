@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""WP10: keep CMU/ACCAD imports running; run catalog pipeline when reports exist."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ML = ROOT / ".venv" / "bin" / "python"
+LOG = ROOT / "library" / "reports" / "wp10-supervisor.log"
+
+
+def utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(msg: str) -> None:
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    line = f"{utc()} {msg}\n"
+    LOG.open("a", encoding="utf8").write(line)
+    print(line, end="")
+
+
+def ingest_done(source: str) -> int:
+    p = ROOT / "library" / "_inbox" / source / "_ingest_state.json"
+    if not p.is_file():
+        return 0
+    for _ in range(5):
+        try:
+            return len(json.loads(p.read_text(encoding="utf8")).get("done") or {})
+        except Exception:
+            time.sleep(0.2)
+    return -1
+
+
+def proc_running(needle: str) -> bool:
+    try:
+        out = subprocess.check_output(["pgrep", "-f", needle], text=True)
+        return bool(out.strip())
+    except subprocess.CalledProcessError:
+        return False
+
+
+def spawn_import(source: str, workers: int, report: Path, log_name: str) -> None:
+    cmd = [
+        str(ML),
+        "-m",
+        "motionlib.cli",
+        "import-source",
+        source,
+        "--cache",
+        "library/_inbox",
+        "--library",
+        "library",
+        "--workers",
+        str(workers),
+        "--report",
+        str(report.relative_to(ROOT)),
+    ]
+    log_path = ROOT / "library" / "reports" / log_name
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("a", encoding="utf8") as lf:
+        subprocess.Popen(
+            cmd,
+            cwd=ROOT,
+            stdout=lf,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+    log(f"spawned import-source {source} workers={workers}")
+
+
+def run_pipeline() -> None:
+    env = os.environ.copy()
+    for rep, label in (
+        (ROOT / "library/reports/import-accad-wp10-rerun.json", "accad"),
+        (ROOT / "library/reports/import-cmu-wp10.json", "cmu"),
+    ):
+        log(f"import-finalize {label}")
+        subprocess.check_call(
+            [str(ML), "-m", "motionlib.cli", "import-finalize", "--library", "library", "--report", str(rep)],
+            cwd=ROOT,
+        )
+
+    staging = ROOT / "library" / "_import_staging" / "assets"
+    while staging.is_dir():
+        ids = [p.name for p in staging.iterdir() if (p / "manifest.json").is_file()]
+        if not ids:
+            break
+        batch = ids[:200]
+        log(f"finalize staging batch size={len(batch)}")
+        cmd = [str(ML), "-m", "motionlib.cli", "import-finalize", "--library", "library"]
+        for aid in batch:
+            cmd.extend(["--asset-id", aid])
+        subprocess.check_call(cmd, cwd=ROOT)
+        if len(ids) <= len(batch):
+            break
+
+    log("dedup-scan")
+    dedup = ROOT / "library/reports/dedup-wp10.json"
+    dedup.write_text(
+        subprocess.check_output([str(ML), "-m", "motionlib.cli", "dedup-scan", "library"], cwd=ROOT, text=True),
+        encoding="utf8",
+    )
+    log("catalog build")
+    subprocess.check_call([str(ML), "-m", "motionlib.cli", "catalog", "build", "library"], cwd=ROOT)
+    subprocess.check_call([str(ML), "-m", "unittest", "test_catalog_index_integrity", "-v"], cwd=ROOT)
+    subprocess.check_call([str(ML), "scripts/wp10_summary.py"], cwd=ROOT)
+    (ROOT / "library/reports/wp10-pipeline-complete.marker").write_text(utc() + "\n", encoding="utf8")
+    log("pipeline complete")
+
+
+def main() -> int:
+    cmu_rep = ROOT / "library/reports/import-cmu-wp10.json"
+    accad_rep = ROOT / "library/reports/import-accad-wp10-rerun.json"
+    log("supervisor start")
+    while True:
+        if not accad_rep.is_file():
+            if not proc_running("import-source accad"):
+                spawn_import("accad", 2, accad_rep, "import-accad-rerun.log")
+        if not cmu_rep.is_file():
+            if not proc_running("import-source cmu"):
+                spawn_import("cmu", 8, cmu_rep, "import-cmu.log")
+        log(f"heartbeat cmu={ingest_done('cmu')} accad={ingest_done('accad')}")
+        if cmu_rep.is_file() and accad_rep.is_file():
+            log("import reports ready")
+            break
+        time.sleep(120)
+
+    run_pipeline()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
