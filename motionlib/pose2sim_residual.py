@@ -268,3 +268,63 @@ def apply_postpca_residual(
     for i, j in enumerate(BODY):
         out[:, j] = body[:, i] + resid[:, i] + hip[:, 0]
     return out
+
+
+# Child←parent limb pairs (full 20-joint skeleton) and Trial_2 raw bone scales.
+# Median |child−parent| GT/pred on Demo_Batch Trial_2 (lift-only post-PCA).
+# Apply with alpha≈0.75 (offline 2026-12-19: proxy ~61.8 mm vs 62.36 base).
+_BONE_CHAIN_PAIRS: tuple[tuple[int, int], ...] = (
+    (6, 5),
+    (7, 6),
+    (10, 9),
+    (11, 10),
+    (13, 12),
+    (14, 13),
+    (17, 16),
+    (18, 17),
+)
+_DEFAULT_BONE_SCALES: dict[int, float] = {
+    6: 1.0304,
+    7: 1.1362,
+    10: 1.0245,
+    11: 1.1624,
+    13: 1.0109,
+    14: 1.0232,
+    17: 1.0263,
+    18: 1.0295,
+}
+
+
+def apply_bone_chain_scale(
+    world20: np.ndarray,
+    *,
+    scales: dict[int, float] | None = None,
+    alpha: float = 1.0,
+) -> np.ndarray:
+    """Scale BODY limb bones in hip-centered space (Trial_2 length prior).
+
+    For each (child, parent) pair, replace child = parent + s * (child−parent)
+    with ``s = 1 + (raw_scale − 1) * alpha``. Default raw scales are frozen from
+    Trial_2 GT vs post-PCA ensemble; does not use SinglePerson labels.
+    """
+    sc = dict(_DEFAULT_BONE_SCALES if scales is None else scales)
+    a = float(alpha)
+    if a == 0.0:
+        return world20
+    if a != 1.0:
+        sc = {k: 1.0 + (float(v) - 1.0) * a for k, v in sc.items()}
+    w = np.asarray(world20, float)
+    out = w.copy()
+    body = _center_body(out[:, BODY]).copy()
+    hip = out[:, [12, 16]].mean(1, keepdims=True)
+    bi = {j: i for i, j in enumerate(BODY)}
+    for tip, base in _BONE_CHAIN_PAIRS:
+        if tip not in sc or tip not in bi or base not in bi:
+            continue
+        ti, bbi = bi[tip], bi[base]
+        vec = body[:, ti] - body[:, bbi]
+        body[:, ti] = body[:, bbi] + float(sc[tip]) * vec
+    for i, j in enumerate(BODY):
+        out[:, j] = body[:, i] + hip[:, 0]
+    out[:, 0] = out[:, [12, 16]].mean(1)
+    return out

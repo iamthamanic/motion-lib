@@ -63,7 +63,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
-**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Oracle wrists+ankles under FK resolve ≈49 mm (path exists). Soft-IK ray/sphere rejected. Latest: `benchmarks/results/real-benchmark-2026-12-19-postpca.json`.
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened. Oracle wrists+ankles under FK resolve ≈49 mm (path exists). Soft-IK ray/sphere rejected. Latest shipped: `benchmarks/results/real-benchmark-2026-12-19-ftcam.json` (62.61). Bone-scale+tip-restore pending.
 
 ## Example assets
 

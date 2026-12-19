@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:45:35Z |
+| Updated (UTC) | 2026-12-19T03:50:50Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `1913ea850bfad0e92ebbc22a93663eb202dfd8d6` |
+| HEAD | `b81b3d7609f7f4903769a181fcf16e5987c56ea3` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
+| Working tree | bone-scale+tip-restore wired; full bench starting |
 
 ## Current task
 
-ftcam full 62.61 FAIL; continue
+bone-scale + tip-restore full bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -45,14 +45,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-ftcam.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 62.61 mm. Do not loosen.
+Real mono ≤50: best honest 62.61 mm pending bonescale bench. Do not loosen.
 ## Next step
 
-keep cutting below 62.61 toward ≤50
+record bonescale JSON; then DA/VP-FT attacks
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:50:50Z | WIP: Trial_2 bone-chain scale α0.75 + tip-restore iters=1; proxy~61.56; starting full bench |
+| 2026-12-19T03:47:34Z | heartbeat: best 62.61; T2-FT retrain postpca flat; next DA/wrist attacks |
 | 2026-12-19T03:45:35Z | ftcam full: mono 62.61 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:41:56Z | WIP: FT-H36M ens + cam postpca shrinks proxy~62.36; starting full bench |
 | 2026-12-19T03:40:52Z | heartbeat: best 64.01 aniso; MAG/cam-shrink sweeps in flight |

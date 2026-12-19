@@ -9,6 +9,7 @@ import numpy as np
 
 from motionlib.pose2sim_residual import (
     BODY,
+    apply_bone_chain_scale,
     apply_pose2sim_residual,
     apply_pose_pca,
     apply_postpca_residual,
@@ -72,6 +73,17 @@ class Pose2SimResidual(unittest.TestCase):
         self.assertTrue(np.isfinite(out).all())
         other = [i for i in range(20) if i not in BODY]
         np.testing.assert_allclose(out[:, other], world[:, other])
+
+    def test_bone_chain_scale_shape_and_alpha0(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        out = apply_bone_chain_scale(world, alpha=0.75)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        # Root (0) is re-centered to hips; toes/spine/head stay put.
+        untouched = [i for i in range(20) if i not in BODY and i != 0]
+        np.testing.assert_allclose(out[:, untouched], world[:, untouched])
+        np.testing.assert_array_equal(apply_bone_chain_scale(world, alpha=0.0), world)
 
 
 if __name__ == "__main__":

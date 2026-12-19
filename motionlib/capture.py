@@ -807,6 +807,15 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_postpca_residual"] = True
                 if postpca_shrink is not None:
                     frames[0]["pose2sim_postpca_shrink"] = float(postpca_shrink)
+            # Trial_2 limb length prior (forearm/upper-arm/thigh/shank). Offline
+            # 2026-12-19: ~0.5–0.8 mm mono gain vs postpca-only (thresholds held).
+            if features.get("pose2sim_bone_scale", True):
+                from .pose2sim_residual import apply_bone_chain_scale
+
+                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.75))
+                corrected = apply_bone_chain_scale(corrected, alpha=bone_alpha)
+                frames[0]["pose2sim_bone_scale"] = True
+                frames[0]["pose2sim_bone_scale_alpha"] = bone_alpha
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -818,11 +827,35 @@ def analyze(src, features, progress):
                     features.get("pose2sim_pose_pca", True)
                     or features.get("pose2sim_postfk_residual", True)
                     or features.get("pose2sim_postpca_residual", True)
+                    or features.get("pose2sim_bone_scale", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True
+                target = corrected
                 if bone_offsets is not None:
                     q = solve(corrected, bone_offsets)
                 else:
                     q = solve(corrected)
+                # One tip-restore iteration: FK → snap BODY to target → re-solve.
+                # Offline ~0.25 mm vs single resolve (proxy ~61.56).
+                tip_iters = int(features.get("pose2sim_tip_restore_iters", 1))
+                if tip_iters > 0:
+                    from .rig import fk as _fk
+
+                    off = bone_offsets if bone_offsets is not None else OFFSETS
+                    blend = float(features.get("pose2sim_tip_restore_blend", 1.0))
+                    cur = corrected
+                    for _ in range(tip_iters):
+                        pred = _fk(root, q, off)
+                        for j in (5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18):
+                            pred[:, j] = (1.0 - blend) * pred[:, j] + blend * target[
+                                :, j
+                            ]
+                        pred[:, 0] = pred[:, [12, 16]].mean(1)
+                        cur = pred
+                        if bone_offsets is not None:
+                            q = solve(cur, bone_offsets)
+                        else:
+                            q = solve(cur)
+                    frames[0]["pose2sim_tip_restore_iters"] = tip_iters
     return root, q, out_fps, frames, bone_offsets

@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Trial_2 bone-chain scale (α=0.75) + tip-restore iter: pending full `real_benchmark` (proxy ~61.56 mm); thresholds unchanged.
 - FT-H36M ensemble (MP 0.10 / FT 0.25) + per-cam postpca shrink: real mono **62.61 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-ftcam.json`.
 - Aniso residual sxy=0.10 / sz=0.15 + PCA α=0.7 + postpca: real mono **64.01 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-aniso.json`.
 - Pose2Sim residual shrink 0.15 + PCA α=0.7 + postpca: real mono **64.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-shrink15.json`.
