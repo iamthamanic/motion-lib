@@ -62,6 +62,8 @@ build/
 dist/
 exports/
 library/_inbox/
+library/_import_staging/
+library/_quarantine/
 library/_tmp/
 library/assets/**/source.*
 library/reports/*

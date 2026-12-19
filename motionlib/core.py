@@ -339,6 +339,18 @@ def write_motion(
         if import_meta.get("fk_mean_error_m") is not None:
             report["fk_mean_error_m"] = import_meta["fk_mean_error_m"]
     engine = (source or {}).get("engine")
+    if engine == "motionlib-importer" or (source or {}).get("kind") in ("bvh", "fbx", "rig", "c3d", "amc"):
+        report.setdefault(
+            "non_measurable",
+            [
+                "hand_object_contact_mm",
+                "unintended_penetration_mm",
+                "person_id_swaps",
+                "synthetic_3d_mpjpe_mm",
+                "real_mono_mpjpe_mm",
+                "real_multicam_mpjpe_mm",
+            ],
+        )
     report["status"] = map_validation_report_status(
         report,
         source_engine=engine,

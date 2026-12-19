@@ -63,7 +63,8 @@ jobs:
           import json, os, pathlib, re, shutil, subprocess, sys
           from motionlib.core import digest, file_digests, read, save, validate
           from motionlib.catalog import write_index
-          from motionlib.acceptance import FAIL, applicability_from_validation, evaluate, from_validation
+          from motionlib.acceptance import FAIL
+          from motionlib.import_finalize import evaluate_publish_acceptance, assess_asset
 
           mid = os.environ["ASSET_ID"]
           root = pathlib.Path("/tmp/publish-asset")
@@ -91,17 +92,12 @@ jobs:
           if any(src.glob("source.*")):
               raise SystemExit("refusing to publish asset that contains source video")
           validate(src)
-          q = read(src / "validation.json")
-          measured = from_validation(q)
-          app = applicability_from_validation(q)
-          for k in ("synthetic_3d_mpjpe_mm", "real_mono_mpjpe_mm", "real_multicam_mpjpe_mm"):
-              app.setdefault(k, "NOT_APPLICABLE")
-          for k in ("hand_object_contact_mm", "unintended_penetration_mm", "person_id_swaps"):
-              if measured.get(k) is None:
-                  app.setdefault(k, "NOT_APPLICABLE")
-          if measured.get("implausible_joint_jumps") is None:
-              measured["implausible_joint_jumps"] = int(q.get("jump_count") or 0)
-          acc = evaluate({"package_valid": True}, measured, applicability=app)
+          gate_row = assess_asset(src)
+          if gate_row["decision"] == "quarantine":
+              raise SystemExit("license quarantine — not publishing")
+          if gate_row["decision"] == "reject" and gate_row.get("reason") != "invalid_asset_id":
+              raise SystemExit(f"publish gate reject: {gate_row.get('reason')}")
+          acc = evaluate_publish_acceptance(src)
           if acc["status"] == FAIL:
               print(json.dumps(acc, indent=2))
               raise SystemExit("acceptance FAIL — not publishing")
