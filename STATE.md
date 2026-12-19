@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:39:39Z |
+| Updated (UTC) | 2026-12-19T04:43:32Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `2dfd18b5f671fcc559f1d1d3e7e089faee5a5c23` |
+| HEAD | `0cb27818a0c093bda5363df0c1c352bf576c3f82` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-shoulder-dir FT α0.2
+shoulder 58.90 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-full real_benchmark shoulder
+MLP extremity replace
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:43:32Z | shoulder full: mono 58.90 FAIL multicam 21.27 PASS (new best); MLP+sh proxy~58.14 next |
 | 2026-12-19T04:39:39Z | WIP: FT shoulder-dir α0.2 proxy~58.41; starting full bench |
 | 2026-12-19T04:37:48Z | extcam full: mono 59.17 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:34:02Z | WIP: per-cam extremity shrink [0.12,0.07,0.02,0.09] proxy~58.86; starting full bench |
