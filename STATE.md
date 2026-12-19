@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T21:12:10Z |
+| Updated (UTC) | 2026-12-19T21:22:08Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-midw535 rejected; magwri26 FULL
+magwri26 NEW BEST 53.437; magwri24 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T21:22:08Z | magwri26 53.437 FAIL (new best); probe 0.24/0.06 |
 | 2026-12-19T21:12:10Z | midw525 53.438 best; mag wrist 0.26/0.07 |
 | 2026-12-19T21:07:10Z | midw525 53.438 FAIL (new best); probe mid 5.35 |
 | 2026-12-19T21:01:54Z | RTMPose-X destroys mono; midw55 53.439 best; probe mid 5.25 |
