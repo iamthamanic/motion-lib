@@ -269,7 +269,7 @@ class CatalogIndex(unittest.TestCase):
             assets = root / "assets" / BASE.name
             shutil.copytree(BASE, assets)
             idx = catalog.build_index(root)
-            self.assertEqual(idx["schema"], "motionlib.library.index/1")
+            self.assertEqual(idx["schema"], catalog.SCHEMA)
             self.assertEqual(len(idx["assets"]), 1)
             entry = idx["assets"][0]
             self.assertEqual(entry["id"], BASE.name)
