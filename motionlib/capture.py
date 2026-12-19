@@ -590,7 +590,7 @@ def analyze(src, features, progress):
                         )
                         # Ankle/wrist blend toward MediaPipe.
                         # Offline 2026-12-19 bonescale+dir: wrist_w=0.4 → ~61.11 proxy.
-                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.20))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
