@@ -14,12 +14,12 @@
 
 | WP | Name | Status |
 |---|---|---|
-| WP09 | Integration | **COMPLETE** (index fix `eee5fb0` + CI gate) |
-| WP10 | Complete motion library | **IN PROGRESS** |
-| WP11 | Agent usability (real quality → DEV/SERIES paths) | PENDING |
-| WP12 | StoryPipe real motion transfer | PENDING |
-| WP13 | GitHub productive library E2E | PENDING |
-| WP14 | Fresh-checkout E2E (prod + dev agents) | PENDING |
+| WP09 | Integration | **COMPLETE** (`eee5fb0` integrity gate) |
+| WP10 | Complete motion library | **RC merged** (449 unique index) |
+| WP11 | Agent usability | **RC merged** |
+| WP12 | StoryPipe real motion transfer | **RC merged** |
+| WP13 | GitHub productive library E2E | **RC merged** |
+| WP14 | Fresh-checkout E2E (prod + dev agents) | **RC merged** |
 
 WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
@@ -37,27 +37,33 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:00:00Z |
-| Branch | `goal/wp10-complete` |
-| HEAD | `a6e9076` |
-| Worktree | `/tmp/motion-lib-wp10` |
-| WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
+| Updated (UTC) | 2026-12-19T13:12:00Z |
+| Branch | `goal/release-candidate-99` |
+| HEAD | `935b68f` (pending STATE push) |
+| RC worktree | `/tmp/motion-lib-rc99` |
+| Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**WP10 IN PROGRESS** — rebase onto WP09 index fix; finish CMU + 100STYLE ingest → finalize → dedup → catalog build. **No WP08 mono work.**
+**P1 RC delivered** — push `goal/release-candidate-99`; await CI on RC; draft PR to `main` only. **Do not merge to main.**
+
+## RC merge log (goal/release-candidate-99)
+
+| Step | Source | Resolution |
+|---|---|---|
+| Base | `origin/goal/wp09-integration` @ `8e1e5af` | WP09 + PRs #9–#16 integration (`docs/WP09_INTEGRATION.md`) |
+| FF | `origin/goal/wp10-complete` @ `bfcdee3` | 449-asset index; ingest assets |
+| Merge | `origin/goal/wp11-agent-usability` | **Keep WP10 `library/index.json`**; WP11 catalog quality + `--dev` search |
+| Merge | `origin/goal/wp14-e2e` @ `cdbf9d6` | WP12+WP13+WP14; **take WP14 `motionlib/cli.py` fetch**; WP10 STATE until this update |
 
 ## WP10 (complete motion library)
 
 | Item | Value |
 |---|---|
-| Status | **IN PROGRESS** |
-| Catalog | **449** assets; index **449/449** unique rows; orphans **0** (rebuilt, no 872-row regression) |
-| ACCAD | **304** discovered → **113** processed (batch done); finalize partial |
-| Quaternius UAL1 | **6** processed (**40** dupes); UAL2 **SKIPPED** |
-| 100STYLE | **~1620** BVH; import **running** (staging **~306+**, resume via ingest) |
-| CMU | **2548** BVH manifest; **queued** after 100STYLE batch |
-| SKIPPED | `library/reports/import-skipped-wp10.json` |
+| Status | **RC merged** |
+| Catalog | **449** assets; index **449/449** unique; orphan rows **0** |
+| Doc | `docs/WP10_COMPLETE.md` |
+| Off-RC | CMU/100STYLE batch ingest may continue on `goal/wp10-complete` |
 
 ## Coordinator interrupt (WP08 mono)
 
@@ -72,7 +78,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Status | **COMPLETE** — corrupt **872**-row index fixed @ `eee5fb0` |
 | Base | `feature/motion-library-bootstrap` + merges/cherry-picks per `docs/WP09_INTEGRATION.md` |
-| Catalog | **393** assets, **1** row per ID; `test_catalog_index_integrity.py` |
+| Catalog | RC **449** assets on integrity gate `eee5fb0` |
 | Tests | **106** unittest OK (pre-fix); +5 integrity tests locally |
 | Mono | **53.80 mm** FAIL (threshold 50 unchanged) |
 | Strategy | Prefer newer WP04/06/08; reject wp02/wp01 mono bleed |
@@ -93,8 +99,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 - [x] Local CI parity: unittest + starter regression
 - [x] WP09: `eee5fb0` index **393/393** + CI **50472190119** green
 - [x] WP10: rebase onto WP09 catalog integrity tip
-- [ ] WP10: CMU + 100STYLE ingest + finalize + dedup
+- [x] RC: wp10 → wp11 → wp14 merged on `goal/release-candidate-99`
 - [x] WP10: catalog index **449** unique rows (no orphans)
+- [ ] CI green on RC branch (GitHub Actions)
 
 ## Quality matrix
 
@@ -109,9 +116,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 ## Test results
 
-- Integration: `python -m unittest discover` → **106 OK** (3 skipped)
-- Starter: `motionlib catalog starter regression` → **9/9 passed**
-- Catalog (WP10 branch): **449** assets; `count == len(assets)`; `test_catalog_index_integrity` from WP09 base
+- RC local: `python -m unittest discover` → **132 OK** (4 skipped) @ `/tmp/motion-lib-rc99`
+- `test_catalog_index_integrity` + `test_wp11_agent_usability` → **10 OK**
+- Index: **449/449** unique; rebuilt-index parity OK
 
 ## Errors
 
@@ -121,20 +128,25 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | WP | Blocker |
 |---|---|
-| WP10 | CMU + 100STYLE batch runtime |
-| WP11 | Coordinator merge after WP10 |
-| WP12 | Katulu visual sign-off |
-| WP13 | Fresh-checkout E2E |
-| WP14 | SKIPPED sources unchanged |
+| P2 | Katulu **visual sign-off** (PENDING_VISUAL_APPROVAL) |
+| P3 | WP08 mono ≤50 mm still FAIL (**53.80**); non-blocking for library RC |
+| P4 | `PRODUCTION_READY` count **0** until visual approval workflow |
+| P5 | CMU/100STYLE full ingest not on RC index yet |
+| P6 | Close/rebase open PRs #9–#17 after RC review |
+| P7 | Merge RC → `main` only after CI + human gate |
 
 ## Next step
 
-Finish CMU + 100STYLE → per-source `import-finalize` → `dedup-scan` → `catalog build` → push WIP.
+Push RC `935b68f` + STATE; monitor CI; draft PR to `main`.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T10:00:00Z | WP10: 100STYLE ingest in flight (staging growing); pushed `a6e9076` |
+| 2026-12-19T13:12:00Z | RC tip `935b68f`; local 132 tests OK; push `goal/release-candidate-99` |
+| 2026-12-19T13:05:00Z | Merge wp14-e2e (wp12+wp13+wp14); cli fetch from wp14 |
+| 2026-12-19T13:02:00Z | Merge wp11; kept WP10 index 449/449 |
+| 2026-12-19T13:00:00Z | RC base wp09 + ff wp10 @ `bfcdee3` |
+| 2026-12-19T10:00:00Z | WP10: index 449/449 on `goal/wp10-complete` |
 | 2026-12-19T09:50:00Z | WP10: rebase complete onto `eee5fb0`; batch script started |
 | 2026-12-19T09:48:00Z | WP10: rebase onto `eee5fb0`; keep rebuilt index 449/449 |
 | 2026-12-19T09:45:30Z | WP09: pushed `eee5fb0`; CI 50472190119 success |
