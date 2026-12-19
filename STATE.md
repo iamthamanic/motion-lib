@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:14:22Z |
+| Updated (UTC) | 2026-12-19T06:18:02Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `23737bacd51ca13741bbfc27219e1d1c1c28b999` |
+| HEAD | `3f91521644eab66139b7808bed803a711a2785b1` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-per-cam ankle+elbow
+anel overfit reverted
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-full bench anel
+new wrist approaches
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:18:02Z | anel full 55.41 WORSE than wristcam 55.38; reverted ankle/elbow per-cam; best remains 55.38 |
 | 2026-12-19T06:14:22Z | WIP: per-cam ankle_mp + elbow_dir proxy~54.20; starting full bench |
 | 2026-12-19T06:13:44Z | wristcam full: mono 55.38 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:10:02Z | WIP: per-cam wrist_mp + postpca CS0.30; proxy~54.49; starting full bench |

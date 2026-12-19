@@ -614,18 +614,7 @@ def analyze(src, features, progress):
                         )
                         # Ankle/wrist blend toward MediaPipe.
                         # Per-cam wrist MP (offline 2026-12-19 pca75) → proxy ~54.49.
-                        # Per-cam ankle MP (offline 2026-12-19) → proxy ~54.38.
-                        _cam_an = (0.0, 0.25, 0.15, 0.20)
-                        _cam_raw_an = features.get("pose2sim_residual_cam")
-                        _def_an = 0.10
-                        if (
-                            _cam_raw_an is not None
-                            and 0 <= int(_cam_raw_an) < len(_cam_an)
-                        ):
-                            _def_an = _cam_an[int(_cam_raw_an)]
-                        ankle_w = float(
-                            features.get("ensemble_ankle_mp_weight", _def_an)
-                        )
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
@@ -881,15 +870,7 @@ def analyze(src, features, progress):
 
                 wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.30))
                 an_a = float(features.get("pose2sim_limb_dir_ankle", 0.20))
-                # Per-cam elbow dir (offline 2026-12-19) → proxy ~54.20.
-                _cam_el = (0.50, 0.20, 0.25, 0.40)
-                _def_el = 0.30
-                if (
-                    cam_index is not None
-                    and 0 <= int(cam_index) < len(_cam_el)
-                ):
-                    _def_el = _cam_el[int(cam_index)]
-                el_a = float(features.get("pose2sim_limb_dir_elbow", _def_el))
+                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.30))
                 kn_a = float(features.get("pose2sim_limb_dir_knee", 0.15))
                 if (
                     el_a > 0
