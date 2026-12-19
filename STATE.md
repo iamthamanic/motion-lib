@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T03:08:43Z |
+| Updated (UTC) | 2026-12-19T03:09:08Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `4e98805386572b51f69f78f9caa3523d6a6c75d6` |
+| HEAD | `a8d97181e539f94d5df3b70273df1523e2e3172c` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-mono 67.98; keep attacking ≤50
+post ankle+wrist bench
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postwrist.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-more free mono methods
+record number
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:09:08Z | WIP: post_w=0.35 post_a=0.20; bench starting |
 | 2026-12-19T03:08:43Z | postwrist full: mono 67.98 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T03:06:00Z | WIP: post_wrist_mp=0.25; starting bench |
 | 2026-12-19T03:05:15Z | wrist full: mono 68.56 FAIL multicam 21.27 PASS (new best) |
