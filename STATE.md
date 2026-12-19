@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:28:00Z |
+| Updated (UTC) | 2026-12-19T08:28:04Z |
 | Branch | `goal/wp07-starter` |
-| HEAD | (pending WP07 commit) |
+| HEAD | `6d3b52394b483c6580853f090e82d659aa04ddd6` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WP07 starter catalog + regression harness |
 
@@ -81,6 +81,7 @@ Push `goal/wp07-starter`; coordinator handoff
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:28:04Z | WP07 pushed goal/wp07-starter 6d3b523 regression 9/9 |
 | 2026-12-19T08:28:00Z | WP07: starter catalog 9 entries, regression 9/9, tests 105 OK |
 | 2026-12-19T08:21:15Z | WP01/WP03 pushed goal/wp01-wp03-quality f3046eb |
 | 2026-12-19T07:57:30Z | WP05: adapter + dual-rig tests + StoryPipe render R20261219T075534Z-61f9f0 |
