@@ -1,0 +1,9 @@
+{
+  "fps": 24,
+  "joints": ["LeftForeArm", "LeftHand"],
+  "poses": {
+    "neutral": {"id": "00000000000a", "frame": 0},
+    "explain": {"id": "00000000000a", "frame": 6},
+    "point_camera": {"id": "00000000000a", "frame": 18}
+  }
+}

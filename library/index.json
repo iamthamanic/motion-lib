@@ -1,6 +1,6 @@
 {
   "schema": "motionlib.library.index/1",
-  "count": 2,
+  "count": 126,
   "assets": [
     {
       "id": "00000000000a",
@@ -41,6 +41,1126 @@
       ]
     },
     {
+      "id": "019d268dbe81",
+      "description": "cmu:03_03 / 03_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 38.0332,
+      "fps": 30.000120000480003,
+      "frames": 1141,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/019d268dbe81",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "02d6270287d1",
+      "description": "cmu:05_09 / 05_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.5333,
+      "fps": 30.000120000480003,
+      "frames": 286,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/02d6270287d1",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0427217ed236",
+      "description": "cmu:08_11 / 08_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.1333,
+      "fps": 30.000120000480003,
+      "frames": 94,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0427217ed236",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "064abd09bb34",
+      "description": "cmu:08_02 / 08_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.6,
+      "fps": 30.000120000480003,
+      "frames": 78,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/064abd09bb34",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0b3cd1383675",
+      "description": "cmu:13_02 / 13_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 28.9999,
+      "fps": 30.000120000480003,
+      "frames": 870,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0b3cd1383675",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0c07c3360877",
+      "description": "cmu:05_20 / 05_20",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.1333,
+      "fps": 30.000120000480003,
+      "frames": 274,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0c07c3360877",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0cef1dee9127",
+      "description": "cmu:02_07 / 02_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 18.7666,
+      "fps": 30.000120000480003,
+      "frames": 563,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0cef1dee9127",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0dd97b2938a6",
+      "description": "cmu:05_04 / 05_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 10.0,
+      "fps": 30.000120000480003,
+      "frames": 300,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0dd97b2938a6",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "0f56262abbeb",
+      "description": "cmu:05_18 / 05_18",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 15.2666,
+      "fps": 30.000120000480003,
+      "frames": 458,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/0f56262abbeb",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "109e55d3d3af",
+      "description": "cmu:13_08 / 13_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 13.3666,
+      "fps": 30.000120000480003,
+      "frames": 401,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/109e55d3d3af",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "1409bd125a4b",
+      "description": "cmu:01_10 / 01_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 27.2332,
+      "fps": 30.000120000480003,
+      "frames": 817,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/1409bd125a4b",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "14ae94bfc7f2",
+      "description": "cmu:02_02 / 02_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5,
+      "fps": 30.000120000480003,
+      "frames": 75,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/14ae94bfc7f2",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "17ffe4f187f1",
+      "description": "cmu:10_01 / 10_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 6.7,
+      "fps": 30.000120000480003,
+      "frames": 201,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/17ffe4f187f1",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "19f23e4daffb",
+      "description": "cmu:02_03 / 02_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.4667,
+      "fps": 30.000120000480003,
+      "frames": 44,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/19f23e4daffb",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "1fafa24fa42f",
+      "description": "cmu:05_01 / 05_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 5.0,
+      "fps": 30.000120000480003,
+      "frames": 150,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/1fafa24fa42f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "217d6832f71c",
+      "description": "cmu:09_11 / 09_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.4,
+      "fps": 30.000120000480003,
+      "frames": 42,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/217d6832f71c",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "24319a050927",
+      "description": "cmu:02_01 / 02_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.8667,
+      "fps": 30.000120000480003,
+      "frames": 86,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/24319a050927",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "244dfb838829",
+      "description": "cmu:02_05 / 02_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 15.4666,
+      "fps": 30.000120000480003,
+      "frames": 464,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/244dfb838829",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "270784c949a3",
+      "description": "cmu:09_08 / 09_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1,
+      "fps": 30.000120000480003,
+      "frames": 33,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/270784c949a3",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "2841582336ec",
+      "description": "cmu:13_09 / 13_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 9.2,
+      "fps": 30.000120000480003,
+      "frames": 276,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/2841582336ec",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "2865e1d80e5a",
+      "description": "cmu:05_11 / 05_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.9333,
+      "fps": 30.000120000480003,
+      "frames": 148,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/2865e1d80e5a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "28e650294fce",
+      "description": "cmu:07_09 / 07_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5667,
+      "fps": 30.000120000480003,
+      "frames": 77,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/28e650294fce",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "29c7477ed4c8",
+      "description": "cmu:12_04 / 12_04 part1",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 60.0331,
+      "fps": 30.000120000480003,
+      "frames": 1801,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/29c7477ed4c8",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "2e1f89a79f50",
+      "description": "cmu:02_09 / 02_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 8.6333,
+      "fps": 30.000120000480003,
+      "frames": 259,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/2e1f89a79f50",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "2ed04eb760b8",
+      "description": "cmu:10_02 / 10_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.9333,
+      "fps": 30.000120000480003,
+      "frames": 148,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/2ed04eb760b8",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "32675086d055",
+      "description": "cmu:03_04 / 03_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 39.3665,
+      "fps": 30.000120000480003,
+      "frames": 1181,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/32675086d055",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "32bd3cd12fb8",
+      "description": "cmu:05_16 / 05_16",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.4,
+      "fps": 30.000120000480003,
+      "frames": 132,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/32bd3cd12fb8",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "347727cea688",
+      "description": "cmu:02_06 / 02_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 18.6333,
+      "fps": 30.000120000480003,
+      "frames": 559,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/347727cea688",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
       "id": "3bd5bb81adca",
       "description": "wave-input",
       "category": "humanoid",
@@ -77,6 +1197,3838 @@
         "motion.json",
         "preview.mp4",
         "reference.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "3c432f68529a",
+      "description": "cmu:06_13 / 06_13",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 40.8998,
+      "fps": 30.000120000480003,
+      "frames": 1227,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/3c432f68529a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "3cf06479efb0",
+      "description": "cmu:05_10 / 05_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 6.8333,
+      "fps": 30.000120000480003,
+      "frames": 205,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/3cf06479efb0",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "3d64b88e47a9",
+      "description": "cmu:09_04 / 09_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1667,
+      "fps": 30.000120000480003,
+      "frames": 35,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/3d64b88e47a9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "3e743f03132e",
+      "description": "cmu:05_07 / 05_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.9333,
+      "fps": 30.000120000480003,
+      "frames": 298,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/3e743f03132e",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "40bb5bc2aa88",
+      "description": "cmu:06_14 / 06_14",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts"
+      ],
+      "duration_s": 4.0,
+      "fps": 30.000120000480003,
+      "frames": 120,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/40bb5bc2aa88",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "420bdc98d35f",
+      "description": "cmu:06_15 / 06_15",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts"
+      ],
+      "duration_s": 4.5666,
+      "fps": 30.000120000480003,
+      "frames": 137,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/420bdc98d35f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4385f5e45e7f",
+      "description": "cmu:05_05 / 05_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 7.6333,
+      "fps": 30.000120000480003,
+      "frames": 229,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4385f5e45e7f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "440fe752052a",
+      "description": "cmu:06_04 / 06_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.3333,
+      "fps": 30.000120000480003,
+      "frames": 100,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/440fe752052a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "458bb59fbab1",
+      "description": "cmu:05_12 / 05_12",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 11.3,
+      "fps": 30.000120000480003,
+      "frames": 339,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/458bb59fbab1",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "46d7f67b97bf",
+      "description": "cmu:09_06 / 09_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.2,
+      "fps": 30.000120000480003,
+      "frames": 36,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/46d7f67b97bf",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "46dab2c00a6a",
+      "description": "cmu:08_09 / 08_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.4667,
+      "fps": 30.000120000480003,
+      "frames": 74,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/46dab2c00a6a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4817543a99d6",
+      "description": "cmu:09_07 / 09_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1667,
+      "fps": 30.000120000480003,
+      "frames": 35,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4817543a99d6",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4bf6e2354979",
+      "description": "cmu:01_08 / 01_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 21.7666,
+      "fps": 30.000120000480003,
+      "frames": 653,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4bf6e2354979",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4c90910d8146",
+      "description": "cmu:06_05 / 06_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.2333,
+      "fps": 30.000120000480003,
+      "frames": 97,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4c90910d8146",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4d76b9d44253",
+      "description": "cmu:06_06 / 06_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 3.3667,
+      "fps": 30.000120000480003,
+      "frames": 101,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4d76b9d44253",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "4e163b19d2c9",
+      "description": "cmu:09_02 / 09_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1,
+      "fps": 30.000120000480003,
+      "frames": 33,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/4e163b19d2c9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "536cbac7fbca",
+      "description": "cmu:09_10 / 09_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1333,
+      "fps": 30.000120000480003,
+      "frames": 34,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/536cbac7fbca",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "53bfc57f3e02",
+      "description": "cmu:07_12 / 07_12",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.2,
+      "fps": 30.000120000480003,
+      "frames": 66,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/53bfc57f3e02",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "543199aed60f",
+      "description": "cmu:06_12 / 06_12",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 10.2,
+      "fps": 30.000120000480003,
+      "frames": 306,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/543199aed60f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "545ac111688d",
+      "description": "cmu:05_17 / 05_17",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 8.7,
+      "fps": 30.000120000480003,
+      "frames": 261,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/545ac111688d",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5813faf7821a",
+      "description": "cmu:07_10 / 07_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5333,
+      "fps": 30.000120000480003,
+      "frames": 76,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5813faf7821a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5b35f8a6ddce",
+      "description": "cmu:07_06 / 07_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.5,
+      "fps": 30.000120000480003,
+      "frames": 105,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5b35f8a6ddce",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5cacfaff6153",
+      "description": "cmu:01_11 / 01_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 38.7998,
+      "fps": 30.000120000480003,
+      "frames": 1164,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5cacfaff6153",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5d6cd4110cd9",
+      "description": "cmu:06_01 / 06_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.1333,
+      "fps": 30.000120000480003,
+      "frames": 124,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5d6cd4110cd9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5d74e4de191e",
+      "description": "cmu:05_03 / 05_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.6333,
+      "fps": 30.000120000480003,
+      "frames": 109,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5d74e4de191e",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5eaeb8c94074",
+      "description": "cmu:07_04 / 07_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.7667,
+      "fps": 30.000120000480003,
+      "frames": 113,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/5eaeb8c94074",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "5fd9eef8638d",
+      "description": "wave-ci-e2e",
+      "category": "humanoid",
+      "tags": [
+        "humanoid",
+        "Hand oben links"
+      ],
+      "duration_s": 2.0,
+      "fps": 24.0,
+      "frames": 48,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [
+        "reference.json"
+      ],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "mediapipe-0.10.21",
+        "mode": "quality",
+        "estimator": "spatial + depth + stabilize"
+      },
+      "license": "unreviewed",
+      "credit": null,
+      "path": "assets/5fd9eef8638d",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "reference.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "60c4b48d3181",
+      "description": "cmu:05_19 / 05_19",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 7.2,
+      "fps": 30.000120000480003,
+      "frames": 216,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/60c4b48d3181",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "619875019cd5",
+      "description": "cmu:09_12 / 09_12",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 15.9999,
+      "fps": 30.000120000480003,
+      "frames": 480,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/619875019cd5",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "636884cfda0e",
+      "description": "cmu:01_07 / 01_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 40.3332,
+      "fps": 30.000120000480003,
+      "frames": 1210,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/636884cfda0e",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "686f4e46138a",
+      "description": "cmu:07_07 / 07_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.1667,
+      "fps": 30.000120000480003,
+      "frames": 95,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/686f4e46138a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "69a59f62c0fe",
+      "description": "cmu:08_05 / 08_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5,
+      "fps": 30.000120000480003,
+      "frames": 75,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/69a59f62c0fe",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "6aefa72bf01f",
+      "description": "cmu:06_03 / 06_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.4,
+      "fps": 30.000120000480003,
+      "frames": 132,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/6aefa72bf01f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "6be19d57bcbb",
+      "description": "cmu:06_11 / 06_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.5666,
+      "fps": 30.000120000480003,
+      "frames": 287,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/6be19d57bcbb",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "6bf9290e835f",
+      "description": "cmu:03_01 / 03_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.6333,
+      "fps": 30.000120000480003,
+      "frames": 109,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/6bf9290e835f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "6e3950fc8581",
+      "description": "cmu:01_13 / 01_13",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "Beinarbeit"
+      ],
+      "duration_s": 28.2332,
+      "fps": 30.000120000480003,
+      "frames": 847,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/6e3950fc8581",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "74a2e31f4981",
+      "description": "cmu:12_02 / 12_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 5.6333,
+      "fps": 30.000120000480003,
+      "frames": 169,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/74a2e31f4981",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "758d21e375c9",
+      "description": "cmu:11_01 / 11_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 5.0,
+      "fps": 30.000120000480003,
+      "frames": 150,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/758d21e375c9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "7866a114c634",
+      "description": "cmu:01_03 / 01_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 37.5998,
+      "fps": 30.000120000480003,
+      "frames": 1128,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/7866a114c634",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "7cd7fc037d2b",
+      "description": "cmu:10_03 / 10_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.0333,
+      "fps": 30.000120000480003,
+      "frames": 91,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/7cd7fc037d2b",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "801add563821",
+      "description": "cmu:05_06 / 05_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 7.4,
+      "fps": 30.000120000480003,
+      "frames": 222,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/801add563821",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "86b21ede88df",
+      "description": "cmu:01_04 / 01_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 35.8332,
+      "fps": 30.000120000480003,
+      "frames": 1075,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/86b21ede88df",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "88475a06429c",
+      "description": "cmu:10_06 / 10_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.8,
+      "fps": 30.000120000480003,
+      "frames": 144,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/88475a06429c",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "907c854abd2b",
+      "description": "cmu:06_02 / 06_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 6.0333,
+      "fps": 30.000120000480003,
+      "frames": 181,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/907c854abd2b",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "96210ce2b44c",
+      "description": "cmu:06_09 / 06_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 2.5333,
+      "fps": 30.000120000480003,
+      "frames": 76,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/96210ce2b44c",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "962fd86f6f1f",
+      "description": "cmu:13_03 / 13_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 30.9665,
+      "fps": 30.000120000480003,
+      "frames": 929,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/962fd86f6f1f",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "96574edb74a0",
+      "description": "cmu:02_10 / 02_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts"
+      ],
+      "duration_s": 22.0666,
+      "fps": 30.000120000480003,
+      "frames": 662,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/96574edb74a0",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "97e27c3232f9",
+      "description": "cmu:08_06 / 08_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5,
+      "fps": 30.000120000480003,
+      "frames": 75,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/97e27c3232f9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "9af2f380b157",
+      "description": "cmu:13_07 / 13_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts"
+      ],
+      "duration_s": 12.1333,
+      "fps": 30.000120000480003,
+      "frames": 364,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/9af2f380b157",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "9e4ca8bba2cb",
+      "description": "cmu:13_06 / 13_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 36.7999,
+      "fps": 30.000120000480003,
+      "frames": 1104,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/9e4ca8bba2cb",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "a1dcf0def505",
+      "description": "cmu:12_03 / 12_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.7333,
+      "fps": 30.000120000480003,
+      "frames": 142,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/a1dcf0def505",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "a6fa8dd52635",
+      "description": "cmu:07_03 / 07_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.4667,
+      "fps": 30.000120000480003,
+      "frames": 104,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/a6fa8dd52635",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "a81e3085f1ba",
+      "description": "cmu:03_02 / 03_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.0667,
+      "fps": 30.000120000480003,
+      "frames": 92,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/a81e3085f1ba",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "a99dba9e2e2a",
+      "description": "cmu:01_02 / 01_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 36.2332,
+      "fps": 30.000120000480003,
+      "frames": 1087,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/a99dba9e2e2a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "aae37eea32ca",
+      "description": "cmu:13_05 / 13_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 36.6999,
+      "fps": 30.000120000480003,
+      "frames": 1101,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/aae37eea32ca",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "ac8e3e235c32",
+      "description": "cmu:07_05 / 07_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.3333,
+      "fps": 30.000120000480003,
+      "frames": 130,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/ac8e3e235c32",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "acd33cf8421d",
+      "description": "cmu:10_05 / 10_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.6667,
+      "fps": 30.000120000480003,
+      "frames": 110,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/acd33cf8421d",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "ae3b30c16545",
+      "description": "cmu:12_04 / 12_04 part2",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 60.0331,
+      "fps": 30.000120000480003,
+      "frames": 1801,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/ae3b30c16545",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "b9a13806dc10",
+      "description": "cmu:13_01 / 13_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 19.2999,
+      "fps": 30.000120000480003,
+      "frames": 579,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/b9a13806dc10",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "bc8e964fef1b",
+      "description": "cmu:13_04 / 13_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 39.6665,
+      "fps": 30.000120000480003,
+      "frames": 1190,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/bc8e964fef1b",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "be458a868cdb",
+      "description": "cmu:08_01 / 08_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.3333,
+      "fps": 30.000120000480003,
+      "frames": 70,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/be458a868cdb",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "be922ba53c7d",
+      "description": "cmu:01_06 / 01_06",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 42.7998,
+      "fps": 30.000120000480003,
+      "frames": 1284,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/be922ba53c7d",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c093aaf05bc2",
+      "description": "cmu:09_09 / 09_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.3,
+      "fps": 30.000120000480003,
+      "frames": 39,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c093aaf05bc2",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c0dca29a1ebf",
+      "description": "cmu:13_10 / 13_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts"
+      ],
+      "duration_s": 19.9999,
+      "fps": 30.000120000480003,
+      "frames": 600,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c0dca29a1ebf",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c3cbd675abaf",
+      "description": "cmu:10_04 / 10_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.6,
+      "fps": 30.000120000480003,
+      "frames": 138,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c3cbd675abaf",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c3cd75aa649e",
+      "description": "cmu:05_13 / 05_13",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.1333,
+      "fps": 30.000120000480003,
+      "frames": 274,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c3cd75aa649e",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c57eaeeeaab3",
+      "description": "cmu:08_03 / 08_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.9667,
+      "fps": 30.000120000480003,
+      "frames": 89,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c57eaeeeaab3",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c6d16c1c53f7",
+      "description": "cmu:07_01 / 07_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.6667,
+      "fps": 30.000120000480003,
+      "frames": 80,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c6d16c1c53f7",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c8304eb83800",
+      "description": "cmu:01_09 / 01_09",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 35.3665,
+      "fps": 30.000120000480003,
+      "frames": 1061,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c8304eb83800",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "c969d019aed8",
+      "description": "cmu:01_14 / 01_14",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "Beinarbeit"
+      ],
+      "duration_s": 19.4999,
+      "fps": 30.000120000480003,
+      "frames": 585,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/c969d019aed8",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "d265a8494810",
+      "description": "cmu:05_15 / 05_15",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.5333,
+      "fps": 30.000120000480003,
+      "frames": 136,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/d265a8494810",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "d515d5fcb5de",
+      "description": "cmu:05_02 / 05_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.3666,
+      "fps": 30.000120000480003,
+      "frames": 281,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/d515d5fcb5de",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "d7335cf331a0",
+      "description": "cmu:09_05 / 09_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.2,
+      "fps": 30.000120000480003,
+      "frames": 36,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/d7335cf331a0",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "d7cfb8354da5",
+      "description": "cmu:13_11 / 13_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 3.4667,
+      "fps": 30.000120000480003,
+      "frames": 104,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/d7cfb8354da5",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "da71eac8daf8",
+      "description": "cmu:02_04 / 02_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 4.0333,
+      "fps": 30.000120000480003,
+      "frames": 121,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/da71eac8daf8",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "da87c71378c7",
+      "description": "cmu:09_01 / 09_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.2667,
+      "fps": 30.000120000480003,
+      "frames": 38,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/da87c71378c7",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "dc1136df58e4",
+      "description": "cmu:06_07 / 06_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 4.8333,
+      "fps": 30.000120000480003,
+      "frames": 145,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/dc1136df58e4",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e21526961c6c",
+      "description": "cmu:01_12 / 01_12",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 34.2665,
+      "fps": 30.000120000480003,
+      "frames": 1028,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e21526961c6c",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e2295d882aca",
+      "description": "cmu:08_08 / 08_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.3667,
+      "fps": 30.000120000480003,
+      "frames": 71,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e2295d882aca",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e4885260179a",
+      "description": "cmu:09_03 / 09_03",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 1.1,
+      "fps": 30.000120000480003,
+      "frames": 33,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e4885260179a",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e68d4032fc07",
+      "description": "cmu:02_08 / 02_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts"
+      ],
+      "duration_s": 12.5333,
+      "fps": 30.000120000480003,
+      "frames": 376,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e68d4032fc07",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e7d028ed8477",
+      "description": "cmu:01_01 / 01_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 22.9332,
+      "fps": 30.000120000480003,
+      "frames": 688,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e7d028ed8477",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e812cdd82ba0",
+      "description": "cmu:07_08 / 07_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 3.0333,
+      "fps": 30.000120000480003,
+      "frames": 91,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e812cdd82ba0",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e8852fea3c4b",
+      "description": "cmu:01_05 / 01_05",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Höhenwechsel",
+        "seitwärts",
+        "Beinarbeit"
+      ],
+      "duration_s": 36.4999,
+      "fps": 30.000120000480003,
+      "frames": 1095,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e8852fea3c4b",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "e91e376859b4",
+      "description": "cmu:06_08 / 06_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid"
+      ],
+      "duration_s": 2.8667,
+      "fps": 30.000120000480003,
+      "frames": 86,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/e91e376859b4",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "eabd793a20f7",
+      "description": "cmu:12_01 / 12_01",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.3666,
+      "fps": 30.000120000480003,
+      "frames": 131,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/eabd793a20f7",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "ecf43fa053b1",
+      "description": "cmu:06_10 / 06_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 9.3,
+      "fps": 30.000120000480003,
+      "frames": 279,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/ecf43fa053b1",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "ee3330dbe1a9",
+      "description": "cmu:07_02 / 07_02",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.7667,
+      "fps": 30.000120000480003,
+      "frames": 83,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/ee3330dbe1a9",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "ef7a896d9e91",
+      "description": "cmu:05_08 / 05_08",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 6.0333,
+      "fps": 30.000120000480003,
+      "frames": 181,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/ef7a896d9e91",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "efa254cd7c14",
+      "description": "cmu:08_04 / 08_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 4.0667,
+      "fps": 30.000120000480003,
+      "frames": 122,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/efa254cd7c14",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "f2feb5cdd971",
+      "description": "cmu:08_10 / 08_10",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.3,
+      "fps": 30.000120000480003,
+      "frames": 69,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/f2feb5cdd971",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "f7baaf922bc5",
+      "description": "cmu:08_07 / 08_07",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.5333,
+      "fps": 30.000120000480003,
+      "frames": 76,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/f7baaf922bc5",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "fb59cec4a0fc",
+      "description": "cmu:07_11 / 07_11",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Beinarbeit"
+      ],
+      "duration_s": 2.6333,
+      "fps": 30.000120000480003,
+      "frames": 79,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/fb59cec4a0fc",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "fbdc684edafc",
+      "description": "cmu:05_14 / 05_14",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 5.3666,
+      "fps": 30.000120000480003,
+      "frames": 161,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/fbdc684edafc",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "fc43f76d2a04",
+      "description": "cmu:13_04 / 13_04",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Beinarbeit"
+      ],
+      "duration_s": 39.6665,
+      "fps": 30.000120000480003,
+      "frames": 1190,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/fc43f76d2a04",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
+        "validation.json"
+      ]
+    },
+    {
+      "id": "fe034c14c839",
+      "description": "cmu:12_04 / 12_04 part3",
+      "category": "cmu",
+      "tags": [
+        "cmu",
+        "CMU-MOCAP",
+        "humanoid",
+        "Hand oben links",
+        "Hand oben rechts",
+        "Beinarbeit"
+      ],
+      "duration_s": 28.2666,
+      "fps": 30.000120000480003,
+      "frames": 848,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "needs_review",
+      "reference_files": [],
+      "schema_version": "0.1",
+      "model_versions": {
+        "engine": "motionlib-importer",
+        "mode": null,
+        "estimator": null
+      },
+      "license": "CMU-MOCAP",
+      "credit": "CMU Graphics Lab",
+      "path": "assets/fe034c14c839",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "storypipe-hook.json",
         "validation.json"
       ]
     }

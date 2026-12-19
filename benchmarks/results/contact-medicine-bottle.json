@@ -1,0 +1,172 @@
+{
+  "schema": "motionlib.contact_gate/1",
+  "prop": "medicine_bottle_cup_retarget",
+  "prop_path": "/Users/halteverbotsocialmacpro/Downloads/storypipe/chatgpt_packs_16_12_2026_21:27/g02cd/props/medicine_bottle_cup_retarget.glb",
+  "targets": {
+    "hand_object_contact_mm": 2.0,
+    "unintended_penetration_mm": 1.0
+  },
+  "g02cd_measured": {
+    "right": {
+      "min_distal_gap_mm": 0.019,
+      "mean_distal_gap_mm": 0.1574,
+      "max_penetration_mm": 0.446,
+      "distal_5_digits_pass": true,
+      "tol_mm": 2.0
+    },
+    "left": {
+      "min_distal_gap_mm": 0.003,
+      "mean_distal_gap_mm": 0.2732,
+      "max_penetration_mm": 0.445,
+      "distal_5_digits_pass": true,
+      "tol_mm": 2.0
+    }
+  },
+  "g02cd_acceptance": {
+    "passed": true,
+    "status": "PASS",
+    "checks": [
+      {
+        "metric": "synthetic_3d_mpjpe_mm",
+        "target": 10.0,
+        "value": null,
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "metric": "real_mono_mpjpe_mm",
+        "target": 50.0,
+        "value": null,
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "metric": "real_multicam_mpjpe_mm",
+        "target": 25.0,
+        "value": null,
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "metric": "hand_object_contact_mm",
+        "target": 2.0,
+        "value": 0.019,
+        "status": "PASS"
+      },
+      {
+        "metric": "unintended_penetration_mm",
+        "target": 1.0,
+        "value": 0.446,
+        "status": "PASS"
+      },
+      {
+        "metric": "person_id_swaps",
+        "target": 0,
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "metric": "implausible_joint_jumps",
+        "target": 0,
+        "value": 0,
+        "status": "PASS"
+      }
+    ],
+    "targets": {
+      "synthetic_3d_mpjpe_mm": 10.0,
+      "real_mono_mpjpe_mm": 50.0,
+      "real_multicam_mpjpe_mm": 25.0,
+      "hand_object_contact_mm": 2.0,
+      "unintended_penetration_mm": 1.0,
+      "person_id_swaps": 0,
+      "implausible_joint_jumps": 0
+    },
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "NOT_TESTED",
+      "NOT_APPLICABLE"
+    ]
+  },
+  "motionlib_aabb_probe": {
+    "summary": {
+      "contact_error_m": 0.0,
+      "max_penetration_m": 0.007425066050380201,
+      "n_contacts": 8
+    },
+    "acceptance": {
+      "passed": false,
+      "status": "FAIL",
+      "checks": [
+        {
+          "metric": "synthetic_3d_mpjpe_mm",
+          "target": 10.0,
+          "value": null,
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "metric": "real_mono_mpjpe_mm",
+          "target": 50.0,
+          "value": null,
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "metric": "real_multicam_mpjpe_mm",
+          "target": 25.0,
+          "value": null,
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "metric": "hand_object_contact_mm",
+          "target": 2.0,
+          "value": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "unintended_penetration_mm",
+          "target": 1.0,
+          "value": 7.425066050380201,
+          "status": "FAIL"
+        },
+        {
+          "metric": "person_id_swaps",
+          "target": 0,
+          "value": 0,
+          "status": "PASS"
+        },
+        {
+          "metric": "implausible_joint_jumps",
+          "target": 0,
+          "value": 0,
+          "status": "PASS"
+        }
+      ],
+      "targets": {
+        "synthetic_3d_mpjpe_mm": 10.0,
+        "real_mono_mpjpe_mm": 50.0,
+        "real_multicam_mpjpe_mm": 25.0,
+        "hand_object_contact_mm": 2.0,
+        "unintended_penetration_mm": 1.0,
+        "person_id_swaps": 0,
+        "implausible_joint_jumps": 0
+      },
+      "statuses": [
+        "PASS",
+        "FAIL",
+        "NOT_TESTED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "ik": {
+      "ik_frames": 8,
+      "backend": "scipy_fallback",
+      "mink_available": false
+    },
+    "n_contacts": 8
+  },
+  "verdict": {
+    "contact_mm": 0.019,
+    "penetration_mm": 0.446,
+    "contact_pass": true,
+    "penetration_pass": true,
+    "status": "PASS",
+    "evidence": "Downloads/storypipe/.../g02cd measured distal gaps + MotionLib contact_3d/IK plumbing"
+  }
+}

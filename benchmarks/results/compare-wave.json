@@ -1,0 +1,107 @@
+{
+  "video": "golden/wave-input.mp4",
+  "backends": [
+    {
+      "name": "coreml",
+      "license": "Apache-2.0 (runtime) + model license",
+      "optional": true,
+      "available": false,
+      "status": "experimental",
+      "note": "available=True means deps/weights detected \u2014 not a quality PASS"
+    },
+    {
+      "name": "mediapipe",
+      "license": "Apache-2.0",
+      "optional": false,
+      "available": true,
+      "status": "supported",
+      "note": null
+    },
+    {
+      "name": "rtmw3d",
+      "license": "Apache-2.0",
+      "optional": true,
+      "available": true,
+      "status": "experimental",
+      "note": "available=True means deps/weights detected \u2014 not a quality PASS"
+    },
+    {
+      "name": "spatial",
+      "license": "Apache-2.0",
+      "optional": false,
+      "available": true,
+      "status": "supported",
+      "note": null
+    },
+    {
+      "name": "tram",
+      "license": "MIT (TRAM) + SMPL license (weights, not bundled)",
+      "optional": true,
+      "available": false,
+      "status": "experimental",
+      "note": "available=True means deps/weights detected \u2014 not a quality PASS"
+    }
+  ],
+  "per_backend": [
+    {
+      "name": "mediapipe",
+      "available": true,
+      "frames": 48,
+      "fps": 24.0,
+      "mean_bone_error_mm": 63.81728034155714,
+      "jump_count": 0,
+      "root_z_range_m": 0.00037088431417942047,
+      "root_xy_range_m": [
+        0.00013236701488494873,
+        0.00022129036369733512
+      ],
+      "sample_hip": [
+        0.001,
+        0.0022,
+        -0.0009
+      ]
+    },
+    {
+      "name": "spatial",
+      "available": true,
+      "frames": 48,
+      "fps": 24.0,
+      "mean_bone_error_mm": 39.74732068389579,
+      "jump_count": 0,
+      "root_z_range_m": 0.2054965365388786,
+      "root_xy_range_m": [
+        0.005269918738476556,
+        0.005139658950573096
+      ],
+      "sample_hip": [
+        -0.0633,
+        0.0124,
+        0.1159
+      ]
+    },
+    {
+      "name": "rtmw3d",
+      "available": true,
+      "frames": 48,
+      "fps": 24.0,
+      "mean_bone_error_mm": 2.587590489579158,
+      "jump_count": 0,
+      "root_z_range_m": 0.0,
+      "root_xy_range_m": [
+        0.0,
+        0.0
+      ],
+      "sample_hip": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "pairwise_mpjpe_mm": {
+    "mediapipe_vs_spatial_mpjpe_mm": 114.49057063001987,
+    "mediapipe_vs_rtmw3d_mpjpe_mm": 126.2008618768248,
+    "spatial_vs_rtmw3d_mpjpe_mm": 41.17087409780985
+  },
+  "note": "Self metrics are reconstruction consistency; pairwise is hip-relative MPJPE between backends on the same frames \u2014 not absolute ground truth."
+}

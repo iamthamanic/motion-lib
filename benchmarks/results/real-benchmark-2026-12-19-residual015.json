@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-19T00:58:42Z",
+  "commit_note": "VP+ankle+Trial2 residual shrink=0.15",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "prior_default_average_mm": 89.77786231850955,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 96.74366777789871,
+        "median_mm": 91.94585520248941,
+        "p95_mm": 192.61073627968318
+      },
+      {
+        "mean_mm": 77.29357775067504,
+        "median_mm": 62.20155378869543,
+        "p95_mm": 197.35449828322396
+      },
+      {
+        "mean_mm": 82.92920398967135,
+        "median_mm": 78.25561226674444,
+        "p95_mm": 179.69449438201178
+      },
+      {
+        "mean_mm": 101.79010098306009,
+        "median_mm": 85.50684187482398,
+        "p95_mm": 255.99152349549146
+      }
+    ],
+    "average_mm": 89.6891376253263,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}
