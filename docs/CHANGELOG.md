@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- Extremity MLP (64×64) + FT shoulder-dir: real mono **58.45 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-extmlp.json`.
 - FT shoulder-dir α=0.2 + per-cam extremity: real mono **58.90 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-shoulder.json`.
 - Per-cam extremity shrink [0.12,0.07,0.02,0.09]: real mono **59.17 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-extcam.json`.
 - FT-elbow/knee dir + MixSTE wr/an + cam extremity Ridge (s=0.08): real mono **59.36 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-extremity.json`.

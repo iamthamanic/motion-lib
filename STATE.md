@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:43:54Z |
+| Updated (UTC) | 2026-12-19T04:47:38Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `548f7c2c4b83d16f2cebd1d743d7302e5ef4fd16` |
+| HEAD | `e3def3ab389592a4ceca64919aafe4609a462be7` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-shoulder 58.90 recorded
+extmlp 58.45 recorded
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-MLP extremity replace
+aug MLP / more wrist attacks
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:47:38Z | extmlp full: mono 58.45 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:43:54Z | WIP: extremity MLP after shoulder proxy~58.14; starting full bench |
 | 2026-12-19T04:43:32Z | shoulder full: mono 58.90 FAIL multicam 21.27 PASS (new best); MLP+sh proxy~58.14 next |
 | 2026-12-19T04:39:39Z | WIP: FT shoulder-dir α0.2 proxy~58.41; starting full bench |
