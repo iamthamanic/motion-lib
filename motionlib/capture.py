@@ -535,7 +535,7 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        # Cross-sequence Pose2Sim Trial_2 residual (shrink≈0.2).
+                        # Cross-sequence Pose2Sim Trial_2 residual (rich ens+mix+vp).
                         if features.get("pose2sim_residual", True):
                             with contextlib.suppress(Exception):
                                 from .pose2sim_residual import apply_pose2sim_residual
@@ -543,8 +543,27 @@ def analyze(src, features, progress):
                                 shrink = float(
                                     features.get("pose2sim_residual_shrink", 0.175)
                                 )
+                                mix_pts = next(
+                                    (
+                                        placed[i]
+                                        for i, n in enumerate(used_names)
+                                        if "mixste" in n
+                                    ),
+                                    None,
+                                )
+                                vp_pts = next(
+                                    (
+                                        placed[i]
+                                        for i, n in enumerate(used_names)
+                                        if n.startswith("videopose3d")
+                                    ),
+                                    None,
+                                )
                                 blended = apply_pose2sim_residual(
-                                    blended, shrink=shrink
+                                    blended,
+                                    mix20=mix_pts,
+                                    vp20=vp_pts,
+                                    shrink=shrink,
                                 )
                                 frames[0]["pose2sim_residual_shrink"] = shrink
                         if features.get("motionbert_tt_refine", False):
