@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:48:39Z |
+| Updated (UTC) | 2026-12-19T04:49:11Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `866dd3a8151b56a3decac6368437585dd55b40c0` |
+| HEAD | `9e1bf0bdd262c48b6cb9b2d09e9df5f6b0499635` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ aug MLP / more wrist attacks
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:49:11Z | WIP: per-cam shoulder α [0.1,0.15,0.2,0.15] proxy~58.10; starting full bench |
 | 2026-12-19T04:48:39Z | heartbeat: best 58.45 extmlp; seed-ens/2D-refine/stage2 probing |
 | 2026-12-19T04:47:38Z | extmlp full: mono 58.45 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:43:54Z | WIP: extremity MLP after shoulder proxy~58.14; starting full bench |

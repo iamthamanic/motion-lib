@@ -906,7 +906,8 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_postlimb_residual"] = True
                 if cam_index is not None:
                     frames[0]["pose2sim_postlimb_cam"] = int(cam_index)
-            # FT-H36M shoulder-dir after post-limb (proxy ~58.41 with α=0.2).
+            # FT-H36M shoulder-dir after post-limb. Per-cam α offline
+            # 2026-12-19: [0.10, 0.15, 0.20, 0.15] → proxy ~58.10 mm.
             if (
                 features.get("pose2sim_shoulder_dir", True)
                 and lift_ft20 is not None
@@ -914,7 +915,14 @@ def analyze(src, features, progress):
             ):
                 from .pose2sim_residual import apply_shoulder_dir_blend
 
-                sh_a = float(features.get("pose2sim_limb_dir_shoulder", 0.20))
+                sh_a = features.get("pose2sim_limb_dir_shoulder")
+                if sh_a is None and cam_index is not None:
+                    _sh = (0.10, 0.15, 0.20, 0.15)
+                    if 0 <= int(cam_index) < len(_sh):
+                        sh_a = _sh[int(cam_index)]
+                if sh_a is None:
+                    sh_a = 0.20
+                sh_a = float(sh_a)
                 if sh_a > 0:
                     corrected = apply_shoulder_dir_blend(
                         corrected, lift_ft20, alpha=sh_a
