@@ -790,8 +790,8 @@ def analyze(src, features, progress):
                 )
                 frames[0]["pose2sim_postfk_residual"] = True
             if features.get("pose2sim_pose_pca", True):
-                # Offline 2026-12-19 with postpca Ridge: α=0.7 beats 0.8 (~0.3 mm).
-                pca_alpha = features.get("pose2sim_pose_pca_alpha", 0.7)
+                # Offline 2026-12-19 softikhk: α=0.75 beats 0.7 (~0.03 mm).
+                pca_alpha = features.get("pose2sim_pose_pca_alpha", 0.75)
                 corrected = apply_pose_pca(
                     corrected,
                     cam_index=cam_index,
@@ -1054,7 +1054,7 @@ def analyze(src, features, progress):
                             hip_w = 0.5
                     hip_w = float(hip_w)
                     kn_w = float(features.get("pose2sim_soft_ik_kn_w", 5.0))
-                    n_iter = int(features.get("pose2sim_soft_ik_iters", 8))
+                    n_iter = int(features.get("pose2sim_soft_ik_iters", 12))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
                         weights[j] = tip_w
