@@ -38,7 +38,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T20:55:23Z ||
+| Updated (UTC) | 2026-12-19T20:58:26Z |||
 | Branch | `goal/wp10-perf` (from `goal/wp10-complete`; RC target `origin/goal/release-candidate-99` @ `4f7602e`) |
 | HEAD | Phase A checkpoint + perf branch |
 | Worktree | `/tmp/motion-lib-wp10` |
@@ -59,7 +59,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **RUNNING** **499/2548** lean ingest |
+| CMU | **RUNNING** **554/2548** Phase C lean |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | WP10-PERF | SQLite dedupe, lean interchange, benchmarks → `benchmarks/results/wp10-perf/` |
 | Next | Perf sign-off → resume CMU → finalize → catalog → rebase RC → PR |
