@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T19:45:04Z |
+| Updated (UTC) | 2026-12-19T19:49:53Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-midw55 NEW BEST 53.439; midw60 FULL
+midw60 rejected; tip85 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T19:49:53Z | midw60 53.44 WORSE; midw55 53.439 best; tip_w cam0 8.5 |
 | 2026-12-19T19:45:04Z | midw55 53.439 FAIL (new best); trying mid 6.0 |
 | 2026-12-19T19:40:31Z | sik32 ≈sik24; keep iters 24; mid_w cam0 5.5 |
 | 2026-12-19T19:36:00Z | sik24 53.441 FAIL (new best); multi 21.27; trying iters 32 |
