@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:43:32Z |
+| Updated (UTC) | 2026-12-19T04:43:54Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `0cb27818a0c093bda5363df0c1c352bf576c3f82` |
+| HEAD | `548f7c2c4b83d16f2cebd1d743d7302e5ef4fd16` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ MLP extremity replace
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:43:54Z | WIP: extremity MLP after shoulder proxy~58.14; starting full bench |
 | 2026-12-19T04:43:32Z | shoulder full: mono 58.90 FAIL multicam 21.27 PASS (new best); MLP+sh proxy~58.14 next |
 | 2026-12-19T04:39:39Z | WIP: FT shoulder-dir α0.2 proxy~58.41; starting full bench |
 | 2026-12-19T04:37:48Z | extcam full: mono 59.17 FAIL multicam 21.27 PASS (new best) |

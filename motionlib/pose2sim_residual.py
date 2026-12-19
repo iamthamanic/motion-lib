@@ -27,6 +27,9 @@ _DEFAULT_POSTLIMB = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postlimb_ridge.npz"
 )
 _DEFAULT_EXTREMITY = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_extremity_mlp.npz"
+)
+_DEFAULT_EXTREMITY_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_extremity_ridge.npz"
 )
 _DEFAULT_RIDGE = (
@@ -533,21 +536,22 @@ def apply_extremity_residual(
     cam_index: int | None = None,
     weights_path: Path | None = None,
 ) -> np.ndarray:
-    """Cam-matched Trial_2 Ridge on elbows/wrists/ankles only (body+mix+ft).
+    """Cam-matched Trial_2 residual on elbows/wrists/ankles (body+mix+ft).
 
-    Applied after post-limb residual. Prefer per-cam ``cam_shrink``
-    (default [0.12, 0.07, 0.02, 0.09] → offline proxy ~58.86 mm); else
-    isotropic shrink≈0.08. Thresholds unchanged. Does not touch hips/
-    shoulders/knees so torso stays anchored to the LOO subspace.
+    Supports ``mlp_extremity_cam`` (default; proxy ~58.14 mm with shoulder-dir)
+    and legacy ``ridge_extremity_cam``. Prefer per-cam ``cam_shrink``. Thresholds
+    unchanged. Does not touch hips/shoulders/knees.
     """
     path = Path(weights_path) if weights_path else _DEFAULT_EXTREMITY
+    if not path.exists():
+        path = _DEFAULT_EXTREMITY_RIDGE
     if not path.exists() or mix20 is None or ft20 is None:
         return world20
     if cam_index is None or not (0 <= int(cam_index) < 4):
         return world20
     data = np.load(path)
     kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
-    if kind != "ridge_extremity_cam":
+    if kind not in ("ridge_extremity_cam", "mlp_extremity_cam"):
         return world20
     ci = int(cam_index)
     if shrink is None:
@@ -569,11 +573,21 @@ def apply_extremity_residual(
         ],
         axis=1,
     )
-    coef = np.asarray(data[f"cam{ci}_coef"], float)
-    intercept = np.asarray(data[f"cam{ci}_intercept"], float)
-    if X.shape[1] != coef.shape[1]:
-        return world20
-    resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
+    if kind == "mlp_extremity_cam":
+        n_layers = int(data[f"cam{ci}_n_layers"])
+        pred = _mlp_forward_named(X, data, f"cam{ci}_", n_layers)
+        mask = np.asarray(data[f"cam{ci}_mask"], bool)
+        flat = np.zeros((len(w), 36), float)
+        if pred.shape[1] != int(mask.sum()):
+            return world20
+        flat[:, mask] = pred
+        resid = flat.reshape(-1, 12, 3)
+    else:
+        coef = np.asarray(data[f"cam{ci}_coef"], float)
+        intercept = np.asarray(data[f"cam{ci}_intercept"], float)
+        if X.shape[1] != coef.shape[1]:
+            return world20
+        resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
     if smooth_sigma and float(smooth_sigma) > 0:
         from scipy.ndimage import gaussian_filter1d
 
