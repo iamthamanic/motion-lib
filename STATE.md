@@ -19,7 +19,7 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:35:43Z |
+| Updated (UTC) | 2026-12-19T23:36:55Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:36:55Z | studio: ./studio on port 8877 |
 | 2026-12-19T23:35:43Z | ensft4 53.212 FAIL (new best); FT 0.68/0.50 |
 | 2026-12-19T23:31:24Z | ensft3 53.275 FAIL (new best); FT 0.58/0.40 |
 | 2026-12-19T23:27:06Z | ensft2 53.315 FAIL (new best); FT 0.50/0.32 |

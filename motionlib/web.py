@@ -1,6 +1,9 @@
 import io
+import os
 import secrets
 from concurrent.futures import ThreadPoolExecutor
+
+from . import STUDIO_HOST, STUDIO_PORT
 
 from fastapi import FastAPI, Form, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
@@ -30,11 +33,17 @@ jobs = {}
 token = secrets.token_urlsafe(24)
 
 
+def studio_bind() -> tuple[str, int]:
+    port = int(os.environ.get("MOTIONLIB_STUDIO_PORT", STUDIO_PORT))
+    return STUDIO_HOST, port
+
+
 @app.middleware("http")
 async def guard(req: Request, call_next):
     host = req.headers.get("host", "")
+    bind_host, bind_port = studio_bind()
     if (
-        host != "127.0.0.1:8765"
+        host != f"{bind_host}:{bind_port}"
         or req.headers.get("sec-fetch-site", "same-origin")
         not in ("same-origin", "none")
         or (req.method != "GET" and req.headers.get("x-motion") != token)

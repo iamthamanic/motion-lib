@@ -10,4 +10,4 @@ if [ ! -x .venv/bin/motionlib ] || [ pyproject.toml -nt .venv/bin/motionlib ]; t
  python3.12 -m venv .venv
  .venv/bin/python -m pip install -e .
 fi
-exec .venv/bin/motionlib serve
+exec "$(dirname "$0")/studio" "$@"

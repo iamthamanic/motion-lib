@@ -1,0 +1,28 @@
+#!/bin/bash
+# MotionLib Studio — one-command local UI (version banner + uvicorn on STUDIO_PORT).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+if ! command -v ffmpeg >/dev/null || ! command -v python3.12 >/dev/null; then
+  echo "Benötigt Python 3.12 und FFmpeg. Mit Homebrew: brew install python@3.12 ffmpeg"
+  exit 1
+fi
+
+STAMP=".venv/.studio-install-stamp"
+need_install=0
+if [ ! -x .venv/bin/motionlib ]; then
+  need_install=1
+elif [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ]; then
+  need_install=1
+elif find motionlib -name '*.py' -newer "$STAMP" -print -quit | grep -q .; then
+  need_install=1
+fi
+if [ "$need_install" -eq 1 ]; then
+  [ -d .venv ] || python3.12 -m venv .venv
+  .venv/bin/python -m pip install -q -e .
+  touch "$STAMP"
+fi
+
+exec .venv/bin/motionlib serve "$@"

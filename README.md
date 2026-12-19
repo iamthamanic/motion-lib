@@ -6,16 +6,29 @@ Lokale Bewegungsanalyse für Blender und StoryPipe. Die [Messwerte und Grenzen](
 
 ![Studio mit synthetischem Winktest](studio.png)
 
+## Schnellstart (Studio)
+
+Im Projektordner startet **`./studio`** die Weboberfläche: zuerst erscheinen Paketname und Version (aus `pyproject.toml` / `motionlib-studio`), danach der lokale Server auf Port **8877**.
+
+```bash
+chmod +x studio   # einmalig, falls nötig
+./studio
+```
+
+Ausgabe z. B. `MotionLib Studio v1.0.1 → http://127.0.0.1:8877` — diese URL im Browser öffnen. Alternativ: `motionlib serve` (gleicher Port und Banner). Anderer Port: `./studio --port 9000` oder `MOTIONLIB_STUDIO_PORT=9000 ./studio`. Beenden mit Ctrl+C.
+
+Unter macOS öffnet ein Doppelklick auf **`start.command`** dieselbe Logik (inkl. venv-Setup).
+
 ## Start auf Apple Silicon
 
 Vorausgesetzt sind macOS 13 oder höher und Homebrew. Im Terminal in den entpackten Ordner wechseln. Den ersten Befehl nur für fehlende Abhängigkeiten ausführen.
 
 ```bash
 brew install python@3.12 ffmpeg
-bash start.command
+./studio
 ```
 
-Der erste Start legt eine lokale Python-Umgebung an und lädt die Abhängigkeiten. Der Browser öffnet [127.0.0.1:8765](http://127.0.0.1:8765). Das Terminal bleibt geöffnet. Mit Ctrl+C beenden. Bei verschobenem Projekt die Umgebung neu erstellen. Blender 4.3 ist optional für den Import von Rig-Dateien und den FBX-Export. Auf macOS wird auch der Standardpfad in Applications erkannt.
+Der erste Start legt eine lokale Python-Umgebung an und lädt die Abhängigkeiten. Der Browser öffnet [127.0.0.1:8877](http://127.0.0.1:8877). Das Terminal bleibt geöffnet. Mit Ctrl+C beenden. Bei verschobenem Projekt die Umgebung neu erstellen. Blender 4.3 ist optional für den Import von Rig-Dateien und den FBX-Export. Auf macOS wird auch der Standardpfad in Applications erkannt.
 
 ## Linux und manueller Start
 
@@ -26,7 +39,8 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 motionlib doctor
-motionlib serve
+./studio
+# oder: motionlib serve
 ```
 
 ## Erste Aufnahme

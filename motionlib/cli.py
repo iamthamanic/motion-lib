@@ -23,7 +23,14 @@ from .semantic import tag
 def run():
     p = argparse.ArgumentParser(prog="motionlib")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("serve").add_argument("--no-browser", action="store_true")
+    serve_p = sub.add_parser("serve")
+    serve_p.add_argument("--no-browser", action="store_true")
+    serve_p.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help="TCP port (default: motionlib.STUDIO_PORT or MOTIONLIB_STUDIO_PORT)",
+    )
     sub.add_parser("demo")
     sub.add_parser("doctor")
     sub.add_parser("modes")
@@ -287,12 +294,27 @@ def run():
 
         return project(get(args.id), read(args.profile))
     if cmd == "serve":
+        import os
+
         import uvicorn
 
+        from . import STUDIO_HOST, STUDIO_PORT, __version__
+
+        port = args.port
+        if port is None and os.environ.get("MOTIONLIB_STUDIO_PORT", "").isdigit():
+            port = int(os.environ["MOTIONLIB_STUDIO_PORT"])
+        if port is None:
+            port = STUDIO_PORT
+        os.environ["MOTIONLIB_STUDIO_PORT"] = str(port)
+        url = f"http://{STUDIO_HOST}:{port}"
+        print(f"MotionLib Studio v{__version__} → {url}", flush=True)
         if not args.no_browser:
-            threading.Timer(1, lambda: webbrowser.open("http://127.0.0.1:8765")).start()
+            threading.Timer(1, lambda: webbrowser.open(url)).start()
         return uvicorn.run(
-            "motionlib.web:app", host="127.0.0.1", port=8765, proxy_headers=False
+            "motionlib.web:app",
+            host=STUDIO_HOST,
+            port=port,
+            proxy_headers=False,
         )
     if cmd == "demo":
         seed()
