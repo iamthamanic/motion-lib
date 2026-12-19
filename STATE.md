@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:03:25Z |
+| Updated (UTC) | 2026-12-19T01:08:44Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `818cbdeb4493bb0f41b62432ad7c830d6b48dffc` |
+| HEAD | `8b964ea7518a3e6387753412c94e4498eb639233` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 88.04 FAIL best so far
+mono 86.44 FAIL best
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -26,18 +26,18 @@ mono 88.04 FAIL best so far
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **88.04 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **86.44 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-residual0175.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-rich.json`.
 
 ## Test results
 
-- VP ensemble default avg **88.0428 mm**; multicam **21.2737 mm**; synth **6.60 mm**
+- VP ensemble default avg **86.4362 mm**; multicam **21.2737 mm**; synth **6.60 mm**
 - Thresholds unchanged (`real_mono_mpjpe_mm` = 50)
 - VideoPose3D weights: CC-BY-NC (optional; local `~/.motionlib/models/`)
 
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-residual0175.json`.
 **Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-continue free search below 88 toward 50
+continue below 86.44 toward 50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:08:44Z | rich residual full: mono 86.44 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:03:25Z | full bench α10/0.175: mono 88.04 FAIL multicam 21.27 PASS |
 | 2026-12-19T00:58:42Z | full bench shrink0.15: mono 89.69 FAIL multicam 21.27 |
 | 2026-12-19T00:55:41Z | full bench residual: mono 89.78 FAIL multicam 21.27 PASS |
