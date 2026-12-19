@@ -1254,7 +1254,7 @@ def analyze(src, features, progress):
                                 _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
                                 if _z2 is None:
                                     # cam0 had 0 wrist Zamp; second pass for cam0/3
-                                    _z2 = (0.12, 0.0, 0.0, 0.08)
+                                    _z2 = (0.18, 0.0, 0.0, 0.12)
                                 cur = apply_wrist_z_amplify(
                                     cur,
                                     alpha=float(

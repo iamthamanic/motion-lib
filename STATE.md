@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T14:30:49Z |
+| Updated (UTC) | 2026-12-19T14:35:00Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ftwri rejected; wrist Zamp2 FULL
+wz2 NEW BEST 53.50; trying stronger wz2b alphas
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T14:35:00Z | wz2 FULL 53.500 FAIL (new best); multi 21.27; next wz2b (0.18,0,0,0.12) |
 | 2026-12-19T14:30:49Z | ftwri 53.62 WORSE; magwri 53.54 best; wz2 cam0/3 |
 | 2026-12-19T14:26:54Z | magwri 53.54 best; FT wrist (0.1,0,0,0.05) |
 | 2026-12-19T14:26:45Z | mixwri 53.63 WORSE; magwri 53.54 best FAIL vs ≤50 |
