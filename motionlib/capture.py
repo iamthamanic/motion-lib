@@ -1194,6 +1194,30 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_elbow_z_amplify"] = True
+                        if features.get("pose2sim_knee_z_amplify", True):
+                            from .pose2sim_residual import apply_knee_z_amplify
+
+                            _kz = features.get("pose2sim_knee_z_amplify_cam")
+                            if _kz is None:
+                                _kz = (0.25, -0.20, 0.05, 0.10)
+                            cur = apply_knee_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_kz),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_knee_z_amplify"] = True
+                        if features.get("pose2sim_shoulder_z_amplify", True):
+                            from .pose2sim_residual import apply_shoulder_z_amplify
+
+                            _sz = features.get("pose2sim_shoulder_z_amplify_cam")
+                            if _sz is None:
+                                _sz = (0.20, 0.05, 0.10, 0.05)
+                            cur = apply_shoulder_z_amplify(
+                                cur,
+                                cam_alphas=tuple(_sz),
+                                cam_index=cam_index,
+                            )
+                            frames[0]["pose2sim_shoulder_z_amplify"] = True
                         off = calibrate_offsets(cur)
                         q = solve(cur, off)
                         bone_offsets = off
