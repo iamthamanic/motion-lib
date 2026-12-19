@@ -39,9 +39,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Updated (UTC) | 2026-12-19T09:48:00Z |
 | Branch | `goal/wp10-complete` |
-| HEAD | *(rebase in progress)* |
+| HEAD | `fce5236` (post-rebase) |
 | Worktree | `/tmp/motion-lib-wp10` |
-| WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` (index dedupe + CI integrity gate) |
+| WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
 ## Current task
 
