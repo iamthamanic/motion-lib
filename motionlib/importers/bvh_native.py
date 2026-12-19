@@ -13,7 +13,12 @@ from scipy.spatial.transform import Rotation as R
 
 from .base import ClipSpec, ExtractReport
 from .bone_map import build_index_map, coverage, map_bone_name
-from ..rig import N, fk, solve
+from .normalize import (
+    fk_reconstruction_stats,
+    normalize_imported_points,
+    reground_root_from_fk,
+)
+from ..rig import N, calibrate_offsets, fk, solve
 
 
 def _parse_hierarchy(lines: list[str]) -> tuple[list[dict], int]:
@@ -186,7 +191,20 @@ def read_bvh(path: Path, *, unit_scale: float | None = None) -> ExtractReport:
     return ExtractReport(path, "bvh", [clip], warnings=warnings, errors=errors)
 
 
-def points_to_motion(points: np.ndarray, fps: float) -> tuple[np.ndarray, np.ndarray]:
-    root = np.asarray(points)[:, 0]
-    q = solve(points)
+def points_to_motion(
+    points: np.ndarray,
+    fps: float,
+    *,
+    return_meta: bool = False,
+) -> tuple[np.ndarray, np.ndarray] | tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """Fit MotionLib root + local quats; calibrate bone lengths to subject."""
+    pts, trace = normalize_imported_points(points, fps)
+    offsets = calibrate_offsets(pts)
+    root = np.asarray(pts[:, 0], dtype=float).copy()
+    q = solve(pts, offsets)
+    root, _ = reground_root_from_fk(root, q, offsets)
+    recon = fk(root, q, offsets)
+    trace.update(fk_reconstruction_stats(pts, recon))
+    if return_meta:
+        return root, q, offsets, trace
     return root, q

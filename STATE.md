@@ -6,17 +6,19 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:19:17Z |
+| Updated (UTC) | 2026-12-19T08:20:19Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | tipz 54.27 recorded |
 
 ## Current task
 
-knee+sho Zamp wired; wait elz full; next full bench knee+sho
+WP01/WP03: CMU import normalize + quality gates (branch goal/wp01-wp03-quality)
 ## Progress
 
-- [x] zamp 54.27 new best
+- [x] WP01 import normalize (reference strip, ground, calibrated offsets)
+- [x] WP03 quality_status + validate-motion joint-jump fix
+- [x] CMU reprocess 123 clips (114 tech OK, 9 FAIL jumps)
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -39,18 +41,18 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-tipz.json`.
 
 ## Errors
 
-- None blocking.
-
+9 CMU clips still jump_count=1 (subject 09_*); 71 non-CMU video assets not acceptance-enforced in CI
 ## Blockers
 
-Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
+None for WP01/WP03 scope
 ## Next step
 
-full bench tipz; keep hunting
+coordinator handoff; optional 9 CMU subject-09 clips manual review
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T08:20:19Z | WP01/WP03: 114/123 CMU TECHNICALLY_VALIDATED; CMU reprocess report library/reports/cmu-reprocess-wp01.json |
 | 2026-12-19T08:19:18Z | proxy tipz+elz+knee+sho ~52.93; oracle wrists~39; foreshorten noop; elz full still running |
 | 2026-12-19T08:12:43Z | WIP: elbow Zamp (-0.1,-0.1,0.15,0.1) on tipz; fullingest ~53.91; starting full bench |
 | 2026-12-19T08:11:53Z | tipz full: mono 54.27 FAIL multicam 21.27 PASS (new best) |
