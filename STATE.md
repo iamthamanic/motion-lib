@@ -8,18 +8,19 @@
 
 | Field | Value |
 |---|---|
-| Goal status | **active** (`UpdateGoal` — not complete) |
+| Goal status | **active** — **P7 PREP** (`UpdateGoal` — not complete) |
 | Goal-ID | conversation-native goal |
 | WP11–WP14 | Definitions restored from prior mis-labeling in integration docs |
 
 | WP | Name | Status |
 |---|---|---|
 | WP09 | Integration | **COMPLETE** (`eee5fb0` integrity gate) |
-| WP10 | Complete motion library | **RC merged** (449 unique index) |
+| WP10 | Complete motion library | **INCOMPLETE** — partial on RC; ingest may continue off-RC |
 | WP11 | Agent usability | **RC merged** |
 | WP12 | StoryPipe real motion transfer | **RC merged** |
 | WP13 | GitHub productive library E2E | **RC merged** |
-| WP14 | RC strict E2E (prod series + dev regression) | **ACTIVE** (`goal/wp14-rc-e2e`) |
+| WP14 | RC strict E2E (prod series + dev regression) | **P6 done** @ `f508d58`; CI wp14 **PASS** |
+| P7 | Final release audit + `main` gate | **ACTIVE** — [`docs/FINAL_RELEASE_AUDIT.md`](docs/FINAL_RELEASE_AUDIT.md) |
 
 WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
@@ -37,17 +38,17 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:12:00Z |
-| Branch | `goal/release-candidate-99` → `goal/wp14-rc-e2e` |
-| RC HEAD () | `842f7a5` |
-| PR | [#19](https://github.com/iamthamanic/motion-lib/pull/19) merged into RC locally |
+| Updated (UTC) | 2026-12-19T13:14:23Z |
+| Branch | `goal/final-audit-draft` |
+| RC HEAD | `f508d58` |
+| PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) draft RC→`main`; [#19](https://github.com/iamthamanic/motion-lib/pull/19) merged |
 | RC worktree | `/tmp/motion-lib-rc99` |
 | WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**P6 / WP14 (ACTIVE)** — strict RC E2E: production `--series` (SERIES_CANDIDATE) → remote fetch → FK StoryPipe MP4; development `--dev` + starter regression. Doc: `docs/WP14_RC_E2E.md`. **Do not merge RC → main**; goal stays **active**.
+**P7 PREP (ACTIVE)** — final release audit drafted; PR #18 checklist updated; **no merge to `main`** until RC CI green (incl. `validate-motion`) + WP10 corpus DoD + release notes + remote retest. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
 
 ## WP13 remote fetch (strict)
 
@@ -77,8 +78,8 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Item | Value |
 |---|---|
-| Status | **RC merged** |
-| Catalog | **450** assets on RC after audit; **450/450** unique; WP10 100STYLE full corpus may still be incomplete off-RC |
+| Status | **INCOMPLETE** — partial merge on RC |
+| Catalog | **450** assets; **450/450** unique; **100STYLE/CMU** full ingest **not** evidenced |
 | Doc | `docs/WP10_COMPLETE.md` |
 | Off-RC | CMU/100STYLE batch ingest may continue on `goal/wp10-complete` |
 
@@ -118,7 +119,8 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 - [x] WP10: rebase onto WP09 catalog integrity tip
 - [x] RC: wp10 → wp11 → wp14 merged on `goal/release-candidate-99`
 - [x] WP10: catalog index **449** unique rows (no orphans)
-- [ ] CI green on RC branch (GitHub Actions)
+- [x] P7: `docs/FINAL_RELEASE_AUDIT.md` drafted
+- [ ] CI green on RC ( **`validate-motion` FAIL** on PR #18 @ 50491492221 )
 
 ## Quality matrix
 
@@ -150,16 +152,18 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | P4 | `PRODUCTION_READY` count **0** until visual approval workflow |
 | P5 | CMU/100STYLE full ingest not on RC index yet |
 | P6 | Close/rebase open PRs #9–#17 after RC review |
-| P7 | Merge RC → `main` only after CI + human gate |
+| P7 | Merge RC → `main` only after full DoD — see `docs/FINAL_RELEASE_AUDIT.md` |
 
 ## Next step
 
-Push `goal/release-candidate-99` + `goal/wp14-rc-e2e`; re-run `scripts/wp14_rc_e2e.py` from fresh worktree; monitor CI. No merge to `main`.
+Fix `validate-motion` on RC; complete or document WP10 gap; monitor PR #18 CI. No merge to `main`.
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
-| 2026-12-19T13:12:00Z | RC tip `f5653b8`; local 132 tests OK; push `goal/release-candidate-99` |
+| 2026-12-19T13:14:23Z | STATE.md snapshot refreshed |
+| 2026-12-19T13:15:00Z | P7 PREP: `FINAL_RELEASE_AUDIT.md` + STATE; branch `goal/final-audit-draft` |
+| 2026-12-19T13:12:00Z | RC tip `f508d58`; validate-motion FAIL on PR #18; wp13/wp14 PASS |
 | 2026-12-19T13:05:00Z | Merge wp14-e2e (wp12+wp13+wp14); cli fetch from wp14 |
 | 2026-12-19T13:02:00Z | Merge wp11; kept WP10 index 449/449 |
 | 2026-12-19T13:00:00Z | RC base wp09 + ff wp10 @ `bfcdee3` |
