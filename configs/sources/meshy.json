@@ -1,0 +1,8 @@
+{
+  "source": "meshy",
+  "license": "Meshy-API",
+  "publish": "private",
+  "env": ["MESHY_API_KEY", "MESHY_BUDGET_CREDITS"],
+  "budget_credits_default": 0,
+  "notes": "Paid API calls only within explicitly configured budget. Discover animation IDs dynamically."
+}

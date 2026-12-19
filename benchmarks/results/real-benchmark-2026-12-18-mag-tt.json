@@ -1,0 +1,35 @@
+{
+  "measured_at": "2026-12-18T23:56:00Z",
+  "host": "Apple M4 Pro",
+  "commit_note": "motionbert_mag=True + motionbert_tt_refine=True (defaults tried)",
+  "command": "python real_benchmark.py --download --cache ~/.motionlib/benchmark",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0,
+    "synthetic_3d_mpjpe_mm": 10.0
+  },
+  "prior_default_average_mm": 95.51583837714178,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS",
+    "note": "REGRESSION vs 95.52 — disable MAG+TT defaults"
+  },
+  "fast": {
+    "average_mm": 145.42879950570597
+  },
+  "default": {
+    "single": [
+      {"mean_mm": 123.06848333816131},
+      {"mean_mm": 113.0320022777446},
+      {"mean_mm": 123.9877312501101},
+      {"mean_mm": 148.60867869059288}
+    ],
+    "average_mm": 127.17422388915222,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  },
+  "delta_vs_prior_mm": 31.658385511999999
+}

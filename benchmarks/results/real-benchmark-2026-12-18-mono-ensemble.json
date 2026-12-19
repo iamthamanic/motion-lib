@@ -1,0 +1,56 @@
+{
+  "measured_at": "2026-12-18T20:15:00+01:00",
+  "host": "Apple M4 Pro",
+  "commit_note": "raw-MP lift + MotionBERT-27 ensemble (alpha=0.5) + subject offsets on real clips",
+  "command": "python real_benchmark.py --download --cache ~/.motionlib/benchmark",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0,
+    "synthetic_3d_mpjpe_mm": 10.0
+  },
+  "synth_spatial_mpjpe_mm": 7.852,
+  "fast": {
+    "single": [
+      {"mean_mm": 112.17831421521129, "median_mm": 105.57006664248527, "p95_mm": 260.16499960847796},
+      {"mean_mm": 220.6813616530409, "median_mm": 125.15574386084326, "p95_mm": 843.7371267872774},
+      {"mean_mm": 123.85413467270978, "median_mm": 117.45497277549771, "p95_mm": 267.28501621549054},
+      {"mean_mm": 125.0013874818619, "median_mm": 105.30910300536716, "p95_mm": 315.5724508156001}
+    ],
+    "average_mm": 145.42879950570597
+  },
+  "default": {
+    "single": [
+      {"mean_mm": 97.75627143226241, "median_mm": 90.1425945531688, "p95_mm": 198.76881708535018},
+      {"mean_mm": 78.87912600586242, "median_mm": 65.15791775249937, "p95_mm": 219.35342194852393},
+      {"mean_mm": 98.74065126720909, "median_mm": 95.09256299052191, "p95_mm": 186.98341683792302},
+      {"mean_mm": 116.79834446869495, "median_mm": 93.91798437957115, "p95_mm": 320.6058618105796}
+    ],
+    "average_mm": 98.04359829350722,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  },
+  "verdict": {
+    "synth_spatial": "PASS",
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "mono_floor_evidence": {
+    "protocol": "hip-relative MPJPE vs leave-one-out RTMPose DLT (real_benchmark.error)",
+    "best_free_hip_relative_mm": 98.04,
+    "best_free_pa_mpjpe_mm": 83.0,
+    "methods_tried": [
+      "MediaPipe Heavy raw world (~116 mm)",
+      "adaptive fuse (worse, ~123 mm)",
+      "RTMW3D-x ONNX unproject (~181 mm; PA ~125 mm)",
+      "MotionBERT-27 ONNX alone (~145 mm; PA ~87 mm)",
+      "MP+MotionBERT ensemble alpha=0.5 (~98–102 mm; PA ~83 mm)",
+      "Depth-Anything v2 relative/metric + RTMPose XY (300–900 mm)",
+      "analytic sphere-ray bone lift with QCA K (230–360 mm)",
+      "2D-reprojection rigid align (unstable / worse)"
+    ],
+    "conclusion": "PA-MPJPE floor ≈83 mm and hip-relative ≈98 mm with free ONNX tooling; ≤50 mm not reachable without paid/registered 3D models or multi-view at ingest."
+  }
+}

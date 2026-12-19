@@ -45,6 +45,6 @@ Der motion.json-Vertrag bleibt bei Version 0.1 (20 Körpergelenke). Zusätzliche
 
 **Prüfsummen:** `manifest.json` enthält **niemals** eine Prüfsumme von sich selbst. `motionlib.core.file_digests()` schließt `manifest.json` aus.
 
-**GitHub-Bibliothek:** versionierte Pakete unter `library/assets/<id>/`, Katalog `library/index.json` (`motionlib.library.index/1`). Agenten: `motionlib catalog search|show` bzw. Raw-URLs — siehe [docs/CI.md](docs/CI.md). Rohvideos gehören nicht ins Repo.
+**GitHub-Bibliothek:** versionierte Pakete unter `library/assets/<id>/`, Katalog `library/index.json` (`motionlib.library.index/2`). Agenten: `motionlib catalog search|show` (Standard: nur `PRODUCTION_READY`, sonst `--all`) — siehe [docs/CATALOG_AGENT.md](docs/CATALOG_AGENT.md) und [docs/CI.md](docs/CI.md).
 
 validation.json ergänzt jump_count, root_z_range_m, contact_error_m, max_penetration_m. Die absolute Hüfttiefe (Root-Z) ist bei monokularer Qualitätsschätzung nicht mehr fest null — siehe depth.apply_root_motion. Retarget-Profile dürfen `axes` / `axis_map` für Achsenausrichtung enthalten.
