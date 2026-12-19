@@ -413,6 +413,41 @@ def select_hypothesis(
     return out
 
 
+def soft_ensemble_by_2d(
+    hypotheses: list[np.ndarray],
+    coco_xy: np.ndarray,
+    width: float,
+    height: float,
+    *,
+    temperature: float = 10.0,
+) -> np.ndarray:
+    """Per-frame softmax blend of hypotheses by weak-perspective 2D error (no GT).
+
+    Lower reprojection error → higher weight. ``temperature`` in pixel-error units;
+    Pose2Sim proxy preferred ≈10 (2026-12-19).
+    """
+    if not hypotheses:
+        raise ValueError("no hypotheses")
+    if len(hypotheses) == 1:
+        return hypotheses[0].copy()
+    errs = np.stack(
+        [
+            weak_perspective_reproj_err(h, coco_xy, width, height)
+            for h in hypotheses
+        ],
+        axis=0,
+    )  # (H, F)
+    temp = max(float(temperature), 1e-3)
+    logits = -errs / temp
+    logits -= logits.max(axis=0, keepdims=True)
+    w = np.exp(logits)
+    w /= w.sum(axis=0, keepdims=True)
+    out = np.zeros_like(hypotheses[0])
+    for i, h in enumerate(hypotheses):
+        out += w[i][:, None, None] * np.asarray(h, float)
+    return out
+
+
 def refine_scale_to_2d(
     world20: np.ndarray,
     coco_xy: np.ndarray,

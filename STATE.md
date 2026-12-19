@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:35:10Z |
+| Updated (UTC) | 2026-12-19T00:36:10Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `d2f17aaf3414c295a4f5114fabc739872c92982d` |
+| HEAD | `6dc902f8f593a400d788412996c4c4d7e244dc17` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 92.42 FAIL after VP
+soft-2d ensemble full bench
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-vp.json`.
 **Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-continue free search below 92; toward 50
+await soft-2d real_benchmark
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:36:10Z | soft_ensemble_by_2d temp=10; proxy 92.27; synth 6.60 held |
 | 2026-12-19T00:35:10Z | full real_benchmark VP: mono 92.42 FAIL multicam 21.27 PASS synth 6.60 |
 | 2026-12-19T00:32:13Z | heartbeat: real_benchmark VP PID 23779 running; synth smoke ingest ok |
 | 2026-12-19T00:31:41Z | VideoPose3D COCO wired; proxy ~93.07; bench PID 23439; thresholds held |

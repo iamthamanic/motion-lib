@@ -386,6 +386,7 @@ def analyze(src, features, progress):
                 refine_depth_sign_to_2d,
                 refine_scale_to_2d,
                 select_hypothesis,
+                soft_ensemble_by_2d,
             )
 
             lifters = available_lifters(
@@ -478,6 +479,24 @@ def analyze(src, features, progress):
                                 observed_arr, placed[0], alpha=alpha
                             )
                             frames[0]["motionbert_alpha"] = alpha
+                        elif features.get("motionbert_soft_2d", True) and len(
+                            placed
+                        ) >= 2:
+                            # Softmax blend by weak-perspective 2D error (no GT).
+                            # Offline Pose2Sim proxy ~92.27 mm at temperature=10.
+                            temp = float(
+                                features.get("motionbert_soft_2d_temperature", 10.0)
+                            )
+                            hyps = [observed_arr] + placed
+                            blended = soft_ensemble_by_2d(
+                                hyps,
+                                np.asarray(coco_track, float),
+                                float(wh[0]),
+                                float(wh[1]),
+                                temperature=temp,
+                            )
+                            frames[0]["motionbert_soft_2d"] = True
+                            frames[0]["motionbert_soft_2d_temperature"] = temp
                         else:
                             # With VideoPose3D + MixSTE + MB: MP 0.30 / 0.20 / 0.25 / 0.25
                             # (offline sweep 2026-12-19). Otherwise MP 0.35 + equal rest.

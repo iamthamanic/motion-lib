@@ -53,6 +53,19 @@ class MotionBertMapping(unittest.TestCase):
                 out[i] - out[i, 0], mp[i] - mp[i, 0], atol=1e-6
             )
 
+    def test_soft_ensemble_by_2d_shape(self):
+        from motionlib.motionbert_lift import soft_ensemble_by_2d
+
+        F, J = 8, 20
+        a = np.zeros((F, J, 3))
+        b = np.ones((F, J, 3)) * 0.1
+        coco = np.zeros((F, 17, 2))
+        coco[:, :, 0] = 100
+        coco[:, :, 1] = 200
+        out = soft_ensemble_by_2d([a, b], coco, 640, 480, temperature=10.0)
+        self.assertEqual(out.shape, (F, J, 3))
+        self.assertTrue(np.isfinite(out).all())
+
     def test_select_hypothesis_picks_single(self):
         a = np.random.randn(4, 20, 3)
         coco = np.random.rand(4, 17, 2) * 100
