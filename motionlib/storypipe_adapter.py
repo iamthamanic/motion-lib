@@ -438,8 +438,33 @@ def _normalize_wp12_role(role: str) -> str:
     return WP12_ROLE_ALIAS.get(key, key)
 
 
+def _checkout_root(*, library_root: Path | None = None) -> Path:
+    """Repo root for rig_profiles/ and library/ (works after ``pip install .`` from checkout)."""
+    lib = Path(library_root) if library_root else Path("library")
+    if lib.is_dir() and (lib.parent / "rig_profiles").is_dir():
+        return lib.parent.resolve()
+    cwd = Path.cwd()
+    for base in (cwd, *cwd.parents):
+        if (base / "pyproject.toml").is_file() and (base / "rig_profiles").is_dir():
+            return base.resolve()
+    return Path(__file__).resolve().parents[1]
+
+
+def _bundled_storypipe_asset(name: str) -> Path:
+    """Shipped in ``motionlib/data``; benchmarks/ paths for editable tree checkouts."""
+    here = Path(__file__).resolve().parent
+    legacy = {
+        "katulu_pose_sets.json": here.parent / "benchmarks/wp12/katulu_pose_sets.json",
+        "wave-katulu-map.json": here.parent / "benchmarks/wp05/wave-katulu-map.json",
+    }
+    for path in (here / "data" / name, legacy.get(name)):
+        if path is not None and path.is_file():
+            return path
+    raise FileNotFoundError(f"StoryPipe asset missing: {name}")
+
+
 def load_pose_sets(path: Path | None = None) -> dict[str, Any]:
-    default = Path(__file__).resolve().parents[1] / "benchmarks/wp12/katulu_pose_sets.json"
+    default = _bundled_storypipe_asset("katulu_pose_sets.json")
     return read(Path(path) if path else default)
 
 
@@ -479,7 +504,7 @@ def auto_mapping_from_motion(
 
 
 def discover_rig_profiles(rig_dir: Path | None = None) -> list[dict[str, Any]]:
-    root = Path(rig_dir or Path(__file__).resolve().parents[1] / "rig_profiles")
+    root = Path(rig_dir or _checkout_root() / "rig_profiles")
     rows: list[dict[str, Any]] = []
     for path in sorted(root.glob("*.json")):
         profile = read(path)
@@ -693,11 +718,7 @@ def agent_shot_pipeline(
     rig_block = pose_cfg.get(pose_set_rig) or {}
     role_poses = (rig_block.get("roles") or {}).get(norm)
     if norm == "wave" and loaded.motion_id == "00000000000a":
-        mapping = json.loads(
-            (Path(__file__).resolve().parents[1] / "benchmarks/wp05/wave-katulu-map.json").read_text(
-                encoding="utf8"
-            )
-        )
+        mapping = json.loads(_bundled_storypipe_asset("wave-katulu-map.json").read_text(encoding="utf8"))
     elif role_poses:
         mapping = auto_mapping_from_motion(
             loaded,
@@ -709,10 +730,11 @@ def agent_shot_pipeline(
         mapping = auto_mapping_from_motion(loaded, ["neutral", "explain", "neutral"])
 
     if rig_profile is None:
+        rig_root = _checkout_root(library_root=root)
         prof, prof_path = pick_compatible_rig_profile(
             [
-                Path(__file__).resolve().parents[1] / "rig_profiles/small-rig.json",
-                Path(__file__).resolve().parents[1] / "rig_profiles/tall-rig.json",
+                rig_root / "rig_profiles/small-rig.json",
+                rig_root / "rig_profiles/tall-rig.json",
             ],
             prefer="small-rig",
         )
