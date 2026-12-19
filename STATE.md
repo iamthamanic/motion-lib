@@ -41,7 +41,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Updated (UTC) | 2026-12-19T22:55:00Z |
 | Branch | `goal/release-candidate-99` |
-| RC HEAD | (post WP10 merge — push pending) |
+| RC HEAD | `13a1bd0e` |
 | PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) RC→`main`; [#20](https://github.com/iamthamanic/motion-lib/pull/20) WP10→RC merging |
 | RC worktree | `/private/tmp/motion-lib-rc99` |
 | WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |

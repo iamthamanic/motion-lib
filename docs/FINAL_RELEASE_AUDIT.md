@@ -2,7 +2,7 @@
 
 **Audit UTC:** 2026-12-19T22:55:00Z  
 **Scope:** Pre-merge honesty check for `goal/release-candidate-99` → `main` ([PR #18](https://github.com/iamthamanic/motion-lib/pull/18)).  
-**RC tip:** post–PR [#20](https://github.com/iamthamanic/motion-lib/pull/20) merge (`goal/wp10-perf` → RC) — WP10 catalog **3716** unique assets.  
+**RC tip (authoritative):** `13a1bd0e9f513df7560987f0c11f50986d918dc8` — PR [#20](https://github.com/iamthamanic/motion-lib/pull/20) merged; WP10 catalog **3716** unique assets.  
 **Base `main`:** `2ac14fd3e344b22f3ddfd68a5dfc2f755577b793` (production-readiness merged).
 
 ## Executive verdict
