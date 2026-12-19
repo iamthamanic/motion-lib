@@ -6,9 +6,9 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:29:43Z |
+| Updated (UTC) | 2026-12-19T05:33:38Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `d305cd3ccd216f8f1fecc531cdc8d58967fbe18b` |
+| HEAD | `ff07c6c129188a994d510d3ae28f8814a769b4c4` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
@@ -54,6 +54,7 @@ full bench soft-IK
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:33:38Z | WIP: soft-IK tip_w4 mid_w3 a0.25 n8 + ext CS; proxy~56.28; starting full bench |
 | 2026-12-19T05:29:43Z | WIP: soft-IK tip_w4 mid_w3 a0.25 n8 + ext CS; proxy~56.28; starting full bench |
 | 2026-12-19T05:26:45Z | cscombo full: mono 57.45 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:23:00Z | WIP: postpca CS (0.25,0.20,0.40,0.55) + bone0.65 el0.30 wr0.30 post_w0.55 proxy~57.18; starting full bench |
