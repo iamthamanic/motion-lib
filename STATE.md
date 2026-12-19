@@ -37,7 +37,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T18:55:00Z |
+| Updated (UTC) | 2026-12-19T19:30:00Z |
 | Branch | `goal/wp10-complete` (PR target: `origin/goal/release-candidate-99` @ `f508d58`) |
 | HEAD | `ececab3`+ flock state fix pushed; catalog **1606** published pending full CMU |
 | Worktree | `/tmp/motion-lib-wp10` |
