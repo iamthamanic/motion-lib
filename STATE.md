@@ -8,7 +8,7 @@
 
 | Field | Value |
 |---|---|
-| Goal status | **active** — **P7 PREP** (`UpdateGoal` — not complete) |
+| Goal status | **ready** — **P7 COMPLETE**; **`UpdateGoal` complete** recommended (see [`docs/FINAL_RELEASE_AUDIT.md`](docs/FINAL_RELEASE_AUDIT.md)) |
 | Goal-ID | conversation-native goal |
 | WP11–WP14 | Definitions restored from prior mis-labeling in integration docs |
 
@@ -21,7 +21,7 @@
 | WP12 | StoryPipe real motion transfer | **RC merged** |
 | WP13 | GitHub productive library E2E | **RC merged** |
 | WP14 | RC strict E2E (prod series + dev regression) | **P6 done** @ `f508d58`; CI wp14 **PASS** |
-| P7 | Final release audit + `main` gate | **ACTIVE** — [`docs/FINAL_RELEASE_AUDIT.md`](docs/FINAL_RELEASE_AUDIT.md) |
+| P7 | Final release audit + `main` gate | **COMPLETE** @ `main` [`2cf35020`](https://github.com/iamthamanic/motion-lib/commit/2cf350207595666c559fba653d2eeb78707c00a3) tag `v0.99.0-rc` |
 
 WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
@@ -39,29 +39,30 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T22:55:00Z |
-| Branch | `goal/release-candidate-99` |
-| RC HEAD | `13a1bd0e` |
-| PR | [#18](https://github.com/iamthamanic/motion-lib/pull/18) RC→`main`; [#20](https://github.com/iamthamanic/motion-lib/pull/20) WP10→RC merging |
-| RC worktree | `/private/tmp/motion-lib-rc99` |
+| Updated (UTC) | 2026-12-19T23:12:00Z |
+| Branch | `main` |
+| HEAD | [`2cf35020`](https://github.com/iamthamanic/motion-lib/commit/2cf350207595666c559fba653d2eeb78707c00a3) |
+| Tag | `v0.99.0-rc` |
+| Merged | PR [#18](https://github.com/iamthamanic/motion-lib/pull/18), [#20](https://github.com/iamthamanic/motion-lib/pull/20) |
+| Obsolete PRs | [#9](https://github.com/iamthamanic/motion-lib/pull/9)–[#11](https://github.com/iamthamanic/motion-lib/pull/11), [#15](https://github.com/iamthamanic/motion-lib/pull/15), [#17](https://github.com/iamthamanic/motion-lib/pull/17) **closed** (superseded) |
+| Worktree | `/private/tmp/motion-lib-rc99` |
 | WP14 evidence | `benchmarks/results/wp14-rc-e2e/pass_fail_matrix.json` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**P7 PREP (ACTIVE)** — merge PR #20 (WP10 **3716** assets); re-run catalog integrity + CI; **no merge to `main`** until full DoD + audit. Doc: `docs/FINAL_RELEASE_AUDIT.md`.
+**Autonomous 99% wrap-up COMPLETE.** Await human **`UpdateGoal` complete** in Cursor Goal UI. Exceptions documented: WP08 mono 53.80 FAIL (PARTIAL), Katulu `PENDING_VISUAL_APPROVAL`, WP10-PERF ~21/min. No further mono/threshold work in this goal.
 
 ## WP13 remote fetch (strict)
 
 | Item | Value |
 |---|---|
-| Publish ref | `goal/wp13-remote-fetch` |
-| Proof motion | `c013abad0001` v1.0 |
-| Index URL | `https://raw.githubusercontent.com/iamthamanic/motion-lib/goal/wp13-remote-fetch/library/index.json` |
+| Publish ref | **`main`** @ `2cf35020` |
+| Proof motion | `ac148e3890b3` (starter catalog); index **3716** |
+| Index URL | `https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/index.json` |
 | Doc | `docs/WP13_REMOTE.md` |
-| Proof | `checksum_ok` — motions `c013abad0001`, `00000000000a` (main); evidence `benchmarks/results/wp13-remote/` |
-| Main publish | branch-protection — use fetchable publish branch, not direct `main` push |
-| WP11 | tier search on RC; re-count after WP10 merge |
+| Proof | `checksum_ok` @ `2026-12-19T23:11:00Z` via `scripts/wp13_remote_proof.py --ref main` |
+| Legacy branch | `goal/wp13-remote-fetch` + `c013abad0001` still valid; superseded by `main` publish |
 
 ## RC merge log (goal/release-candidate-99)
 
@@ -152,16 +153,17 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | WP08 mono | **53.80 mm** FAIL — document; no threshold gaming |
 | Katulu visual | PENDING_VISUAL_APPROVAL |
 | `PRODUCTION_READY` | **0** by design |
-| `main` merge | After RC CI green + release notes + remote retest |
+| `main` merge | **DONE** @ `2cf35020` |
 
 ## Next step
 
-Push RC tip; wait CI; update audit SHA; merge #18 if DoD met (except mono/visual).
+Human: **`UpdateGoal` complete** in Goal UI. Follow-on work (if any) is out of autonomous 99% scope.
 
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:12:00Z | Post-merge audit + STATE; closed PRs #9–#11,#15,#17; remote fetch `main` OK |
 | 2026-12-19T22:55:00Z | Merging `goal/wp10-perf` → RC; wp10 index **3716**; 56 asset conflicts → theirs |
 | 2026-12-19T14:10:00Z | validate-motion PASS 50496569322; fix 3a15555 |
 | 2026-12-19T13:15:00Z | P7 PREP: `FINAL_RELEASE_AUDIT.md` |

@@ -1,42 +1,34 @@
 {
   "schema": "motionlib.wp13_remote_proof/1",
-  "generated_at": "2026-12-19T13:05:39Z",
+  "generated_at": "2026-12-19T23:11:00Z",
   "git": {
-    "head": "047503550c52d7c57f8c2d87bc8006caebce0555",
-    "branch": "goal/wp13-remote-fetch",
-    "remote_ref": "goal/wp13-remote-fetch"
+    "head": "2cf350207595666c559fba653d2eeb78707c00a3",
+    "branch": "main",
+    "remote_ref": "main"
   },
   "remote": {
     "repo": "iamthamanic/motion-lib",
-    "index_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/goal/wp13-remote-fetch/library/index.json",
+    "index_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/index.json",
     "fetch_transport": "urllib \u2192 raw.githubusercontent.com (no git clone)",
-    "local_mirror": false,
-    "pr": "https://github.com/iamthamanic/motion-lib/pull/19",
-    "publish_branch_sha": "047503550c52d7c57f8c2d87bc8006caebce0555"
-  },
-  "motion_ids_fetched": ["c013abad0001", "00000000000a"],
-  "no_source_video": true,
-  "package_bytes_approx": {
-    "c013abad0001": 104284,
-    "00000000000a_main": 104284
+    "local_mirror": false
   },
   "catalog": {
     "schema": "motionlib.library.index/2",
-    "count": 450,
+    "count": 3716,
     "proof_row": {
-      "id": "c013abad0001",
+      "id": "ac148e3890b3",
       "title": null,
       "usage_tier": null,
       "quality_status": "TECHNICALLY_VALIDATED",
-      "schema_version": "1.0"
+      "schema_version": "0.1"
     }
   },
   "motions": [
     {
-      "motion_id": "c013abad0001",
+      "motion_id": "ac148e3890b3",
       "first_fetch": {
-        "motion_id": "c013abad0001",
-        "path": "/var/folders/d4/knyx2ytd6696b7zpdn09kgxh0000gn/T/wp13-remote-wl90cb7w/cache/assets/c013abad0001",
+        "motion_id": "ac148e3890b3",
+        "path": "/var/folders/d4/knyx2ytd6696b7zpdn09kgxh0000gn/T/wp13-remote-wxi5avrp/cache/assets/ac148e3890b3",
         "idempotent": false,
         "files": [
           "contacts.json",
@@ -45,36 +37,15 @@
           "motion.glb",
           "motion.json",
           "preview.mp4",
+          "storypipe-hook.json",
           "validation.json"
         ],
-        "motion_sha256": "cd7e0d3aff5f6c02eed901b62ba4f2024e5c66a0e5854c52b3bed397a490bbcd",
-        "version": "1.0",
-        "quality_status": "TECHNICALLY_VALIDATED"
+        "motion_sha256": "485aa828318f1ffcefd83d94926f2630094a8bacc81f6bb859aa1cff9dc93d37",
+        "version": "0.1",
+        "quality_status": "SERIES_CANDIDATE"
       },
       "second_fetch_idempotent": true,
-      "remote_manifest_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/goal/wp13-remote-fetch/library/assets/c013abad0001/manifest.json"
-    },
-    {
-      "motion_id": "00000000000a",
-      "ref": "main",
-      "first_fetch": {
-        "motion_id": "00000000000a",
-        "path": "/var/folders/d4/knyx2ytd6696b7zpdn09kgxh0000gn/T/wp13-remote-wl90cb7w/cache/assets-main/00000000000a",
-        "idempotent": false,
-        "files": [
-          "contacts.json",
-          "manifest.json",
-          "motion.bvh",
-          "motion.glb",
-          "motion.json",
-          "preview.mp4",
-          "validation.json"
-        ],
-        "motion_sha256": "cd7e0d3aff5f6c02eed901b62ba4f2024e5c66a0e5854c52b3bed397a490bbcd",
-        "version": "0.1",
-        "quality_status": "needs_review"
-      },
-      "remote_manifest_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/assets/00000000000a/manifest.json"
+      "remote_manifest_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/assets/ac148e3890b3/manifest.json"
     }
   ],
   "checksum_ok": true,
