@@ -613,7 +613,7 @@ def analyze(src, features, progress):
                             None,
                         )
                         # Ankle/wrist blend toward MediaPipe.
-                        # Offline 2026-12-19 bonescale+dir: wrist_w=0.4 → ~61.11 proxy.
+                        # Per-cam wrist MP (offline 2026-12-19 pca75) → proxy ~54.49.
                         ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
                         if ankle_w > 0:
                             for j in (14, 18):
@@ -622,7 +622,17 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.42))
+                        _cam_wr = (0.20, 0.42, 0.35, 0.70)
+                        _cam_raw_wr = features.get("pose2sim_residual_cam")
+                        _def_wr = 0.42
+                        if (
+                            _cam_raw_wr is not None
+                            and 0 <= int(_cam_raw_wr) < len(_cam_wr)
+                        ):
+                            _def_wr = _cam_wr[int(_cam_raw_wr)]
+                        wrist_w = float(
+                            features.get("ensemble_wrist_mp_weight", _def_wr)
+                        )
                         if wrist_w > 0:
                             for j in (7, 11):
                                 blended[:, j] = (
@@ -825,8 +835,8 @@ def analyze(src, features, progress):
                 # Per-cam shrink (offline 2026-12-19): cams 0/3 need more correction.
                 postpca_shrink = features.get("pose2sim_postpca_shrink")
                 if postpca_shrink is None and cam_index is not None:
-                    # Offline 2026-12-19 ens3 retune: cams 0↓ 2↑ 3↑ → proxy ~57.21.
-                    _cam_s = (0.25, 0.20, 0.40, 0.55)
+                    # Offline 2026-12-19 pca75 retune: cam0↑ → proxy ~54.49.
+                    _cam_s = (0.30, 0.20, 0.40, 0.55)
                     if 0 <= int(cam_index) < len(_cam_s):
                         postpca_shrink = _cam_s[int(cam_index)]
                 corrected = apply_postpca_residual(
