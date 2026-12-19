@@ -56,6 +56,20 @@ def _models_dir() -> Path:
     return d
 
 
+
+def rtmpose_model_path(features=None) -> Path:
+    """Prefer RTMPose-X when features.request it and file exists."""
+    models = _models_dir()
+    feats = features or {}
+    if feats.get("rtmpose_x", False):
+        x = models / "rtmpose-x.onnx"
+        if x.exists():
+            return x
+    m = models / "rtmpose-m.onnx"
+    if m.exists():
+        return m
+    return download_rtmpose()
+
 def download_rtmpose(progress=None) -> Path:
     """Fetch RTMPose-M ONNX zip, verify SHA-256, extract end2end.onnx."""
     import zipfile
@@ -140,7 +154,8 @@ class RTMW3DBackend(PoseBackend):
             return False
         custom = _models_dir() / "rtmw3d.onnx"
         rtm = _models_dir() / "rtmpose-m.onnx"
-        return custom.exists() or rtm.exists() or True  # downloadable on open()
+        rtm_x = _models_dir() / "rtmpose-x.onnx"
+        return custom.exists() or rtm.exists() or rtm_x.exists() or True
 
     def open(self, features: dict[str, Any] | None = None) -> None:
         if self._session is not None or self._rtm is not None:
@@ -149,7 +164,11 @@ class RTMW3DBackend(PoseBackend):
         try:
             import rtmlib
 
-            path = custom if custom.exists() else download_rtmpose()
+            path = (
+                custom
+                if custom.exists()
+                else rtmpose_model_path(features)
+            )
             self._path = path
             self._rtm = rtmlib.RTMPose(str(path))
             return
@@ -157,7 +176,7 @@ class RTMW3DBackend(PoseBackend):
             pass
         import onnxruntime as ort
 
-        path = custom if custom.exists() else download_rtmpose()
+        path = custom if custom.exists() else rtmpose_model_path(features)
         self._path = path
         self._session = ort.InferenceSession(
             str(path), providers=["CPUExecutionProvider"]

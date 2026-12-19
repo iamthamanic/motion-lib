@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T20:56:14Z |
+| Updated (UTC) | 2026-12-19T21:01:03Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-wzamp0 rejected; wrist_tip_w FULL
+wtip rejected; rtmpose_x FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T21:01:03Z | wtip 53.50 WORSE; midw55 53.439 best; RTMPose-X 2D next |
 | 2026-12-19T20:56:14Z | wzamp0 53.46 WORSE; midw55 53.439 best; wrist tip_w cam0/3 10/8 |
 | 2026-12-19T20:48:08Z | basea20 53.50 WORSE; midw55 53.439 best; wrist zamp cam0 0.08 |
 | 2026-12-19T20:42:55Z | magwri32 53.45 WORSE; midw55 53.439 best; base_a cam0 0.20 |
