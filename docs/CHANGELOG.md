@@ -2,7 +2,8 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
-- Pose2Sim Trial_2 residual (shrink 0.2) + VideoPose3D ensemble: real mono **89.78 mm** FAIL
+- Pose2Sim Trial_2 Ridge α=10 shrink=0.175 + VideoPose3D: real mono **88.04 mm** FAIL
+- Pose2Sim Trial_2 residual (shrink 0.2) + VideoPose3D ensemble: real mono **89.78 mm** FAIL (superseded)
 - VideoPose3D COCO (+ MixSTE/MB-81, ankle blend): real mono **92.42 mm** FAIL (superseded); multicam **21.27 mm** PASS; synth **6.60 mm** PASS. Soft-2D ensemble rejected (102.65). Evidence: `real-benchmark-2026-12-19-vp.json`. VideoPose3D weights are CC-BY-NC (optional local).
 - Post-ensemble temporal smooth σ=2: real mono **95.39 mm** FAIL (−0.13 mm vs 95.52); multicam **21.27 mm** PASS. Rejected: MAG+TT (127 mm), Depth-Anything, STCFormer, geometric/QCA lift, mirror avg. Evidence: `real-benchmark-2026-12-19-smooth2.json`.
 - Ensemble MP weight default **0.35** (was 0.45): real mono **95.52 mm** FAIL (−0.34 mm vs 95.86); multicam **21.27 mm** PASS held. Thresholds unchanged. Sweep: `benchmarks/runners/sweep_mono_ensemble_weights.py`.
