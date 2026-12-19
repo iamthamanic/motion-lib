@@ -86,7 +86,7 @@ on:
         required: false
 
 permissions:
-  contents: ${{ inputs.commit == true && 'write' || 'read' }}
+  contents: write
 
 concurrency:
   group: import-source-${{ inputs.source }}-${{ github.ref }}
