@@ -1,0 +1,18 @@
+---
+description: Enforce 15-minute git persistence and STATE.md progress control on MotionLib feature work
+alwaysApply: true
+---
+
+# Git persistence (MotionLib)
+
+While working on this repo:
+
+1. Commit + push the **feature/dev branch** at least every **15 minutes** when changes exist.
+2. After each completed work package: commit + push immediately.
+3. Unfinished intermediate commits: prefix with `WIP:`.
+4. Update root `STATE.md` every ≤15 minutes (UTC timestamps) and push — even during long benchmarks.
+5. Resume from `STATE.md` after interruption; do not wait for user input.
+6. Failed pushes: log in `STATE.md` and retry.
+7. Never force-push `main`; never commit secrets; never loosen mono/multicam/synth thresholds; Mixamo/Meshy stay SKIPPED unless policy changes.
+
+Protocol: `docs/GIT_PERSISTENCE.md`. Helper: `python scripts/update_state.py`.

@@ -77,9 +77,12 @@ def dlt(cal, xy, views):
 
 def error(key, ref):
     m = read(get(key) / "motion.json")
-    x = fk(np.array(m["root"]), np.array(m["rotations"]))[
-        :, [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]
-    ]
+    # Use package offsets (may be subject-calibrated on multiview) — FORMAT.md.
+    x = fk(
+        np.array(m["root"]),
+        np.array(m["rotations"]),
+        np.array(m["offsets"]),
+    )[:, [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]]
 
     def center(a):
         return a - a[:, 6:8].mean(1, keepdims=True)
@@ -140,7 +143,25 @@ if __name__ == "__main__":
         xy = reference(files, weights)
     results = {}
     for mode in ("fast", "default"):
-        ids = [ingest(f, {"fast": True} if mode == "fast" else {})["id"] for f in files]
+        # Pass QCA camera index so Demo_Batch-trained cam MLP heads can apply
+        # (same Calib.qca as SinglePerson; no SinglePerson GT used in training).
+        ids = []
+        for i, f in enumerate(files):
+            # Pin mono-hunt Zamp stack on for measured default path (thresholds unchanged).
+            feats = {
+                "pose2sim_residual_cam": i,
+                "pose2sim_wrist_z_amplify": True,
+                "pose2sim_ankle_z_amplify": True,
+                "pose2sim_elbow_z_amplify": True,
+                "pose2sim_knee_z_amplify": True,
+                "pose2sim_shoulder_z_amplify": True,
+                "pose2sim_wrist_vp_blend": True,
+                "pose2sim_ankle_mag_blend": True,
+                "pose2sim_postzamp_limb_dir": False,
+            }
+            if mode == "fast":
+                feats["fast"] = True
+            ids.append(ingest(f, feats)["id"])
         multi = reconstruct(qca, ids)["id"] if mode == "default" else None
         results[mode] = score(qca, xy, ids, multi)
     print(json.dumps(results, indent=2))

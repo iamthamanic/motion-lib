@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-19T01:12:03Z",
+  "commit_note": "rich Ridge \u03b1=1 shrink=0.14 (flat vs \u03b15/0.175)",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 95.4094366624025,
+        "median_mm": 90.53518875696096,
+        "p95_mm": 187.59747727556288
+      },
+      {
+        "mean_mm": 71.65296350983016,
+        "median_mm": 53.102407635878755,
+        "p95_mm": 186.03465112188275
+      },
+      {
+        "mean_mm": 80.62097664344715,
+        "median_mm": 71.19921652676527,
+        "p95_mm": 180.6988468059894
+      },
+      {
+        "mean_mm": 98.06002936748644,
+        "median_mm": 83.88072547564444,
+        "p95_mm": 255.5909221101065
+      }
+    ],
+    "average_mm": 86.43585154579156,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  },
+  "note": "86.44 same as prior rich 0.175 within noise"
+}

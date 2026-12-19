@@ -1,0 +1,69 @@
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+load /Users/halteverbotsocialmacpro/.motionlib/models/rtmpose-m.onnx with onnxruntime backend
+{
+  "fast": {
+    "single": [
+      {
+        "mean_mm": 81.58636540478521,
+        "median_mm": 71.50810602833562,
+        "p95_mm": 208.30894909078137
+      },
+      {
+        "mean_mm": 142.1101729353931,
+        "median_mm": 79.41556695096,
+        "p95_mm": 573.8979859556856
+      },
+      {
+        "mean_mm": 74.28909118128242,
+        "median_mm": 66.3705685221936,
+        "p95_mm": 167.11409914283752
+      },
+      {
+        "mean_mm": 75.77407317968184,
+        "median_mm": 55.58360848179582,
+        "p95_mm": 205.78636508760923
+      }
+    ],
+    "average_mm": 93.43992567528565
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 61.456849077332144,
+        "median_mm": 55.57841313243849,
+        "p95_mm": 123.1919569256673
+      },
+      {
+        "mean_mm": 49.21554746832526,
+        "median_mm": 43.465790318910436,
+        "p95_mm": 107.51708712008163
+      },
+      {
+        "mean_mm": 49.5018980792462,
+        "median_mm": 41.19389848721856,
+        "p95_mm": 105.88022584637021
+      },
+      {
+        "mean_mm": 60.794731881661995,
+        "median_mm": 43.97759643449711,
+        "p95_mm": 148.010244078886
+      }
+    ],
+    "average_mm": 55.2422566266414,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}

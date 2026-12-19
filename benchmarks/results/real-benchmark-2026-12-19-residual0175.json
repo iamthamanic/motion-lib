@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-19T01:03:25Z",
+  "commit_note": "VP+ankle+Trial2 Ridge \u03b1=10 shrink=0.175",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "prior_default_average_mm": 89.6891376253263,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 95.53786051307668,
+        "median_mm": 91.4702832170023,
+        "p95_mm": 189.81809241248516
+      },
+      {
+        "mean_mm": 77.11102396173786,
+        "median_mm": 60.98969614302507,
+        "p95_mm": 193.01539504628192
+      },
+      {
+        "mean_mm": 81.744771075782,
+        "median_mm": 75.16347857778553,
+        "p95_mm": 176.75395575027707
+      },
+      {
+        "mean_mm": 97.77756008560935,
+        "median_mm": 81.1426648093993,
+        "p95_mm": 250.74635253740064
+      }
+    ],
+    "average_mm": 88.04280390905147,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}

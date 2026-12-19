@@ -196,8 +196,11 @@ class RTMW3DBackend(PoseBackend):
         plane[:, 0] -= plane[0, 0]
         plane[:, 1] -= plane[0, 1]
         lifted = lift_from_2d(plane, xy)
+        from ..depth import apply_root_motion
+
+        world, scale_xy = apply_root_motion(lifted, xy, w, h, world_hint=lifted)
         return BackendResult(
-            points=lifted,
+            points=world,
             xy_px=xy,
             visibility=score,
             meta=dict(
@@ -205,5 +208,7 @@ class RTMW3DBackend(PoseBackend):
                 model=str(self._path.name) if self._path else "unknown",
                 stamp_ms=stamp_ms,
                 image_size=[w, h],
+                scale=float(scale_xy),
+                root_z=float(world[0, 2]),
             ),
         )
