@@ -6,14 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T08:39:44Z |
+| 2026-12-19T08:49:57Z | kneesho FULL mono 53.801 FAIL multicam 21.27 PASS (new best; proxy was ~52.93) |
+| Updated (UTC) | 2026-12-19T08:49:57Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | elz 54.14; knee+sho wired |
+| Working tree | kneesho 53.80 new best |
 
 ## Current task
 
-knee+sho full bench ~3m+
+knee+sho FULL 53.80; hunt next mm toward ≤50
 ## Progress
 
 - [x] tipz 54.27 → elz **54.14** new best (multicam 21.27 held)
@@ -23,14 +24,14 @@ knee+sho full bench ~3m+
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **54.14 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.80 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-elz.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-kneesho.json`.
 
 ## Test results
 
@@ -44,10 +45,10 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-elz.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest **54.14 mm** (elz). Do not loosen. Oracle wrists ~39 mm on tipz+elz+knee+sho stack.
+Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
 ## Next step
 
-record knee+sho; keep hunting mono tips
+Merge `goal/wp08-video`; mono improvement remains research (opt-in knee/sho Zamp only)
 ## Push / sync log
 
 | UTC | Event |
