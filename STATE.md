@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T22:57:30Z |
+| Updated (UTC) | 2026-12-19T23:01:48Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-bone95 NEW BEST 53.417; bone100 FULL
+bone100 NEW BEST 53.415; bone110 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T23:01:48Z | bone100 53.415 FAIL (new best); probe 1.10 |
 | 2026-12-19T22:57:30Z | bone95 53.417 FAIL (new best); probe bone 1.0 |
 | 2026-12-19T22:53:29Z | tipua 53.421 best; bone_scale cam0/3 0.95 |
 | 2026-12-19T22:49:17Z | tipua 53.421 best; wrismp worse; au 0.45/0.38 |
