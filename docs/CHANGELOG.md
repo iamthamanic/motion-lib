@@ -2,6 +2,7 @@
 
 ## Unreleased — DoD closure (2026-12-18)
 
+- MixSTE elbow-dir α=0.25 + cam postlimb: real mono **60.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-elbowdir.json`.
 - Cam-matched post-limb Ridge (s=0.12): real mono **60.46 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimbcam.json`.
 - Post-limb Ridge (s=0.08) + wrist smooth σ=1.25: real mono **60.95 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-postlimb2.json`.
 - Retune limb-dir α=0.15 + FT 0.28 + wrist_mp 0.42: real mono **61.16 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-retune.json`.

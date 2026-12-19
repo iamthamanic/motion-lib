@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:21:13Z |
+| Updated (UTC) | 2026-12-19T04:25:25Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `a263d16c26ef6a975b6d72796278f9475b8ba26b` |
+| HEAD | `28dc3b26b0a327b9f25b3340d60eb931741cd9ba` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | postlimbcam 60.46 recorded |
+| Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-elbow dir full bench
+elbowdir 60.16; retrain postlimb
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ elbow dir full bench
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **60.46 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **60.16 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimbcam.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-elbowdir.json`.
 
 ## Test results
 
@@ -45,15 +45,16 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-postlimbcam.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 60.46 mm. Do not loosen.
+Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-cut below 60.46 toward ≤50
+retrain cam postlimb after elbow; continue
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:25:25Z | elbowdir full: mono 60.16 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T04:21:13Z | WIP: elbow MixSTE dir α0.25; proxy~60.32; starting full bench |
 | 2026-12-19T04:20:57Z | heartbeat: best 60.46 postlimbcam; joint/cam-shrink probes |
 | 2026-12-19T04:20:48Z | postlimbcam full: mono 60.46 FAIL multicam 21.27 PASS (new best) |
