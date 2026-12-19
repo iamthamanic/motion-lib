@@ -37,9 +37,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:43:19Z |
+| Updated (UTC) | 2026-12-19T09:43:28Z |
 | Branch | `goal/wp12-storypipe` |
-| HEAD | `eee5fb013056ff261561b30cbb425c77b3bebdc1` |
+| HEAD | `9584e9b19efecf8168d50b11a80339d4ba62b6bc` |
 | PR | Coordinator: merge integration; open #9–#16 |
 | Working tree | WP12 adapter + evidence matrix (8 motion types) |
 
@@ -97,7 +97,7 @@ WP12 StoryPipe motion transfer
 |---|---|
 | WP10 | 100STYLE **1215** BVH inbox → batch catalog |
 | WP11 | Real validation-derived statuses; structured search |
-| WP12 | Starter motions + adapter beyond Katulu poses |
+| WP12 | — (local complete; push `goal/wp12-storypipe`) |
 | WP13 | Integration CI + coordinator merge to `main` |
 | WP14 | Fresh-checkout smoke tests + docs |
 
@@ -108,6 +108,7 @@ push goal/wp12-storypipe
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:43:28Z | WP12 commit 9584e9b pushed |
 | 2026-12-19T09:43:19Z | WP12: 8 motion types, agent pipeline, evidence matrix |
 | 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
 | 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
