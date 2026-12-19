@@ -614,8 +614,7 @@ def analyze(src, features, progress):
                         )
                         # Ankle/wrist blend toward MediaPipe.
                         # Offline 2026-12-19 bonescale+dir: wrist_w=0.4 → ~61.11 proxy.
-                        # Offline 2026-12-19 enscam: ankle 0.15 / wrist 0.35 → proxy ~55.08.
-                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.15))
+                        ankle_w = float(features.get("ensemble_ankle_mp_weight", 0.10))
                         if ankle_w > 0:
                             for j in (14, 18):
                                 blended[:, j] = (
@@ -623,7 +622,7 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.35))
+                        wrist_w = float(features.get("ensemble_wrist_mp_weight", 0.42))
                         if wrist_w > 0:
                             for j in (7, 11):
                                 blended[:, j] = (
@@ -802,7 +801,7 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
             # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.48))
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.55))
             post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
@@ -1030,12 +1029,26 @@ def analyze(src, features, progress):
                     tip_w = float(4.0 if tip_w is None else tip_w)
                     mid_w = float(3.0 if mid_w is None else mid_w)
                     base_a = float(0.25 if base_a is None else base_a)
+                    # Per-cam shoulder pull (offline 2026-12-19) → proxy ~54.93.
+                    _cam_sh = (2.5, 1.0, 2.0, 2.0)
+                    sh_w = features.get("pose2sim_soft_ik_sh_w")
+                    if sh_w is None:
+                        if (
+                            cam_index is not None
+                            and 0 <= int(cam_index) < len(_cam_sh)
+                        ):
+                            sh_w = _cam_sh[int(cam_index)]
+                        else:
+                            sh_w = 2.0
+                    sh_w = float(sh_w)
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 8))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):
                         weights[j] = tip_w
                     for j in (6, 10, 13, 17):
                         weights[j] = mid_w
+                    for j in (5, 9):
+                        weights[j] = sh_w
                     cur = corrected.copy()
                     for _ in range(max(1, n_iter)):
                         pred = _fk(root, q, off)
@@ -1052,6 +1065,7 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_soft_ik_tip_w"] = tip_w
                     frames[0]["pose2sim_soft_ik_mid_w"] = mid_w
                     frames[0]["pose2sim_soft_ik_base_a"] = base_a
+                    frames[0]["pose2sim_soft_ik_sh_w"] = sh_w
                     frames[0]["pose2sim_recalibrate_offsets"] = True
                 else:
                     # Classic tip-restore: FK → snap BODY to target → re-solve.
