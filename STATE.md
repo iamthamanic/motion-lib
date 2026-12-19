@@ -37,9 +37,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T14:35:00Z |
+| Updated (UTC) | 2026-12-19T17:55:00Z |
 | Branch | `goal/wp10-complete` (PR target: `origin/goal/release-candidate-99` @ `f508d58`) |
-| HEAD | `ed4028c` (+ local ingest fixes; catalog **1606+** pending commit) |
+| HEAD | `ececab3`+ flock state fix pushed; catalog **1606** published pending full CMU |
 | Worktree | `/tmp/motion-lib-wp10` |
 | WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
@@ -55,10 +55,10 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Catalog | **1606** published; index rebuild pending post-CMU; orphans **0** (last build) |
 | Published by source | 100style **1187**, accad **245**, cmu **123**, quaternius **48**, unknown **3** |
 | Staging | **~16** manifests (CMU in flight) |
-| ACCAD | **245** pub; ingest **249/304**; rerun **running** |
+| ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **~136/2548** ingest `done`; **123** pub; supervisor **8 workers**; resume skips re-fetch |
+| CMU | **~160/2548** ingest `done` (recovered); **123** pub; **12 workers** + `wp10_supervisor.py`; ETA many hours |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | Next | CMU complete → finalize staging → dedup → catalog build → integrity → rebase RC → PR |
 
