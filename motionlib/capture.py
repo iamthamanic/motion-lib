@@ -640,18 +640,6 @@ def analyze(src, features, progress):
                                     + (1.0 - wrist_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_wrist_mp_weight"] = wrist_w
-                        # Light elbow blend toward MediaPipe (offline 2026-12-19
-                        # anisobone stack → proxy ~54.16 mm at 0.25).
-                        elbow_w = float(
-                            features.get("ensemble_elbow_mp_weight", 0.25)
-                        )
-                        if elbow_w > 0:
-                            for j in (6, 10):
-                                blended[:, j] = (
-                                    elbow_w * observed_arr[:, j]
-                                    + (1.0 - elbow_w) * blended[:, j]
-                                )
-                            frames[0]["ensemble_elbow_mp_weight"] = elbow_w
                         # Cross-sequence Pose2Sim Trial residual (rich ens+mix+vp).
                         if features.get("pose2sim_residual", True):
                             with contextlib.suppress(Exception):
@@ -916,21 +904,6 @@ def analyze(src, features, progress):
                         ankle_alpha=an_a,
                         elbow_alpha=0.0,
                     )
-                # Small VideoPose wrist-dir after MixSTE (offline ~−0.07 mm).
-                vp_wr = float(features.get("pose2sim_limb_dir_vp_wrist", 0.10))
-                if (
-                    vp_wr > 0
-                    and lift_vp20 is not None
-                    and len(lift_vp20) == len(corrected)
-                ):
-                    corrected = apply_limb_dir_blend(
-                        corrected,
-                        lift_vp20,
-                        wrist_alpha=vp_wr,
-                        ankle_alpha=0.0,
-                        elbow_alpha=0.0,
-                    )
-                    frames[0]["pose2sim_limb_dir_vp_wrist"] = vp_wr
                 if (
                     kn_a > 0
                     and lift_ft20 is not None

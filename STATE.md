@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:28:32Z |
+| Updated (UTC) | 2026-12-19T06:32:17Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `6833d1f940642de935bd6293cd0d730a228a31ad` |
+| HEAD | `7fba443ad8d576508f28487898c6039c1ca936d0` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-elmp+vpwr full bench after anisobone 55.24
+elmpvp 55.40 rejected; anisobone 55.24 held
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-anisobone.json`.
 Real mono ≤50: best honest 55.24 mm (anisobone). Do not loosen.
 ## Next step
 
-full real_benchmark elmpvp; keep hunting if FAIL
+probe VP-FT-trial2 / VitPose / wrist Ridge; keep hunting
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:32:17Z | elmpvp full 55.40 WORSE than anisobone 55.24; reverted elbow_mp+vp_wr; best remains 55.24 |
 | 2026-12-19T06:28:32Z | WIP: elbow_mp 0.25 + vp wrist_dir 0.10 on anisobone; starting full bench |
 | 2026-12-19T06:28:16Z | anisobone full: mono 55.24 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:21:10Z | WIP: aniso 0.08/0.12 + bone per-cam + sh (0,0.10,0.20,0.15) proxy~54.32; starting full bench |
