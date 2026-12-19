@@ -49,14 +49,16 @@
     "pure lift no-MP (111)",
     "MB-243 in VP ensemble (flat)"
   ],
-  "best_full_benchmark_mm": 92.42,
+  "best_full_benchmark_mm": 89.77786231850955,
   "target_mm": 50.0,
   "thresholds_unchanged": true,
-  "updated_at": "2026-12-19T00:43:47Z",
+  "updated_at": "2026-12-19T00:55:41Z",
   "promising": {
     "videopose3d_coco_ensemble_proxy_mm": 93.07,
     "weights": "mp0.30 mix0.20 mb0.25 vp0.25 + ankle_mp0.35 \u03c31.75",
     "license": "CC-BY-NC for VideoPose3D weights",
-    "videopose3d_full_benchmark_mm": 92.41893663950253
+    "videopose3d_full_benchmark_mm": 92.41893663950253,
+    "pose2sim_trial2_residual_full_mm": 89.77786231850955,
+    "shrink": 0.2
   }
 }
