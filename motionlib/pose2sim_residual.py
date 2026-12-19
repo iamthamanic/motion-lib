@@ -810,6 +810,61 @@ def apply_elbow_z_amplify(
     return out
 
 
+def apply_knee_z_amplify(
+    world20: np.ndarray,
+    *,
+    alpha: float = 0.0,
+    cam_alphas: tuple[float, ...] | None = (0.25, -0.20, 0.05, 0.10),
+    cam_index: int | None = None,
+) -> np.ndarray:
+    """Amplify knee depth relative to hip (free geometry, no GT).
+
+    Offline 2026-12-19 on tipz+elz full-ingest FK with shoulder Zamp:
+    per-cam (0.25,-0.20,0.05,0.10) → proxy ~52.93 mm (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    for kn, hip in ((13, 12), (17, 16)):
+        out[:, kn, 2] = out[:, kn, 2] + a * (out[:, kn, 2] - out[:, hip, 2])
+    return out
+
+
+def apply_shoulder_z_amplify(
+    world20: np.ndarray,
+    *,
+    alpha: float = 0.0,
+    cam_alphas: tuple[float, ...] | None = (0.20, 0.05, 0.10, 0.05),
+    cam_index: int | None = None,
+) -> np.ndarray:
+    """Amplify shoulder depth relative to hip mid (free geometry, no GT).
+
+    Offline 2026-12-19 on tipz+elz+kneeZ full-ingest FK: per-cam
+    (0.20,0.05,0.10,0.05) → proxy ~52.93 mm with kneeZ (thresholds unchanged).
+    """
+    a = float(alpha)
+    if (
+        cam_alphas is not None
+        and cam_index is not None
+        and 0 <= int(cam_index) < len(cam_alphas)
+    ):
+        a = float(cam_alphas[int(cam_index)])
+    if a == 0.0:
+        return world20
+    out = np.asarray(world20, float).copy()
+    mid = (out[:, 12, 2] + out[:, 16, 2]) * 0.5
+    for sh in (5, 9):
+        out[:, sh, 2] = out[:, sh, 2] + a * (out[:, sh, 2] - mid)
+    return out
+
+
 def apply_elbow_post_residual(
     world20: np.ndarray,
     *,
