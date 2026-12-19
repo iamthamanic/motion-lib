@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T14:42:56Z |
+| Updated (UTC) | 2026-12-19T14:47:05Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-midw NEW BEST 53.45; midw3 cam3 mid raise
+midw3 noop; softtip3 cam0 9/6.5/0.18 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T14:47:05Z | midw 53.45 best; midw3 identical; trying stronger cam0 soft |
 | 2026-12-19T14:42:56Z | midw FULL 53.451 FAIL (new best); multi 21.27; next cam3 mid 5.5 |
 | 2026-12-19T14:39:04Z | wz2b 53.53 WORSE; wz2 53.50 best; mid_w cam0 5 |
 | 2026-12-19T14:35:00Z | wz2 FULL 53.500 FAIL (new best); multi 21.27; next wz2b (0.18,0,0,0.12) |
