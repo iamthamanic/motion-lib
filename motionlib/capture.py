@@ -663,7 +663,7 @@ def analyze(src, features, progress):
                                             + observed_arr[:, 0:1]
                                         )
                         lift_mag243 = None
-                        if features.get("pose2sim_wrist_mag243_blend", True):
+                        if features.get("pose2sim_wrist_mag243_blend", False):
                             with contextlib.suppress(Exception):
                                 from pathlib import Path as _Path
 
@@ -1419,7 +1419,7 @@ def analyze(src, features, progress):
                                     ankle_alpha=0.0,
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
-                        if features.get("pose2sim_wrist_mag243_blend", True):
+                        if features.get("pose2sim_wrist_mag243_blend", False):
                             from .pose2sim_residual import apply_limb_dir_blend
 
                             _m2 = features.get("pose2sim_wrist_mag243_blend_cam")
