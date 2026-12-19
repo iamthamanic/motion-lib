@@ -15,14 +15,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:06:26Z |
+| Updated (UTC) | 2026-12-19T09:22:36Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WP08 PARTIAL complete |
 
 ## Current task
 
-vpwri noop=kneesho 53.80; Trial_2 wrist retrain
+MAG27 ankle limb_dir; full bench
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -73,6 +73,8 @@ Merge goal/* PRs to main via coordinator
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:22:36Z | T2 wrist rejected; MAG27 ankle proxy~52.69; starting full |
+| 2026-12-19T09:22:04Z | T2 wrist ridge hurts SP (domain gap T2~200mm); vpwri noop; best kneesho 53.80; next MAG27 ankle dir |
 | 2026-12-19T09:06:26Z | vpwri FULL identical 53.801 rejected; keep kneesho best; T2 wrist ridge training started |
 | 2026-12-19T08:53:18Z | Audit UTC 2026-12-19T08:53:18Z | WP08 PARTIAL mono 53.80 FAIL | WP01-07 COMPLETE |
 | 2026-12-19T08:50:53Z | WP08 flipped knee/sho False again; real_benchmark pins Zamp+VP; restart full |

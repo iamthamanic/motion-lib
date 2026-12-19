@@ -156,6 +156,7 @@ if __name__ == "__main__":
                 "pose2sim_knee_z_amplify": True,
                 "pose2sim_shoulder_z_amplify": True,
                 "pose2sim_wrist_vp_blend": True,
+                "pose2sim_ankle_mag_blend": True,
             }
             if mode == "fast":
                 feats["fast"] = True

@@ -373,6 +373,8 @@ def analyze(src, features, progress):
     lift_mix20 = None
     lift_vp20 = None
     lift_ft20 = None
+    lift_mb20 = None
+    lift_mag20 = None
     lift_mp20 = None
     if (
         not features.get("fast")
@@ -613,6 +615,51 @@ def analyze(src, features, progress):
                             ),
                             None,
                         )
+                        lift_mb20 = next(
+                            (
+                                placed[i]
+                                for i, n in enumerate(used_names)
+                                if "motionbert3d_81" in n or "motionbert3d_243" in n
+                            ),
+                            None,
+                        )
+                        lift_mag20 = next(
+                            (
+                                placed[i]
+                                for i, n in enumerate(used_names)
+                                if "motionagformer" in n
+                            ),
+                            None,
+                        )
+                        # Side-load MAG-27 for ankle limb_dir only (not ensembled).
+                        if (
+                            lift_mag20 is None
+                            and features.get("pose2sim_ankle_mag_blend", True)
+                        ):
+                            with contextlib.suppress(Exception):
+                                from pathlib import Path as _Path
+
+                                _mag27 = (
+                                    _Path.home()
+                                    / ".motionlib"
+                                    / "models"
+                                    / "motionagformer_3d_27.onnx"
+                                )
+                                if _mag27.exists():
+                                    _mag = lift_coco17_sequence(
+                                        np.asarray(coco_track, float),
+                                        float(wh[0]),
+                                        float(wh[1]),
+                                        onnx_path=_mag27,
+                                    )
+                                    if _mag is not None and len(_mag) == len(
+                                        observed_arr
+                                    ):
+                                        lift_mag20 = (
+                                            _mag
+                                            - _mag[:, 0:1]
+                                            + observed_arr[:, 0:1]
+                                        )
                         lift_mp20 = observed_arr
                         # Ankle/wrist blend toward MediaPipe.
                         # Per-cam wrist MP (offline 2026-12-19 pca75) → proxy ~54.49.
@@ -729,6 +776,8 @@ def analyze(src, features, progress):
                         lift_mix20 = _interp_lift(lift_mix20)
                         lift_vp20 = _interp_lift(lift_vp20)
                         lift_ft20 = _interp_lift(lift_ft20)
+                        lift_mb20 = _interp_lift(lift_mb20)
+                        lift_mag20 = _interp_lift(lift_mag20)
                         lift_mp20 = _interp_lift(lift_mp20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
@@ -1235,6 +1284,34 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_wrist_vp_blend"] = True
+                        # Extra ankle bone-dir toward MAG27 (or MB81 stand-in).
+                        # Offline 2026-12-19 kneesho FK: MAG27 per-cam (0.3,0.2,0.1,0)
+                        # → proxy ~52.69 mm (thresholds unchanged).
+                        if features.get("pose2sim_ankle_mag_blend", True):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _src = lift_mag20 if lift_mag20 is not None else lift_mb20
+                            _am = features.get("pose2sim_ankle_mag_blend_cam")
+                            if _am is None:
+                                _am = (0.30, 0.20, 0.10, 0.0)
+                            a = 0.0
+                            if (
+                                cam_index is not None
+                                and 0 <= int(cam_index) < len(_am)
+                            ):
+                                a = float(_am[int(cam_index)])
+                            if (
+                                a > 0
+                                and _src is not None
+                                and len(_src) == len(cur)
+                            ):
+                                cur = apply_limb_dir_blend(
+                                    cur,
+                                    _src,
+                                    wrist_alpha=0.0,
+                                    ankle_alpha=a,
+                                )
+                                frames[0]["pose2sim_ankle_mag_blend"] = True
                         off = calibrate_offsets(cur)
                         q = solve(cur, off)
                         bone_offsets = off
