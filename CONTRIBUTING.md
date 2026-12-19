@@ -1,5 +1,7 @@
 # Öffentliche Bewegungen
 
+**Agent / Feature-Branch Persistenz:** Während aktiver Entwicklung auf dem Feature-Branch mindestens alle 15 Minuten committen und pushen; `STATE.md` (UTC) mitführen. Details: [`docs/GIT_PERSISTENCE.md`](docs/GIT_PERSISTENCE.md).
+
 Der Code ist Apache-2.0. Beiträge im Ordner community behalten die im Manifest angegebene Datenlizenz. Bei eigenen Beiträgen die Urheberschaft und sämtliche nötigen Rechte vorab prüfen. Personen, Titel, Tags und charakteristische Bewegungen können identifizierbar sein. Der Export ist keine Anonymisierung. Keine ungeklärten Film- oder Plattformdaten einreichen.
 
 1. In einem eigenen Fork auf einem neuen Branch arbeiten. Die lokale Installation aktivieren.

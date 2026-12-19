@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-19T01:15:29Z",
+  "commit_note": "MLP(128) Trial_2 residual shrink=0.15 + VP ensemble",
+  "thresholds_unchanged": {
+    "real_mono_mpjpe_mm": 50.0,
+    "real_multicam_mpjpe_mm": 25.0
+  },
+  "prior_default_average_mm": 86.43622592080132,
+  "verdict": {
+    "real_mono": "FAIL",
+    "real_multicam": "PASS"
+  },
+  "default": {
+    "single": [
+      {
+        "mean_mm": 93.0509293952303,
+        "median_mm": 87.45557992007771,
+        "p95_mm": 188.99147471517102
+      },
+      {
+        "mean_mm": 72.23343394555322,
+        "median_mm": 53.77132945053822,
+        "p95_mm": 191.9961211318733
+      },
+      {
+        "mean_mm": 81.15133625542579,
+        "median_mm": 71.75937325706715,
+        "p95_mm": 183.5048618211272
+      },
+      {
+        "mean_mm": 93.54159043575324,
+        "median_mm": 79.14375837273133,
+        "p95_mm": 238.66347039151498
+      }
+    ],
+    "average_mm": 84.99432250799063,
+    "combined": {
+      "mean_mm": 21.27365504405133,
+      "median_mm": 16.015961403089108,
+      "p95_mm": 53.2024313323525
+    }
+  }
+}
