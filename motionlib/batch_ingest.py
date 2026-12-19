@@ -6,6 +6,7 @@ Location: motionlib/batch_ingest.py
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import threading
@@ -24,14 +25,38 @@ def _state_path(cache_dir: Path, source: str) -> Path:
 
 
 def _load_state(path: Path) -> dict[str, Any]:
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf8"))
-    return {"done": {}, "failed": {}}
+    path = Path(path)
+    if not path.is_file():
+        return {"done": {}, "failed": {}}
+    with path.open("r", encoding="utf8") as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        try:
+            return json.loads(f.read() or "{}")
+        except json.JSONDecodeError:
+            return {"done": {}, "failed": {}}
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def _save_state(path: Path, state: dict[str, Any]) -> None:
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf8")
+    if not path.exists():
+        path.write_text(json.dumps({"done": {}, "failed": {}}, indent=2) + "\n", encoding="utf8")
+    with path.open("r+", encoding="utf8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            raw = f.read()
+            on_disk = json.loads(raw) if raw.strip() else {"done": {}, "failed": {}}
+            for key in ("done", "failed"):
+                state.setdefault(key, {})
+                if isinstance(on_disk.get(key), dict):
+                    state[key] = {**on_disk[key], **state[key]}
+            f.seek(0)
+            f.truncate()
+            f.write(json.dumps(state, indent=2) + "\n")
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def _done_by_original_id(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
