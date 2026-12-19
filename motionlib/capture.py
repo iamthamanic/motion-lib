@@ -1183,7 +1183,7 @@ def analyze(src, features, progress):
                             sh_w = 2.0
                     sh_w = float(sh_w)
                     # Per-cam hip pull (offline 2026-12-19) + strong knees → proxy ~54.67.
-                    _cam_hip = (0.2, 0.2, 0.5, 0.2)
+                    _cam_hip = (0.8, 0.2, 0.5, 0.6)
                     hip_w = features.get("pose2sim_soft_ik_hip_w")
                     if hip_w is None:
                         if (
@@ -1392,7 +1392,7 @@ def analyze(src, features, progress):
                                 )
                                 frames[0]["pose2sim_wrist_mag_blend"] = True
 
-                        if features.get("pose2sim_tip_ema", True):
+                        if features.get("pose2sim_tip_ema", False):
                             from scipy.ndimage import gaussian_filter1d
 
                             _sig = float(features.get("pose2sim_tip_ema_sigma", 0.85))
