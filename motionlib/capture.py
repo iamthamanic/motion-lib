@@ -721,15 +721,19 @@ def analyze(src, features, progress):
                 )
                 frames[0]["pose2sim_postfk_residual"] = True
             if features.get("pose2sim_pose_pca", True):
+                # Offline 2026-12-19 with postpca Ridge: α=0.7 beats 0.8 (~0.3 mm).
+                pca_alpha = features.get("pose2sim_pose_pca_alpha", 0.7)
                 corrected = apply_pose_pca(
                     corrected,
                     cam_index=cam_index,
-                    alpha=features.get("pose2sim_pose_pca_alpha"),
+                    alpha=pca_alpha,
                 )
                 frames[0]["pose2sim_pose_pca"] = True
+                frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.35))
-            post_a = float(features.get("pose2sim_post_ankle_mp", 0.20))
+            # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.50))
+            post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
                     for wr, el in ((7, 6), (11, 10)):
