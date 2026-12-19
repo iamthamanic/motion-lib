@@ -14,10 +14,10 @@ import numpy as np
 from .acceptance import FAIL, NOT_APPLICABLE, applicability_from_validation, evaluate, from_validation
 from .core import read, validate
 from .quality import audit
-from .quality_status import PRODUCTION_READY, TECHNICALLY_VALIDATED, technical_checks
+from .quality_status import PRODUCTION_READY, SERIES_CANDIDATE, TECHNICALLY_VALIDATED, technical_checks
 from .rig import fk
 
-_ENFORCED_QUALITY = frozenset({TECHNICALLY_VALIDATED, PRODUCTION_READY})
+_ENFORCED_QUALITY = frozenset({TECHNICALLY_VALIDATED, SERIES_CANDIDATE, PRODUCTION_READY})
 
 
 def validate_package_integrity(path: Path) -> dict[str, Any]:

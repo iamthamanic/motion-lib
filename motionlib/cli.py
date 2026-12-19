@@ -46,6 +46,11 @@ def run():
         action="store_true",
         help="Development path: TECHNICALLY_VALIDATED only (engine/IK/regression refs)",
     )
+    a.add_argument(
+        "--series",
+        action="store_true",
+        help="Automated series/render path: SERIES_CANDIDATE (acceptance PASS, no visual_approved)",
+    )
     a.add_argument("--min-duration", type=float, dest="min_duration_s")
     a.add_argument("--max-duration", type=float, dest="max_duration_s")
     a.add_argument("--min-intensity", type=float)
@@ -217,7 +222,7 @@ def run():
         if args.catalog_cmd == "build":
             return write_index(args.root)
         if args.catalog_cmd == "stats":
-            from .catalog_quality import quality_status_counts
+            from .catalog_quality import quality_status_counts, usage_tier_counts
 
             idx = json.loads(Path(args.index).read_text(encoding="utf8"))
             counts = quality_status_counts(idx)
@@ -225,7 +230,9 @@ def run():
                 "schema": idx.get("schema"),
                 "count": idx.get("count"),
                 "quality_status": counts,
+                "usage_tiers": usage_tier_counts(idx),
                 "production_ready": counts.get("PRODUCTION_READY", 0),
+                "series_candidate": counts.get("SERIES_CANDIDATE", 0),
                 "technically_validated": counts.get("TECHNICALLY_VALIDATED", 0),
             }
         if args.catalog_cmd == "fetch":
@@ -287,6 +294,12 @@ def run():
                 flt_kwargs.setdefault("quality_status", [])
                 if "TECHNICALLY_VALIDATED" not in flt_kwargs["quality_status"]:
                     flt_kwargs["quality_status"].append("TECHNICALLY_VALIDATED")
+            if getattr(args, "series", False):
+                production_only = False
+                flt_kwargs.setdefault("quality_status", [])
+                if "SERIES_CANDIDATE" not in flt_kwargs["quality_status"]:
+                    flt_kwargs["quality_status"].append("SERIES_CANDIDATE")
+                flt_kwargs["series_candidate_only"] = True
             hits = search_index(
                 idx,
                 args.query,

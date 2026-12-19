@@ -13,9 +13,9 @@ from typing import Any
 from .quality_status import (
     FAIL,
     IMPORTED,
-    PENDING_VISUAL_APPROVAL,
     PRODUCTION_READY,
     QUARANTINED,
+    SERIES_CANDIDATE,
     TECHNICALLY_VALIDATED,
     _norm_legacy,
 )
@@ -23,8 +23,8 @@ from .quality_status import (
 # Higher wins when merging duplicate rows for the same asset id (never invent statuses).
 _STATUS_RANK: dict[str | None, int] = {
     PRODUCTION_READY: 100,
+    SERIES_CANDIDATE: 95,
     TECHNICALLY_VALIDATED: 90,
-    PENDING_VISUAL_APPROVAL: 80,
     IMPORTED: 50,
     QUARANTINED: 20,
     FAIL: 10,
