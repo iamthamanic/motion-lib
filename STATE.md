@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T05:21:52Z |
+| Updated (UTC) | 2026-12-19T05:23:00Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `522816a558f6d2363e6c2fc6cd28ef3a191a6885` |
+| HEAD | `0df8364065ca0f37af989c062bddb02de59ed383` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-ens3 57.65 recorded
+cs+combo retune wired
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-continue mono ≤50
+full bench postpca CS
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T05:23:00Z | WIP: postpca CS (0.25,0.20,0.40,0.55) + bone0.65 el0.30 wr0.30 post_w0.55 proxy~57.18; starting full bench |
 | 2026-12-19T05:21:52Z | ens3 full: mono 57.65 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T05:18:12Z | WIP: ens MP0.18 FT0.18 Mix0.12 proxy~57.39; starting full bench |
 | 2026-12-19T05:17:48Z | ens2 full: mono 57.69 FAIL multicam 21.27 PASS (new best) |

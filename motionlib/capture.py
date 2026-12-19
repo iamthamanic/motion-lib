@@ -780,7 +780,7 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
             # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.60))
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.55))
             post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
@@ -804,7 +804,8 @@ def analyze(src, features, progress):
                 # Per-cam shrink (offline 2026-12-19): cams 0/3 need more correction.
                 postpca_shrink = features.get("pose2sim_postpca_shrink")
                 if postpca_shrink is None and cam_index is not None:
-                    _cam_s = (0.30, 0.25, 0.25, 0.50)
+                    # Offline 2026-12-19 ens3 retune: cams 0↓ 2↑ 3↑ → proxy ~57.21.
+                    _cam_s = (0.25, 0.20, 0.40, 0.55)
                     if 0 <= int(cam_index) < len(_cam_s):
                         postpca_shrink = _cam_s[int(cam_index)]
                 corrected = apply_postpca_residual(
@@ -824,7 +825,7 @@ def analyze(src, features, progress):
             if features.get("pose2sim_bone_scale", True):
                 from .pose2sim_residual import apply_bone_chain_scale
 
-                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.55))
+                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.65))
                 corrected = apply_bone_chain_scale(corrected, alpha=bone_alpha)
                 frames[0]["pose2sim_bone_scale"] = True
                 frames[0]["pose2sim_bone_scale_alpha"] = bone_alpha
@@ -836,9 +837,9 @@ def analyze(src, features, progress):
                     apply_limb_dir_blend,
                 )
 
-                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.25))
+                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.30))
                 an_a = float(features.get("pose2sim_limb_dir_ankle", 0.20))
-                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.25))
+                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.30))
                 kn_a = float(features.get("pose2sim_limb_dir_knee", 0.15))
                 if (
                     el_a > 0
