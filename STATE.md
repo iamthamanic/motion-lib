@@ -39,7 +39,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 |---|---|
 | Updated (UTC) | 2026-12-19T13:12:00Z |
 | Branch | `goal/release-candidate-99` |
-| HEAD | `eeaa7c7` |
+| HEAD | `2c1ceba` |
 | RC worktree | `/tmp/motion-lib-rc99` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
