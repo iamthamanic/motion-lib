@@ -777,7 +777,7 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_pose_pca_alpha"] = float(pca_alpha)
             # Elbow/knee-relative end-effector pull toward pre-FK ensemble limbs.
             # Retuned with postpca: wrist 0.5 / ankle 0.1 (proxy ~65.49).
-            post_w = float(features.get("pose2sim_post_wrist_mp", 0.50))
+            post_w = float(features.get("pose2sim_post_wrist_mp", 0.60))
             post_a = float(features.get("pose2sim_post_ankle_mp", 0.10))
             if len(pts) == len(corrected):
                 if post_w > 0:
@@ -835,7 +835,7 @@ def analyze(src, features, progress):
 
                 wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.25))
                 an_a = float(features.get("pose2sim_limb_dir_ankle", 0.20))
-                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.30))
+                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.25))
                 kn_a = float(features.get("pose2sim_limb_dir_knee", 0.15))
                 if (
                     el_a > 0
