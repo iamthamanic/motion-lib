@@ -1,0 +1,39 @@
+{
+  "measured_at": "2026-12-19T00:12:38Z",
+  "protocol": "hip-relative BODY, SpatialAdapter ensemble MixSTE+MB81 + gauss\u03c32 proxy",
+  "overall_mpjpe_mm": 95.9389836843476,
+  "pa_mpjpe_mm": 66.56154093253903,
+  "per_joint_mm": {
+    "shL": 100.75635508265755,
+    "shR": 86.89317296259873,
+    "elL": 127.257800628339,
+    "elR": 105.98396889460429,
+    "wrL": 163.99492744959983,
+    "wrR": 134.03840522037265,
+    "hipL": 28.05776677037751,
+    "hipR": 28.057766770377516,
+    "knL": 81.49847412663684,
+    "knR": 86.48808472640786,
+    "anL": 94.62235225828783,
+    "anR": 113.6187293219115
+  },
+  "axis_mean_abs_mm": {
+    "x": 32.905974034709274,
+    "y": 32.86234545898363,
+    "z": 73.23951825709399
+  },
+  "attempts_rejected": [
+    "MotionAGFormer ensemble",
+    "TT 2D refine",
+    "hypothesis select",
+    "Depth-Anything metric Z",
+    "QCA geometric lift",
+    "STCFormer",
+    "mirror average",
+    "LOO linear/MLP residual",
+    "One Euro filter"
+  ],
+  "best_full_benchmark_mm": 95.39,
+  "target_mm": 50.0,
+  "thresholds_unchanged": true
+}

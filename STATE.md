@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T00:11:57Z |
+| Updated (UTC) | 2026-12-19T00:15:04Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `b262654722a10ffe131d2e468333648420f3a1c9` |
+| HEAD | `5f9489b00999e4697a941b8da92d5c66990d9f37` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 95.39 FAIL after smoothσ2; continuing free-method search
+mono still 95.39 FAIL; no_stabilize 95.61 worse; documented error analysis
 ## Progress
 
 - [x] smoothσ2 full bench → **95.39 mm** FAIL (−0.13 vs 95.52)
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-smooth2.json`.
 **Real mono ≤50:** 95.39 mm; oracle~95; PA~68. Do not loosen.
 ## Next step
 
-try RTMW3D-x / more ONNX; keep multicam green
+continue free ONNX search; polish tests
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T00:15:04Z | no_stabilize 95.61; keep stabilize+σ2; error analysis JSON |
 | 2026-12-19T00:11:57Z | smoothσ2 real_benchmark 95.39 FAIL; multicam 21.27 PASS |
 | 2026-12-19T00:06:29Z | STCFormer avg 117 alone / 98.4 ens; smoothσ2 proxy 95.94; DA/MAG/TT/geo hurt |
 | 2026-12-19T00:01:06Z | heartbeat: ablation lift cache cam4 in progress |
