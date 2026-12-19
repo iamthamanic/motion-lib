@@ -541,7 +541,7 @@ def analyze(src, features, progress):
                                 from .pose2sim_residual import apply_pose2sim_residual
 
                                 shrink = float(
-                                    features.get("pose2sim_residual_shrink", 0.2)
+                                    features.get("pose2sim_residual_shrink", 0.15)
                                 )
                                 blended = apply_pose2sim_residual(
                                     blended, shrink=shrink

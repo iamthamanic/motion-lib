@@ -1,8 +1,9 @@
 """Optional Pose2Sim Trial_2 → residual corrector (cross-sequence, free data).
 
 Trained offline: Ridge(α=50) maps hip-centered BODY (12×3) ensemble features
-to (GT−pred) on Demo_Batch Trial_2, applied with shrink=0.2 on SinglePerson
-proxy (~90.9 mm vs ~93.1). Does not use SinglePerson GT. Thresholds unchanged.
+to (GT−pred) on Demo_Batch Trial_2, applied with shrink=0.15 on SinglePerson
+(full bench 89.78 mm at shrink=0.2; proxy prefers 0.15). Does not use
+SinglePerson GT. Thresholds unchanged.
 """
 
 from __future__ import annotations
