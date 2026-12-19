@@ -73,5 +73,6 @@ private/mixamo/
 !benchmarks/results/**/*.md
 !benchmarks/results/storypipe-katulu-bundle/**
 !benchmarks/results/wp05-storypipe/**
+!benchmarks/results/wp12-real-render/**
 !benchmarks/results/storypipe-katulu/*.mp4
 !benchmarks/results/storypipe-katulu/*.png
