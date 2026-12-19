@@ -70,9 +70,17 @@ System Python without venv lacks `cv2` — use project `.venv` for local parity 
 
 ## Pull requests (goal documentation)
 
-Per-WP PRs to `main` (opened/updated by this audit pass — see coordinator summary for URLs).
+| WP | PR |
+|---|---|
+| WP01/WP03 | [#10](https://github.com/iamthamanic/motion-lib/pull/10) `goal/wp01-wp03-quality` → `main` |
+| WP02 | [#11](https://github.com/iamthamanic/motion-lib/pull/11) `goal/wp02-acquire` → `main` |
+| WP04 | [#12](https://github.com/iamthamanic/motion-lib/pull/12) `goal/wp04-catalog` → `main` |
+| WP07 | [#13](https://github.com/iamthamanic/motion-lib/pull/13) `goal/wp07-starter` → `main` |
+| WP05 | [#14](https://github.com/iamthamanic/motion-lib/pull/14) `goal/wp05-storypipe` → `main` |
+| WP08 | [#15](https://github.com/iamthamanic/motion-lib/pull/15) `goal/wp08-video` → `main` |
+| WP06 | [#16](https://github.com/iamthamanic/motion-lib/pull/16) `goal/wp06-github` → `main` |
 
-Umbrella integration: [#9 Automated Motion Library Bootstrap](https://github.com/iamthamanic/motion-lib/pull/9) (remains open; supersedes piecemeal merges until coordinator merges).
+Umbrella integration: [#9 Automated Motion Library Bootstrap](https://github.com/iamthamanic/motion-lib/pull/9) (open; aggregates bootstrap work).
 
 ---
 
