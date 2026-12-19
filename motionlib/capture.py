@@ -704,12 +704,12 @@ def analyze(src, features, progress):
                                 ],
                                 max_mps=features.get("jump_clamp_mps") or 8.0,
                             )
-                        # Extra temporal smooth after ensemble — offline ablation
-                        # preferred σ≈1.75 with VP+ankle (~93 mm proxy).
+                        # Extra temporal smooth after ensemble — offline 2026-12-19
+                        # with extremity MLP+postfk: σ≈1.25 → proxy ~57.67 mm.
                         from scipy.ndimage import gaussian_filter1d
 
                         ens_sigma = float(
-                            features.get("motionbert_smooth_sigma", 1.75)
+                            features.get("motionbert_smooth_sigma", 1.25)
                         )
                         if ens_sigma > 0:
                             for start, stop in zip(boundaries, boundaries[1:]):
@@ -821,7 +821,7 @@ def analyze(src, features, progress):
             if features.get("pose2sim_bone_scale", True):
                 from .pose2sim_residual import apply_bone_chain_scale
 
-                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.75))
+                bone_alpha = float(features.get("pose2sim_bone_scale_alpha", 0.55))
                 corrected = apply_bone_chain_scale(corrected, alpha=bone_alpha)
                 frames[0]["pose2sim_bone_scale"] = True
                 frames[0]["pose2sim_bone_scale_alpha"] = bone_alpha
@@ -877,7 +877,7 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_limb_dir_ankle"] = an_a
                     frames[0]["pose2sim_limb_dir_elbow"] = el_a
             # Light temporal smooth on wrists, then Trial_2 post-limb Ridge.
-            wrist_sig = float(features.get("pose2sim_wrist_smooth", 1.25))
+            wrist_sig = float(features.get("pose2sim_wrist_smooth", 1.0))
             if wrist_sig > 0 and len(corrected) > 2:
                 from scipy.ndimage import gaussian_filter1d
 
