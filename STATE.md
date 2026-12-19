@@ -7,7 +7,7 @@
 | Field | Value |
 |---|---|
 | Updated (UTC) | 2026-12-19T08:50:31Z |
-| Branch | `feature/motion-library-bootstrap` |
+| Branch | `goal/wp08-video` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WP08 PARTIAL complete |
 
