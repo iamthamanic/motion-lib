@@ -624,7 +624,8 @@ def analyze(src, features, progress):
                                     + (1.0 - ankle_w) * blended[:, j]
                                 )
                             frames[0]["ensemble_ankle_mp_weight"] = ankle_w
-                        _cam_wr = (0.20, 0.42, 0.35, 0.70)
+                        # Offline 2026-12-19 elbow stack: cam0↓ / cam3↑ wrist MP.
+                        _cam_wr = (0.10, 0.42, 0.35, 0.85)
                         _cam_raw_wr = features.get("pose2sim_residual_cam")
                         _def_wr = 0.42
                         if (
@@ -861,7 +862,8 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (0.85, 0.45, 0.75, 0.85)
+                    # Offline 2026-12-19: cam0 bone α1.10 with elbow stack.
+                    _bone = (1.10, 0.45, 0.75, 0.85)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
@@ -1000,10 +1002,10 @@ def analyze(src, features, progress):
             if features.get("pose2sim_tip_length", True):
                 from .pose2sim_residual import apply_tip_length_snap
 
-                af = float(features.get("pose2sim_tip_forearm_alpha", 0.5))
-                ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
-                au = float(features.get("pose2sim_tip_upperarm_alpha", 0.2))
-                at = float(features.get("pose2sim_tip_thigh_alpha", 0.3))
+                af = float(features.get("pose2sim_tip_forearm_alpha", 0.55))
+                ash = float(features.get("pose2sim_tip_shank_alpha", 1.0))
+                au = float(features.get("pose2sim_tip_upperarm_alpha", 0.25))
+                at = float(features.get("pose2sim_tip_thigh_alpha", 0.35))
                 corrected = apply_tip_length_snap(
                     corrected,
                     forearm_alpha=af,
@@ -1148,6 +1150,31 @@ def analyze(src, features, progress):
                     frames[0]["pose2sim_soft_ik_hip_w"] = hip_w
                     frames[0]["pose2sim_soft_ik_kn_w"] = kn_w
                     frames[0]["pose2sim_recalibrate_offsets"] = True
+                    # Post-soft-IK elbow residual (Trial_2; drag wrists). Offline
+                    # 2026-12-19: shrink≈0.08 → proxy ~52.85 mm on limblen stack.
+                    if (
+                        features.get("pose2sim_elbow_residual", True)
+                        and lift_mix20 is not None
+                        and lift_ft20 is not None
+                        and lift_vp20 is not None
+                        and lift_mp20 is not None
+                        and cam_index is not None
+                    ):
+                        from .pose2sim_residual import apply_elbow_post_residual
+
+                        cur = apply_elbow_post_residual(
+                            cur,
+                            mix20=lift_mix20,
+                            ft20=lift_ft20,
+                            vp20=lift_vp20,
+                            mp20=lift_mp20,
+                            cam_index=cam_index,
+                            shrink=features.get("pose2sim_elbow_residual_shrink"),
+                        )
+                        off = calibrate_offsets(cur)
+                        q = solve(cur, off)
+                        bone_offsets = off
+                        frames[0]["pose2sim_elbow_residual"] = True
                 else:
                     # Classic tip-restore: FK → snap BODY to target → re-solve.
                     tip_iters = int(features.get("pose2sim_tip_restore_iters", 1))

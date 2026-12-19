@@ -38,6 +38,9 @@ _DEFAULT_RIDGE = (
 _DEFAULT_WRIST = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_wrist_mlp.npz"
 )
+_DEFAULT_ELBOW = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_elbow_mlp.npz"
+)
 # BODY indices for elbows, wrists, ankles (extremity residual mask).
 _EXT_BODY_I = (2, 3, 4, 5, 10, 11)
 _WRIST_BODY_I = (4, 5)
@@ -324,15 +327,15 @@ def apply_tip_length_snap(
     shank_m: float = _T2_SHANK_M,
     upperarm_m: float = _T2_UPPERARM_M,
     thigh_m: float = _T2_THIGH_M,
-    forearm_alpha: float = 0.5,
-    shank_alpha: float = 0.8,
-    upperarm_alpha: float = 0.2,
-    thigh_alpha: float = 0.3,
+    forearm_alpha: float = 0.55,
+    shank_alpha: float = 1.0,
+    upperarm_alpha: float = 0.25,
+    thigh_alpha: float = 0.35,
 ) -> np.ndarray:
     """Soft-snap limb segments to Trial_2 median lengths.
 
     Keeps parent→child direction; blends toward fixed length. Offline
-    2026-12-19 on anisobone: af0.5/as0.8/au0.2/at0.3 → proxy ~53.59 mm.
+    2026-12-19: af0.55/as1.0/au0.25/at0.35 → proxy ~53.42 mm on wristmlp.
     """
     af = float(forearm_alpha)
     ash = float(shank_alpha)
@@ -722,5 +725,104 @@ def apply_extremity_residual(
     for bi in ext_i:
         j = BODY[int(bi)]
         out[:, j] = body[:, int(bi)] + resid[:, int(bi)] + hip[:, 0]
+    out[:, 0] = out[:, [12, 16]].mean(1)
+    return out
+
+
+def apply_elbow_post_residual(
+    world20: np.ndarray,
+    *,
+    mix20: np.ndarray | None = None,
+    ft20: np.ndarray | None = None,
+    vp20: np.ndarray | None = None,
+    mp20: np.ndarray | None = None,
+    cam_index: int | None = None,
+    shrink: float | None = None,
+    drag_wrist: bool | None = None,
+    smooth_sigma: float = 0.8,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """Post-pack Trial_2 elbow residual; optionally drag wrists with elbows.
+
+    Features: hip-centered elbow + shoulder + upper-arm vec + mix/ft/vp/mp
+    elbows + cam one-hot (25-D). Offline 2026-12-19 on limblen+wrist stack:
+    shrink≈0.08 + drag_wrist → proxy ~52.85 mm (thresholds unchanged).
+    """
+    path = Path(weights_path) if weights_path else _DEFAULT_ELBOW
+    if (
+        not path.exists()
+        or mix20 is None
+        or ft20 is None
+        or vp20 is None
+        or mp20 is None
+        or cam_index is None
+        or not (0 <= int(cam_index) < 4)
+    ):
+        return world20
+    data = np.load(path)
+    kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
+    if kind not in ("mlp", "mlp_elbow_post"):
+        return world20
+    w = np.asarray(world20, float)
+    mix = np.asarray(mix20, float)
+    ft = np.asarray(ft20, float)
+    vp = np.asarray(vp20, float)
+    mp = np.asarray(mp20, float)
+    if not (len(w) == len(mix) == len(ft) == len(vp) == len(mp)):
+        return world20
+    ci = int(cam_index)
+    body = _center_body(w[:, BODY])
+    mid = w[:, [12, 16]].mean(1)
+    Xs = []
+    for el, sh, bi in ((6, 5, 2), (10, 9, 3)):
+        oh = np.zeros((len(w), 4), float)
+        oh[:, ci] = 1.0
+        Xs.append(
+            np.concatenate(
+                [
+                    body[:, bi],
+                    w[:, sh] - mid,
+                    w[:, el] - w[:, sh],
+                    mix[:, el] - mid,
+                    ft[:, el] - mid,
+                    vp[:, el] - mid,
+                    mp[:, el] - mid,
+                    oh,
+                ],
+                axis=1,
+            )
+        )
+    X = np.concatenate(Xs, axis=0)
+    if "feat_dim" in data.files and X.shape[1] != int(data["feat_dim"]):
+        return world20
+    pred = _mlp_forward(X, data).reshape(2, -1, 3)
+    if shrink is None:
+        s = (
+            float(np.asarray(data["shrink"]).reshape(-1)[0])
+            if "shrink" in data.files
+            else 0.08
+        )
+    else:
+        s = float(shrink)
+    if drag_wrist is None:
+        do_drag = (
+            bool(int(np.asarray(data["drag_wrist"]).reshape(-1)[0]))
+            if "drag_wrist" in data.files
+            else True
+        )
+    else:
+        do_drag = bool(drag_wrist)
+    if smooth_sigma and float(smooth_sigma) > 0:
+        from scipy.ndimage import gaussian_filter1d
+
+        pred = gaussian_filter1d(pred, float(smooth_sigma), axis=1)
+    pred = pred * s
+    out = w.copy()
+    for k, bi, el, wr in ((0, 2, 6, 7), (1, 3, 10, 11)):
+        new_el = body[:, bi] + pred[k] + mid
+        delta = new_el - out[:, el]
+        out[:, el] = new_el
+        if do_drag:
+            out[:, wr] = out[:, wr] + delta
     out[:, 0] = out[:, [12, 16]].mean(1)
     return out

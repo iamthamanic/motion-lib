@@ -6,19 +6,18 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:56:33Z |
+| Updated (UTC) | 2026-12-19T07:01:06Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `ffe0ace37e7469350ba50c04fb011bbafd7e9d16` |
+| HEAD | `77b0e404552be7c176c57b015f2d190a44355388` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-wristmlp 54.57 held; probing bigger tip levers
+elbow residual stack; full bench
 ## Progress
 
-- [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
-- [ ] Full real_benchmark PCA
+proxy~52.85 elbow+limblen+bone+wr; starting full real_benchmark
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -48,11 +47,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wristmlp.json`.
 Real mono ≤50: best honest 54.57 mm (wristmlp). Do not loosen.
 ## Next step
 
-RTMPose-X 2D / MixSTE FT / more geometry; keep hunting
+full bench elbowdrag; keep hunting if FAIL
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T07:01:06Z | STATE.md snapshot refreshed |
 | 2026-12-19T06:56:33Z | heartbeat: best 54.57 wristmlp; ankle residual rejected; still FAIL vs ≤50; multicam 21.27 PASS |
 | 2026-12-19T06:55:41Z | wristmlp full: mono 54.57 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:51:53Z | WIP: post-limblen4 wrist MLP s=0.05 proxy~53.45; starting full bench |
