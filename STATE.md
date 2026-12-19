@@ -37,15 +37,28 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T13:12:00Z |
-| Branch | `goal/release-candidate-99` |
-| HEAD | `2c1ceba` |
+| Updated (UTC) | 2026-12-19T13:06:30Z |
+| Branch | `goal/wp13-remote-fetch` |
+| HEAD | `0475035` |
+| PR | [#19](https://github.com/iamthamanic/motion-lib/pull/19) → `goal/release-candidate-99` |
 | RC worktree | `/tmp/motion-lib-rc99` |
 | Integrity base | `eee5fb0` — no 872-row regression |
 
 ## Current task
 
-**P1 RC delivered** — push `goal/release-candidate-99`; await CI on RC; draft PR to `main` only. **Do not merge to main.**
+**P5 / WP13 (ACTIVE)** — prove **HTTP** `motionlib catalog fetch` from `goal/wp13-remote-fetch` (not local mirror). Evidence: `benchmarks/results/wp13-remote/`. WP11 `SERIES_CANDIDATE` on branch; **RC integration via PR pending**.
+
+## WP13 remote fetch (strict)
+
+| Item | Value |
+|---|---|
+| Publish ref | `goal/wp13-remote-fetch` |
+| Proof motion | `c013abad0001` v1.0 |
+| Index URL | `https://raw.githubusercontent.com/iamthamanic/motion-lib/goal/wp13-remote-fetch/library/index.json` |
+| Doc | `docs/WP13_REMOTE.md` |
+| Proof | `checksum_ok` — motions `c013abad0001`, `00000000000a` (main); evidence `benchmarks/results/wp13-remote/` |
+| Main publish | branch-protection — use fetchable publish branch, not direct `main` push |
+| WP11 | `SERIES_CANDIDATE` on branch; merge to RC via PR #19 |
 
 ## RC merge log (goal/release-candidate-99)
 

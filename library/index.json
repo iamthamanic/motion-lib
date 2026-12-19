@@ -1,6 +1,6 @@
 {
   "schema": "motionlib.library.index/2",
-  "count": 449,
+  "count": 450,
   "assets": [
     {
       "id": "00000000000a",
@@ -21,7 +21,7 @@
       "objects_contacts": [
         "estimated_ground"
       ],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -55,7 +55,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "unreviewed",
         "credit": null,
         "provenance": {
@@ -299,7 +299,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -348,7 +348,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -1083,7 +1083,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -1132,7 +1132,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -2186,7 +2186,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -2235,7 +2235,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -2547,7 +2547,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -2596,7 +2596,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -3006,7 +3006,7 @@
         "fps": 30.000030000029998,
         "frames": 77,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -3711,7 +3711,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -3760,7 +3760,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -4104,7 +4104,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -4153,7 +4153,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -4438,7 +4438,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -4487,7 +4487,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -4820,7 +4820,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -4869,7 +4869,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -5162,7 +5162,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -5211,7 +5211,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -5551,7 +5551,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -5600,7 +5600,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -6336,7 +6336,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -6385,7 +6385,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -6726,7 +6726,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -6775,7 +6775,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -8374,7 +8374,7 @@
         "fps": 30.000030000029998,
         "frames": 82,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -9067,7 +9067,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -9116,7 +9116,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -9458,7 +9458,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -9507,7 +9507,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -9918,7 +9918,7 @@
         "fps": 30.000030000029998,
         "frames": 88,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -10312,7 +10312,7 @@
         "fps": 30.000030000029998,
         "frames": 162,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -11416,7 +11416,7 @@
         "fps": 30.000030000029998,
         "frames": 431,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -12129,7 +12129,7 @@
         "fps": 30.000030000029998,
         "frames": 77,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -12825,7 +12825,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -12874,7 +12874,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -15049,7 +15049,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -15098,7 +15098,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -15477,7 +15477,7 @@
         "fps": 30.000030000029998,
         "frames": 100,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -16201,7 +16201,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -16250,7 +16250,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -16559,7 +16559,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -16608,7 +16608,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -17333,7 +17333,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -17382,7 +17382,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -18427,7 +18427,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -18476,7 +18476,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -19185,7 +19185,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -19234,7 +19234,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -19938,7 +19938,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -19987,7 +19987,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -20329,7 +20329,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -20378,7 +20378,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -21074,7 +21074,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -21123,7 +21123,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -22534,7 +22534,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -22583,7 +22583,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -23978,7 +23978,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -24027,7 +24027,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -24358,7 +24358,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -24407,7 +24407,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -24816,7 +24816,7 @@
         "fps": 30.000030000029998,
         "frames": 132,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -25758,7 +25758,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -25807,7 +25807,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -26392,7 +26392,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -26441,7 +26441,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -27560,7 +27560,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -27609,7 +27609,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -27950,7 +27950,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -27999,7 +27999,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -28330,7 +28330,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -28379,7 +28379,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -29705,7 +29705,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -29754,7 +29754,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -30486,7 +30486,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -30535,7 +30535,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -30875,7 +30875,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -30924,7 +30924,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -31650,7 +31650,7 @@
         "fps": 30.000030000029998,
         "frames": 393,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -32268,7 +32268,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -32317,7 +32317,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -32658,7 +32658,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -32707,7 +32707,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -33021,7 +33021,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -33070,7 +33070,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -33410,7 +33410,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -33459,7 +33459,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -33768,7 +33768,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -33817,7 +33817,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -34130,7 +34130,7 @@
       "objects_contacts": [
         "estimated_ground"
       ],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [
         "reference.json"
       ],
@@ -34167,7 +34167,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "unreviewed",
         "credit": null,
         "provenance": {
@@ -35957,7 +35957,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -36006,7 +36006,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -37089,7 +37089,7 @@
         "fps": 30.000030000029998,
         "frames": 129,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -37414,7 +37414,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -37463,7 +37463,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -38998,7 +38998,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -39047,7 +39047,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -39455,7 +39455,7 @@
         "fps": 30.000030000029998,
         "frames": 52,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -40490,7 +40490,7 @@
         "fps": 30.000030000029998,
         "frames": 162,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -40814,7 +40814,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -40863,7 +40863,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -42333,7 +42333,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -42382,7 +42382,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -43881,7 +43881,7 @@
         "fps": 30.000030000029998,
         "frames": 113,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -44178,7 +44178,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -44227,7 +44227,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -44569,7 +44569,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -44618,7 +44618,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -44930,7 +44930,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -44979,7 +44979,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -45388,7 +45388,7 @@
         "fps": 30.000030000029998,
         "frames": 69,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -46407,7 +46407,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -46456,7 +46456,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -47502,7 +47502,7 @@
         "fps": 30.000030000029998,
         "frames": 74,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -48230,7 +48230,7 @@
         "fps": 30.000030000029998,
         "frames": 232,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -48557,7 +48557,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -48606,7 +48606,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -49336,7 +49336,7 @@
         "fps": 30.000030000029998,
         "frames": 183,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -49664,7 +49664,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -49713,7 +49713,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -50055,7 +50055,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -50104,7 +50104,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -50432,7 +50432,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -50481,7 +50481,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -50818,7 +50818,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -50867,7 +50867,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -51171,7 +51171,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -51220,7 +51220,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -51629,7 +51629,7 @@
         "fps": 30.000030000029998,
         "frames": 69,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -53140,7 +53140,7 @@
         "fps": 30.000030000029998,
         "frames": 61,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -53897,7 +53897,7 @@
         "fps": 30.000030000029998,
         "frames": 186,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -54290,7 +54290,7 @@
         "fps": 30.000030000029998,
         "frames": 92,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -54614,7 +54614,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -54663,7 +54663,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -54928,7 +54928,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -54977,7 +54977,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -55318,7 +55318,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -55367,7 +55367,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -55998,7 +55998,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -56047,7 +56047,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -56390,7 +56390,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -56439,7 +56439,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -56782,7 +56782,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -56831,7 +56831,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -57124,7 +57124,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -57173,7 +57173,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -58241,7 +58241,7 @@
         "fps": 30.000030000029998,
         "frames": 164,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -58568,7 +58568,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -58617,7 +58617,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -59026,7 +59026,7 @@
         "fps": 30.000030000029998,
         "frames": 85,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -60872,7 +60872,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -60921,7 +60921,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -62096,7 +62096,7 @@
         "fps": 30.000030000029998,
         "frames": 71,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -62420,7 +62420,7 @@
       "objects_contacts": [
         "estimated_ground"
       ],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [
         "reference.json"
       ],
@@ -62457,7 +62457,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "unreviewed",
         "credit": null,
         "provenance": {
@@ -62751,7 +62751,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -62800,7 +62800,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -63209,7 +63209,7 @@
         "fps": 30.000030000029998,
         "frames": 59,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -63536,7 +63536,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -63585,7 +63585,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -64727,7 +64727,7 @@
         "fps": 30.000030000029998,
         "frames": 227,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -65056,7 +65056,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -65105,7 +65105,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -65484,7 +65484,7 @@
         "fps": 30.000030000029998,
         "frames": 74,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -66176,7 +66176,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -66225,7 +66225,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -66968,7 +66968,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -67017,7 +67017,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -67398,7 +67398,7 @@
         "fps": 30.000030000029998,
         "frames": 533,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -68496,7 +68496,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -68545,7 +68545,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -69561,7 +69561,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -69610,7 +69610,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -69952,7 +69952,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -70001,7 +70001,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -70343,7 +70343,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -70392,7 +70392,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -71124,7 +71124,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -71173,7 +71173,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -72155,7 +72155,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -72204,7 +72204,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -72939,7 +72939,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -72988,7 +72988,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -74107,7 +74107,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -74156,7 +74156,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -74469,7 +74469,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -74518,7 +74518,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -74850,7 +74850,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -74899,7 +74899,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -75202,7 +75202,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -75251,7 +75251,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -75989,7 +75989,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -76038,7 +76038,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -76381,7 +76381,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -76430,7 +76430,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -77114,7 +77114,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -77163,7 +77163,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -77504,7 +77504,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -77553,7 +77553,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -77961,7 +77961,7 @@
         "fps": 30.000030000029998,
         "frames": 75,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -78683,7 +78683,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -78732,7 +78732,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -79075,7 +79075,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -79124,7 +79124,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -79494,7 +79494,7 @@
         "fps": 30.000030000029998,
         "frames": 90,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -80091,7 +80091,7 @@
       "objects_contacts": [
         "estimated_ground"
       ],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -80140,7 +80140,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -80880,7 +80880,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -80929,7 +80929,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -81271,7 +81271,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -81320,7 +81320,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -82324,7 +82324,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -82373,7 +82373,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -82781,7 +82781,7 @@
         "fps": 24.0,
         "frames": 15,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -83343,7 +83343,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -83392,7 +83392,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -83734,7 +83734,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -83783,7 +83783,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -84498,7 +84498,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -84547,7 +84547,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -85352,7 +85352,7 @@
         "fps": 30.000030000029998,
         "frames": 134,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -86035,7 +86035,7 @@
         "fps": 30.000030000029998,
         "frames": 99,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -86331,7 +86331,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -86380,7 +86380,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -87053,7 +87053,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -87102,7 +87102,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -87839,7 +87839,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -87888,7 +87888,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -88230,7 +88230,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -88279,7 +88279,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -89015,7 +89015,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -89064,7 +89064,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -89846,7 +89846,7 @@
         "fps": 30.000030000029998,
         "frames": 61,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -90163,7 +90163,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -90212,7 +90212,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -90514,7 +90514,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -90563,7 +90563,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -90834,7 +90834,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -90883,7 +90883,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -91225,7 +91225,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -91274,7 +91274,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -91684,7 +91684,7 @@
         "fps": 30.000030000029998,
         "frames": 137,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -92011,7 +92011,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -92060,7 +92060,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -92696,7 +92696,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -92745,7 +92745,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -93441,7 +93441,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -93490,7 +93490,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -93832,7 +93832,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -93881,7 +93881,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -94521,7 +94521,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -94570,7 +94570,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -94913,7 +94913,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -94962,7 +94962,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -95681,7 +95681,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -95730,7 +95730,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -96343,7 +96343,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -96392,7 +96392,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -98229,7 +98229,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -98278,7 +98278,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -99010,7 +99010,7 @@
       "objects_contacts": [
         "estimated_ground"
       ],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -99059,7 +99059,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -99968,7 +99968,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -100017,7 +100017,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -100350,7 +100350,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -100399,7 +100399,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -100712,7 +100712,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -100761,7 +100761,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -101680,7 +101680,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -101729,7 +101729,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -102318,7 +102318,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -102367,7 +102367,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -102750,7 +102750,7 @@
         "fps": 30.000030000029998,
         "frames": 320,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -103077,7 +103077,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -103126,7 +103126,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -103863,7 +103863,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -103912,7 +103912,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -105344,7 +105344,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -105393,7 +105393,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -106126,7 +106126,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -106175,7 +106175,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -106585,7 +106585,7 @@
         "fps": 30.000030000029998,
         "frames": 152,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -107274,7 +107274,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -107323,7 +107323,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -107666,7 +107666,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -107715,7 +107715,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -108791,7 +108791,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -108840,7 +108840,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -109181,7 +109181,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -109230,7 +109230,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -109956,7 +109956,7 @@
         "fps": 30.000030000029998,
         "frames": 76,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -110668,7 +110668,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -110717,7 +110717,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -111697,7 +111697,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -111746,7 +111746,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -113248,7 +113248,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -113297,7 +113297,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -113629,7 +113629,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -113678,7 +113678,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -114010,7 +114010,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -114059,7 +114059,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -115096,7 +115096,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -115145,7 +115145,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -115826,7 +115826,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -115875,7 +115875,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -116190,7 +116190,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -116239,7 +116239,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -116647,7 +116647,7 @@
         "fps": 30.000030000029998,
         "frames": 78,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -117263,7 +117263,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -117312,7 +117312,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -117622,7 +117622,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -117671,7 +117671,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -118273,7 +118273,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -118322,7 +118322,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -119054,7 +119054,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -119103,7 +119103,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -119414,7 +119414,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -119463,7 +119463,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -119805,7 +119805,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -119854,7 +119854,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -120880,7 +120880,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -120929,7 +120929,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -122353,7 +122353,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -122402,7 +122402,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -123092,6 +123092,286 @@
             "feet_low_m": -0.8732603409256217,
             "root_height_m": 1.1003695,
             "facing_delta_z": 0.008860893629282662
+          }
+        }
+      ],
+      "phases_semantic": []
+    },
+    {
+      "id": "c013abad0001",
+      "description": "WP13 remote fetch proof",
+      "category": "Demo",
+      "tags": [
+        "Demo",
+        "humanoid",
+        "Hand oben links",
+        "wp13",
+        "remote-proof"
+      ],
+      "action_class": null,
+      "duration_s": 2.0,
+      "fps": 24,
+      "frames": 48,
+      "body_channels": [
+        "body"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "reference_files": [],
+      "schema_version": "1.0",
+      "model_versions": {
+        "engine": null,
+        "mode": null,
+        "estimator": null
+      },
+      "license": "unreviewed",
+      "credit": null,
+      "path": "assets/c013abad0001",
+      "files": [
+        "contacts.json",
+        "motion.bvh",
+        "motion.glb",
+        "motion.json",
+        "preview.mp4",
+        "validation.json"
+      ],
+      "previews": {
+        "preview_mp4": true,
+        "reference_stills": []
+      },
+      "provenance": null,
+      "rig": {
+        "name": "motionlib-20",
+        "motion_schema": "0.1"
+      },
+      "enrichment": {
+        "package_version": "1.0",
+        "description": "WP13 remote fetch proof",
+        "action_class": null,
+        "semantic_tags": [],
+        "phases_semantic": [],
+        "quality_status": "TECHNICALLY_VALIDATED",
+        "license": "unreviewed",
+        "credit": null,
+        "provenance": {
+          "source": null,
+          "original_id": null,
+          "commercial_ok": null,
+          "redistribute_ok": null
+        },
+        "rig": {
+          "name": "motionlib-20",
+          "motion_schema": "0.1"
+        },
+        "duration_s": 2.0,
+        "fps": 24,
+        "frames": 48,
+        "previews": {
+          "preview_mp4": true,
+          "reference_stills": []
+        },
+        "reference_files": [],
+        "enrichment_status": "ok",
+        "intensity": 0.0,
+        "body_regions": [
+          "upper_body",
+          "hands"
+        ],
+        "hands": {
+          "has_finger_tracks": false,
+          "wrist_motion_active": true
+        },
+        "root_motion": {
+          "horizontal_displacement_m": 0.0,
+          "vertical_range_m": 0.0,
+          "locomotion": false,
+          "in_place": true
+        },
+        "start_pose": {
+          "frame": 0,
+          "hand_left_above_shoulder": true,
+          "hand_right_above_shoulder": false,
+          "hands_above_head": false,
+          "crouch_depth_m": 0.5199999999999999,
+          "feet_low_m": -0.8600000000000001,
+          "root_height_m": 0.93,
+          "facing_delta_z": 0.0
+        },
+        "end_pose": {
+          "frame": 47,
+          "hand_left_above_shoulder": true,
+          "hand_right_above_shoulder": false,
+          "hands_above_head": false,
+          "crouch_depth_m": 0.5199999999999999,
+          "feet_low_m": -0.8600000000000001,
+          "root_height_m": 0.93,
+          "facing_delta_z": 0.0
+        },
+        "motion_phases": [
+          {
+            "name": "idle",
+            "start_frame": 0,
+            "end_frame": 47
+          }
+        ],
+        "key_poses": [
+          {
+            "frame": 0,
+            "role": "start",
+            "pose": {
+              "frame": 0,
+              "hand_left_above_shoulder": true,
+              "hand_right_above_shoulder": false,
+              "hands_above_head": false,
+              "crouch_depth_m": 0.5199999999999999,
+              "feet_low_m": -0.8600000000000001,
+              "root_height_m": 0.93,
+              "facing_delta_z": 0.0
+            }
+          },
+          {
+            "frame": 13,
+            "role": "peak",
+            "pose": {
+              "frame": 13,
+              "hand_left_above_shoulder": true,
+              "hand_right_above_shoulder": false,
+              "hands_above_head": false,
+              "crouch_depth_m": 0.5199999999999999,
+              "feet_low_m": -0.8600000000000001,
+              "root_height_m": 0.93,
+              "facing_delta_z": 0.0
+            }
+          },
+          {
+            "frame": 47,
+            "role": "end",
+            "pose": {
+              "frame": 47,
+              "hand_left_above_shoulder": true,
+              "hand_right_above_shoulder": false,
+              "hands_above_head": false,
+              "crouch_depth_m": 0.5199999999999999,
+              "feet_low_m": -0.8600000000000001,
+              "root_height_m": 0.93,
+              "facing_delta_z": 0.0
+            }
+          }
+        ],
+        "loopability": {
+          "loopable": true,
+          "start_end_rms_m": 0.0035,
+          "root_gap_m": 0.0
+        },
+        "mirrorability": {
+          "mirrorable": true,
+          "left_right_speed_corr": 1.0
+        },
+        "objects_contacts": {
+          "types": [
+            "estimated_ground"
+          ],
+          "has_object_proxy": false
+        },
+        "validation_summary": {
+          "jump_count": 0,
+          "coverage": 1.0
+        }
+      },
+      "intensity": 0.0,
+      "body_regions": [
+        "upper_body",
+        "hands"
+      ],
+      "root_motion": {
+        "horizontal_displacement_m": 0.0,
+        "vertical_range_m": 0.0,
+        "locomotion": false,
+        "in_place": true
+      },
+      "hands": {
+        "has_finger_tracks": false,
+        "wrist_motion_active": true
+      },
+      "loopability": {
+        "loopable": true,
+        "start_end_rms_m": 0.0035,
+        "root_gap_m": 0.0
+      },
+      "mirrorability": {
+        "mirrorable": true,
+        "left_right_speed_corr": 1.0
+      },
+      "start_pose": {
+        "frame": 0,
+        "hand_left_above_shoulder": true,
+        "hand_right_above_shoulder": false,
+        "hands_above_head": false,
+        "crouch_depth_m": 0.5199999999999999,
+        "feet_low_m": -0.8600000000000001,
+        "root_height_m": 0.93,
+        "facing_delta_z": 0.0
+      },
+      "end_pose": {
+        "frame": 47,
+        "hand_left_above_shoulder": true,
+        "hand_right_above_shoulder": false,
+        "hands_above_head": false,
+        "crouch_depth_m": 0.5199999999999999,
+        "feet_low_m": -0.8600000000000001,
+        "root_height_m": 0.93,
+        "facing_delta_z": 0.0
+      },
+      "motion_phases": [
+        {
+          "name": "idle",
+          "start_frame": 0,
+          "end_frame": 47
+        }
+      ],
+      "key_poses": [
+        {
+          "frame": 0,
+          "role": "start",
+          "pose": {
+            "frame": 0,
+            "hand_left_above_shoulder": true,
+            "hand_right_above_shoulder": false,
+            "hands_above_head": false,
+            "crouch_depth_m": 0.5199999999999999,
+            "feet_low_m": -0.8600000000000001,
+            "root_height_m": 0.93,
+            "facing_delta_z": 0.0
+          }
+        },
+        {
+          "frame": 13,
+          "role": "peak",
+          "pose": {
+            "frame": 13,
+            "hand_left_above_shoulder": true,
+            "hand_right_above_shoulder": false,
+            "hands_above_head": false,
+            "crouch_depth_m": 0.5199999999999999,
+            "feet_low_m": -0.8600000000000001,
+            "root_height_m": 0.93,
+            "facing_delta_z": 0.0
+          }
+        },
+        {
+          "frame": 47,
+          "role": "end",
+          "pose": {
+            "frame": 47,
+            "hand_left_above_shoulder": true,
+            "hand_right_above_shoulder": false,
+            "hands_above_head": false,
+            "crouch_depth_m": 0.5199999999999999,
+            "feet_low_m": -0.8600000000000001,
+            "root_height_m": 0.93,
+            "facing_delta_z": 0.0
           }
         }
       ],
@@ -124163,7 +124443,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -124212,7 +124492,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -124554,7 +124834,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -124603,7 +124883,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -124916,7 +125196,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -124965,7 +125245,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -125279,7 +125559,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -125328,7 +125608,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -127153,7 +127433,7 @@
         "fps": 30.000030000029998,
         "frames": 94,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -128191,7 +128471,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -128240,7 +128520,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -128562,7 +128842,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -128611,7 +128891,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -128943,7 +129223,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -128992,7 +129272,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -129305,7 +129585,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -129354,7 +129634,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -130094,7 +130374,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -130143,7 +130423,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -130950,7 +131230,7 @@
         "fps": 30.000030000029998,
         "frames": 77,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -131266,7 +131546,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -131315,7 +131595,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -131657,7 +131937,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -131706,7 +131986,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -132048,7 +132328,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -132097,7 +132377,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -132506,7 +132786,7 @@
         "fps": 30.000030000029998,
         "frames": 113,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -133154,7 +133434,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -133203,7 +133483,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -133917,7 +134197,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -133966,7 +134246,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -134279,7 +134559,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -134328,7 +134608,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -135046,7 +135326,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -135095,7 +135375,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -135436,7 +135716,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -135485,7 +135765,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -136195,7 +136475,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -136244,7 +136524,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -136652,7 +136932,7 @@
         "fps": 30.000030000029998,
         "frames": 261,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -137345,7 +137625,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -137394,7 +137674,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -137709,7 +137989,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -137758,7 +138038,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -138100,7 +138380,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -138149,7 +138429,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -138557,7 +138837,7 @@
         "fps": 30.000030000029998,
         "frames": 70,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -139205,7 +139485,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -139254,7 +139534,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -139978,7 +140258,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -140027,7 +140307,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -141843,7 +142123,7 @@
         "fps": 30.000030000029998,
         "frames": 89,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -142169,7 +142449,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -142218,7 +142498,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -142950,7 +143230,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -142999,7 +143279,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -143377,7 +143657,7 @@
         "fps": 30.000030000029998,
         "frames": 86,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -143674,7 +143954,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -143723,7 +144003,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -144066,7 +144346,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -144115,7 +144395,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -144779,7 +145059,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -144828,7 +145108,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -145226,7 +145506,7 @@
         "fps": 30.000030000029998,
         "frames": 66,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -145523,7 +145803,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -145572,7 +145852,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -145912,7 +146192,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -145961,7 +146241,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -146303,7 +146583,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -146352,7 +146632,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -146622,7 +146902,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -146671,7 +146951,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -147081,7 +147361,7 @@
         "fps": 30.000030000029998,
         "frames": 83,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -147404,7 +147684,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -147453,7 +147733,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -148648,7 +148928,7 @@
         "fps": 30.000030000029998,
         "frames": 89,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -148946,7 +149226,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -148995,7 +149275,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -149336,7 +149616,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -149385,7 +149665,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -150066,7 +150346,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -150115,7 +150395,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -152374,7 +152654,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -152423,7 +152703,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -153618,7 +153898,7 @@
         "fps": 30.000030000029998,
         "frames": 123,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -154318,7 +154598,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -154367,7 +154647,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -155135,7 +155415,7 @@
         "fps": 30.000030000029998,
         "frames": 147,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -156248,7 +156528,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -156297,7 +156577,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -157333,7 +157613,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -157382,7 +157662,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -157764,7 +158044,7 @@
         "fps": 24.0,
         "frames": 20,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -157991,7 +158271,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -158040,7 +158320,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -158771,7 +159051,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -158820,7 +159100,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -159080,7 +159360,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -159129,7 +159409,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -159789,7 +160069,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -159838,7 +160118,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -160151,7 +160431,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -160200,7 +160480,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -160954,7 +161234,7 @@
         "fps": 30.000030000029998,
         "frames": 162,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -161347,7 +161627,7 @@
         "fps": 30.000030000029998,
         "frames": 101,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -161646,7 +161926,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -161695,7 +161975,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -162723,7 +163003,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "FAIL",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -162772,7 +163052,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "FAIL",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -163899,7 +164179,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -163948,7 +164228,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -165481,7 +165761,7 @@
         "body"
       ],
       "objects_contacts": [],
-      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "quality_status": "TECHNICALLY_VALIDATED",
       "reference_files": [],
       "schema_version": "0.1",
       "model_versions": {
@@ -165530,7 +165810,7 @@
         "action_class": null,
         "semantic_tags": [],
         "phases_semantic": [],
-        "quality_status": "PENDING_VISUAL_APPROVAL",
+        "quality_status": "TECHNICALLY_VALIDATED",
         "license": "ACCAD-OMP",
         "credit": "ACCAD",
         "provenance": {
@@ -166301,7 +166581,7 @@
         "fps": 30.000030000029998,
         "frames": 97,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
@@ -166666,7 +166946,7 @@
         "fps": 30.000030000029998,
         "frames": 72,
         "previews": {
-          "preview_mp4": true,
+          "preview_mp4": false,
           "reference_stills": []
         },
         "reference_files": [],
