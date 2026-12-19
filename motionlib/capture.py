@@ -1225,7 +1225,20 @@ def analyze(src, features, progress):
                     kn_w = float(features.get("pose2sim_soft_ik_kn_w", 5.0))
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 24))
                     weights = np.ones(20, dtype=float)
-                    for j in (7, 11, 14, 18):
+                    wrist_tip_w = features.get("pose2sim_soft_ik_wrist_tip_w")
+                    if wrist_tip_w is None:
+                        _cam_wt = (10.0, tip_w, tip_w, 8.0)
+                        if (
+                            cam_index is not None
+                            and 0 <= int(cam_index) < len(_cam_wt)
+                        ):
+                            wrist_tip_w = _cam_wt[int(cam_index)]
+                        else:
+                            wrist_tip_w = tip_w
+                    wrist_tip_w = float(wrist_tip_w)
+                    for j in (7, 11):
+                        weights[j] = wrist_tip_w
+                    for j in (14, 18):
                         weights[j] = tip_w
                     for j in (6, 10):
                         weights[j] = mid_w
@@ -1267,7 +1280,7 @@ def analyze(src, features, progress):
                         if features.get("pose2sim_wrist_z_amplify", True):
                             _zamp = features.get("pose2sim_wrist_z_amplify_cam")
                             if _zamp is None:
-                                _zamp = (0.08, 0.0, 0.15, 0.15)
+                                _zamp = (0.0, 0.0, 0.15, 0.15)
                             cur = apply_wrist_z_amplify(
                                 cur,
                                 alpha=float(
