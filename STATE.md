@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T22:36:01Z |
+| Updated (UTC) | 2026-12-19T22:40:05Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipthigh rejected; tipshank FULL
+tipshank rejected; wrismp FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -48,7 +48,7 @@ tipthigh rejected; tipshank FULL
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.437 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.42 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T22:40:05Z | tipua 53.421 best FAIL; ensemble wrist MP cam0/3 raised; 79 tests OK |
 | 2026-12-19T22:36:01Z | tipua 53.421 best; shank alpha cam0/3 raised |
 | 2026-12-19T22:31:09Z | tipua 53.421 best; tipua2 worse; thigh alpha cam0/3 |
 | 2026-12-19T22:26:36Z | tipua 53.421 FAIL (new best); af 0.70 + au 0.50/0.45 |
