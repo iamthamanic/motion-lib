@@ -75,6 +75,15 @@ def classify_quality_status(
     if not tech["passed"]:
         return FAIL
 
+    # Series pipeline queue: explicit flag only (never inferred from legacy needs_review).
+    if (
+        tech["passed"]
+        and acceptance_passed is True
+        and pub.get("visual_review_required")
+        and not visual_approved
+    ):
+        return PENDING_VISUAL_APPROVAL
+
     if prior in (PRODUCTION_READY, PENDING_VISUAL_APPROVAL) and visual_approved:
         if acceptance_passed is True:
             return PRODUCTION_READY
@@ -93,6 +102,11 @@ def classify_quality_status(
 def is_production_selectable(status: str | None) -> bool:
     """Catalog / StoryPipe gate: only explicit production-ready assets."""
     return _norm_legacy(status) == PRODUCTION_READY
+
+
+def is_development_selectable(status: str | None) -> bool:
+    """Agent dev path: technically validated motions (not series production)."""
+    return _norm_legacy(status) == TECHNICALLY_VALIDATED
 
 
 def map_validation_report_status(

@@ -1,0 +1,18 @@
+{
+  "schema": "motionlib.catalog_quality_audit/1",
+  "generated_at": "2026-12-19T09:46:41Z",
+  "library_root": "library",
+  "asset_count": 393,
+  "counts_by_status": {
+    "FAIL": 80,
+    "TECHNICALLY_VALIDATED": 313
+  },
+  "changes": 0,
+  "written": true,
+  "index": {
+    "path": "library/index.json",
+    "schema": "motionlib.library.index/2",
+    "count": 393
+  },
+  "sample_changes": []
+}
