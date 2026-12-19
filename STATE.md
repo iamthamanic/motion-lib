@@ -16,16 +16,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:18:00Z |
+| Updated (UTC) | 2026-12-19T09:21:54Z |
 | Branch | `goal/wp09-integration` |
-| HEAD | `394f2c0` |
+| HEAD | `52cba96d31ee0abdc8decddc9c5259f5d90daed2` |
 | PR | Coordinator: merge integration; open #9–#16 |
 | Working tree | WP09 integration complete (local tests green) |
 
 ## Current task
 
-**WP09 DONE** — all goal WPs integrated on one branch. Next: **WP10** (100STYLE batch + orphan catalog) on same branch; then coordinator merge (WP11).
-
+T2 wrist train in flight; best 53.80
 ## WP09 (integration)
 
 | Item | Value |
@@ -92,6 +91,7 @@ Push integration branch; fix any CI failures; start WP10 100STYLE import batch i
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
 | 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
 | 2026-12-19T09:18:00Z | WP09 CI fix `98c7b15`: gitignore negation order + library motion binaries |
 | 2026-12-19T09:12:00Z | WP09 integration `c957339` on `70582c6`: merges wp06+wp04, cherry-picks wp01/wp02/wp08 |
