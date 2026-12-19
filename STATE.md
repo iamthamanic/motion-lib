@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T06:46:15Z |
+| Updated (UTC) | 2026-12-19T06:49:56Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `bb7dac1135b2150bab2b5a9f7ae92de12422a181` |
+| HEAD | `337cc11093f8ce6e25ed2b75fda3f6102d800ac3` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-limblen4 snap full bench after tiplen 54.82
+limblen4 54.60 new best; keep hunting
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ limblen4 snap full bench after tiplen 54.82
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **54.82 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **54.60 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-tiplen.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-limblen4.json`.
 
 ## Test results
 
@@ -45,14 +45,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-tiplen.json`.
 
 ## Blockers
 
-Real mono ≤50: best honest 54.82 mm (tiplen). Do not loosen.
+Real mono ≤50: best honest 54.60 mm (limblen4). Do not loosen.
 ## Next step
 
-full real_benchmark limblen4; keep hunting
+more free tip methods; keep hunting to ≤50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T06:49:56Z | limblen4 full: mono 54.60 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:46:15Z | WIP: limb length snap af0.5/as0.8/au0.2/at0.3 proxy~53.59; starting full bench |
 | 2026-12-19T06:45:42Z | tiplen full: mono 54.82 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T06:41:51Z | WIP: tip length snap forearm/shank α0.5 proxy~53.78; starting full bench |
