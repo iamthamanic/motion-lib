@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T12:09:33Z |
+| Updated (UTC) | 2026-12-19T12:50:53Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-soft sh_w retune full bench
+shw rejected; best az2 53.62; continue hunt
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T12:50:53Z | shw FULL 53.860 WORSE; reverted sh_w; best az2 53.62 FAIL vs ≤50 |
 | 2026-12-19T12:09:33Z | az2 53.62 best; soft_ik sh_w cam0 2.5→4 |
 | 2026-12-19T11:49:09Z | sik16/softtip 53.70 best; ankle Zamp2 proxy~52.55 |
 | 2026-12-19T11:28:38Z | softtip 53.70 best; trying soft_ik_iters 16 |

@@ -1142,7 +1142,7 @@ def analyze(src, features, progress):
                     mid_w = float(3.0 if mid_w is None else mid_w)
                     base_a = float(0.25 if base_a is None else base_a)
                     # Per-cam shoulder pull (offline 2026-12-19) → proxy ~54.93.
-                    _cam_sh = (4.0, 1.5, 2.0, 2.5)  # softtip/az2 hunt: stronger cam0/3 shoulder pull
+                    _cam_sh = (2.5, 1.0, 2.0, 2.0)
                     sh_w = features.get("pose2sim_soft_ik_sh_w")
                     if sh_w is None:
                         if (
