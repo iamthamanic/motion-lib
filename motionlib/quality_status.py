@@ -95,6 +95,11 @@ def is_production_selectable(status: str | None) -> bool:
     return _norm_legacy(status) == PRODUCTION_READY
 
 
+def is_development_selectable(status: str | None) -> bool:
+    """Agent dev path: technically validated motions (not series production)."""
+    return _norm_legacy(status) == TECHNICALLY_VALIDATED
+
+
 def map_validation_report_status(
     validation: dict[str, Any],
     *,

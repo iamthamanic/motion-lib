@@ -127,6 +127,61 @@ def load_motion(
     )
 
 
+def retrieve_published_motion(
+    motion_id: str,
+    *,
+    cache_library: Path,
+    github_ref: str = "main",
+    github_repo: str = "iamthamanic/motion-lib",
+    local_mirror_root: Path | None = None,
+    library_root: Path | None = None,
+    version: str | None = None,
+    require_quality: str | None = None,
+) -> LoadedMotion:
+    """Load from checkout; on miss fetch published GitHub asset then validate (WP13)."""
+    use_remote = local_mirror_root is not None or github_ref != "main" or github_repo != "iamthamanic/motion-lib"
+    if not use_remote:
+        try:
+            return load_motion(
+                motion_id,
+                version=version,
+                library_root=library_root,
+                require_quality=require_quality,
+            )
+        except StoryPipeAdapterError as exc:
+            if exc.code != "MOTION_NOT_FOUND":
+                raise
+    from .github_catalog import GitHubCatalogError, fetch_published_asset
+
+    cache_library = Path(cache_library)
+    try:
+        meta = fetch_published_asset(
+            motion_id,
+            cache_library,
+            repo=github_repo,
+            ref=github_ref,
+            local_root=local_mirror_root,
+        )
+    except GitHubCatalogError as exc:
+        raise StoryPipeAdapterError(exc.code, str(exc)) from exc
+    loaded = load_motion(
+        motion_id,
+        version=version,
+        library_root=cache_library,
+        require_quality=require_quality,
+    )
+    loaded.manifest.setdefault("retrieval", {})
+    loaded.manifest["retrieval"].update(
+        {
+            "source": "github",
+            "ref": github_ref,
+            "repo": github_repo,
+            "idempotent_fetch": meta.get("idempotent"),
+        }
+    )
+    return loaded
+
+
 def assess_rig_profile(profile: dict[str, Any]) -> dict[str, Any]:
     """Check MotionLib 20-joint FK compatibility; returns status + missing fields."""
     offsets = profile.get("offsets") or {}
