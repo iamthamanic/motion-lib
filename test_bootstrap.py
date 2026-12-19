@@ -180,6 +180,7 @@ class TestBatchDryRun(unittest.TestCase):
                 cache_dir=cache,
                 dry_run=True,
                 max_files=1,
+                connector_kwargs={"auto_download": False},
             )
             self.assertEqual(out["available"], 0)
             self.assertTrue(out.get("blocked_reason"))
