@@ -10,11 +10,14 @@ import numpy as np
 from motionlib.pose2sim_residual import (
     BODY,
     apply_bone_chain_scale,
+    apply_extremity_residual,
+    apply_knee_dir_blend,
     apply_limb_dir_blend,
     apply_pose2sim_residual,
     apply_pose_pca,
     apply_postlimb_residual,
     apply_postpca_residual,
+    _DEFAULT_EXTREMITY,
     _DEFAULT_MLP,
     _DEFAULT_PCA,
     _DEFAULT_POSTLIMB,
@@ -105,6 +108,32 @@ class Pose2SimResidual(unittest.TestCase):
         out = apply_postlimb_residual(world, mix20=mix, vp20=vp)
         self.assertEqual(out.shape, world.shape)
         self.assertTrue(np.isfinite(out).all())
+
+    def test_knee_dir_blend_shape(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        src = world + np.random.randn(t, 20, 3) * 0.01
+        out = apply_knee_dir_blend(world, src, alpha=0.15)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        np.testing.assert_array_equal(
+            apply_knee_dir_blend(world, src, alpha=0.0), world
+        )
+
+    def test_extremity_residual_shape(self):
+        self.assertTrue(_DEFAULT_EXTREMITY.exists(), msg=str(_DEFAULT_EXTREMITY))
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        mix = world + 0.01
+        ft = world - 0.01
+        out = apply_extremity_residual(
+            world, mix20=mix, ft20=ft, cam_index=0
+        )
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        # Hips / shoulders / knees unchanged (not in extremity mask).
+        for j in (5, 9, 12, 16, 13, 17):
+            np.testing.assert_allclose(out[:, j], world[:, j])
 
 
 if __name__ == "__main__":

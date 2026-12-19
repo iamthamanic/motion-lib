@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T04:26:34Z |
+| Updated (UTC) | 2026-12-19T04:28:44Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `58588b29d20ffcf657c0184086b87ebc3455233b` |
+| HEAD | `d2a7fc8e2ad73bc664420779bb7424acc7cfadb8` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | elbowdir 60.16 recorded |
 
 ## Current task
 
-elbowdir 60.16; retrain postlimb
+extremity residual + FT limb-dir
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -49,11 +49,12 @@ Real mono ≤50: best honest 60.16 mm. Do not loosen.
 
 ## Next step
 
-retrain cam postlimb after elbow; continue
+full real_benchmark extremity
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T04:28:44Z | WIP: FT-elbow/knee + MixSTE wr/an + extremity Ridge s=0.08 proxy~59.04; starting full bench |
 | 2026-12-19T04:26:35Z | heartbeat: best 60.16; geometric Z-search / knee rejected; continuing |
 | 2026-12-19T04:25:49Z | heartbeat: best 60.16 elbowdir; knee/elbow sweeps; postlimb retrain rejected |
 | 2026-12-19T04:25:25Z | elbowdir full: mono 60.16 FAIL multicam 21.27 PASS (new best) |

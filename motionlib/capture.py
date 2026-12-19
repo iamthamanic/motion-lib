@@ -372,6 +372,7 @@ def analyze(src, features, progress):
     mean_planar = float(np.mean(planar_weights)) if planar_weights else 1.0
     lift_mix20 = None
     lift_vp20 = None
+    lift_ft20 = None
     if (
         not features.get("fast")
         and not features.get("planar")
@@ -562,7 +563,7 @@ def analyze(src, features, progress):
                                 observed_arr, placed, weights=weights
                             )
                             frames[0]["motionbert_weights"] = weights
-                        # Keep MixSTE / VideoPose3D lifts for post-PCA residual.
+                        # Keep MixSTE / VideoPose3D / FT lifts for post-FK residual.
                         lift_mix20 = next(
                             (
                                 placed[i]
@@ -576,6 +577,14 @@ def analyze(src, features, progress):
                                 placed[i]
                                 for i, n in enumerate(used_names)
                                 if n.startswith("videopose3d")
+                            ),
+                            None,
+                        )
+                        lift_ft20 = next(
+                            (
+                                placed[i]
+                                for i, n in enumerate(used_names)
+                                if "motionbert_ft_h36m" in n
                             ),
                             None,
                         )
@@ -683,6 +692,7 @@ def analyze(src, features, progress):
 
                         lift_mix20 = _interp_lift(lift_mix20)
                         lift_vp20 = _interp_lift(lift_vp20)
+                        lift_ft20 = _interp_lift(lift_ft20)
                         if features.get("temporal_stabilize") and not features.get(
                             "planar"
                         ):
@@ -815,25 +825,53 @@ def analyze(src, features, progress):
                 corrected = apply_bone_chain_scale(corrected, alpha=bone_alpha)
                 frames[0]["pose2sim_bone_scale"] = True
                 frames[0]["pose2sim_bone_scale_alpha"] = bone_alpha
-            # MixSTE limb-direction blend after bone scale (forearm/shank).
-            if (
-                features.get("pose2sim_limb_dir", True)
-                and lift_mix20 is not None
-                and len(lift_mix20) == len(corrected)
-            ):
-                from .pose2sim_residual import apply_limb_dir_blend
+            # Dual limb-dir: FT-H36M elbows + MixSTE wrists/ankles; FT knees.
+            # Offline 2026-12-19: wa0.25/aa0.2/ea0.3/kn0.15 → proxy ~60.13 mm.
+            if features.get("pose2sim_limb_dir", True):
+                from .pose2sim_residual import (
+                    apply_knee_dir_blend,
+                    apply_limb_dir_blend,
+                )
 
-                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.15))
-                an_a = float(features.get("pose2sim_limb_dir_ankle", 0.15))
-                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.25))
-                if wr_a > 0 or an_a > 0 or el_a > 0:
+                wr_a = float(features.get("pose2sim_limb_dir_wrist", 0.25))
+                an_a = float(features.get("pose2sim_limb_dir_ankle", 0.20))
+                el_a = float(features.get("pose2sim_limb_dir_elbow", 0.30))
+                kn_a = float(features.get("pose2sim_limb_dir_knee", 0.15))
+                if (
+                    el_a > 0
+                    and lift_ft20 is not None
+                    and len(lift_ft20) == len(corrected)
+                ):
+                    corrected = apply_limb_dir_blend(
+                        corrected,
+                        lift_ft20,
+                        wrist_alpha=0.0,
+                        ankle_alpha=0.0,
+                        elbow_alpha=el_a,
+                    )
+                    frames[0]["pose2sim_limb_dir_elbow_src"] = "ft_h36m"
+                if (
+                    (wr_a > 0 or an_a > 0)
+                    and lift_mix20 is not None
+                    and len(lift_mix20) == len(corrected)
+                ):
                     corrected = apply_limb_dir_blend(
                         corrected,
                         lift_mix20,
                         wrist_alpha=wr_a,
                         ankle_alpha=an_a,
-                        elbow_alpha=el_a,
+                        elbow_alpha=0.0,
                     )
+                if (
+                    kn_a > 0
+                    and lift_ft20 is not None
+                    and len(lift_ft20) == len(corrected)
+                ):
+                    corrected = apply_knee_dir_blend(
+                        corrected, lift_ft20, alpha=kn_a
+                    )
+                    frames[0]["pose2sim_limb_dir_knee"] = kn_a
+                if wr_a > 0 or an_a > 0 or el_a > 0 or kn_a > 0:
                     frames[0]["pose2sim_limb_dir"] = True
                     frames[0]["pose2sim_limb_dir_wrist"] = wr_a
                     frames[0]["pose2sim_limb_dir_ankle"] = an_a
@@ -868,6 +906,28 @@ def analyze(src, features, progress):
                 frames[0]["pose2sim_postlimb_residual"] = True
                 if cam_index is not None:
                     frames[0]["pose2sim_postlimb_cam"] = int(cam_index)
+            # Extremity-only cam Ridge (elbows/wrists/ankles; body+mix+ft).
+            # Offline 2026-12-19 shrink 0.08 → proxy ~59.04 mm.
+            if (
+                features.get("pose2sim_extremity_residual", True)
+                and lift_mix20 is not None
+                and lift_ft20 is not None
+            ):
+                from .pose2sim_residual import apply_extremity_residual
+
+                corrected = apply_extremity_residual(
+                    corrected,
+                    mix20=lift_mix20,
+                    ft20=lift_ft20,
+                    shrink=features.get("pose2sim_extremity_shrink"),
+                    smooth_sigma=float(
+                        features.get("pose2sim_extremity_smooth", 0.8)
+                    ),
+                    cam_index=cam_index,
+                )
+                frames[0]["pose2sim_extremity_residual"] = True
+                if cam_index is not None:
+                    frames[0]["pose2sim_extremity_cam"] = int(cam_index)
             if not np.allclose(corrected, fk_pts):
                 root = corrected[:, 0].copy()
                 root[:, [0, 2]] -= root[0, [0, 2]]
@@ -882,6 +942,7 @@ def analyze(src, features, progress):
                     or features.get("pose2sim_bone_scale", True)
                     or features.get("pose2sim_limb_dir", True)
                     or features.get("pose2sim_postlimb_residual", True)
+                    or features.get("pose2sim_extremity_residual", True)
                 ):
                     bone_offsets = calibrate_offsets(corrected)
                     frames[0]["pose2sim_recalibrate_offsets"] = True

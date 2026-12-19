@@ -26,9 +26,14 @@ _DEFAULT_POSTPCA = (
 _DEFAULT_POSTLIMB = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postlimb_ridge.npz"
 )
+_DEFAULT_EXTREMITY = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_extremity_ridge.npz"
+)
 _DEFAULT_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_ridge.npz"
 )
+# BODY indices for elbows, wrists, ankles (extremity residual mask).
+_EXT_BODY_I = (2, 3, 4, 5, 10, 11)
 
 
 def _center_body(pts: np.ndarray) -> np.ndarray:
@@ -450,5 +455,103 @@ def apply_postlimb_residual(
     hip = w[:, [12, 16]].mean(1, keepdims=True)
     for i, j in enumerate(BODY):
         out[:, j] = body[:, i] + resid[:, i] + hip[:, 0]
+    out[:, 0] = out[:, [12, 16]].mean(1)
+    return out
+
+
+def apply_knee_dir_blend(
+    world20: np.ndarray,
+    src20: np.ndarray,
+    *,
+    alpha: float = 0.15,
+) -> np.ndarray:
+    """Blend thigh directions toward ``src`` (keeps local thigh length).
+
+    Offline 2026-12-19: FT-H36M knee α≈0.15 with FT-elbow + MixSTE limb-dir
+    → proxy ~60.13 mm before extremity residual (thresholds unchanged).
+    """
+    a = float(alpha)
+    if a <= 0.0:
+        return world20
+    w = np.asarray(world20, float)
+    s = np.asarray(src20, float)
+    if len(w) != len(s):
+        return world20
+    out = w.copy()
+    for kn, hip in ((13, 12), (17, 16)):
+        alt = out.copy()
+        for t in range(len(out)):
+            d = s[t, kn] - s[t, hip]
+            dn = float(np.linalg.norm(d))
+            if dn < 1e-6:
+                continue
+            bl = float(np.linalg.norm(out[t, kn] - out[t, hip]))
+            alt[t, kn] = out[t, hip] + (d / dn) * max(bl, 1e-4)
+        out[:, kn] = (1.0 - a) * out[:, kn] + a * alt[:, kn]
+    return out
+
+
+def apply_extremity_residual(
+    world20: np.ndarray,
+    *,
+    mix20: np.ndarray | None = None,
+    ft20: np.ndarray | None = None,
+    shrink: float | None = None,
+    smooth_sigma: float = 0.8,
+    cam_index: int | None = None,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """Cam-matched Trial_2 Ridge on elbows/wrists/ankles only (body+mix+ft).
+
+    Applied after post-limb residual. Default shrink≈0.08 → offline proxy
+    ~59.04 mm on SinglePerson (thresholds unchanged). Does not touch hips/
+    shoulders/knees so torso stays anchored to the LOO subspace.
+    """
+    path = Path(weights_path) if weights_path else _DEFAULT_EXTREMITY
+    if not path.exists() or mix20 is None or ft20 is None:
+        return world20
+    if cam_index is None or not (0 <= int(cam_index) < 4):
+        return world20
+    data = np.load(path)
+    kind = str(np.asarray(data["kind"]).item()) if "kind" in data.files else ""
+    if kind != "ridge_extremity_cam":
+        return world20
+    if shrink is None:
+        shrink = float(data["shrink"]) if "shrink" in data.files else 0.08
+    w = np.asarray(world20, float)
+    if len(w) != len(mix20) or len(w) != len(ft20):
+        return world20
+    body = _center_body(w[:, BODY])
+    mix_b = _center_body(np.asarray(mix20, float)[:, BODY])
+    ft_b = _center_body(np.asarray(ft20, float)[:, BODY])
+    X = np.concatenate(
+        [
+            body.reshape(len(w), -1),
+            mix_b.reshape(len(w), -1),
+            ft_b.reshape(len(w), -1),
+        ],
+        axis=1,
+    )
+    ci = int(cam_index)
+    coef = np.asarray(data[f"cam{ci}_coef"], float)
+    intercept = np.asarray(data[f"cam{ci}_intercept"], float)
+    if X.shape[1] != coef.shape[1]:
+        return world20
+    resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
+    if smooth_sigma and float(smooth_sigma) > 0:
+        from scipy.ndimage import gaussian_filter1d
+
+        resid = gaussian_filter1d(resid, float(smooth_sigma), axis=0)
+    resid = resid * float(shrink)
+    out = w.copy()
+    hip = w[:, [12, 16]].mean(1, keepdims=True)
+    ext_i = (
+        tuple(int(x) for x in np.asarray(data["ext_body_i"]).ravel())
+        if "ext_body_i" in data.files
+        else _EXT_BODY_I
+    )
+    for bi in ext_i:
+        j = BODY[int(bi)]
+        out[:, j] = body[:, int(bi)] + resid[:, int(bi)] + hip[:, 0]
     out[:, 0] = out[:, [12, 16]].mean(1)
     return out
