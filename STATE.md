@@ -37,9 +37,9 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T09:42:50Z |
+| Updated (UTC) | 2026-12-19T09:45:30Z |
 | Branch | `goal/wp09-integration` |
-| HEAD | `d3d2f107c67230a03447eb81ef5200f9b97794f3` |
+| HEAD | `eee5fb013056ff261561b30cbb425c77b3bebdc1` |
 | PR | Coordinator: merge integration; open #9–#16 |
 | Working tree | WP09 catalog index integrity (393 unique rows) |
 
@@ -73,7 +73,7 @@ WP09: push catalog index integrity
 - [x] Local CI parity: unittest + starter regression
 - [x] WP09: remote CI green (runs 50469461423, 50469461390) — **before** index audit
 - [x] WP09: rebuild `library/index.json` (393/393); `catalog_integrity` + CI test
-- [ ] WP09: push + CI after index fix
+- [x] WP09: push `eee5fb0` + CI MotionLib run **50472190119** green
 - [ ] WP10: 100STYLE remaining ingest
 
 ## Quality matrix
@@ -115,6 +115,7 @@ Verify CI on goal/wp09-integration
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T09:45:30Z | pushed `eee5fb0`; CI 50472190119 success |
 | 2026-12-19T09:42:50Z | WP09 index 393/393; test_catalog_index_integrity |
 | 2026-12-19T09:21:54Z | heartbeat: kneesho 53.80 FAIL; T2 wrist retrain running; vpwri rejected |
 | 2026-12-19T09:15:30Z | CI green: MotionLib 50469461423 + validate-motion 50469461390 |
