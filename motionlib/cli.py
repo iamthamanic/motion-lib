@@ -286,6 +286,32 @@ def run():
             "warnings": report.warnings,
             "errors": report.errors,
         }
+    def _slim_import_summary(summary: dict) -> dict:
+        """Drop bulky per-file result payloads; keep counts for finalize + audit."""
+        out = {"schema": summary.get("schema"), "sources": {}, "totals": summary.get("totals")}
+        for name, block in (summary.get("sources") or {}).items():
+            if not isinstance(block, dict):
+                out["sources"][name] = block
+                continue
+            slim_block = {k: v for k, v in block.items() if k != "items"}
+            slim_items = []
+            for row in block.get("items") or []:
+                if not isinstance(row, dict):
+                    continue
+                entry = {k: row[k] for k in ("status", "id", "sha256", "error") if k in row}
+                res = row.get("result") or {}
+                if isinstance(res, dict):
+                    entry["clips_identified"] = res.get("clips_identified")
+                    entry["processed_ids"] = [
+                        p.get("id") for p in (res.get("processed") or []) if p.get("id")
+                    ]
+                    entry["duplicates_count"] = len(res.get("duplicates") or [])
+                    entry["tech_failed_count"] = len(res.get("tech_failed") or [])
+                slim_items.append(entry)
+            slim_block["items"] = slim_items
+            out["sources"][name] = slim_block
+        return out
+
     if cmd == "import-source":
         from .batch_ingest import run_all, run_source, write_summary
 
@@ -315,7 +341,7 @@ def run():
                     )
                 },
             }
-        write_summary(summary, args.report)
+        write_summary(_slim_import_summary(summary), args.report)
         summary["report_path"] = str(args.report)
         return summary
     if cmd == "dedup-scan":

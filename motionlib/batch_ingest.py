@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -124,17 +125,9 @@ def run_source(
             "result": result,
         }
 
-    results = []
-    if workers <= 1:
-        for item in items:
-            results.append(handle(item))
-    else:
-        with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = {ex.submit(handle, it): it for it in items}
-            for fut in as_completed(futs):
-                results.append(fut.result())
+    state_lock = threading.Lock()
 
-    for row in results:
+    def record_row(row: dict[str, Any]) -> None:
         report.items.append(row)
         st = row.get("status")
         if st == "ok":
@@ -159,8 +152,17 @@ def run_source(
             state.setdefault("failed", {})[row.get("id", "?")] = row.get("error") or st
         elif st == "dry_run":
             report.notes.append(f"dry_run {row['id']}")
+        with state_lock:
+            _save_state(state_file, state)
 
-    _save_state(state_file, state)
+    if workers <= 1:
+        for item in items:
+            record_row(handle(item))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(handle, it): it for it in items}
+            for fut in as_completed(futs):
+                record_row(fut.result())
     out = {
         **report.to_dict(),
         "secrets_needed": _secrets_needed(source),

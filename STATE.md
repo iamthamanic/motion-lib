@@ -4,7 +4,7 @@
 
 ## Native Goal
 
-**Motion-Lib Production Readiness & Integration (WP09–WP14)**
+**Final Production Release 99%** (interrupts prior WP10 session)
 
 | Field | Value |
 |---|---|
@@ -37,15 +37,15 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T10:00:00Z |
-| Branch | `goal/wp10-complete` |
-| HEAD | `a6e9076` |
+| Updated (UTC) | 2026-12-19T12:58:00Z |
+| Branch | `goal/wp10-complete` (`goal/release-candidate-99` — not on origin yet) |
+| HEAD | *(WIP push pending)* |
 | Worktree | `/tmp/motion-lib-wp10` |
 | WP09 base | `origin/goal/wp09-integration` @ `eee5fb0` |
 
 ## Current task
 
-**WP10 IN PROGRESS** — rebase onto WP09 index fix; finish CMU + 100STYLE ingest → finalize → dedup → catalog build. **No WP08 mono work.**
+**WP10 / P2** — finish all autonomous sources on `/tmp/motion-lib-wp10`. **P0:** `real_benchmark` killed; no mono tuning. **100STYLE** resumed w/ 809 checksum checkpoints + incremental `_ingest_state` saves.
 
 ## WP10 (complete motion library)
 
@@ -55,8 +55,8 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | Catalog | **449** assets; index **449/449** unique rows; orphans **0** (rebuilt, no 872-row regression) |
 | ACCAD | **304** discovered → **113** processed (batch done); finalize partial |
 | Quaternius UAL1 | **6** processed (**40** dupes); UAL2 **SKIPPED** |
-| 100STYLE | **~1620** BVH; import **running** (staging **~306+**, resume via ingest) |
-| CMU | **2548** BVH manifest; **queued** after 100STYLE batch |
+| 100STYLE | **1620** BVH; **~809** checksums recovered; import **resumed** (3 workers); staging **~1815** |
+| CMU | **2548** manifest; **120** checksums recovered; after 100STYLE finalize |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 
 ## Coordinator interrupt (WP08 mono)
