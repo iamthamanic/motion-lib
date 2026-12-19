@@ -40,8 +40,15 @@ def apply_pose2sim_residual(
     vp20: np.ndarray | None = None,
     weights_path: Path | None = None,
     shrink: float | None = None,
+    shrink_xy: float | None = None,
+    shrink_z: float | None = None,
 ) -> np.ndarray:
-    """Apply shrink × residual on BODY joints; other joints unchanged."""
+    """Apply residual on BODY joints; optional anisotropic XY/Z shrink.
+
+    When ``shrink_xy`` / ``shrink_z`` are set (or present in the NPZ), they
+    scale the residual axes independently. Otherwise a single ``shrink`` is
+    applied to all axes (legacy).
+    """
     if weights_path is not None:
         path = Path(weights_path)
     elif _DEFAULT_MLP.exists():
@@ -53,6 +60,10 @@ def apply_pose2sim_residual(
     data = np.load(path)
     if shrink is None:
         shrink = float(data["shrink"]) if "shrink" in data.files else 0.15
+    if shrink_xy is None and "shrink_xy" in data.files:
+        shrink_xy = float(data["shrink_xy"])
+    if shrink_z is None and "shrink_z" in data.files:
+        shrink_z = float(data["shrink_z"])
     w = np.asarray(world20, float)
     body = w[:, BODY]
     centered = _center_body(body)
@@ -73,11 +84,20 @@ def apply_pose2sim_residual(
     if X.shape[1] != n_in:
         return world20
     if kind == "mlp":
-        resid = _mlp_forward(X, data).reshape(-1, 12, 3) * float(shrink)
+        resid = _mlp_forward(X, data).reshape(-1, 12, 3)
     else:
         coef = np.asarray(data["coef"], float)
         intercept = np.asarray(data["intercept"], float)
-        resid = (X @ coef.T + intercept).reshape(-1, 12, 3) * float(shrink)
+        resid = (X @ coef.T + intercept).reshape(-1, 12, 3)
+    if shrink_xy is not None or shrink_z is not None:
+        sxy = float(shrink if shrink_xy is None else shrink_xy)
+        sz = float(shrink if shrink_z is None else shrink_z)
+        resid = resid.copy()
+        resid[..., 0] *= sxy
+        resid[..., 1] *= sxy
+        resid[..., 2] *= sz
+    else:
+        resid = resid * float(shrink)
     out = w.copy()
     hip = w[:, [12, 16]].mean(1, keepdims=True)
     for i, j in enumerate(BODY):

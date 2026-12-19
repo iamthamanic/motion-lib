@@ -543,6 +543,15 @@ def analyze(src, features, progress):
                                 shrink = float(
                                     features.get("pose2sim_residual_shrink", 0.18)
                                 )
+                                # Anisotropic shrink (proxy 2026-12-19: sxy=0.25, sz=0.30).
+                                shrink_xy = features.get("pose2sim_residual_shrink_xy")
+                                shrink_z = features.get("pose2sim_residual_shrink_z")
+                                if shrink_xy is None:
+                                    shrink_xy = 0.25
+                                if shrink_z is None:
+                                    shrink_z = 0.30
+                                shrink_xy = float(shrink_xy)
+                                shrink_z = float(shrink_z)
                                 mix_pts = next(
                                     (
                                         placed[i]
@@ -564,8 +573,12 @@ def analyze(src, features, progress):
                                     mix20=mix_pts,
                                     vp20=vp_pts,
                                     shrink=shrink,
+                                    shrink_xy=shrink_xy,
+                                    shrink_z=shrink_z,
                                 )
                                 frames[0]["pose2sim_residual_shrink"] = shrink
+                                frames[0]["pose2sim_residual_shrink_xy"] = shrink_xy
+                                frames[0]["pose2sim_residual_shrink_z"] = shrink_z
                         if features.get("motionbert_tt_refine", False):
                             # Optional free test-time refine vs 2D (no GT).
                             # Measured 2026-12-18: MAG+TT default regresses mono
