@@ -49,7 +49,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
 | Synth spatial MPJPE | 6.60 mm | ≤10 | PASS |
-| Real mono (default) | 65.14 mm | ≤50 | FAIL |
+| Real mono (default) | 64.16 mm | ≤50 | FAIL |
 | Real multicam | 21.27 mm | ≤25 | PASS |
 | Hand contact (g02cd) | 0.019 mm | ≤2 | PASS |
 | Penetration (g02cd) | 0.446 mm | ≤1 | PASS |
@@ -59,7 +59,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 
 | Metric | Before | After | Notes |
 |---|---:|---:|---|
-| Real mono | 171.78 → … → 65.56 mm | **65.14 mm** | + PCA α=0.7 + wrist/ankle retune with postpca |
+| Real mono | 171.78 → … → 65.14 mm | **64.16 mm** | + pose2sim residual shrink 0.15 |
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
