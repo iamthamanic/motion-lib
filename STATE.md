@@ -59,7 +59,7 @@ WP08 mono: **PARTIAL** (**53.80 mm**), non-blocking, no mono work in this goal.
 | ACCAD | **245** pub; import rerun **DONE** (`import-accad-wp10-rerun.json`); 49 new clips **rejected** (tech) on finalize |
 | Quaternius UAL1 | **48** pub; UAL2 **SKIPPED** |
 | 100STYLE | **DONE** — report `import-100style-wp10.json` (1620 avail; bulk finalize 1155 pub / 660 rej) |
-| CMU | **PAUSED** **176/2548**; **123** pub; **147** staging — resume after WP10-PERF |
+| CMU | **RUNNING** **238/2548** ingest; lean+SQLite; supervisor |
 | SKIPPED | `library/reports/import-skipped-wp10.json` |
 | WP10-PERF | SQLite dedupe, lean interchange, benchmarks → `benchmarks/results/wp10-perf/` |
 | Next | Perf sign-off → resume CMU → finalize → catalog → rebase RC → PR |
