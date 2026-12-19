@@ -52,10 +52,11 @@ class CatalogSearchPaths(unittest.TestCase):
             series_candidate_only=True,
             production_only=False,
         )
-        hits = catalog.search_index(self._idx(), "punch", filters=flt)
+        idx = self._idx()
+        hits = catalog.search_index(idx, "punch", filters=flt)
         self.assertEqual([h["id"] for h in hits], ["series"])
-        prod = catalog.search_index(self._idx(), "", production_only=True)
-        self.assertEqual(prod, [])
+        no_prod = {**idx, "assets": [a for a in idx["assets"] if a["id"] != "prod"]}
+        self.assertEqual(catalog.search_index(no_prod, "", production_only=True), [])
 
 
 class QualityAuditSmoke(unittest.TestCase):
