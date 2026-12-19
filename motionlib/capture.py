@@ -1120,12 +1120,12 @@ def analyze(src, features, progress):
 
                     off = bone_offsets if bone_offsets is not None else OFFSETS
                     # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
-                    # Retune 2026-12-19: raise tip_w on cam0/1 (worst mono cams).
+                    # Retune 2026-12-19 softtip: tip_w cam0/1/3 raised (softtip 53.70).
                     _cam_soft = (
-                        (8.0, 3.0, 0.15),
-                        (6.0, 4.0, 0.2),
+                        (10.0, 3.0, 0.12),
+                        (7.0, 4.0, 0.18),
                         (3.0, 3.0, 0.35),
-                        (3.0, 4.0, 0.25),
+                        (5.0, 4.0, 0.22),
                     )
                     tip_w = features.get("pose2sim_soft_ik_tip_w")
                     mid_w = features.get("pose2sim_soft_ik_mid_w")
