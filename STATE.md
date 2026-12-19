@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T01:12:14Z |
+| Updated (UTC) | 2026-12-19T01:15:29Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `3933af423202e8769624bee81353a780aff0a44f` |
+| HEAD | `882731416ad98da33be19fc66679784907155603` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | WIP mono: MotionAGFormer download + multi-lifter sweep |
 
 ## Current task
 
-mono 86.44 FAIL plateau
+mono 84.99 FAIL best
 ## Progress
 
 - [x] smoothσ2 full bench **95.39 mm** FAIL
@@ -26,14 +26,14 @@ mono 86.44 FAIL plateau
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **86.44 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **84.99 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-rich.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-mlp.json`.
 
 ## Test results
 
@@ -50,11 +50,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-rich.json`.
 **Real mono ≤50:** 92.42 mm full (VP+ankle); free PA~66–80. Do not loosen.
 ## Next step
 
-continue free search
+continue below 85 toward 50
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T01:15:29Z | MLP residual full: mono 84.99 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:12:14Z | rich014 full 86.44 flat vs prior; MLP residual sweep |
 | 2026-12-19T01:08:44Z | rich residual full: mono 86.44 FAIL multicam 21.27 PASS |
 | 2026-12-19T01:03:25Z | full bench α10/0.175: mono 88.04 FAIL multicam 21.27 PASS |
