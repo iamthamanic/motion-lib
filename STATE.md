@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T21:26:37Z |
+| Updated (UTC) | 2026-12-19T21:31:23Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-magwri24 rejected; wz2b2 FULL
+wz2b2 rejected; midw520 FULL; tests
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -48,7 +48,7 @@ magwri24 rejected; wz2b2 FULL
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.62 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.44 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -77,6 +77,7 @@ next free mono tip method
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T21:31:23Z | magwri26 53.437 best FAIL; mid 5.20 probe; multicam 21.27 |
 | 2026-12-19T21:26:37Z | magwri26 53.437 best; wz2 (0.14,0,0,0.09) |
 | 2026-12-19T21:22:08Z | magwri26 53.437 FAIL (new best); probe 0.24/0.06 |
 | 2026-12-19T21:12:10Z | midw525 53.438 best; mag wrist 0.26/0.07 |
