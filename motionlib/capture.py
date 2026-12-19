@@ -1324,6 +1324,28 @@ def analyze(src, features, progress):
                                     ankle_alpha=a,
                                 )
                                 frames[0]["pose2sim_ankle_mag_blend"] = True
+                        if features.get("pose2sim_wrist_mag_blend", True):
+                            from .pose2sim_residual import apply_limb_dir_blend
+
+                            _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
+                            _wm = features.get("pose2sim_wrist_mag_blend_cam")
+                            if _wm is None:
+                                _wm = (0.20, 0.0, 0.0, 0.05)
+                            aw = 0.0
+                            if cam_index is not None and 0 <= int(cam_index) < len(_wm):
+                                aw = float(_wm[int(cam_index)])
+                            if (
+                                aw > 0
+                                and _srcw is not None
+                                and len(_srcw) == len(cur)
+                            ):
+                                cur = apply_limb_dir_blend(
+                                    cur,
+                                    _srcw,
+                                    wrist_alpha=aw,
+                                    ankle_alpha=0.0,
+                                )
+                                frames[0]["pose2sim_wrist_mag_blend"] = True
                         # Extra MixSTE elbow + VP/MixSTE wrist limb_dir after MAG ankles.
                         # Offline 2026-12-19 magank FK: elb(0.3,0,0,0.15)+vpw(0.15,0.2,0,0.1)
                         # +mw(0,0,0.05,0.2) → proxy ~52.37 mm (thresholds unchanged).
