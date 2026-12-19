@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T02:54:58Z |
+| Updated (UTC) | 2026-12-19T03:01:10Z |
 | Branch | `feature/motion-library-bootstrap` |
-| HEAD | `4ed59f2ecb8a423fd5bf6a6c0cfdba9c3ceb63b9` |
+| HEAD | `88c3328eb1102a79a1d01364b3042487bc10d63a` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | MLP256 full bench done; next: per-joint / Trial_1 residual |
 
 ## Current task
 
-PCA 71.81 held; attack next 20mm
+mono 69.00 PCA+offsets; chase ≤50
 ## Progress
 
 - [x] Cam PCA prior (T2-tuned k=3 a=0.8) wired
@@ -24,14 +24,14 @@ PCA 71.81 held; attack next 20mm
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **71.81 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **69.00 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-pca.json`.
+Evidence: `benchmarks/results/real-benchmark-2026-12-19-pcaoff.json`.
 
 ## Test results
 
@@ -48,11 +48,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-pca.json`.
 **Real mono ≤50:** 80.87 mm honest. Do not loosen.
 ## Next step
 
-resolve-aware PCA / soft IK / limb subspaces
+limb PCA / soft IK / more free data
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-19T03:01:10Z | pcaoff full: mono 69.00 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T02:54:58Z | PCA full: mono 71.81 FAIL multicam 21.27 PASS (new best) |
 | 2026-12-19T02:52:18Z | real_benchmark PCA PID 48073 running; proxy ~64.2 |
 | 2026-12-19T02:52:01Z | WIP: Trial_2 cam PCA prior wired; proxy ~64.2 mm; starting full bench |
