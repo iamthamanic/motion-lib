@@ -1,0 +1,48 @@
+"""Unit tests for Pose2Sim Trial residual corrector (Trial_2-only MLP / cam heads)."""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from motionlib.pose2sim_residual import BODY, apply_pose2sim_residual, _DEFAULT_MLP
+
+
+class Pose2SimResidual(unittest.TestCase):
+    def test_weights_present(self):
+        self.assertTrue(_DEFAULT_MLP.exists(), msg=str(_DEFAULT_MLP))
+
+    def test_identity_shape_and_finite(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        mix = world + np.random.randn(t, 20, 3) * 0.01
+        vp = world + np.random.randn(t, 20, 3) * 0.01
+        out = apply_pose2sim_residual(world, mix20=mix, vp20=vp, cam_index=0)
+        self.assertEqual(out.shape, world.shape)
+        self.assertTrue(np.isfinite(out).all())
+        # Non-BODY joints unchanged
+        other = [i for i in range(20) if i not in BODY]
+        np.testing.assert_allclose(out[:, other], world[:, other])
+
+    def test_cam_heads_differ(self):
+        t = 8
+        world = np.random.randn(t, 20, 3).astype(float) * 0.05
+        mix = world.copy()
+        vp = world.copy()
+        a = apply_pose2sim_residual(world, mix20=mix, vp20=vp, cam_index=0)
+        b = apply_pose2sim_residual(world, mix20=mix, vp20=vp, cam_index=1)
+        # Cam heads should not be identical on random input
+        self.assertGreater(float(np.abs(a - b).mean()), 0.0)
+
+    def test_missing_weights_passthrough(self):
+        world = np.random.randn(4, 20, 3)
+        out = apply_pose2sim_residual(
+            world, weights_path=Path("/nonexistent/residual.npz")
+        )
+        np.testing.assert_array_equal(out, world)
+
+
+if __name__ == "__main__":
+    unittest.main()

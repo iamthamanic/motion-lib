@@ -652,4 +652,29 @@ def analyze(src, features, progress):
     else:
         bone_offsets = None
         q = solve(pts)
+    # Optional post-FK BODY residual (Trial_2-only; shrink≈0.05). Re-solve.
+    if features.get("pose2sim_postfk_residual", True) and not features.get("planar"):
+        with contextlib.suppress(Exception):
+            from .pose2sim_residual import apply_postfk_residual
+            from .rig import OFFSETS, fk
+
+            cam_raw = features.get("pose2sim_residual_cam")
+            cam_index = int(cam_raw) if cam_raw is not None else None
+            off = bone_offsets if bone_offsets is not None else OFFSETS
+            fk_pts = fk(root, q, off)
+            corrected = apply_postfk_residual(
+                fk_pts,
+                cam_index=cam_index,
+                shrink=features.get("pose2sim_postfk_shrink"),
+            )
+            if not np.allclose(corrected, fk_pts):
+                root = corrected[:, 0].copy()
+                root[:, [0, 2]] -= root[0, [0, 2]]
+                if root[0, 1] < 0.5:
+                    root[:, 1] += 0.93 - root[0, 1]
+                if bone_offsets is not None:
+                    q = solve(corrected, bone_offsets)
+                else:
+                    q = solve(corrected)
+                frames[0]["pose2sim_postfk_residual"] = True
     return root, q, out_fps, frames, bone_offsets

@@ -1,8 +1,9 @@
 """Optional Pose2Sim Trial residual corrector (cross-sequence, free data).
 
-Trained offline on Demo_Batch Trial_1+Trial_2 (no SinglePerson GT). Supports
-Ridge (legacy), global MLP, and per-camera MLP heads when the QCA camera index
-is known (same Calib.qca as Pose2Sim SinglePerson). Thresholds unchanged.
+Trained offline on Demo_Batch Trial_2 only (Trial_1≡SinglePerson eval — purged).
+Supports Ridge (legacy), global MLP, and per-camera MLP heads when the QCA
+camera index is known (same Calib.qca as Pose2Sim SinglePerson). Also optional
+post-FK BODY residual. Thresholds unchanged.
 """
 
 from __future__ import annotations
@@ -13,6 +14,9 @@ import numpy as np
 
 BODY = [5, 9, 6, 10, 7, 11, 12, 16, 13, 17, 14, 18]
 _DEFAULT_MLP = Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_mlp.npz"
+_DEFAULT_POSTFK = (
+    Path(__file__).resolve().parent / "data" / "pose2sim_trial2_postfk_mlp.npz"
+)
 _DEFAULT_RIDGE = (
     Path(__file__).resolve().parent / "data" / "pose2sim_trial2_residual_ridge.npz"
 )
@@ -118,6 +122,47 @@ def apply_pose2sim_residual(
     else:
         resid = resid * float(shrink)
 
+    out = w.copy()
+    hip = w[:, [12, 16]].mean(1, keepdims=True)
+    for i, j in enumerate(BODY):
+        out[:, j] = centered[:, i] + resid[:, i] + hip[:, 0]
+    return out
+
+
+def apply_postfk_residual(
+    world20: np.ndarray,
+    *,
+    cam_index: int | None = None,
+    shrink: float | None = None,
+    weights_path: Path | None = None,
+) -> np.ndarray:
+    """Light BODY residual after FK (Trial_2-only; default shrink≈0.05)."""
+    path = Path(weights_path) if weights_path else _DEFAULT_POSTFK
+    if not path.exists():
+        return world20
+    data = np.load(path)
+    if shrink is None:
+        if (
+            cam_index is not None
+            and "cam_shrink" in data.files
+            and 0 <= int(cam_index) < len(data["cam_shrink"])
+        ):
+            shrink = float(data["cam_shrink"][int(cam_index)])
+        else:
+            shrink = float(data["shrink"]) if "shrink" in data.files else 0.05
+    w = np.asarray(world20, float)
+    body = w[:, BODY]
+    centered = _center_body(body)
+    X = centered.reshape(len(w), -1)
+    if cam_index is None or not (0 <= int(cam_index) < int(data["n_cams"])):
+        return world20
+    prefix = f"cam{int(cam_index)}_"
+    n_layers = int(data["n_layers"])
+    n_in = int(np.asarray(data[f"{prefix}coef_0"]).shape[0])
+    if X.shape[1] != n_in:
+        return world20
+    resid = _mlp_forward_named(X, data, prefix, n_layers).reshape(-1, 12, 3)
+    resid = resid * float(shrink)
     out = w.copy()
     hip = w[:, [12, 16]].mean(1, keepdims=True)
     for i, j in enumerate(BODY):
