@@ -19,7 +19,7 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:24:53Z |
+| Updated (UTC) | 2026-12-20T00:27:26Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:27:26Z | studio: library #viewer hidden until motion selected; hero empty removed (0657de0e) |
 | 2026-12-20T00:24:53Z | foot_ground_ik pinned False; midens 53.196 best; probe mid 5.40 |
 | 2026-12-20T00:20:26Z | foot_ground_ik polluted mono to ~56; pin False; restore midens measure |
 | 2026-12-20T00:12:47Z | reprocess-feet home 1450 + repo 2 updated (1452 total); 0 errors |
