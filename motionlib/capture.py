@@ -520,10 +520,10 @@ def analyze(src, features, progress):
                             has_ft = any("motionbert_ft_h36m" in n for n in used_names)
                             # Per-cam ens (offline 2026-12-19 softikcam): proxy ~55.14.
                             _cam_ens = (
-                                (0.04, 0.68, 0.05),  # mp, ft, mix_f
+                                (0.04, 0.70, 0.05),  # mp, ft, mix_f
                                 (0.15, 0.10, 0.08),
                                 (0.22, 0.10, 0.25),
-                                (0.15, 0.50, 0.05),
+                                (0.15, 0.52, 0.05),
                             )
                             _def_mp = (
                                 0.18 if has_ft else (0.30 if has_vp else 0.35)
@@ -1193,7 +1193,7 @@ def analyze(src, features, progress):
                     # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
                     # Retune 2026-12-19 softtip FULL 53.70 (softtip2 10/7/3/5 rejected 53.79).
                     _cam_soft = (
-                        (8.0, 5.40, 0.15),
+                        (8.0, 5.30, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
                         (3.0, 4.0, 0.25),
