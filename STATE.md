@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T14:37:50Z |
+| Updated (UTC) | 2026-12-20T14:42:29Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-mag308 REJECT; kz355 FULL on mag302
+kz355 NEW BEST 53.11965; climb 0.348/0.130
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -53,7 +53,7 @@ G6 closed: LIBRARY_READY_PASS (catalog/Studio/agent/honesty evidenced); mono FAI
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-mag302.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
+Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-kz355.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
 
 ## Test results
 
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T14:42:29Z | knee Z 0.355 + mag302; FAIL ~3.12 left; multi 21.27 |
 | 2026-12-20T14:37:50Z | restore mag 0.302; knee Z 0.355/0.125; best 53.120 FAIL; multi 21.27 |
 | 2026-12-20T14:33:15Z | mag 0.308 micro; best 53.120 FAIL; multi 21.27 |
 | 2026-12-20T14:28:46Z | mag wrist 0.302; FAIL ~3.12 left; multi 21.27 |

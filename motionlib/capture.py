@@ -1347,7 +1347,7 @@ def analyze(src, features, progress):
 
                             _kz = features.get("pose2sim_knee_z_amplify_cam")
                             if _kz is None:
-                                _kz = (0.355, -0.20, 0.05, 0.125)
+                                _kz = (0.348, -0.20, 0.05, 0.130)
                             cur = apply_knee_z_amplify(
                                 cur,
                                 cam_alphas=tuple(_kz),
