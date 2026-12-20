@@ -115,7 +115,7 @@ Regression claim on tip lineage: **79 OK** (3 skipped) historically; re-verify a
 
 | ID | Action | Notes |
 |---|---|---|
-| **P2.1** | Continue mono ≤50 research on separate track | Does **not** block library catalog readiness; WP08 stays PARTIAL until PASS |
+| **P2.1** | Continue mono ≤50 research on separate track | ✅ **DONE (G5 research)** — `docs/MONO_IMPROVEMENT_RESEARCH.md`; gap ~3.13 mm documented; thresholds unchanged; WP08 stays PARTIAL until measured ≤50 |
 | **P2.2** | Katulu **visual** human sign-off | `PENDING_VISUAL_APPROVAL`; technical render already exists |
 | **P2.3** | Optional Ollama Cloud tagging | SKIPPED without key; rule-based tags remain |
 | **P2.4** | CoreML convert | SKIPPED (converter API gone) |
@@ -244,6 +244,18 @@ Agent runbook verification: `docs/CATALOG_AGENT.md` / `WP11` CLI search defaults
 
 Mono research only (P2.1) — does **not** block library-purpose readiness; keep thresholds; Mixamo/Meshy SKIPPED.
 
+**G5 completed (UTC 2026-12-20T12:08Z):** Research-only package. Documented hunt-best mono **53.127 mm FAIL** (`real-benchmark-2026-12-20-kn80.json`) vs WP08 pin **53.80 mm**; ranked in-repo levers (temporal/tip EMA, backends, calibration, foot IK off for bench, multicam≠mono); explicit anti-patterns (no threshold loosen); future experiments listed. Artifact: `docs/MONO_IMPROVEMENT_RESEARCH.md`. Studio banner remains honest FAIL; library path ≠ recognition approved.
+
+### Then G6 (Abschluss-Audit — library purpose)
+
+Verify Goal **library-purpose** complete without claiming recognition PASS:
+
+1. Catalog schema `/2`, count ≈3716, quality distribution honest; starter 9/9; agent runbook + CLI `--dev` default.
+2. Studio :8877 QA still green on full catalog; mono banner **FAIL** (53.127 or newer measured).
+3. Thresholds in `acceptance.py` unchanged; Mixamo/Meshy SKIPPED; WP08 `evaluate_video_recognition` → **PARTIAL**.
+4. `STATE.md` + readiness docs agree: library ready ≠ video-recognition approved; mono research pointer → `MONO_IMPROVEMENT_RESEARCH.md`.
+5. No force-push `main`; PR #9 / CI smoke as documented.
+
 ---
 
 ## 6. Traceability
@@ -257,3 +269,4 @@ Mono research only (P2.1) — does **not** block library-purpose readiness; keep
 | Studio | `docs/STUDIO_LIBRARY.md` |
 | Persistence | `docs/GIT_PERSISTENCE.md` |
 | Mono evidence | `benchmarks/results/real-benchmark-2026-12-20-kn80.json` |
+| Mono research (G5) | `docs/MONO_IMPROVEMENT_RESEARCH.md` |

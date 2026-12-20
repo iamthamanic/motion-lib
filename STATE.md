@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:06:57Z |
+| Updated (UTC) | 2026-12-20T12:08:14Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | G4 done; catalog v2/3716; agent runbook [`docs/AGENT_RUNBOOK.md`](docs/AGENT_RUNBOOK.md) |
+| Working tree | G5 done; mono research [`docs/MONO_IMPROVEMENT_RESEARCH.md`](docs/MONO_IMPROVEMENT_RESEARCH.md); library ≠ recognition |
 
 ## Current task
 
-G4 Agent-Bedienung DONE
+G5 Mono research DONE
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -36,11 +36,11 @@ G4 Agent-Bedienung DONE
 | Library + StoryPipe | Unblocked (`motionlib/video_recognition.py`) |
 | Secured defaults | knee/sho Zamp **off** (opt-in); wrist/ankle/elbow on |
 | Independent smokes | `wp08-independent-videos.json` (wave, NTU, OpenPose) |
-| Doc | `docs/WP08_VIDEO_RECOGNITION.md` |
+| Doc | `docs/WP08_VIDEO_RECOGNITION.md`; hunt research `docs/MONO_IMPROVEMENT_RESEARCH.md` |
 
 ## Progress
 
-G4 closed: agent paths verified + search default fix + runbook
+G5 closed: mono research doc only; does not block library readiness
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -53,7 +53,7 @@ G4 closed: agent paths verified + search default fix + runbook
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also `kneesho.json` ≈53.80).
+Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-kn80.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
 
 ## Test results
 
@@ -63,17 +63,18 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 
 ## Errors
 
-None blocking G4. Catalog parity + agent runbook closed; WP08 mono still FAIL.
+None blocking library Goal. G5 research closed; WP08 mono still FAIL (PARTIAL); no threshold change.
 ## Blockers
 
-Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; PRODUCTION_READY=0 until visual_approved
+Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; WP08 PARTIAL
 ## Next step
 
-G5 mono research only (P2.1; does not block library readiness)
+G6 Abschluss-Audit (library purpose; recognition stays PARTIAL)
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:08:14Z | G5: MONO_IMPROVEMENT_RESEARCH.md; mono 53.127 FAIL documented; thresholds unchanged |
 | 2026-12-20T12:06:57Z | G4: CLI default=TECHNICALLY_VALIDATED; --production empty OK; AGENT_RUNBOOK.md; starter 9/9; python -m motionlib |
 | 2026-12-20T12:05:34Z | disable tip_ema; soft_ik_iters 48; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:03:00Z | G3: /items ~3688 deduped; index-first list; DE quality labels; mono banner 53.127 FAIL; thumbs/export/search/filters OK; no auto-select |
