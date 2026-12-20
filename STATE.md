@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:00:46Z |
+| Updated (UTC) | 2026-12-20T12:03:00Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-wz220 REJECT; tipema FULL on kn80
+G3 Studio UX QA + mono banner DONE
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ wz220 REJECT; tipema FULL on kn80
 
 ## Progress
 
-G2 complete: P0.1–P0.3 closed; P0.4–P0.5 → G3
+G3 P0.4–P0.5 closed; next G4 agent runbook
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -66,14 +66,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 None blocking G1. Feature tip behind main on library catalog; ahead on Studio UX + mono hunt.
 ## Blockers
 
-Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; Studio may need ./studio restart after catalog merge
+Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; local ~/.motionlib/library still slows warm /items ~2s
 ## Next step
 
-G3 Studio QA checklist on full catalog + honest mono banner (P0.4–P0.5)
+G4 agent runbook: CATALOG_AGENT search defaults + starter regression + CI
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:03:00Z | G3: /items ~3688 deduped; index-first list; DE quality labels; mono banner 53.127 FAIL; thumbs/export/search/filters OK; no auto-select |
 | 2026-12-20T12:00:46Z | restore z2; tip_ema True sigma 0.85; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:55:54Z | restore bone 1.10; wrist Zamp2 0.20/0.12; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:53:00Z | G2: merged origin/main eaf7f381; catalog 126/v1 → 3716/v2 (3498 VALIDATED / 194 PENDING / 24 FAIL); unittest 139 OK 3 skip; Studio :8877 restart recommended (./studio) |

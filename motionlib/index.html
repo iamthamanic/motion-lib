@@ -344,6 +344,23 @@
     main.studio-library-detail aside {
       border-right: 1px solid var(--line);
     }
+    .recognition-banner {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, #c45c26 45%, transparent);
+      background: color-mix(in srgb, #c45c26 12%, var(--panel, #1c1714));
+      color: var(--ink, #f3ebe3);
+      font: 500 12px/1.45 var(--font-sans, system-ui, sans-serif);
+    }
+    .recognition-banner strong {
+      font-weight: 700;
+      color: #f0a060;
+    }
+    .recognition-banner .muted {
+      opacity: 0.82;
+      font-weight: 400;
+    }
     .library-browse-lead {
       display: none;
     }
@@ -1283,6 +1300,19 @@
       <progress hidden id="progress" max="1"></progress>
       </div>
       <div id="aside-library" role="tabpanel" aria-labelledby="tab-library">
+      <p
+        id="recognition-banner"
+        class="recognition-banner"
+        role="status"
+        aria-live="polite"
+      >
+        Video-Erkennung: Mono
+        <strong>53.127&nbsp;mm FAIL</strong>
+        (Ziel ≤50) — Bibliothek nutzbar; WP08 nicht freigegeben.
+        <span class="muted"
+          >Synth/Multicam PASS · Mixamo/Meshy SKIPPED · Schwellen unverändert.</span
+        >
+      </p>
       <p class="library-browse-lead">
         Bewegungen suchen, filtern und auswählen — die Vorschau erscheint rechts,
         sobald ein Eintrag aktiv ist.
@@ -2151,7 +2181,7 @@
         s.textContent = [
           formatImported(i.imported_at),
           (i.duration_s ?? i.frames / i.fps).toFixed(1) + " s",
-          i.quality_status,
+          qualityStatusLabel(i.quality_status),
         ]
           .filter(Boolean)
           .join(" · ");
@@ -2190,18 +2220,25 @@
       scheduleListReload();
     };
     const url = (k) => "/items/" + m.id + "/" + k;
+    const QUALITY_STATUS_LABELS = {
+      TECHNICALLY_VALIDATED: "Technisch validiert",
+      PENDING_VISUAL_APPROVAL: "Visuelle Freigabe ausstehend",
+      SERIES_CANDIDATE: "Serien-Kandidat",
+      PRODUCTION_READY: "Produktionsbereit",
+      FAIL: "Fehlgeschlagen",
+      needs_review: "Manuelle Prüfung empfohlen",
+      contact_review: "Kontakt prüfen (Fuß/Boden)",
+    };
+    function qualityStatusLabel(status) {
+      const raw = (status || "").trim();
+      if (!raw) return "";
+      return QUALITY_STATUS_LABELS[raw] || QUALITY_STATUS_LABELS[raw.toUpperCase()] || raw;
+    }
     function buildQualityLines(motion) {
       const q = motion.quality || {};
       const lines = [];
       const qstat = q.status || "needs_review";
-      lines.push(
-        "Qualität: " +
-          (qstat === "contact_review"
-            ? "Kontakt prüfen (Fuß/Boden)"
-            : qstat === "needs_review"
-              ? "Manuelle Prüfung empfohlen"
-              : qstat),
-      );
+      lines.push("Qualität: " + qualityStatusLabel(qstat));
       if (motion.source?.foot_ground_ik) {
         const fg = motion.source.foot_ground_ik;
         lines.push(
@@ -2252,10 +2289,18 @@
       const q = motion.quality || {};
       if (
         qstat === "contact_review" ||
+        qstat === "FAIL" ||
+        qstat === "needs_review" ||
         (q.max_contact_float_m ?? q.max_foot_float_m ?? 0) > 0.05
       )
         el.classList.add("warn");
-      else if (motion.source?.foot_ground_ik) el.classList.add("okish");
+      else if (
+        qstat === "TECHNICALLY_VALIDATED" ||
+        qstat === "SERIES_CANDIDATE" ||
+        qstat === "PRODUCTION_READY" ||
+        motion.source?.foot_ground_ik
+      )
+        el.classList.add("okish");
     }
     function renderMotionFiles(host, motion) {
       host.replaceChildren();
@@ -2614,7 +2659,7 @@
         for (const q of o.quality_statuses || []) {
           const opt = document.createElement("option");
           opt.value = q;
-          opt.textContent = q;
+          opt.textContent = qualityStatusLabel(q);
           qual.append(opt);
         }
         const pool = $("filter-tag-pool");

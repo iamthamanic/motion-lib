@@ -23,7 +23,6 @@ _MOTION_ONLY_SOURCE_KINDS = frozenset({"bvh", "cmu", "mocap", "skeleton"})
 
 from .core import read
 from .library_paths import (
-    catalog_assets_dir,
     catalog_index_path,
     local_library,
     manifest_paths_newest_first,
@@ -162,6 +161,26 @@ SEARCH_FIELDS: list[dict[str, str]] = [
     {"id": "duration", "label": "Dauer"},
     {"id": "typ", "label": "Typ / Humanoid"},
 ]
+
+# Studio / filter labels — keep raw status values for filtering.
+QUALITY_STATUS_LABELS: dict[str, str] = {
+    "TECHNICALLY_VALIDATED": "Technisch validiert",
+    "PENDING_VISUAL_APPROVAL": "Visuelle Freigabe ausstehend",
+    "SERIES_CANDIDATE": "Serien-Kandidat",
+    "PRODUCTION_READY": "Produktionsbereit",
+    "FAIL": "Fehlgeschlagen",
+    "needs_review": "Manuelle Prüfung empfohlen",
+    "contact_review": "Kontakt prüfen (Fuß/Boden)",
+}
+
+_catalog_rows_cache: tuple[float, list[dict[str, Any]]] | None = None
+
+
+def quality_status_label(status: str) -> str:
+    raw = (status or "").strip()
+    if not raw:
+        return ""
+    return QUALITY_STATUS_LABELS.get(raw) or QUALITY_STATUS_LABELS.get(raw.upper()) or raw
 
 
 def is_cryptic_title(title: str) -> bool:
@@ -329,7 +348,7 @@ def library_tags_for_row(row: dict[str, Any]) -> list[dict[str, str]]:
     if row.get("source_kind") and str(row["source_kind"]).lower() not in ("unknown", ""):
         add("source", str(row["source_kind"]))
     if row.get("quality_status"):
-        add("quality", str(row["quality_status"]))
+        add("quality", quality_status_label(str(row["quality_status"])))
     if row.get("category"):
         add("category", str(row["category"]))
     if row.get("motion_kind"):
@@ -795,65 +814,116 @@ def slim_row(row: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _files_map_from_asset(a: dict[str, Any]) -> dict[str, bool]:
+    raw = a.get("files")
+    if isinstance(raw, dict):
+        return {str(k): True for k in raw}
+    if isinstance(raw, list):
+        return {str(n): True for n in raw if n}
+    return {}
+
+
+def _row_from_catalog_asset(a: dict[str, Any]) -> dict[str, Any]:
+    """Fast Studio list row from index.json only (no per-asset manifest I/O)."""
+    mid = str(a.get("id") or "")
+    tags = list(a.get("tags") or [])
+    fps = float(a.get("fps") or 24)
+    frames = int(a.get("frames") or 0)
+    files = _files_map_from_asset(a)
+    title = (a.get("description") or mid)[:100]
+    mv = a.get("model_versions") or {}
+    source_kind = str(mv.get("engine") or a.get("category") or "catalog")
+    category = a.get("category")
+    if category and str(category).casefold() in {"cmu", "bvh", "mocap"}:
+        source_kind = str(category).casefold()
+    prov = a.get("provenance") if isinstance(a.get("provenance"), dict) else {}
+    dataset = str(prov.get("dataset") or category or "").casefold()
+    source: dict[str, Any] = {"kind": source_kind}
+    if dataset:
+        source["dataset"] = dataset
+    regions = list(a.get("body_regions") or []) or body_regions(tags)
+    duration_s = a.get("duration_s")
+    if duration_s is None:
+        duration_s = round(frames / max(fps, 1e-6), 3)
+    pseudo = {
+        "id": mid,
+        "title": title,
+        "tags": tags,
+        "fps": fps,
+        "frames": frames,
+        "quality": {"status": a.get("quality_status")},
+        "source": source,
+        "mode": mv.get("mode"),
+        "category": category,
+        "action_class": a.get("action_class"),
+        "files": files,
+    }
+    row = dict(pseudo)
+    row["display_title"] = display_title(pseudo)
+    row["body_regions"] = regions
+    row["quality_status"] = a.get("quality_status") or "needs_review"
+    row["source_kind"] = source_kind
+    row["duration_s"] = duration_s
+    row["action_class"] = a.get("action_class")
+    row["semantic_description"] = None
+    row["imported_at"] = str(prov.get("imported_at") or a.get("imported_at") or "")
+    row["source_original_id"] = prov.get("original_id") or a.get("source_original_id")
+    row["source_sha256"] = prov.get("checksum") or a.get("source_sha256")
+    row["duplicate_key"] = duplicate_key(row, display=row["display_title"])
+    row["humanoid"] = "humanoid" in tags or (mv.get("mode") or "").lower() in (
+        "humanoid",
+        "body",
+        "full",
+    )
+    row["library_origin"] = "catalog"
+    thumbs = thumb_urls_for(mid, None, files)
+    previews = a.get("previews") if isinstance(a.get("previews"), dict) else {}
+    if previews.get("preview_mp4") and not thumbs["thumb_video"]:
+        thumbs = {
+            "thumb_poster": thumbs["thumb_poster"] or f"/items/{mid}/preview.jpg",
+            "thumb_video": f"/items/{mid}/preview.mp4",
+        }
+    elif previews.get("preview_mp4") is False and not thumbs["thumb_poster"]:
+        # Index knows there is no mp4; still allow stills listed in files.
+        pass
+    row["thumb_poster"] = thumbs["thumb_poster"]
+    row["thumb_video"] = thumbs["thumb_video"]
+    ov = original_video_for(mid, None, files, source)
+    row.update(ov)
+    row["motion_kind"] = motion_kind_for_row(row)
+    row["library_tags"] = library_tags_for_row(row)
+    return row
+
+
 def _catalog_index_rows() -> list[dict[str, Any]]:
+    """Build list rows from ``library/index.json`` (cached by mtime).
+
+    Detail views still use ``enrich_manifest`` via ``get_item_row``. Listing must
+    stay index-first so a 3k+ catalog does not block Studio on every refresh.
+    """
+    global _catalog_rows_cache
     idx_path = catalog_index_path()
     if not idx_path.is_file():
         return []
     try:
+        mtime = idx_path.stat().st_mtime
+    except OSError:
+        return []
+    if _catalog_rows_cache is not None and _catalog_rows_cache[0] == mtime:
+        return _catalog_rows_cache[1]
+    try:
         idx = json.loads(idx_path.read_text(encoding="utf8"))
     except (OSError, json.JSONDecodeError):
         return []
-    assets_dir = catalog_assets_dir()
     rows: list[dict[str, Any]] = []
     for a in idx.get("assets") or []:
-        mid = a.get("id")
-        if not mid:
+        if not a.get("id"):
             continue
-        mpath = assets_dir / mid / "manifest.json"
-        if mpath.is_file():
-            try:
-                rows.append(enrich_manifest(mpath))
-                continue
-            except (OSError, ValueError, KeyError):
-                pass
-        fps = float(a.get("fps") or 24)
-        frames = int(a.get("frames") or 0)
-        tags = list(a.get("tags") or [])
-        title = (a.get("description") or mid)[:100]
-        pseudo = {
-            "id": mid,
-            "title": title,
-            "tags": tags,
-            "fps": fps,
-            "frames": frames,
-            "quality": {"status": a.get("quality_status")},
-            "source": {"kind": (a.get("model_versions") or {}).get("engine") or "catalog"},
-            "mode": (a.get("model_versions") or {}).get("mode"),
-            "category": a.get("category"),
-        }
-        row = dict(pseudo)
-        row["display_title"] = display_title(pseudo)
-        row["body_regions"] = body_regions(tags)
-        row["quality_status"] = a.get("quality_status") or "needs_review"
-        row["source_kind"] = str((a.get("model_versions") or {}).get("engine") or "catalog")
-        row["duration_s"] = a.get("duration_s") or round(frames / max(fps, 1e-6), 3)
-        row["action_class"] = None
-        row["semantic_description"] = None
-        row["imported_at"] = ""
-        row["duplicate_key"] = duplicate_key(pseudo, display=row["display_title"])
-        row["humanoid"] = "humanoid" in tags
-        row["library_origin"] = "catalog"
-        mpath_full = assets_dir / mid
-        thumbs = thumb_urls_for(
-            mid,
-            mpath_full if mpath_full.is_dir() else None,
-            read(mpath).get("files") if mpath.is_file() else None,
-        )
-        row["thumb_poster"] = thumbs["thumb_poster"]
-        row["thumb_video"] = thumbs["thumb_video"]
-        row["library_tags"] = library_tags_for_row(row)
-        row["motion_kind"] = motion_kind_for_row(row)
-        rows.append(row)
+        try:
+            rows.append(_row_from_catalog_asset(a))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    _catalog_rows_cache = (mtime, rows)
     return rows
 
 

@@ -98,8 +98,8 @@ Regression claim on tip lineage: **79 OK** (3 skipped) historically; re-verify a
 | **P0.1** | **Katalog-Parität** — bring `main`’s `library/index.json` (v2, 3716) + asset tree (or sparse/git strategy) onto the integration branch without discarding Studio commits | Feature tip only has 126 `needs_review` CMU rows; agents/Studio cannot claim production catalog | ✅ **DONE (G2)** Index schema `motionlib.library.index/2`; count **3716**; quality 3498/194/24 matches main; Studio UX preserved |
 | **P0.2** | Port **catalog v2 code** from `main`: `catalog_enrich.py`, `catalog_integrity.py`, `catalog_quality.py`, `starter_catalog.py`, `github_catalog.py`, and v2 `catalog.py` | Tip still emits schema `/1` | ✅ **DONE (G2)** modules present; SCHEMA `/2` |
 | **P0.3** | Restore **agent docs + starter**: `docs/CATALOG_AGENT.md`, `docs/WP11_AGENT_USABILITY.md`, `docs/WP07_STARTER.md`, `library/starter-catalog.json` | Agent runbook + starter regression are part of library DoD | ✅ **DONE (G2)** docs + starter present; starter regression verify in G3 if needed |
-| **P0.4** | **Honest mono status** in Studio/docs/STATE — surface FAIL 53.127 mm; never imply PRODUCTION video recognition | Prevent false “perfekt” claims | `PRODUCTION_READINESS` + Studio copy + agent docs agree; thresholds unchanged |
-| **P0.5** | Studio QA against **merged catalog** — browse, filter modal, dedupe, preview.jpg/mp4, search synonyms, no auto-select on refresh | UX exists but was verified on thin/sandbox catalog | Checklist in §4 green on :8877 with catalog-root = repo `library/` |
+| **P0.4** | **Honest mono status** in Studio/docs/STATE — surface FAIL 53.127 mm; never imply PRODUCTION video recognition | Prevent false “perfekt” claims | ✅ **DONE (G3)** Studio `recognition-banner`: Mono **53.127 mm FAIL**; Synth/Multicam PASS; Mixamo/Meshy SKIPPED; thresholds unchanged |
+| **P0.5** | Studio QA against **merged catalog** — browse, filter modal, dedupe, preview.jpg/mp4, search synonyms, no auto-select on refresh | UX exists but was verified on thin/sandbox catalog | ✅ **DONE (G3)** :8877 QA on v2/3716 — see STATE; index-first `/items` + DE quality labels |
 
 ### P1 — strong library polish (after P0)
 
@@ -231,6 +231,12 @@ python scripts/update_state.py \
 ### Then G3 (preview)
 
 Studio QA checklist on full catalog + honest mono banner (P0.4–P0.5).
+
+**G3 completed (UTC 2026-12-20T12:01Z):** Studio restarted on :8877; `/items` ≈3688 deduped rows (repo 3716 ∪ local sandbox); DE/EN search OK; filters (Bewegungsart/Region/Qualität/dates) OK; thumbs/export links OK; no auto-select emptying center; quality labels for `TECHNICALLY_VALIDATED` / `PENDING_VISUAL_APPROVAL` / `needs_review` / `contact_review` / `FAIL`; mono banner honest FAIL 53.127 mm. Perf fix: catalog list rows from index.json (mtime cache), not per-manifest enrich.
+
+### Then G4 (next)
+
+Agent runbook verification: `docs/CATALOG_AGENT.md` / `WP11` CLI search defaults (`production_only` vs TECHNICALLY_VALIDATED), starter-catalog regression, CI integrity gates on integration branch (P1.1 + acceptance §4 items 2–3, 6).
 
 ---
 
