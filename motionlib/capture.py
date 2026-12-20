@@ -1281,7 +1281,7 @@ def analyze(src, features, progress):
                         if features.get("pose2sim_wrist_z_amplify", True):
                             _zamp = features.get("pose2sim_wrist_z_amplify_cam")
                             if _zamp is None:
-                                _zamp = (0.14, 0.0, 0.15, 0.15)
+                                _zamp = (0.10, 0.0, 0.15, 0.15)
                             cur = apply_wrist_z_amplify(
                                 cur,
                                 alpha=float(
