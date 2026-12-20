@@ -168,6 +168,7 @@ if __name__ == "__main__":
                 "pose2sim_ankle_z_amplify2": True,
                 "pose2sim_wrist_z_amplify2": True,
                 "pose2sim_tip_ema": False,
+                "foot_ground_ik": False,
             }
             if mode == "fast":
                 feats["fast"] = True

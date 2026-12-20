@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:12:47Z |
+| Updated (UTC) | 2026-12-20T00:20:26Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-Foot-ground reprocess complete (post 39d76f0f)
+CRITICAL: disable foot_ground_ik in real_benchmark; re-verify midens
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:20:26Z | foot_ground_ik polluted mono to ~56; pin False; restore midens measure |
 | 2026-12-20T00:12:47Z | reprocess-feet home 1450 + repo 2 updated (1452 total); 0 errors |
 | 2026-12-20T00:11:13Z | midens 53.196 best; tip 8.5 broke all cams; restored |
 | 2026-12-20T00:07:41Z | Quality foot_ground_ik on; docs/FOOT_GROUND_IK.md; cam sample benchmark |
