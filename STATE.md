@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T08:31:00Z |
+| Updated (UTC) | 2026-12-20T08:37:10Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-mid545 stall killed; tip820 FULL mid540 stack
+re-download Pose2Sim cams after truncate; tip820 retry
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T08:37:10Z | cache videos corrupted during stall; restored SHA256; best mid540 53.171; tip_w 8.2 pending |
 | 2026-12-20T08:31:00Z | restore mid 5.40 tip_w 8.2; best 53.171 FAIL; multi 21.27 |
 | 2026-12-20T08:09:17Z | restore mid 5.40 tip_w 8.2; best 53.171 FAIL; multi 21.27 |
 | 2026-12-20T05:38:08Z | best mid540 53.171 FAIL; soft mid 5.45 retry; multi 21.27 |
