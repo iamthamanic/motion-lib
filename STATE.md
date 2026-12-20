@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T13:47:54Z |
+| Updated (UTC) | 2026-12-20T13:51:50Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-wz055 env verified; wz06175 FULL
+wz06175 REJECT; tiprest2 FULL on wz055
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T13:51:50Z | restore wrist Z; tip_restore_iters 2; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:47:54Z | wrist Z 0.06/0.175; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:43:43Z | restore bench env after deletion; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:42:43Z | venv was deleted mid-session; recreated; best 53.121 FAIL; multi 21.27 |
