@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:03:00Z |
+| Updated (UTC) | 2026-12-20T12:05:34Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-G3 Studio UX QA + mono banner DONE
+tipema REJECT; sik48 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ G4 agent runbook: CATALOG_AGENT search defaults + starter regression + CI
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:05:34Z | disable tip_ema; soft_ik_iters 48; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:03:00Z | G3: /items ~3688 deduped; index-first list; DE quality labels; mono banner 53.127 FAIL; thumbs/export/search/filters OK; no auto-select |
 | 2026-12-20T12:00:46Z | restore z2; tip_ema True sigma 0.85; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:55:54Z | restore bone 1.10; wrist Zamp2 0.20/0.12; best 53.127 FAIL; multi 21.27 |
