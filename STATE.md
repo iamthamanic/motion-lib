@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:56:00Z |
+| Updated (UTC) | 2026-12-20T01:56:24Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipau55 REJECT; mid540 FULL on tipau48
+mid540 NEW BEST 53.17113; climb mid 5.55
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -41,12 +41,13 @@ tipau55 REJECT; mid540 FULL on tipau48
 ## Progress
 
 Library browse: flat layout, thumb/hover, tag chips, GET preview.jpg
+Studio filter modal: Bewegungsart/Region/Qualität 3-spaltig; Datum mit Mint-Kalender-Icon
 ## Quality matrix
 
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.174 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.171 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -75,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:56:24Z | soft mid cam0 5.40; tipau48+tipaf105+mag29; FAIL ~3.17 left; multi 21.27 |
 | 2026-12-20T01:53:08Z | fix: /items/filter-options route order; verified :8877 German titles |
 | 2026-12-20T01:52:40Z | studio: library filter modal, German sentence titles, entry modal, list/card toggle; verified :8877 |
 | 2026-12-20T01:51:48Z | restore au 0.48/0.40; soft mid cam0 5.40; best 53.174 FAIL; multi 21.27 |

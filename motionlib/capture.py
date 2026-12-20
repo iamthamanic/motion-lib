@@ -1193,7 +1193,7 @@ def analyze(src, features, progress):
                     # Per-cam soft-IK (offline 2026-12-19) → proxy ~55.84 mm.
                     # Retune 2026-12-19 softtip FULL 53.70 (softtip2 10/7/3/5 rejected 53.79).
                     _cam_soft = (
-                        (8.0, 5.40, 0.15),
+                        (8.0, 5.55, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
                         (3.0, 4.0, 0.25),
