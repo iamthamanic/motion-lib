@@ -967,7 +967,7 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (1.12, 0.45, 0.75, 1.12)
+                    _bone = (1.10, 0.45, 0.75, 1.10)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
@@ -1108,7 +1108,7 @@ def analyze(src, features, progress):
 
                 af = features.get("pose2sim_tip_forearm_alpha")
                 if af is None:
-                    _cam_af = (0.75, 0.50, 0.50, 0.65)
+                    _cam_af = (0.78, 0.50, 0.50, 0.68)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_af):
                         af = _cam_af[int(cam_index)]
                     else:

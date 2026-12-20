@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:33:35Z |
+| Updated (UTC) | 2026-12-20T00:37:55Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ensft70 rejected; bone112 FULL
+bone112 rejected; tipaf78 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:37:55Z | midens 53.196 best; forearm 0.78/0.68 |
 | 2026-12-20T00:33:35Z | midens 53.196 best FAIL vs ≤50; bone 1.12; foot IK off; multi 21.27 |
 | 2026-12-20T00:33:12Z | studio: library browse centered card layout (86a41ed1); verified :8877 |
 | 2026-12-20T00:29:22Z | midens 53.196 best; FT 0.70/0.52; foot IK off |
