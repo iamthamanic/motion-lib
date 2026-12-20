@@ -21,34 +21,41 @@ Report: `library/reports/wp11-quality-audit.json`
 
 ## Agent search paths
 
-### Development (`TECHNICALLY_VALIDATED`)
+### Development (`TECHNICALLY_VALIDATED`) — CLI default
 
 ```bash
-motionlib catalog search "walk" --dev --region lower_body --max-intensity 2
+motionlib catalog search "walk" --region lower_body --max-intensity 2
 # equivalent:
-motionlib catalog search "walk" --all --quality TECHNICALLY_VALIDATED --region lower_body
+motionlib catalog search "walk" --dev --region lower_body --max-intensity 2
+motionlib catalog search "walk" --quality TECHNICALLY_VALIDATED --region lower_body
 ```
 
-Python:
+Python (API still defaults `production_only=True` — set filters explicitly for dev):
 
 ```python
+from pathlib import Path
 from motionlib.catalog import CatalogFilter, load_index, search_index
 idx = load_index(Path("library/index.json"))
 hits = search_index(
     idx,
     "wave",
-    filters=CatalogFilter(quality_status=["TECHNICALLY_VALIDATED"], body_regions=["hands"]),
+    filters=CatalogFilter(
+        quality_status=["TECHNICALLY_VALIDATED"],
+        body_regions=["hands"],
+        production_only=False,
+    ),
 )
 ```
 
 ### Series production (`PRODUCTION_READY` only)
 
 ```bash
-motionlib catalog search "gesture"   # default: production_only
+motionlib catalog search "gesture" --production
 motionlib catalog stats
 ```
 
-When `PRODUCTION_READY` count is **0**, production search correctly returns empty — do not downgrade gates.
+When `PRODUCTION_READY` count is **0**, `--production` correctly returns empty — do not downgrade gates.  
+CLI **without** `--production` uses the development path so agents see `TECHNICALLY_VALIDATED` assets (see [`AGENT_RUNBOOK.md`](AGENT_RUNBOOK.md)).
 
 ## Index integrity
 

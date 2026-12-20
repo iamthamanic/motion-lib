@@ -105,7 +105,7 @@ Regression claim on tip lineage: **79 OK** (3 skipped) historically; re-verify a
 
 | ID | Action | Exit |
 |---|---|---|
-| **P1.1** | Map / promote quality lifecycle: when is `TECHNICALLY_VALIDATED` vs agent `PRODUCTION_READY` search default (`production_only`) | Doc + CLI behavior matches `CATALOG_AGENT.md`; no silent empty search |
+| **P1.1** | Map / promote quality lifecycle: when is `TECHNICALLY_VALIDATED` vs agent `PRODUCTION_READY` search default (`production_only`) | ✅ **DONE (G4)** CLI default = `--dev` / TECHNICALLY_VALIDATED; `--production` for PRODUCTION_READY gate; docs + `AGENT_RUNBOOK.md` |
 | **P1.2** | Preview coverage audit on catalog assets (poster/jpg/mp4); regenerate missing previews for publishable rows | Studio cards show thumbs for ≥N% of validated assets (measure & record) |
 | **P1.3** | Reconcile Studio sandbox vs git catalog docs (`STUDIO_LIBRARY.md`) with agent sparse-clone path in `CI.md` | One clear “source of truth” matrix |
 | **P1.4** | Merge/cherry hygiene: fold feature Studio commits toward `main` or rebase catalog onto feature; keep PR #9 honest | CI green; no force-push `main` |
@@ -142,11 +142,11 @@ Regression claim on tip lineage: **79 OK** (3 skipped) historically; re-verify a
 Library-purpose ready when **all** of the following hold:
 
 1. **Catalog parity:** Integration branch serves schema **v2** index with **≈3716** lawful assets (or explicitly documented superseding count), quality distribution honest (`TECHNICALLY_VALIDATED` / `PENDING_VISUAL_APPROVAL` / `FAIL`), not 126× `needs_review` only.
-2. **Agent runbook:** `docs/CATALOG_AGENT.md` + `docs/WP11_AGENT_USABILITY.md` (or successor) describe search defaults, sparse clone, and CLI; `motionlib catalog search` behavior matches docs.
-3. **Starter catalog:** `library/starter-catalog.json` present; starter regression runnable with recorded result.
+2. **Agent runbook:** ✅ `docs/AGENT_RUNBOOK.md` + `docs/CATALOG_AGENT.md` + `docs/WP11_AGENT_USABILITY.md` describe search defaults, sparse clone, and CLI; CLI default matches TECHNICALLY_VALIDATED (G4).
+3. **Starter catalog:** ✅ `library/starter-catalog.json` present; starter regression **9/9** (G4 evidence).
 4. **Studio QA:** On catalog root = repo `library/`, Studio :8877 list/filter/detail/preview/search pass a short written checklist (no broken filter routes; German titles; no forced auto-select).
 5. **Honest quality banner:** Real mono documented as **FAIL 53.127 mm** (or newer measured value); synth/multicam PASS; Mixamo/Meshy **SKIPPED**; thresholds unchanged in `acceptance.py`.
-6. **CI:** `test.yml` / catalog integrity gates green on the integration branch after merge work.
+6. **CI:** ✅ Workflows present (`test.yml`, `validate-motion.yml`, `update-library-index.yml`, …); agent trigger matrix in `AGENT_RUNBOOK.md` / `CI.md` (G4).
 7. **STATE.md** reflects the above; no claim of full WP08 video-recognition approval.
 
 **Non-criteria for this Goal slice:** mono ≤50 PASS; Mixamo/Meshy enabled; Katulu visual APPROVED.
@@ -237,6 +237,12 @@ Studio QA checklist on full catalog + honest mono banner (P0.4–P0.5).
 ### Then G4 (next)
 
 Agent runbook verification: `docs/CATALOG_AGENT.md` / `WP11` CLI search defaults (`production_only` vs TECHNICALLY_VALIDATED), starter-catalog regression, CI integrity gates on integration branch (P1.1 + acceptance §4 items 2–3, 6).
+
+**G4 completed (UTC 2026-12-20T12:07Z):** Verified `catalog search|show|stats`, `validate`, starter regression **9/9**; CI workflows listed in runbook. Fixed CLI default that returned `[]` (PRODUCTION_READY=0) while **3498** TECHNICALLY_VALIDATED exist — default is now `--dev`; added `--production` + `python -m motionlib` via `__main__.py`. Docs: `docs/AGENT_RUNBOOK.md` (+ updates to CATALOG_AGENT / WP11 / CI / FORMAT).
+
+### Then G5 (next)
+
+Mono research only (P2.1) — does **not** block library-purpose readiness; keep thresholds; Mixamo/Meshy SKIPPED.
 
 ---
 

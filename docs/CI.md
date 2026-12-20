@@ -41,11 +41,14 @@ curl -fsSL https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library
 # Single asset file
 curl -fsSL https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/assets/<id>/motion.json
 
-# CLI against a checkout or sparse tree
-motionlib catalog search winken
+# CLI against a checkout or sparse tree (default search = TECHNICALLY_VALIDATED)
+motionlib catalog search winken --limit 5
+motionlib catalog search winken --production   # PRODUCTION_READY only (may be empty)
 motionlib catalog show 00000000000a
 motionlib validate <id>   # against MOTIONLIB_HOME library
 ```
+
+Agent copy-paste runbook: [AGENT_RUNBOOK.md](AGENT_RUNBOOK.md).
 
 Sparse clone example:
 

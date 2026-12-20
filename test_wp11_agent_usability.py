@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -83,6 +85,51 @@ class LiveIndexAfterWp11(unittest.TestCase):
         idx = catalog.load_index(Path("library/index.json"))
         counts = quality_status_counts(idx)
         self.assertEqual(sum(counts.values()), idx["count"])
+
+    def test_cli_default_search_is_dev_not_empty(self):
+        """G4: bare catalog search must not hide TECHNICALLY_VALIDATED assets."""
+        idx = catalog.load_index(Path("library/index.json"))
+        counts = quality_status_counts(idx)
+        if counts.get(TECHNICALLY_VALIDATED, 0) < 1:
+            self.skipTest("no TECHNICALLY_VALIDATED rows")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "motionlib",
+                "catalog",
+                "search",
+                "walk",
+                "--limit",
+                "3",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        hits = json.loads(proc.stdout)
+        self.assertGreater(len(hits), 0)
+        self.assertTrue(
+            all(h.get("quality_status") == TECHNICALLY_VALIDATED for h in hits)
+        )
+        prod = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "motionlib",
+                "catalog",
+                "search",
+                "walk",
+                "--production",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(prod.returncode, 0, prod.stderr)
+        if counts.get(PRODUCTION_READY, 0) == 0:
+            self.assertEqual(json.loads(prod.stdout), [])
 
 
 if __name__ == "__main__":

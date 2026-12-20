@@ -46,12 +46,17 @@ def run():
     a.add_argument(
         "--all",
         action="store_true",
-        help="Include non-production assets (default: production_ready only)",
+        help="Include all qualities (FAIL/PENDING/VALIDATED); default is --dev",
     )
     a.add_argument(
         "--dev",
         action="store_true",
-        help="Development path: TECHNICALLY_VALIDATED only (engine/IK/regression refs)",
+        help="Development path: TECHNICALLY_VALIDATED only (default when no quality flag)",
+    )
+    a.add_argument(
+        "--production",
+        action="store_true",
+        help="Series production path: PRODUCTION_READY only (empty until visual_approved)",
     )
     a.add_argument(
         "--series",
@@ -301,13 +306,28 @@ def run():
                     flt_kwargs["loopable"] = True
                 if args.mirrorable:
                     flt_kwargs["mirrorable"] = True
-            production_only = not getattr(args, "all", False)
-            if getattr(args, "dev", False):
+            # Agent-usable default: TECHNICALLY_VALIDATED (--dev). Explicit
+            # --production keeps the PRODUCTION_READY gate (often empty).
+            # Python API search_index(..., production_only=True) is unchanged.
+            use_all = getattr(args, "all", False)
+            use_dev = getattr(args, "dev", False)
+            use_series = getattr(args, "series", False)
+            use_production = getattr(args, "production", False)
+            has_quality = bool(flt_kwargs.get("quality_status"))
+            production_only = False
+            if use_production and not (use_all or use_dev or use_series or has_quality):
+                production_only = True
+            elif use_all:
+                production_only = False
+            elif use_dev or (
+                not use_series and not use_production and not has_quality
+            ):
+                # Default CLI path and explicit --dev
                 production_only = False
                 flt_kwargs.setdefault("quality_status", [])
                 if "TECHNICALLY_VALIDATED" not in flt_kwargs["quality_status"]:
                     flt_kwargs["quality_status"].append("TECHNICALLY_VALIDATED")
-            if getattr(args, "series", False):
+            if use_series:
                 production_only = False
                 flt_kwargs.setdefault("quality_status", [])
                 if "SERIES_CANDIDATE" not in flt_kwargs["quality_status"]:

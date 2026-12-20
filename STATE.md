@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:05:34Z |
+| Updated (UTC) | 2026-12-20T12:06:57Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | G1 plan done; catalog gap 126 vs main 3716 |
+| Working tree | G4 done; catalog v2/3716; agent runbook [`docs/AGENT_RUNBOOK.md`](docs/AGENT_RUNBOOK.md) |
 
 ## Current task
 
-tipema REJECT; sik48 FULL on kn80
+G4 Agent-Bedienung DONE
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ tipema REJECT; sik48 FULL on kn80
 
 ## Progress
 
-G3 P0.4–P0.5 closed; next G4 agent runbook
+G4 closed: agent paths verified + search default fix + runbook
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -63,17 +63,18 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 
 ## Errors
 
-None blocking G1. Feature tip behind main on library catalog; ahead on Studio UX + mono hunt.
+None blocking G4. Catalog parity + agent runbook closed; WP08 mono still FAIL.
 ## Blockers
 
-Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; local ~/.motionlib/library still slows warm /items ~2s
+Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; PRODUCTION_READY=0 until visual_approved
 ## Next step
 
-G4 agent runbook: CATALOG_AGENT search defaults + starter regression + CI
+G5 mono research only (P2.1; does not block library readiness)
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:06:57Z | G4: CLI default=TECHNICALLY_VALIDATED; --production empty OK; AGENT_RUNBOOK.md; starter 9/9; python -m motionlib |
 | 2026-12-20T12:05:34Z | disable tip_ema; soft_ik_iters 48; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:03:00Z | G3: /items ~3688 deduped; index-first list; DE quality labels; mono banner 53.127 FAIL; thumbs/export/search/filters OK; no auto-select |
 | 2026-12-20T12:00:46Z | restore z2; tip_ema True sigma 0.85; best 53.127 FAIL; multi 21.27 |
