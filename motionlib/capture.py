@@ -967,7 +967,7 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (1.18, 0.45, 0.75, 1.18)
+                    _bone = (1.10, 0.45, 0.75, 1.10)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
@@ -1297,7 +1297,7 @@ def analyze(src, features, progress):
                                 _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
                                 if _z2 is None:
                                     # cam0 had 0 wrist Zamp; second pass for cam0/3
-                                    _z2 = (0.12, 0.0, 0.0, 0.08)
+                                    _z2 = (0.20, 0.0, 0.0, 0.12)
                                 cur = apply_wrist_z_amplify(
                                     cur,
                                     alpha=float(
