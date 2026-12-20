@@ -105,6 +105,12 @@ def run():
     a.add_argument("--report", type=Path, default=Path("library/reports/import-latest.json"))
     a = sub.add_parser("dedup-scan")
     a.add_argument("root", type=Path, nargs="?", default=Path("library"))
+    rep = sub.add_parser("reprocess-feet")
+    rep.add_argument("--library", type=Path, default=HOME / "library")
+    rep.add_argument("--id")
+    rep.add_argument("--dry-run", action="store_true")
+    rep.add_argument("--limit", type=int)
+    rep.add_argument("--report", type=Path)
     a = sub.add_parser("license-gate")
     a.add_argument("license")
     a = sub.add_parser("models")
@@ -230,6 +236,20 @@ def run():
         from .dedup import scan_library
 
         return scan_library(args.root)
+    if cmd == "reprocess-feet":
+        from .reprocess_foot import reprocess_item, reprocess_library
+
+        if args.id:
+            return reprocess_item(
+                args.library / args.id,
+                dry_run=args.dry_run,
+            )
+        out = reprocess_library(args.library, dry_run=args.dry_run, limit=args.limit)
+        if args.report:
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf8")
+            out = dict(out, report_path=str(args.report))
+        return out
     if cmd == "license-gate":
         from .license_gate import classify, gate_for_publish, build_provenance
 

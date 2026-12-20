@@ -93,18 +93,75 @@ def contact_3d(
 
 
 def foot_ground_contacts(pts: np.ndarray, fps: float, height_m: float = 0.14) -> list[dict]:
-    """Estimated ground contacts from foot height + low velocity (existing heuristic)."""
+    """Estimated ground contacts from foot/toe height + low horizontal speed."""
     contacts = []
-    for j in [15, 19]:
-        near = (pts[:, j, 1] < height_m) & (
-            np.linalg.norm(np.gradient(pts[:, j], axis=0), axis=1) * fps < 0.24
-        )
+    # (joint name for mask, foot idx, toe idx)
+    for joint, foot, toe in (("LeftFoot", 14, 15), ("RightFoot", 18, 19)):
+        y = np.minimum(pts[:, foot, 1], pts[:, toe, 1])
+        xz = pts[:, [foot, toe], :][:, :, [0, 2]]
+        speed = np.linalg.norm(np.gradient(xz, axis=0), axis=2).max(axis=1) * fps
+        # Mono video ingest is noisy; allow moderate skate before declaring swing phase.
+        near = (y < height_m) & (speed < max(0.28, 0.85 / max(fps / 24.0, 0.5)))
         contacts.extend(
-            dict(joint=N[j], start=int(a), stop=int(b), type="estimated_ground")
+            dict(joint=joint, foot=N[foot], toe=N[toe], start=int(a), stop=int(b), type="estimated_ground")
             for a, b in np.flatnonzero(np.diff(np.r_[False, near, False])).reshape(-1, 2)
-            if b - a >= 3
+            if b - a >= 2
         )
     return contacts
+
+
+def ground_contact_mask(contacts: list[dict], n_frames: int, joint: str) -> np.ndarray:
+    """Per-frame True when `joint` (LeftFoot / RightFoot) is in an estimated_ground interval."""
+    mask = np.zeros(n_frames, dtype=bool)
+    for c in contacts:
+        if c.get("type") != "estimated_ground" or c.get("joint") != joint:
+            continue
+        mask[int(c["start"]) : int(c["stop"])] = True
+    return mask
+
+
+def summarize_foot_ground(pts: np.ndarray, contacts: list[dict], fps: float) -> dict[str, float]:
+    """Playback honesty metrics after foot/ground correction."""
+    n = len(pts)
+    if n < 2:
+        return dict(
+            foot_contact_frames=0,
+            max_foot_float_m=0.0,
+            foot_skate_m=0.0,
+            ground_contact_ratio=0.0,
+        )
+    foot_idxs = (14, 15, 18, 19)
+    foot_y = pts[:, foot_idxs, 1]
+    max_float = float(np.maximum(0.0, foot_y.max()))
+    max_penetration = float(np.maximum(0.0, -foot_y.min()))
+    max_contact_float = 0.0
+    for joint, foot, toe in (("LeftFoot", 14, 15), ("RightFoot", 18, 19)):
+        mask = ground_contact_mask(contacts, n, joint)
+        if not mask.any():
+            continue
+        hi = np.maximum(pts[mask, foot, 1], pts[mask, toe, 1])
+        max_contact_float = max(max_contact_float, float(np.maximum(0.0, hi.max())))
+    total_contact = 0
+    skate_sum = 0.0
+    skate_n = 0
+    for joint in ("LeftFoot", "RightFoot"):
+        mask = ground_contact_mask(contacts, n, joint)
+        total_contact += int(mask.sum())
+        foot = 14 if joint == "LeftFoot" else 18
+        xz = pts[:, foot, [0, 2]]
+        step = np.linalg.norm(np.diff(xz, axis=0), axis=1)
+        contact_step = mask[1:] & mask[:-1]
+        if contact_step.any():
+            skate_sum += float(step[contact_step].sum())
+            skate_n += int(contact_step.sum())
+    return dict(
+        foot_contact_frames=total_contact,
+        max_foot_float_m=max_float,
+        max_foot_penetration_m=max_penetration,
+        max_contact_float_m=max_contact_float,
+        foot_skate_m=float(skate_sum / max(skate_n, 1)),
+        ground_contact_ratio=float(total_contact / max(2 * n, 1)),
+    )
 
 
 def scan_hand_object_contacts(

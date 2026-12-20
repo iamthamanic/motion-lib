@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:06:50Z |
+| Updated (UTC) | 2026-12-20T00:07:41Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-midens55 rejected; tip85ens FULL
+Foot-ground IK: Studio default, reprocess CLI, viewer honesty
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:07:41Z | Quality foot_ground_ik on; docs/FOOT_GROUND_IK.md; cam sample benchmark |
 | 2026-12-20T00:06:50Z | midens 53.196 best; tip_w 8.5 with ensft5 |
 | 2026-12-20T00:02:32Z | midens 53.196 FAIL (new best); mid 5.50 next |
 | 2026-12-19T23:58:12Z | ensft5 53.197 best; mid 5.30 with FT stack; 79 tests |

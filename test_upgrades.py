@@ -17,7 +17,7 @@ from motionlib.golden import sample
 from motionlib import ik as ik_mod
 from motionlib.hands import FINGER_NAMES, hand_to_world
 from motionlib.modes import MODES, resolve_mode
-from motionlib.rig import fk
+from motionlib.rig import fk, solve
 from motionlib.stabilize import clamp_velocity, count_jumps, stabilize
 from motionlib.tracking import ByteTracker, associate_poses
 
@@ -26,6 +26,8 @@ class Upgrades(unittest.TestCase):
     def test_modes(self):
         self.assertEqual(set(MODES), {"fast", "quality", "production"})
         self.assertTrue(resolve_mode("production").ik_correct)
+        self.assertTrue(resolve_mode("quality").foot_ground_ik)
+        self.assertFalse(resolve_mode("fast").foot_ground_ik)
         self.assertTrue(resolve_mode(None, {"fast": True}).name == "fast")
 
     def test_root_depth_nonzero(self):
@@ -129,6 +131,17 @@ class Upgrades(unittest.TestCase):
 
 
 class IKTests(unittest.TestCase):
+    def test_foot_ground_pipeline(self):
+        from motionlib.contacts import foot_ground_contacts
+        from motionlib.ik import correct_foot_ground
+
+        root, q = sample(48)
+        contacts = foot_ground_contacts(fk(root, q), 24)
+        root2, q2, meta = correct_foot_ground(root, q, contacts, 24, None)
+        self.assertTrue(np.isfinite(root2).all())
+        self.assertEqual(q2.shape, q.shape)
+        self.assertEqual(meta["backend"], "foot_ground_scipy")
+
     def test_ik_frame_moves_hand(self):
         root, q = sample(9)
         pts = fk(root, q)

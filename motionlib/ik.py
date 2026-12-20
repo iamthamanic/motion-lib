@@ -14,6 +14,10 @@ from scipy.spatial.transform import Rotation as R
 
 from .rig import OFFSETS, N, P, fk, solve, unit
 
+LEFT_FOOT, LEFT_TOE = 14, 15
+RIGHT_FOOT, RIGHT_TOE = 18, 19
+FOOT_JOINTS = (LEFT_FOOT, LEFT_TOE, RIGHT_FOOT, RIGHT_TOE)
+
 
 def joint_limit_penalty(q: np.ndarray) -> np.ndarray:
     """Soft limits on local Euler angles (radians) to avoid explosions."""
@@ -136,6 +140,138 @@ def mink_solve_optional(
         pts[t["frame"], t["joint"]] = t["position"]
     q2 = solve(pts)
     return q2, dict(backend="mink_stub_scipy", tasks=len(tasks))
+
+
+def align_skeleton_to_ground(
+    root: np.ndarray,
+    pts: np.ndarray,
+    contacts: list[dict] | None = None,
+    *,
+    percentile: float = 15.0,
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Shift whole clip so typical planted foot height sits on y=0."""
+    from .contacts import ground_contact_mask
+
+    root = np.asarray(root, float).copy()
+    pts = np.asarray(pts, float).copy()
+    per_frame_min = pts[:, FOOT_JOINTS, 1].min(axis=1)
+    n = len(pts)
+    planted = np.zeros(n, dtype=bool)
+    if contacts:
+        for joint in ("LeftFoot", "RightFoot"):
+            planted |= ground_contact_mask(contacts, n, joint)
+    if planted.any():
+        floor = float(np.percentile(per_frame_min[planted], percentile))
+    else:
+        floor = float(np.percentile(per_frame_min, percentile))
+    shift = -floor
+    if abs(shift) > 1e-6:
+        root[:, 1] += shift
+        pts[:, :, 1] += shift
+    return root, pts, shift
+
+
+def _snap_root_y_for_feet(
+    root: np.ndarray,
+    q: np.ndarray,
+    contacts: list[dict],
+    offsets: np.ndarray,
+    *,
+    joint: str,
+    foot: int,
+    toe: int,
+) -> int:
+    from .contacts import ground_contact_mask
+
+    n = len(root)
+    mask = ground_contact_mask(contacts, n, joint)
+    n_snap = 0
+    for t in range(n):
+        if not mask[t]:
+            continue
+        pts_t = fk(root[t : t + 1], q[t : t + 1], offsets)[0]
+        low = float(min(pts_t[foot, 1], pts_t[toe, 1]))
+        if abs(low) > 0.002:
+            root[t, 1] -= low
+            n_snap += 1
+    return n_snap
+
+
+def correct_foot_ground(
+    root: np.ndarray,
+    q: np.ndarray,
+    contacts: list[dict],
+    fps: float,
+    offsets: np.ndarray | None = None,
+    *,
+    skate_damp: float = 0.42,
+    lock_strength: float = 0.92,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    """Ground-align, lock planted feet in contact, damp horizontal skate.
+
+    Safe for monocular video ingest: does not claim metric mono accuracy; improves
+    visual contact and reduces float/skate. Re-fits local rotations via solve().
+    """
+    from .contacts import ground_contact_mask, summarize_foot_ground
+
+    offsets = OFFSETS if offsets is None else np.asarray(offsets, float)
+    root = np.asarray(root, float).copy()
+    q = np.asarray(q, float).copy()
+    pts = fk(root, q, offsets)
+    root, pts, shift = align_skeleton_to_ground(root, pts, contacts)
+    n = len(root)
+    legs = (
+        ("LeftFoot", LEFT_FOOT, LEFT_TOE),
+        ("RightFoot", RIGHT_FOOT, RIGHT_TOE),
+    )
+    anchors: dict[str, np.ndarray] = {}
+    locked_frames = 0
+    for t in range(n):
+        for joint, foot, toe in legs:
+            mask = ground_contact_mask(contacts, n, joint)
+            if not mask[t]:
+                if t > 0 and mask[t - 1]:
+                    anchors.pop(joint, None)
+                continue
+            if joint not in anchors:
+                anchors[joint] = pts[t, foot, [0, 2]].copy()
+            locked_frames += 1
+            anchor = anchors[joint]
+            cur = pts[t, foot, [0, 2]]
+            blend = skate_damp if (t > 0 and mask[t - 1]) else 1.0
+            pts[t, foot, [0, 2]] = (1.0 - blend) * cur + blend * anchor
+            pts[t, foot, 1] *= 1.0 - lock_strength
+            pts[t, toe, 1] = (1.0 - lock_strength) * pts[t, toe, 1] + lock_strength * min(
+                pts[t, toe, 1], pts[t, foot, 1]
+            )
+            delta = pts[t, foot, [0, 2]] - cur
+            pts[t, toe, [0, 2]] = pts[t, toe, [0, 2]] + delta
+
+    pts = enforce_bone_lengths(pts)
+    q_out = solve(pts, offsets)
+    root_snaps = 0
+    for joint, foot, toe in legs:
+        root_snaps += _snap_root_y_for_feet(
+            root, q_out, contacts, offsets, joint=joint, foot=foot, toe=toe
+        )
+    # Fallback: any frame with feet near the floor band (mono clips often miss strict contacts).
+    for t in range(n):
+        pts_t = fk(root[t : t + 1], q_out[t : t + 1], offsets)[0]
+        low = float(min(pts_t[LEFT_FOOT, 1], pts_t[LEFT_TOE, 1], pts_t[RIGHT_FOOT, 1], pts_t[RIGHT_TOE, 1]))
+        if -0.12 <= low <= 0.12:
+            if abs(low) > 0.002:
+                root[t, 1] -= low
+                root_snaps += 1
+    foot_stats = summarize_foot_ground(fk(root, q_out, offsets), contacts, fps)
+    meta = dict(
+        backend="foot_ground_scipy",
+        ground_shift_m=float(shift),
+        foot_locked_frames=int(locked_frames),
+        root_y_snaps=int(root_snaps),
+        skate_damp=float(skate_damp),
+        **foot_stats,
+    )
+    return root, q_out, meta
 
 
 def enforce_bone_lengths(pts: np.ndarray) -> np.ndarray:

@@ -20,6 +20,7 @@ class ModeConfig:
     face: bool = False
     camera: bool = False
     contacts_3d: bool = False
+    foot_ground_ik: bool = False
     ik_correct: bool = False
     retarget_axes: bool = False
     multi_person: bool = False
@@ -41,6 +42,7 @@ class ModeConfig:
             "face": self.face,
             "camera": self.camera,
             "contacts_3d": self.contacts_3d,
+            "foot_ground_ik": self.foot_ground_ik,
             "ik_correct": self.ik_correct,
             "retarget_axes": self.retarget_axes,
             "multi_person": self.multi_person,
@@ -74,8 +76,9 @@ MODES: dict[str, ModeConfig] = {
         compare_backends=("mediapipe", "rtmw3d", "spatial"),
         temporal_stabilize=True,
         jump_clamp_mps=8.0,
+        foot_ground_ik=True,
         # hands/face/camera remain CLI opt-in for Quality unless Production
-        description="Spatial 3D depth + temporal stabilization; optional multi-model compare",
+        description="Spatial 3D depth + stabilization + foot/ground IK (Studio default)",
     ),
     "production": ModeConfig(
         name="production",
@@ -88,6 +91,7 @@ MODES: dict[str, ModeConfig] = {
         face=True,
         camera=True,
         contacts_3d=True,
+        foot_ground_ik=True,
         ik_correct=True,
         retarget_axes=True,
         multi_person=True,

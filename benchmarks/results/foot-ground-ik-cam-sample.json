@@ -1,0 +1,38 @@
+[
+  {
+    "id": "785445958b9c",
+    "title": "cam01",
+    "before_penetration_cm": 14.4,
+    "after_penetration_cm": 0.0,
+    "before_skate_cm": 0.39,
+    "after_skate_cm": 0.26,
+    "note": "Qualitative proxy on stored motion.json; mono MPJPE gate unchanged"
+  },
+  {
+    "id": "d27313a52947",
+    "title": "cam02",
+    "before_penetration_cm": 55.1,
+    "after_penetration_cm": 0.0,
+    "before_skate_cm": 0.64,
+    "after_skate_cm": 0.47,
+    "note": "Qualitative proxy on stored motion.json; mono MPJPE gate unchanged"
+  },
+  {
+    "id": "dcd0df72b750",
+    "title": "cam03",
+    "before_penetration_cm": 0.0,
+    "after_penetration_cm": 0.0,
+    "before_skate_cm": 0.0,
+    "after_skate_cm": 2.05,
+    "note": "Qualitative proxy on stored motion.json; mono MPJPE gate unchanged"
+  },
+  {
+    "id": "bc215073d20b",
+    "title": "cam04",
+    "before_penetration_cm": 0.0,
+    "after_penetration_cm": 0.0,
+    "before_skate_cm": 0.0,
+    "after_skate_cm": 1.33,
+    "note": "Qualitative proxy on stored motion.json; mono MPJPE gate unchanged"
+  }
+]

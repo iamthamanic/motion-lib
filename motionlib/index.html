@@ -676,6 +676,14 @@
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
       line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    #quality.warn {
+      border-color: color-mix(in srgb, var(--warn) 55%, var(--line));
+      color: var(--text);
+    }
+    #quality.okish {
+      border-color: color-mix(in srgb, var(--mint) 40%, var(--line));
     }
     code,
     .kicker {
@@ -884,6 +892,12 @@
         ><label
           ><input id="fast" type="checkbox" />Schnellmodus (kleineres
           Modell)</label
+        ><label
+          ><input id="footGround" type="checkbox" checked />Fuß-Boden-Kontakt
+          (IK nach der Schätzung)</label
+        ><small class="muted"
+          >Standard für Studio-Uploads: Boden ausrichten, plantierte Füße
+          dämpfen Skaten. Deaktivieren bei Sprüngen/Liegen.</small
         ><label>Objektbereich im ersten Bild</label
         ><input id="roi" placeholder="x, y, Breite, Höhe (0–1)" /><small
           >Optional, z. B. 0.4,0.5,0.1,0.2</small
@@ -1071,7 +1085,8 @@
       stamp = 0,
       drag = null,
       items = [],
-      seq = 0;
+      seq = 0,
+      contactIntervals = [];
     const canvas = $("canvas"),
       ctx = canvas.getContext("2d"),
       vid = $("video");
@@ -1120,7 +1135,30 @@
           line(project([i / 5, 0, j]), project([i / 5, 0, -j]), 2, "#30383e");
       for (let i = -10; i <= 10; i++)
         line(project([2, 0, i / 5]), project([-2, 0, i / 5]), 2, "#30383e");
+      function footPlanted(joint) {
+        return contactIntervals.some(
+          (c) =>
+            c.type === "estimated_ground" &&
+            c.joint === joint &&
+            frame >= c.start &&
+            frame < c.stop,
+        );
+      }
       let a = p.map(project);
+      for (const [joint, j] of [
+        ["LeftFoot", 14],
+        ["RightFoot", 18],
+      ]) {
+        if (!footPlanted(joint)) continue;
+        const fp = a[j];
+        ctx.fillStyle = "rgba(100, 230, 180, 0.9)";
+        ctx.beginPath();
+        ctx.ellipse(fp[0], fp[1] + 10, 16, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(40, 80, 70, 0.9)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       for (let j of parents
         .map((_, j) => j)
         .slice(1)
@@ -1363,27 +1401,72 @@
       $("tags").value = m.tags.join(", ");
       $("meta").textContent =
         m.source.kind + " / " + m.fps.toFixed(2) + " FPS / " + m.id;
-      const q = m.quality;
-      $("quality").textContent =
-        "Prüfung offen · " +
+      contactIntervals = [];
+      try {
+        const cr = await fetch(url("contacts.json"));
+        if (cr.ok) contactIntervals = await cr.json();
+      } catch (_) {}
+      const q = m.quality || {};
+      const lines = [];
+      const qstat = q.status || "needs_review";
+      lines.push(
+        "Qualität: " +
+          (qstat === "contact_review"
+            ? "Kontakt prüfen (Fuß/Boden)"
+            : qstat === "needs_review"
+              ? "Manuelle Prüfung empfohlen"
+              : qstat),
+      );
+      if (m.source?.foot_ground_ik) {
+        const fg = m.source.foot_ground_ik;
+        lines.push(
+          "Fuß-Boden-IK: Verschiebung " +
+            (fg.ground_shift_m * 100).toFixed(1) +
+            " cm · gelockte Frames " +
+            (fg.foot_locked_frames ?? "—") +
+            " · max. Float " +
+            ((q.max_contact_float_m ?? fg.max_contact_float_m ?? q.max_foot_float_m ?? 0) *
+              100).toFixed(1) +
+            " cm · Skate/Kontakt-Frame " +
+            ((q.foot_skate_m ?? fg.foot_skate_m ?? 0) * 100).toFixed(1) +
+            " cm",
+        );
+      } else if ((m.source?.kind || "").match(/^(mp4|mov|webm|mkv|avi)$/)) {
+        lines.push(
+          "Fuß-Boden-IK: nicht angewendet — Bibliothek mit motionlib reprocess-feet nachziehen.",
+        );
+      }
+      if (q.mono_mpjpe_mm != null)
+        lines.push(
+          "Mono-Rückprojektion (geschätzt): " + q.mono_mpjpe_mm.toFixed(1) + " mm — kein Pixel-Perfekt-Garant.",
+        );
+      lines.push(
         q.missing.length +
-        " Frames ergänzt · " +
-        q.low_visibility.length +
-        " mit geringer Sichtbarkeit · größte Gelenkänderung " +
-        (q.peak_joint_step_m * 100).toFixed(1) +
-        " cm";
-      if (q.jump_frames)
-        $("quality").textContent +=
-          " · " +
-          q.jump_frames.length +
-          " Sprünge · " +
-          q.cut_frames.length +
-          " Schnittverdachte";
+          " ergänzte Frames · " +
+          q.low_visibility.length +
+          " geringe Sichtbarkeit · Peak-Schritt " +
+          (q.peak_joint_step_m * 100).toFixed(1) +
+          " cm · Sprünge " +
+          (q.jump_frames?.length ?? 0) +
+          " · unter Boden " +
+          (q.below_floor?.length ?? 0) +
+          " Frames",
+      );
       if (m.source.metrics)
-        $("quality").textContent +=
-          " · Fehler der Rückprojektion (Median) " +
-          m.source.metrics.median_reprojection_px.toFixed(1) +
-          " px";
+        lines.push(
+          "2D-Rückprojektion (Median) " +
+            m.source.metrics.median_reprojection_px.toFixed(1) +
+            " px",
+        );
+      const qel = $("quality");
+      qel.textContent = lines.join("\n");
+      qel.classList.remove("warn", "okish");
+      if (
+        qstat === "contact_review" ||
+        (q.max_contact_float_m ?? q.max_foot_float_m || 0) > 0.05
+      )
+        qel.classList.add("warn");
+      else if (m.source?.foot_ground_ik) qel.classList.add("okish");
       const src = Object.keys(m.files).find((k) => k.startsWith("source."));
       $("source").hidden = !src;
       vid.removeAttribute("src");
@@ -1507,6 +1590,7 @@
         o = {};
       for (let k of ["hands", "face", "camera", "planar", "fast"])
         if ($(k).checked) o[k] = true;
+      o.foot_ground_ik = $("footGround").checked;
       if ($("roi").value) o.roi = $("roi").value.split(",").map(Number);
       if (+$("people").value > 1) o.people = +$("people").value;
       data.append("file", f);

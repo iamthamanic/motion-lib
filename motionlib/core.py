@@ -252,6 +252,20 @@ def write_motion(
     from .stabilize import count_jumps
 
     contacts = foot_ground_contacts(pts, fps)
+    source = dict(source)
+    if (
+        features.get("foot_ground_ik")
+        and not features.get("planar")
+        and not features.get("fast")
+    ):
+        from .ik import correct_foot_ground
+
+        root, q, foot_meta = correct_foot_ground(
+            root, q, contacts, fps, bone_offsets
+        )
+        pts = fk(root, q, bone_offsets)
+        contacts = foot_ground_contacts(pts, fps)
+        source["foot_ground_ik"] = foot_meta
     hands_data = None
     if features.get("fingers") or features.get("hands"):
         from .hands import build_hands_track
@@ -318,15 +332,24 @@ def write_motion(
     frames_video(path / "preview.mp4", pts, fps)
     jump_n = count_jumps(pts, fps)
     contact_stats = summarize_contacts(contacts)
+    from .contacts import summarize_foot_ground
+
+    foot_stats = summarize_foot_ground(pts, contacts, fps)
+    q_status = "needs_review"
+    if foot_stats.get("max_contact_float_m", foot_stats["max_foot_float_m"]) > 0.04 or jump_n > 0:
+        q_status = "contact_review"
+    if missing or low:
+        q_status = "needs_review"
     report = dict(
         **audit(pts, fps, tracks),
-        status="needs_review",
+        status=q_status,
         missing=missing,
         low_visibility=low,
         peak_joint_step_m=float(np.linalg.norm(np.diff(pts, axis=0), axis=2).max()),
         coverage=1 - len(missing) / n,
         jump_count=jump_n,
         root_z_range_m=float(np.ptp(np.asarray(root)[:, 2])),
+        **foot_stats,
         **{k: v for k, v in contact_stats.items() if v is not None},
     )
     save(path / "validation.json", report)
