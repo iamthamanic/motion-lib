@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T14:20:17Z |
+| Updated (UTC) | 2026-12-20T14:24:24Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-ft70b REJECT; mag295 FULL on wz055
+mag295 NEW BEST 53.12054; climb 0.302
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -53,7 +53,7 @@ G6 closed: LIBRARY_READY_PASS (catalog/Studio/agent/honesty evidenced); mono FAI
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-wz055.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
+Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-mag295.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
 
 ## Test results
 
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T14:24:24Z | mag wrist 0.295 + wz055; FAIL ~3.12 left; multi 21.27 |
 | 2026-12-20T14:20:17Z | restore FT 0.68; mag wrist 0.295; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T14:16:17Z | restore tip cam3 3.0; FT 0.70/0.52; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T14:12:00Z | cam3 tip_w 3.5; best 53.121 FAIL; multi 21.27 |
