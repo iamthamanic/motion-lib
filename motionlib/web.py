@@ -105,13 +105,6 @@ def items(
     )
 
 
-@app.get("/items/{key}")
-def item_detail(key: str):
-    from .studio_items import get_item_row
-
-    return get_item_row(key, full=True)
-
-
 @app.get("/items/search-fields")
 def items_search_fields():
     from .studio_items import SEARCH_FIELDS
@@ -124,6 +117,13 @@ def items_filter_options():
     from .studio_items import filter_options
 
     return filter_options()
+
+
+@app.get("/items/{key}")
+def item_detail(key: str):
+    from .studio_items import get_item_row
+
+    return get_item_row(key, full=True)
 
 
 def job(func):
