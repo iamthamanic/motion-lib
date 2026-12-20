@@ -29,7 +29,7 @@ Updated: 2026-12-20 (WP08 — mono **53.127 mm** FAIL; multicam PASS; `docs/WP08
 | Katulu end render (technical) | PASS | preflight `render_ready=true`; preview/render OK → `benchmarks/results/storypipe-katulu/render_candidate.mp4` (run `R20261218T183927Z-2ab537`); see `HUMAN_APPROVAL_PENDING.md` |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | Technical render succeeded; human visual approval of refs vs animation still required |
 | Synth 3D MPJPE ≤10 mm | PASS | **6.60 mm** mean (spatial/quality) on `golden/wave-input.mp4` vs `library/assets/00000000000a` (ensemble gated off when planar) |
-| Real mono ≤50 mm | FAIL | **53.127 mm** (`real-benchmark-2026-12-20-kn65.json`); WP08 PARTIAL; thresholds unchanged
+| Real mono ≤50 mm | FAIL | **53.127 mm** (`real-benchmark-2026-12-20-kn80.json`); WP08 PARTIAL; thresholds unchanged
 | Real multicam ≤25 mm | PASS | Combined mean **21.27 mm** (same JSON) |
 | Hand-object contact ≤2 mm | PASS | g02cd measured medicine bottle: min distal gap **0.019 mm**; report `benchmarks/results/contact-medicine-bottle.json` |
 | Penetration ≤1 mm | PASS | g02cd `all_hand_max_penetration_mm` **0.446 mm** (≤1); same report |
@@ -63,7 +63,7 @@ See `motionlib/acceptance.py` TARGETS and `VERIFICATION.md`. New measurement run
 | Real multicam | 57.68 → 31.08 mm | **21.27 mm** | COCO DLT + calibrated offsets + exact spine basis (held) |
 | Synth spatial | 8.10 → 7.85 mm | **6.60 mm** | Still ≤10; lifter ensemble gated off when planar |
 
-**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened (~3.17 mm gap). WP08 gates full video-recognition approval (`motionlib/video_recognition.py`); library ingest + StoryPipe remain unblocked. Latest best: `benchmarks/results/real-benchmark-2026-12-20-kn65.json`.
+**Remaining blocker:** real mono ≤50 mm is **honest FAIL** — not loosened (~3.17 mm gap). WP08 gates full video-recognition approval (`motionlib/video_recognition.py`); library ingest + StoryPipe remain unblocked. Latest best: `benchmarks/results/real-benchmark-2026-12-20-kn80.json`.
 
 ## Example assets
 
