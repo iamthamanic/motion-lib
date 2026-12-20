@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:43:37Z |
+| Updated (UTC) | 2026-12-20T11:44:32Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-G1 Research+Gap Plan done; Motion Library readiness plan written
+G2 Katalog-Parität: merge origin/main catalog v2 + assets onto feature
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ G1 Research+Gap Plan done; Motion Library readiness plan written
 
 ## Progress
 
-G1: docs/MOTIONLIB_READY_PLAN.md — feature index 126/v1 vs main 3716/v2; studio :8877 OK (835 rows); mono 53.127 FAIL honest; Mixamo/Meshy SKIPPED
+G2 in progress: fetching/merging origin/main
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -66,14 +66,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 None blocking G1. Feature tip behind main on library catalog; ahead on Studio UX + mono hunt.
 ## Blockers
 
-Catalog parity gap (126 vs 3716); mono ≤50 FAIL 53.127 mm; do not loosen thresholds; Mixamo/Meshy stay SKIPPED
+Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; merge conflicts expected on catalog vs Studio
 ## Next step
 
-G2 Katalog-Parität: merge origin/main catalog v2 (3716) + catalog modules/docs onto feature
+Resolve merge conflicts; verify index v2/3716; tests; push
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:44:32Z | G2 start: before=schema/1 count=126; main=eaf7f381 schema/2 count=3716 |
 | 2026-12-20T11:43:37Z | G1 research done → MOTIONLIB_READY_PLAN.md; next G2 catalog parity |
 | 2026-12-20T11:41:10Z | am restored; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:36:52Z | restore ankle MAG; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
