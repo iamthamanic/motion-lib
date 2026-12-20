@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:27:13Z |
+| Updated (UTC) | 2026-12-20T12:31:30Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-mix10 REJECT; mid542 FULL on kn80
+mid542 NEW BEST 53.12693; climb mid 5.48
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -53,7 +53,7 @@ G6 closed: LIBRARY_READY_PASS (catalog/Studio/agent/honesty evidenced); mono FAI
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-kn80.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
+Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-mid542.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
 
 ## Test results
 
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:31:31Z | soft mid 5.42 + kn80; FAIL ~3.13 left; multi 21.27 |
 | 2026-12-20T12:27:13Z | restore mix 0.05; soft mid 5.42; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:22:55Z | restore mag 0.29; MixSTE mix_f 0.10; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:18:39Z | restore FT 0.68; mag wrist 0.275; best 53.127 FAIL; multi 21.27 |
