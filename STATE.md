@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T13:37:23Z |
+| Updated (UTC) | 2026-12-20T13:42:43Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-mag243 REJECT; stc FULL on wz055
+STC REJECT 65.68; restore .venv; stc off; wz055 stack
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T13:42:43Z | venv was deleted mid-session; recreated; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:37:23Z | disable mag243; STC wrist blend on; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:32:08Z | disable mix wrist; MAG243 blend on; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:28:03Z | restore mid 5.42; wrist MixSTE blend on; best 53.121 FAIL; multi 21.27 |
