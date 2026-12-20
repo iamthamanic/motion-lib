@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:44:59Z |
+| Updated (UTC) | 2026-12-20T01:47:17Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-studio: library browse thumbs + tags
+tipau48 NEW BEST 53.17387; climb au 0.55
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -46,7 +46,7 @@ Library browse: flat layout, thumb/hover, tag chips, GET preview.jpg
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.177 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.174 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:47:17Z | upperarm 0.48/0.40 kept climbing; FAIL ~3.17 left; multi 21.27; rtmw3d-x.onnx present |
 | 2026-12-20T01:44:59Z | STATE.md snapshot refreshed |
 | 2026-12-20T01:42:21Z | restore af 1.05; upperarm cam0 0.48 cam3 0.40; best 53.177; multi 21.27 |
 | 2026-12-20T01:39:38Z | studio: catalog browse centered — no auto-select on refresh; verified :8877 (7776e9e4) |
