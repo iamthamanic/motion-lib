@@ -1225,7 +1225,7 @@ def analyze(src, features, progress):
                             sh_w = 2.0
                     sh_w = float(sh_w)
                     # Per-cam hip pull (offline 2026-12-19) + strong knees → proxy ~54.67.
-                    _cam_hip = (0.2, 0.2, 0.5, 0.2)
+                    _cam_hip = (0.5, 0.2, 0.5, 0.4)
                     hip_w = features.get("pose2sim_soft_ik_hip_w")
                     if hip_w is None:
                         if (
@@ -1297,7 +1297,7 @@ def analyze(src, features, progress):
                                 _z2 = features.get("pose2sim_wrist_z_amplify2_cam")
                                 if _z2 is None:
                                     # cam0 had 0 wrist Zamp; second pass for cam0/3
-                                    _z2 = (0.10, 0.0, 0.0, 0.14)
+                                    _z2 = (0.12, 0.0, 0.0, 0.08)
                                 cur = apply_wrist_z_amplify(
                                     cur,
                                     alpha=float(
