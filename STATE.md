@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:54:48Z |
+| Updated (UTC) | 2026-12-20T00:58:11Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipaf100 NEW BEST 53.178; tipaf115 FULL
+Studio: repo library catalog + DE/EN search
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -70,11 +70,12 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
 ## Next step
 
-Manual visual QA
+visual QA
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:58:11Z | catalog=library/index.json; sandbox=~/.motionlib; studio :8877 |
 | 2026-12-20T00:54:48Z | tipaf100 53.178 FAIL (new best); forearm 1.15/1.0 |
 | 2026-12-20T00:50:36Z | tipaf90 53.182 FAIL (new best); forearm 1.0/0.9 |
 | 2026-12-20T00:46:18Z | tipaf82 53.184 FAIL (new best); forearm 0.90/0.80 |
