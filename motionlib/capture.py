@@ -1108,7 +1108,7 @@ def analyze(src, features, progress):
 
                 af = features.get("pose2sim_tip_forearm_alpha")
                 if af is None:
-                    _cam_af = (0.82, 0.50, 0.50, 0.72)
+                    _cam_af = (0.90, 0.50, 0.50, 0.80)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_af):
                         af = _cam_af[int(cam_index)]
                     else:
