@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:41:10Z |
+| Updated (UTC) | 2026-12-20T11:43:37Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | az2 53.62 new best |
+| Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-restore kn80 stack; at55b FULL
+G1 Research+Gap Plan done; Motion Library readiness plan written
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,8 +40,7 @@ restore kn80 stack; at55b FULL
 
 ## Progress
 
-Library browse: flat layout, thumb/hover, tag chips, GET preview.jpg
-Studio filter modal: Bewegungsart/Region/Qualität 3-spaltig; Datum mit Mint-Kalender-Icon
+G1: docs/MOTIONLIB_READY_PLAN.md — feature index 126/v1 vs main 3716/v2; studio :8877 OK (835 rows); mono 53.127 FAIL honest; Mixamo/Meshy SKIPPED
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -64,18 +63,18 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 
 ## Errors
 
-- None blocking. Wrong-branch checkout risk: always verify `feature/motion-library-bootstrap` before commit.
-
+None blocking G1. Feature tip behind main on library catalog; ahead on Studio UX + mono hunt.
 ## Blockers
 
-Real mono ≤50: WP08 best **53.80 mm** (secured defaults). Full video recognition gated; library/StoryPipe not blocked. Do not loosen thresholds.
+Catalog parity gap (126 vs 3716); mono ≤50 FAIL 53.127 mm; do not loosen thresholds; Mixamo/Meshy stay SKIPPED
 ## Next step
 
-visual QA
+G2 Katalog-Parität: merge origin/main catalog v2 (3716) + catalog modules/docs onto feature
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:43:37Z | G1 research done → MOTIONLIB_READY_PLAN.md; next G2 catalog parity |
 | 2026-12-20T11:41:10Z | am restored; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:36:52Z | restore ankle MAG; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:32:38Z | restore shank 0.8; ankle MAG 0.40/0.05; best 53.127 FAIL; multi 21.27 |
