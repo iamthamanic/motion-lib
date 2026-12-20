@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:08:14Z |
+| Updated (UTC) | 2026-12-20T12:10:07Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G5 done; mono research [`docs/MONO_IMPROVEMENT_RESEARCH.md`](docs/MONO_IMPROVEMENT_RESEARCH.md); library ≠ recognition |
 
 ## Current task
 
-G5 Mono research DONE
+sik48 REJECT; shrink022 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ G6 Abschluss-Audit (library purpose; recognition stays PARTIAL)
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:10:07Z | restore iters 36; residual shrink 0.22; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:08:14Z | G5: MONO_IMPROVEMENT_RESEARCH.md; mono 53.127 FAIL documented; thresholds unchanged |
 | 2026-12-20T12:06:57Z | G4: CLI default=TECHNICALLY_VALIDATED; --production empty OK; AGENT_RUNBOOK.md; starter 9/9; python -m motionlib |
 | 2026-12-20T12:05:34Z | disable tip_ema; soft_ik_iters 48; best 53.127 FAIL; multi 21.27 |
