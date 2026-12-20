@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:10:07Z |
+| Updated (UTC) | 2026-12-20T12:10:09Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
-| Working tree | G5 done; mono research [`docs/MONO_IMPROVEMENT_RESEARCH.md`](docs/MONO_IMPROVEMENT_RESEARCH.md); library ≠ recognition |
+| Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-sik48 REJECT; shrink022 FULL on kn80
+G6 Abschluss-Audit DONE — LIBRARY_READY_PASS (mono hunt parallel OK)
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ sik48 REJECT; shrink022 FULL on kn80
 
 ## Progress
 
-G5 closed: mono research doc only; does not block library readiness
+G6 closed: LIBRARY_READY_PASS (catalog/Studio/agent/honesty evidenced); mono FAIL remains WP08 PARTIAL only
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -63,17 +63,18 @@ Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-kn80.json` (53
 
 ## Errors
 
-None blocking library Goal. G5 research closed; WP08 mono still FAIL (PARTIAL); no threshold change.
+None blocking library Goal. G6 audit PASS; WP08 mono still FAIL (PARTIAL); no threshold change.
 ## Blockers
 
-Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; WP08 PARTIAL
+Mono 53.127 FAIL unchanged (non-blocking for library); Mixamo/Meshy SKIPPED; WP08 PARTIAL
 ## Next step
 
-G6 Abschluss-Audit (library purpose; recognition stays PARTIAL)
+Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:10:09Z | G6: MOTIONLIB_READY_AUDIT.md LIBRARY_READY_PASS; Studio/CLI/catalog re-verified |
 | 2026-12-20T12:10:07Z | restore iters 36; residual shrink 0.22; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:08:14Z | G5: MONO_IMPROVEMENT_RESEARCH.md; mono 53.127 FAIL documented; thresholds unchanged |
 | 2026-12-20T12:06:57Z | G4: CLI default=TECHNICALLY_VALIDATED; --production empty OK; AGENT_RUNBOOK.md; starter 9/9; python -m motionlib |
