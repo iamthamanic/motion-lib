@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T14:16:17Z |
+| Updated (UTC) | 2026-12-20T14:20:17Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-tip335 REJECT; ft70 FULL on wz055
+ft70b REJECT; mag295 FULL on wz055
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T14:20:17Z | restore FT 0.68; mag wrist 0.295; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T14:16:17Z | restore tip cam3 3.0; FT 0.70/0.52; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T14:12:00Z | cam3 tip_w 3.5; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T14:04:00Z | cam3 tip_w 3.5; best 53.121 FAIL; multi 21.27 |
