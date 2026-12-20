@@ -693,26 +693,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-    #empty {
-      margin: clamp(32px, 12vh, 96px) auto;
-      max-width: 520px;
-      padding: 0 8px;
-    }
-    #empty p {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-    #empty h1 {
-      font-size: clamp(32px, 5vw, 42px);
-      line-height: 1.1;
-      letter-spacing: -0.04em;
-      margin: 16px 0 18px;
-    }
-    #empty button {
-      margin-top: 20px;
-      padding: 12px 22px;
-    }
     #delete {
       color: var(--danger);
       border-color: rgba(232, 138, 132, 0.25);
@@ -810,9 +790,6 @@
       }
       section {
         padding: 16px;
-      }
-      #empty {
-        margin: 24px 0;
       }
       main.studio-upload #drop {
         min-height: 200px;
@@ -945,17 +922,7 @@
       <button id="demos">10 Testbewegungen laden</button>
       </div>
     </aside>
-    <section id="viewer" aria-hidden="false">
-      <div id="empty">
-        <div class="kicker">Motion Capture / 01</div>
-        <h1>Vom Video zum beweglichen Skelett</h1>
-        <p>
-          Lege einen kurzen Clip mit einer sichtbaren Person ab. Vergleiche die
-          Aufnahme mit der berechneten Bewegung und exportiere sie für Blender
-          oder StoryPipe.
-        </p>
-        <button class="primary" id="open">Aufnahme auswählen</button>
-      </div>
+    <section id="viewer" hidden aria-hidden="true">
       <div id="panel" hidden>
         <div class="viewer-head">
           <div class="kicker" id="meta"></div>
@@ -1062,8 +1029,18 @@
       $("aside-upload").hidden = !upload;
       $("aside-library").hidden = upload;
       document.querySelector("main").classList.toggle("studio-upload", upload);
-      $("viewer").hidden = upload;
-      $("viewer").setAttribute("aria-hidden", upload);
+      if (upload) {
+        $("viewer").hidden = true;
+        $("viewer").setAttribute("aria-hidden", "true");
+      } else {
+        syncLibraryViewer();
+      }
+    }
+    function syncLibraryViewer() {
+      if ($("tab-upload").getAttribute("aria-selected") === "true") return;
+      const open = !$("panel").hidden;
+      $("viewer").hidden = !open;
+      $("viewer").setAttribute("aria-hidden", open ? "false" : "true");
     }
     $("tab-upload").onclick = () => setStudioTab("upload");
     $("tab-library").onclick = () => setStudioTab("library");
@@ -1395,7 +1372,7 @@
       angle = 0;
       $("seek").max = pts.length - 1;
       $("panel").hidden = false;
-      $("empty").hidden = true;
+      syncLibraryViewer();
       $("name").textContent = m.display_title || m.title;
       $("title").value = m.title;
       $("tags").value = m.tags.join(", ");
@@ -1555,7 +1532,7 @@
         await select(items.find((i) => i.id === id) || items[0]);
       else {
         $("panel").hidden = true;
-        $("empty").hidden = false;
+        syncLibraryViewer();
         play(false);
         m = null;
       }
@@ -1598,10 +1575,6 @@
       job("/upload", data);
     }
     $("drop").onclick = () => $("file").click();
-    $("open").onclick = () => {
-      setStudioTab("upload");
-      $("file").click();
-    };
     $("file").onchange = (e) => {
       upload(e.target.files[0]);
       e.target.value = "";
