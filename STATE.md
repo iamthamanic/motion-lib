@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:53:00Z |
+| Updated (UTC) | 2026-12-20T11:55:54Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-G2 Katalog-Parität DONE — main catalog v2/3716 on feature; Studio UX kept
+bone118 REJECT; wz220 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ G3 Studio QA checklist on full catalog + honest mono banner (P0.4–P0.5)
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:55:54Z | restore bone 1.10; wrist Zamp2 0.20/0.12; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:53:00Z | G2: merged origin/main eaf7f381; catalog 126/v1 → 3716/v2 (3498 VALIDATED / 194 PENDING / 24 FAIL); unittest 139 OK 3 skip; Studio :8877 restart recommended (./studio) |
 | 2026-12-20T11:50:07Z | restore bone 1.10; wrist Zamp2 0.20/0.12; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:45:34Z | restore thigh 0.3; bone scale 1.18; best 53.127 FAIL; multi 21.27 |
