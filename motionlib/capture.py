@@ -1196,7 +1196,7 @@ def analyze(src, features, progress):
                         (8.0, 5.42, 0.15),
                         (6.0, 4.0, 0.2),
                         (3.0, 3.0, 0.35),
-                        (3.0, 4.0, 0.25),
+                        (3.0, 4.5, 0.25),
                     )
                     tip_w = features.get("pose2sim_soft_ik_tip_w")
                     mid_w = features.get("pose2sim_soft_ik_mid_w")
