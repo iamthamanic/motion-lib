@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T13:19:47Z |
+| Updated (UTC) | 2026-12-20T13:23:55Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-wz21014 REJECT; hip50 FULL on wz055
+hip50 REJECT; mid543b FULL on wz055
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T13:23:55Z | restore hip; soft mid 5.43 base 0.152; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:19:47Z | restore z2; soft hip 0.5/0.4; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:14:49Z | restore knee; wrist Zamp2 0.10/0.14; best 53.121 FAIL; multi 21.27 |
 | 2026-12-20T13:10:36Z | restore wrist Z 0.055/0.18; knee 0.37/0.13; best 53.121 FAIL; multi 21.27 |
