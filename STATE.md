@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:22:55Z |
+| Updated (UTC) | 2026-12-20T12:27:13Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-mag275 REJECT; mix10 FULL on kn80
+mix10 REJECT; mid542 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:27:13Z | restore mix 0.05; soft mid 5.42; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:22:55Z | restore mag 0.29; MixSTE mix_f 0.10; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:18:39Z | restore FT 0.68; mag wrist 0.275; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:14:23Z | remove shrink; FT 0.66/0.48; best 53.127 FAIL; multi 21.27 |
