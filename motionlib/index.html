@@ -288,6 +288,83 @@
       );
       box-shadow: 0 0 40px var(--mint-dim);
     }
+    main.studio-library-browse {
+      grid-template-columns: 1fr;
+      max-width: min(760px, 100%);
+      min-height: calc(100vh - var(--header-h));
+    }
+    main.studio-library-browse aside {
+      border-right: none;
+      min-height: calc(100vh - var(--header-h));
+      padding: clamp(28px, 5vw, 52px) clamp(20px, 4vw, 36px) 56px;
+      background: transparent;
+    }
+    main.studio-library-browse #aside-library {
+      padding: clamp(22px, 3.5vw, 32px);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(
+        165deg,
+        rgba(26, 33, 40, 0.92) 0%,
+        rgba(14, 17, 20, 0.88) 55%,
+        rgba(8, 10, 12, 0.75) 100%
+      );
+      box-shadow:
+        0 28px 56px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(0, 0, 0, 0.25) inset,
+        0 1px 0 rgba(255, 255, 255, 0.05) inset;
+      position: relative;
+    }
+    main.studio-library-browse #aside-library::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--mint-glow),
+        transparent
+      );
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    main.studio-library-browse .library-browse-lead {
+      display: block;
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    main.studio-library-browse #search-field {
+      max-width: 9rem;
+    }
+    main.studio-library-browse #list {
+      max-height: min(52vh, calc(100vh - var(--header-h) - 300px));
+    }
+    main.studio-library-browse #demos {
+      margin-top: 8px;
+      border-color: rgba(158, 232, 200, 0.28);
+      color: var(--text);
+    }
+    main.studio-library-browse #demos:hover {
+      border-color: var(--mint);
+      background: var(--mint-dim);
+      color: var(--text);
+    }
+    main.studio-library-detail {
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      max-width: 1600px;
+    }
+    main.studio-library-detail aside {
+      border-right: 1px solid var(--line);
+    }
+    .library-browse-lead {
+      display: none;
+    }
     main.studio-upload {
       grid-template-columns: 1fr;
       max-width: 920px;
@@ -795,6 +872,19 @@
         min-height: 200px;
         padding: 24px 16px;
       }
+      main.studio-library-browse {
+        max-width: 100%;
+      }
+      main.studio-library-browse aside {
+        padding: 16px;
+        min-height: 0;
+      }
+      main.studio-library-browse #aside-library {
+        padding: 18px 16px 22px;
+      }
+      main.studio-library-browse #list {
+        max-height: min(42vh, 320px);
+      }
       .upload-options {
         grid-template-columns: 1fr;
       }
@@ -830,7 +920,7 @@
       <button type="button" role="tab" id="tab-library" aria-selected="true" aria-controls="aside-library" tabindex="0">Library</button>
     </nav>
   </header>
-  <main>
+  <main class="studio-library-browse">
     <aside>
       <input
         type="file"
@@ -899,6 +989,10 @@
       <progress hidden id="progress" max="1"></progress>
       </div>
       <div id="aside-library" role="tabpanel" aria-labelledby="tab-library">
+      <p class="library-browse-lead">
+        Bewegungen suchen, filtern und auswählen — die Vorschau erscheint rechts,
+        sobald ein Eintrag aktiv ist.
+      </p>
       <div class="library-toolbar">
         <div class="library-search-row">
           <select id="search-field" aria-label="Suchen in">
@@ -1032,15 +1126,24 @@
       if (upload) {
         $("viewer").hidden = true;
         $("viewer").setAttribute("aria-hidden", "true");
+        document
+          .querySelector("main")
+          .classList.remove("studio-library-browse", "studio-library-detail");
       } else {
         syncLibraryViewer();
       }
     }
     function syncLibraryViewer() {
-      if ($("tab-upload").getAttribute("aria-selected") === "true") return;
+      const main = document.querySelector("main");
+      if ($("tab-upload").getAttribute("aria-selected") === "true") {
+        main.classList.remove("studio-library-browse", "studio-library-detail");
+        return;
+      }
       const open = !$("panel").hidden;
       $("viewer").hidden = !open;
       $("viewer").setAttribute("aria-hidden", open ? "false" : "true");
+      main.classList.toggle("studio-library-browse", !open);
+      main.classList.toggle("studio-library-detail", open);
     }
     $("tab-upload").onclick = () => setStudioTab("upload");
     $("tab-library").onclick = () => setStudioTab("library");
@@ -1526,15 +1629,19 @@
       draw();
     }
     async function refresh(id) {
-      items = await api("/items");
-      list();
-      if (items.length)
-        await select(items.find((i) => i.id === id) || items[0]);
-      else {
-        $("panel").hidden = true;
-        syncLibraryViewer();
-        play(false);
-        m = null;
+      try {
+        items = await api("/items");
+        list();
+        if (items.length)
+          await select(items.find((i) => i.id === id) || items[0]);
+        else {
+          $("panel").hidden = true;
+          play(false);
+          m = null;
+        }
+      } finally {
+        if ($("tab-library").getAttribute("aria-selected") === "true")
+          syncLibraryViewer();
       }
     }
     async function job(path, body) {
