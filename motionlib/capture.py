@@ -1236,7 +1236,7 @@ def analyze(src, features, progress):
                         else:
                             hip_w = 0.5
                     hip_w = float(hip_w)
-                    kn_w = float(features.get("pose2sim_soft_ik_kn_w", 6.5))
+                    kn_w = float(features.get("pose2sim_soft_ik_kn_w", 8.0))
                     n_iter = int(features.get("pose2sim_soft_ik_iters", 28))
                     weights = np.ones(20, dtype=float)
                     for j in (7, 11, 14, 18):

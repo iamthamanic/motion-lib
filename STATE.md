@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:05:58Z |
+| Updated (UTC) | 2026-12-20T11:12:42Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ez18 REJECT; kn65 FULL on kz36
+kn65 NEW BEST 53.127; climb kn_w 8.0
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -47,7 +47,7 @@ Studio filter modal: Bewegungsart/Region/Qualität 3-spaltig; Datum mit Mint-Kal
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.128 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.127 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:12:42Z | soft kn_w 6.5 + kz36; FAIL ~3.13 left; multi 21.27 |
 | 2026-12-20T11:05:58Z | restore elbow; soft kn_w 6.5; best 53.128 FAIL; multi 21.27 |
 | 2026-12-20T10:59:33Z | restore shoulder; elbow Z cam0 -0.18 cam3 0.05; best 53.128 FAIL; multi 21.27 |
 | 2026-12-20T10:52:54Z | restore knee 0.36/0.12; shoulder Z 0.30/0.10; best 53.128 FAIL; multi 21.27 |
