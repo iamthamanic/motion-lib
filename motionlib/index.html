@@ -1565,7 +1565,7 @@
       qel.classList.remove("warn", "okish");
       if (
         qstat === "contact_review" ||
-        (q.max_contact_float_m ?? q.max_foot_float_m || 0) > 0.05
+        (q.max_contact_float_m ?? q.max_foot_float_m ?? 0) > 0.05
       )
         qel.classList.add("warn");
       else if (m.source?.foot_ground_ik) qel.classList.add("okish");

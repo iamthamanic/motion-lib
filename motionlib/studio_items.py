@@ -185,34 +185,10 @@ def slim_row(row: dict[str, Any]) -> dict[str, Any]:
         "_search_score",
     )
     out = {k: row[k] for k in keep if k in row}
-    src = row.get("source")
-    if isinstance(src, dict):
-        out["source"] = {
-            k: src[k]
-            for k in ("kind", "engine", "estimator", "mode", "foot_ground_ik")
-            if k in src
-        }
-    q = row.get("quality")
-    if isinstance(q, dict):
-        out["quality"] = {
-            k: q[k]
-            for k in (
-                "status",
-                "missing",
-                "low_visibility",
-                "peak_joint_step_m",
-                "jump_frames",
-                "below_floor",
-                "max_contact_float_m",
-                "max_foot_float_m",
-                "foot_skate_m",
-                "mono_mpjpe_mm",
-            )
-            if k in q
-        }
+    # Full quality lives on GET /items/{id}; list rows stay minimal.
     files = row.get("files")
     if isinstance(files, dict):
-        out["files"] = files
+        out["file_names"] = sorted(files.keys())
     return out
 
 
