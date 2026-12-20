@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:11:13Z |
+| Updated (UTC) | 2026-12-20T00:12:47Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tip85ens DISASTER 55.81; restore midens; next approach
+Foot-ground reprocess complete (post 39d76f0f)
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ tip85ens DISASTER 55.81; restore midens; next approach
 
 ## Progress
 
-index.html premium shell shipped (7a4f3e0c)
+reprocess-feet: ~/.motionlib/library 1450/1601 updated (151 BVH/skipped); library/assets 2/126 updated (124 CMU skipped); reports library/reports/foot-reprocess-{home,repo}.json; studio :8877 unchanged
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:12:47Z | reprocess-feet home 1450 + repo 2 updated (1452 total); 0 errors |
 | 2026-12-20T00:11:13Z | midens 53.196 best; tip 8.5 broke all cams; restored |
 | 2026-12-20T00:07:41Z | Quality foot_ground_ik on; docs/FOOT_GROUND_IK.md; cam sample benchmark |
 | 2026-12-20T00:06:50Z | midens 53.196 best; tip_w 8.5 with ensft5 |
