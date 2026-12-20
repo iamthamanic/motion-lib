@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-19T23:58:12Z |
+| Updated (UTC) | 2026-12-20T00:02:32Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-magwri30 rejected; midw530+ensft5 FULL
+midens NEW BEST 53.196; midens55 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:02:32Z | midens 53.196 FAIL (new best); mid 5.50 next |
 | 2026-12-19T23:58:12Z | ensft5 53.197 best; mid 5.30 with FT stack; 79 tests |
 | 2026-12-19T23:54:02Z | ensft5 53.197 best; mag wrist 0.30/0.09 |
 | 2026-12-19T23:53:44Z | Upload: full-width drop zone, hide viewer, 2-col options |
