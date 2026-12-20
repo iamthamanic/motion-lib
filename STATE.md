@@ -19,7 +19,7 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:51:48Z |
+| Updated (UTC) | 2026-12-20T01:52:40Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:52:40Z | studio: library filter modal, German sentence titles, entry modal, list/card toggle; verified :8877 |
 | 2026-12-20T01:51:48Z | restore au 0.48/0.40; soft mid cam0 5.40; best 53.174 FAIL; multi 21.27 |
 | 2026-12-20T01:47:17Z | upperarm 0.48/0.40 kept climbing; FAIL ~3.17 left; multi 21.27; rtmw3d-x.onnx present |
 | 2026-12-20T01:44:59Z | STATE.md snapshot refreshed |

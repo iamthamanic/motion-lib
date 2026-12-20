@@ -316,9 +316,8 @@
     main.studio-library-browse .library-browse-lead {
       display: none;
     }
-    main.studio-library-browse #search-field {
-      max-width: none;
-      width: 7.25rem;
+    main.studio-library-browse .library-search-row {
+      flex-wrap: nowrap;
     }
     main.studio-library-browse #list {
       flex: 1;
@@ -326,15 +325,6 @@
       max-height: none;
       margin: 0;
       padding: 0;
-    }
-    main.studio-library-browse .library-browse-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    main.studio-library-browse .library-browse-head h2 {
-      margin: 0;
     }
     main.studio-library-browse #demos {
       flex-shrink: 0;
@@ -614,43 +604,214 @@
       align-items: stretch;
       width: 100%;
     }
-    #search-field {
-      flex: 0 0 auto;
-      width: 7.5rem;
-      max-width: 38%;
-      font-size: 12px;
-      padding: 10px 28px 10px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: var(--surface)
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235c6670' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.596C1.885 4.837 2.494 4 3.436 4h9.128c.942 0 1.551.837.985 1.596L9.753 11.14a1.25 1.25 0 0 1-2.506 0z'/%3E%3C/svg%3E")
-        no-repeat right 10px center;
-      color: var(--text);
-      appearance: none;
-      cursor: pointer;
-    }
     .library-search-row #search {
       flex: 1;
       min-width: 0;
       width: auto;
     }
-    .library-filters {
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition:
+        color 0.2s var(--ease-out),
+        border-color 0.2s var(--ease-out),
+        background 0.2s var(--ease-out);
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: var(--surface-raised);
+    }
+    .icon-btn[aria-pressed="true"],
+    .icon-btn.active {
+      color: var(--bg-deep);
+      border-color: rgba(158, 232, 200, 0.45);
+      background: var(--mint);
+    }
+    .icon-btn.has-filters {
+      border-color: rgba(158, 232, 200, 0.35);
+      color: var(--mint);
+    }
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .filter-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint-glow);
+    }
+    #filter-open {
+      position: relative;
+    }
+    #list.view-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    #list.view-cards button {
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    #list.view-cards button::before {
+      display: none;
+    }
+    #list.view-cards .lib-thumb {
+      flex: none;
+      width: 100%;
+      height: 112px;
+      border: none;
+      border-radius: 0;
+    }
+    #list.view-cards .lib-body {
+      padding: 10px 12px 12px;
+    }
+    #list.view-cards .list-title {
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    #list.view-cards .list-sub,
+    #list.view-cards small {
+      display: none;
+    }
+    #list.view-cards .lib-tags {
+      max-height: 52px;
+      overflow: hidden;
+    }
+    .studio-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 28px);
+      background: rgba(4, 6, 8, 0.72);
+      backdrop-filter: blur(10px);
+    }
+    .studio-modal .modal-panel {
+      width: min(920px, 100%);
+      max-height: min(92vh, 980px);
+      overflow: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(165deg, var(--surface-raised), var(--surface));
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      padding: clamp(16px, 3vw, 24px);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-head h1 {
+      margin: 6px 0 0;
+      flex: 1;
+      font-size: clamp(18px, 2.6vw, 24px);
+    }
+    .modal-close {
+      width: auto;
+      flex: 0 0 auto;
       font-size: 12px;
+      padding: 8px 14px;
+    }
+    .filter-modal-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .filter-modal-grid label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
     }
-    .library-filters label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
+    .filter-modal-grid input,
+    .filter-modal-grid select {
+      width: 100%;
+      font-weight: 400;
     }
-    .library-filters input[type="checkbox"] {
+    .filter-date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .filter-tag-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 180px;
+      overflow: auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+    }
+    .filter-tag-pool button {
       width: auto;
-      accent-color: var(--mint);
+      margin: 0;
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .filter-tag-pool button[aria-pressed="true"] {
+      border-color: rgba(158, 232, 200, 0.45);
+      background: var(--mint-dim);
+      color: var(--mint);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .modal-actions button {
+      width: auto;
+      min-width: 7rem;
+    }
+    #entry-modal .stage {
+      margin-bottom: 14px;
+    }
+    #entry-modal nav.transport button,
+    #entry-modal nav.transport select,
+    #entry-modal nav.transport input {
+      width: auto;
+    }
+    #entry-modal #modal-files {
+      margin-top: 12px;
     }
     #search {
       border-radius: var(--radius-md);
@@ -801,7 +962,8 @@
       font-size: 13px;
       margin: 10px 0;
     }
-    #quality {
+    #quality,
+    #modal-quality {
       margin: 16px 0 22px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
@@ -814,11 +976,13 @@
       line-height: 1.5;
       white-space: pre-wrap;
     }
-    #quality.warn {
+    #quality.warn,
+    #modal-quality.warn {
       border-color: color-mix(in srgb, var(--warn) 55%, var(--line));
       color: var(--text);
     }
-    #quality.okish {
+    #quality.okish,
+    #modal-quality.okish {
       border-color: color-mix(in srgb, var(--mint) 40%, var(--line));
     }
     code,
@@ -1051,24 +1215,73 @@
       </p>
       <div class="library-toolbar">
         <div class="library-search-row">
-          <select id="search-field" aria-label="Suchen in">
-            <option value="all">Alle Felder</option>
-          </select>
           <input
             type="search"
             id="search"
             placeholder="Bibliothek durchsuchen …"
             aria-label="Suche"
           />
-        </div>
-        <div class="library-filters">
-          <label
-            ><input id="show-dup" type="checkbox" />Duplikate anzeigen</label
+          <button
+            type="button"
+            id="filter-open"
+            class="icon-btn"
+            aria-label="Filter"
+            title="Filter"
           >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 6h16M7 12h10M10 18h4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="filter-badge" id="filter-badge" hidden></span>
+          </button>
+          <button
+            type="button"
+            id="view-toggle"
+            class="icon-btn"
+            aria-label="Kartenansicht"
+            aria-pressed="false"
+            title="Kartenansicht"
+          >
+            <svg
+              id="view-toggle-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="4"
+                y="5"
+                width="16"
+                height="3.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <rect
+                x="4"
+                y="10.25"
+                width="16"
+                height="3.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <rect
+                x="4"
+                y="15.5"
+                width="16"
+                height="3.5"
+                rx="1"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+          </button>
         </div>
-      </div>
-      <div class="library-browse-head">
-        <h2>Bibliothek <small id="count"></small></h2>
       </div>
       <div id="list"></div>
       <button id="demos">10 Testbewegungen laden</button>
@@ -1165,6 +1378,130 @@
       </div>
     </section>
   </main>
+  <div
+    id="filter-modal"
+    class="studio-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="filter-modal-title"
+  >
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="kicker">Bibliothek</div>
+          <h1 id="filter-modal-title">Filter</h1>
+        </div>
+        <button type="button" class="modal-close" id="filter-close">
+          Schließen
+        </button>
+      </div>
+      <p class="muted">
+        Filter gelten zusätzlich zur Suchleiste. Tags können hier mehrfach gewählt
+        werden.
+      </p>
+      <div class="filter-modal-grid">
+        <label class="field"
+          >Bewegungsart
+          <select id="filter-kind" aria-label="Bewegungsart">
+            <option value="Alle">Alle</option>
+            <option value="Alltag">Alltag</option>
+            <option value="Kampf">Kampf</option>
+            <option value="Sport">Sport</option>
+            <option value="Sonstiges">Sonstiges</option>
+          </select>
+        </label>
+        <label class="field"
+          >Körperregion
+          <select id="filter-region" aria-label="Körperregion">
+            <option value="">Alle</option>
+          </select>
+        </label>
+        <label class="field"
+          >Qualität
+          <select id="filter-quality" aria-label="Qualität">
+            <option value="">Alle</option>
+          </select>
+        </label>
+        <div class="field">
+          <span>Importiert</span>
+          <div class="filter-date-row">
+            <input type="date" id="filter-since" aria-label="Import ab" />
+            <input type="date" id="filter-until" aria-label="Import bis" />
+          </div>
+        </div>
+        <div class="field">
+          <span>Tags</span>
+          <div
+            id="filter-tag-pool"
+            class="filter-tag-pool"
+            role="group"
+            aria-label="Tags wählen"
+          ></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="filter-reset">Zurücksetzen</button>
+        <button type="button" id="filter-apply" class="primary">
+          Anwenden
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    id="entry-modal"
+    class="studio-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-name"
+  >
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" id="modal-meta"></div>
+          <h1 id="modal-name"></h1>
+        </div>
+        <button type="button" class="modal-close" id="entry-close">
+          Schließen (Esc)
+        </button>
+      </div>
+      <div class="stage" id="modal-stage">
+        <video muted playsinline hidden id="modal-video"></video>
+        <canvas
+          width="960"
+          height="480"
+          id="modal-canvas"
+          aria-label="3D-Skelett-Vorschau"
+        ></canvas>
+        <nav class="transport">
+          <button type="button" id="modal-play">Start</button>
+          <input
+            id="modal-seek"
+            aria-label="Frame"
+            type="range"
+            value="0"
+            min="0"
+          /><span id="modal-time"></span>
+          <select id="modal-speed" aria-label="Geschwindigkeit">
+            <option>0.25</option>
+            <option>0.5</option>
+            <option selected>1</option>
+            <option>2</option>
+          </select>
+          <button type="button" id="modal-front">Front</button>
+          <button type="button" id="modal-side">Profil</button>
+          <button type="button" id="modal-source" hidden>Original</button>
+        </nav>
+      </div>
+      <p id="modal-quality"></p>
+      <div id="modal-tags" class="lib-tags"></div>
+      <div class="row" id="modal-files"></div>
+      <div class="modal-actions">
+        <button type="button" id="entry-edit">Im Detail öffnen</button>
+      </div>
+    </div>
+  </div>
   <script>
     const $ = (id) => document.getElementById(id),
       msg = (t) => ($("msg").textContent = t);
@@ -1230,7 +1567,46 @@
       hoverPreviewVideo = null;
     const canvas = $("canvas"),
       ctx = canvas.getContext("2d"),
-      vid = $("video");
+      vid = $("video"),
+      modalCanvas = $("modal-canvas"),
+      modalCtx = modalCanvas.getContext("2d"),
+      modalVid = $("modal-video");
+    let stageMode = "panel";
+    function activeStage() {
+      if (stageMode === "modal")
+        return {
+          canvas: modalCanvas,
+          ctx: modalCtx,
+          video: modalVid,
+          time: $("modal-time"),
+          seek: $("modal-seek"),
+          playBtn: $("modal-play"),
+          speed: $("modal-speed"),
+          sourceBtn: $("modal-source"),
+          stage: $("modal-stage"),
+        };
+      return {
+        canvas,
+        ctx,
+        video: vid,
+        time: $("time"),
+        seek: $("seek"),
+        playBtn: $("play"),
+        speed: $("speed"),
+        sourceBtn: $("source"),
+        stage: $("stage"),
+      };
+    }
+    let libraryView =
+      localStorage.getItem("motionlib-library-view") === "cards" ? "cards" : "list";
+    const libFilters = {
+      tags: new Set(),
+      motionKind: "Alle",
+      importedSince: "",
+      importedUntil: "",
+      qualityStatus: "",
+      bodyRegion: "",
+    };
     async function api(url, body, blob = false) {
       let opt =
         body === undefined
@@ -1250,26 +1626,32 @@
     window.onunhandledrejection = (e) => msg(e.reason.message);
     function draw() {
       if (!pts) return;
+      const st = activeStage();
+      const c = st.ctx;
       const p = pts[frame],
         x = Math.cos(angle),
         z = Math.sin(angle);
-      ctx.fillStyle = "#191e23";
-      ctx.fillRect(0, 0, 960, 800);
+      const w = st.canvas.width;
+      const h = st.canvas.height;
+      c.fillStyle = "#191e23";
+      c.fillRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2 + (h >= 700 ? 0 : -20);
       function project([a, b, c]) {
         return [
-          480 + zoom * (a * x + c * z),
-          400 - zoom * (b - center) + zoom * 0.13 * (c * x - a * z),
+          cx + zoom * (a * x + c * z),
+          cy - zoom * (b - center) + zoom * 0.13 * (c * x - a * z),
           c * x - a * z,
         ];
       }
-      function line(a, b, w, col) {
-        ctx.beginPath();
-        ctx.moveTo(...a.slice(0, 2));
-        ctx.lineTo(...b.slice(0, 2));
-        ctx.strokeStyle = col;
-        ctx.lineWidth = w;
-        ctx.lineCap = "round";
-        ctx.stroke();
+      function line(a, b, lw, col) {
+        c.beginPath();
+        c.moveTo(...a.slice(0, 2));
+        c.lineTo(...b.slice(0, 2));
+        c.strokeStyle = col;
+        c.lineWidth = lw;
+        c.lineCap = "round";
+        c.stroke();
       }
       for (let i = -10; i <= 10; i++)
         for (let j of [-2, 2])
@@ -1292,43 +1674,44 @@
       ]) {
         if (!footPlanted(joint)) continue;
         const fp = a[j];
-        ctx.fillStyle = "rgba(100, 230, 180, 0.9)";
-        ctx.beginPath();
-        ctx.ellipse(fp[0], fp[1] + 10, 16, 6, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(40, 80, 70, 0.9)";
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        c.fillStyle = "rgba(100, 230, 180, 0.9)";
+        c.beginPath();
+        c.ellipse(fp[0], fp[1] + 10, 16, 6, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "rgba(40, 80, 70, 0.9)";
+        c.lineWidth = 2;
+        c.stroke();
       }
       for (let j of parents
         .map((_, j) => j)
         .slice(1)
         .sort((j, k) => a[j][2] - a[k][2])) {
         let b = a[parents[j]],
-          c = a[j],
+          pt = a[j],
           col =
             j < 4
               ? "#e1e6eb"
               : j < 8 || (j >= 12 && j < 16)
                 ? "#a4eccd"
                 : "#ffaf7a";
-        line(b, c, j < 4 ? 38 : 25, "#101416");
-        line(b, c, j < 4 ? 31 : 18, col);
+        line(b, pt, j < 4 ? 38 : 25, "#101416");
+        line(b, pt, j < 4 ? 31 : 18, col);
         if (j === 3) {
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.arc(c[0], c[1], 36, 0, Math.PI * 2);
-          ctx.fill();
-        } else line(c, c, 22, col);
-        if (j !== 3) line(c, c, 8, "#243038");
+          c.fillStyle = col;
+          c.beginPath();
+          c.arc(pt[0], pt[1], 36, 0, Math.PI * 2);
+          c.fill();
+        } else line(pt, pt, 22, col);
+        if (j !== 3) line(pt, pt, 8, "#243038");
       }
-      $("time").textContent = frame + 1 + " / " + pts.length;
-      $("seek").value = frame;
-      if (!vid.hidden && Math.abs(vid.currentTime - frame / m.fps) > 0.045)
-        vid.currentTime = frame / m.fps;
+      st.time.textContent = frame + 1 + " / " + pts.length;
+      st.seek.value = frame;
+      const v = st.video;
+      if (!v.hidden && Math.abs(v.currentTime - frame / m.fps) > 0.045)
+        v.currentTime = frame / m.fps;
     }
     function tick(t) {
-      if (playing && pts && t - stamp >= 1000 / m.fps / +$("speed").value) {
+      if (playing && pts && t - stamp >= 1000 / m.fps / +activeStage().speed.value) {
         frame = (frame + 1) % pts.length;
         stamp = t;
         draw();
@@ -1338,40 +1721,79 @@
     requestAnimationFrame(tick);
     function play(b) {
       playing = b;
-      $("play").textContent = b ? "Pause" : "Start";
+      activeStage().playBtn.textContent = b ? "Pause" : "Start";
     }
-    $("play").onclick = () => play(!playing);
-    $("seek").oninput = (e) => {
-      play(false);
-      frame = +e.target.value;
-      draw();
-    };
-    canvas.onpointerdown = (e) => {
-      drag = e.clientX;
-      canvas.setPointerCapture(e.pointerId);
-    };
-    canvas.onpointermove = (e) => {
-      if (drag !== null) {
-        angle += (e.clientX - drag) / 100;
-        drag = e.clientX;
+    function bindStageControls(which) {
+      const isModal = which === "modal";
+      const st = isModal
+        ? {
+            canvas: modalCanvas,
+            seek: $("modal-seek"),
+            playBtn: $("modal-play"),
+            front: $("modal-front"),
+            side: $("modal-side"),
+            sourceBtn: $("modal-source"),
+            stage: $("modal-stage"),
+            video: modalVid,
+          }
+        : {
+            canvas,
+            seek: $("seek"),
+            playBtn: $("play"),
+            front: $("front"),
+            side: $("side"),
+            sourceBtn: $("source"),
+            stage: $("stage"),
+            video: vid,
+          };
+      st.playBtn.onclick = () => {
+        stageMode = which;
+        play(!playing);
+      };
+      st.seek.oninput = (e) => {
+        stageMode = which;
+        play(false);
+        frame = +e.target.value;
         draw();
-      }
-    };
-    canvas.onlostpointercapture = () => (drag = null);
-    $("front").onclick = () => {
-      angle = 0;
-      draw();
-    };
-    $("side").onclick = () => {
-      angle = Math.PI / 2;
-      draw();
-    };
+      };
+      st.canvas.onpointerdown = (e) => {
+        stageMode = which;
+        drag = e.clientX;
+        st.canvas.setPointerCapture(e.pointerId);
+      };
+      st.canvas.onpointermove = (e) => {
+        if (drag !== null && stageMode === which) {
+          angle += (e.clientX - drag) / 100;
+          drag = e.clientX;
+          draw();
+        }
+      };
+      st.canvas.onlostpointercapture = () => {
+        if (stageMode === which) drag = null;
+      };
+      st.front.onclick = () => {
+        stageMode = which;
+        angle = 0;
+        draw();
+      };
+      st.side.onclick = () => {
+        stageMode = which;
+        angle = Math.PI / 2;
+        draw();
+      };
+      st.sourceBtn.onclick = () => {
+        stageMode = which;
+        source(st.video.hidden);
+      };
+    }
+    bindStageControls("panel");
+    bindStageControls("modal");
     function source(show) {
-      vid.hidden = !show;
-      $("stage").classList.toggle("compare", show);
+      const st = activeStage();
+      st.video.hidden = !show;
+      st.stage.classList.toggle("compare", show);
       draw();
     }
-    $("source").onclick = () => source(vid.hidden);
     function formatImported(iso) {
       if (!iso) return "";
       const d = new Date(iso);
@@ -1440,19 +1862,84 @@
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean);
-      const field = $("search-field").value || "all";
       return items.filter((i) => {
         if (!words.length) return true;
-        const blob = fieldBlob(i, field).toLowerCase();
+        const blob = fieldBlob(i, "all").toLowerCase();
         return words.every((w) => blob.includes(w));
       });
     }
+    function syncFilterUiFromState() {
+      $("filter-kind").value = libFilters.motionKind || "Alle";
+      $("filter-region").value = libFilters.bodyRegion || "";
+      $("filter-quality").value = libFilters.qualityStatus || "";
+      $("filter-since").value = libFilters.importedSince || "";
+      $("filter-until").value = libFilters.importedUntil || "";
+      for (const b of $("filter-tag-pool").querySelectorAll("button")) {
+        b.setAttribute(
+          "aria-pressed",
+          libFilters.tags.has(b.textContent) ? "true" : "false",
+        );
+      }
+      updateFilterBadge();
+    }
+    function readFiltersFromUi() {
+      libFilters.motionKind = $("filter-kind").value || "Alle";
+      libFilters.bodyRegion = $("filter-region").value || "";
+      libFilters.qualityStatus = $("filter-quality").value || "";
+      libFilters.importedSince = $("filter-since").value || "";
+      libFilters.importedUntil = $("filter-until").value || "";
+      libFilters.tags = new Set();
+      for (const b of $("filter-tag-pool").querySelectorAll(
+        'button[aria-pressed="true"]',
+      ))
+        libFilters.tags.add(b.textContent);
+      updateFilterBadge();
+    }
+    function filtersActive() {
+      return (
+        (libFilters.motionKind && libFilters.motionKind !== "Alle") ||
+        libFilters.bodyRegion ||
+        libFilters.qualityStatus ||
+        libFilters.importedSince ||
+        libFilters.importedUntil ||
+        libFilters.tags.size > 0
+      );
+    }
+    function updateFilterBadge() {
+      $("filter-open").classList.toggle("has-filters", filtersActive());
+      $("filter-badge").hidden = !filtersActive();
+    }
+    function resetLibraryFilters() {
+      libFilters.tags = new Set();
+      libFilters.motionKind = "Alle";
+      libFilters.importedSince = "";
+      libFilters.importedUntil = "";
+      libFilters.qualityStatus = "";
+      libFilters.bodyRegion = "";
+      syncFilterUiFromState();
+    }
     function filterByTag(label) {
-      $("search-field").value = "tags";
       const q = (label || "").trim();
-      $("search").value = q;
+      if (q) {
+        libFilters.tags.add(q);
+        $("search").value = q;
+        updateFilterBadge();
+        syncFilterUiFromState();
+      }
       list();
       scheduleListReload();
+    }
+    function setLibraryView(mode) {
+      libraryView = mode === "cards" ? "cards" : "list";
+      localStorage.setItem("motionlib-library-view", libraryView);
+      const cards = libraryView === "cards";
+      $("list").classList.toggle("view-cards", cards);
+      $("view-toggle").setAttribute(
+        "aria-label",
+        cards ? "Listenansicht" : "Kartenansicht",
+      );
+      $("view-toggle").setAttribute("aria-pressed", cards ? "true" : "false");
+      $("view-toggle").title = cards ? "Listenansicht" : "Kartenansicht";
     }
     function ensureListThumbObserver() {
       if (listThumbObserver) return listThumbObserver;
@@ -1519,34 +2006,13 @@
       parent.append(thumb);
     }
     function list() {
-      const all = filteredItems();
-      const showDup = $("show-dup").checked;
-      const groups = new Map();
-      for (const i of all) {
-        const k = i.duplicate_key || i.id;
-        if (!groups.has(k)) groups.set(k, []);
-        groups.get(k).push(i);
-      }
-      const visible = [];
-      if (showDup) {
-        for (const i of all) visible.push({ item: i, dupCount: 0 });
-      } else {
-        for (const grp of groups.values())
-          visible.push({
-            item: grp[0],
-            dupCount: Math.max(0, grp.length - 1),
-          });
-      }
-      const shown = visible.length;
-      $("count").textContent =
-        shown +
-        (all.length !== shown ? " · " + all.length + " mit Duplikaten" : "");
+      const visible = filteredItems();
       if (hoverPreviewVideo) {
         stopHoverPreview(hoverPreviewVideo);
       }
       $("list").replaceChildren();
-      const obs = ensureListThumbObserver();
-      for (const { item: i, dupCount } of visible) {
+      ensureListThumbObserver();
+      for (const i of visible) {
         const b = document.createElement("button");
         const body = document.createElement("span");
         body.className = "lib-body";
@@ -1555,24 +2021,6 @@
         titleEl.className = "list-title";
         titleEl.textContent = i.display_title || i.title;
         body.append(titleEl);
-        if (dupCount > 0 && !showDup) {
-          const badge = document.createElement("span");
-          badge.className = "dup-badge";
-          badge.textContent =
-            dupCount === 1 ? "+1 Duplikat" : "+" + dupCount + " Duplikate";
-          body.append(badge);
-        }
-        if (
-          i.display_title &&
-          i.title &&
-          i.display_title !== i.title &&
-          !/^[a-f0-9]{12}$/i.test(i.title)
-        ) {
-          const sub = document.createElement("span");
-          sub.className = "list-sub";
-          sub.textContent = i.title;
-          body.append(sub);
-        }
         const tagRow = document.createElement("span");
         tagRow.className = "lib-tags";
         const chips = (i.library_tags || []).slice(0, 8);
@@ -1599,7 +2047,7 @@
           .join(" · ");
         body.append(s);
         b.append(body);
-        b.onclick = () => select(i);
+        b.onclick = () => openEntryModal(i);
         b.classList.toggle("active", i.id === m?.id);
         $("list").append(b);
       }
@@ -1607,66 +2055,33 @@
     function itemsQuery() {
       const p = new URLSearchParams();
       const q = $("search").value.trim();
-      const field = $("search-field").value || "all";
       if (q) p.set("q", q);
-      if (field && field !== "all") p.set("field", field);
+      if (libFilters.motionKind && libFilters.motionKind !== "Alle")
+        p.set("motion_kind", libFilters.motionKind);
+      if (libFilters.bodyRegion) p.set("body_region", libFilters.bodyRegion);
+      if (libFilters.qualityStatus)
+        p.set("quality_status", libFilters.qualityStatus);
+      if (libFilters.importedSince) p.set("imported_since", libFilters.importedSince);
+      if (libFilters.importedUntil) p.set("imported_until", libFilters.importedUntil);
+      if (libFilters.tags.size)
+        p.set("tags", [...libFilters.tags].join(","));
       const s = p.toString();
       return s ? "?" + s : "";
     }
     function scheduleListReload() {
       if (searchTimer) clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => refresh(m?.id), 280);
+      searchTimer = setTimeout(
+        () => refresh(m?.id, { modal: !$("entry-modal").hidden }),
+        280,
+      );
     }
     $("search").oninput = () => {
       list();
       scheduleListReload();
     };
-    $("search-field").onchange = () => refresh(m?.id);
-    $("show-dup").onchange = list;
     const url = (k) => "/items/" + m.id + "/" + k;
-    async function select(item) {
-      const n = ++seq;
-      play(false);
-      try {
-        m = await api("/items/" + item.id);
-      } catch (_) {
-        m = item;
-      }
-      if (n !== seq) return;
-      $("rights").checked = false;
-      list();
-      pts = null;
-      const a = await api(url("points"));
-      if (n !== seq) return;
-      pts = a.points;
-      let ymin = 0,
-        ymax = 1.95,
-        radius = 1.1;
-      for (let pose of pts)
-        for (let [x, y, z] of pose) {
-          ymin = Math.min(ymin, y);
-          ymax = Math.max(ymax, y);
-          radius = Math.max(radius, Math.hypot(x, z));
-        }
-      center = (ymin + ymax) / 2;
-      zoom = Math.min(415 / radius, 690 / (ymax - ymin + 0.26 * radius));
-      parents = a.parents;
-      frame = 0;
-      angle = 0;
-      $("seek").max = pts.length - 1;
-      $("panel").hidden = false;
-      syncLibraryViewer();
-      $("name").textContent = m.display_title || m.title;
-      $("title").value = m.title;
-      $("tags").value = m.tags.join(", ");
-      $("meta").textContent =
-        m.source.kind + " / " + m.fps.toFixed(2) + " FPS / " + m.id;
-      contactIntervals = [];
-      try {
-        const cr = await fetch(url("contacts.json"));
-        if (cr.ok) contactIntervals = await cr.json();
-      } catch (_) {}
-      const q = m.quality || {};
+    function buildQualityLines(motion) {
+      const q = motion.quality || {};
       const lines = [];
       const qstat = q.status || "needs_review";
       lines.push(
@@ -1677,8 +2092,8 @@
               ? "Manuelle Prüfung empfohlen"
               : qstat),
       );
-      if (m.source?.foot_ground_ik) {
-        const fg = m.source.foot_ground_ik;
+      if (motion.source?.foot_ground_ik) {
+        const fg = motion.source.foot_ground_ik;
         lines.push(
           "Fuß-Boden-IK: Verschiebung " +
             (fg.ground_shift_m * 100).toFixed(1) +
@@ -1691,7 +2106,7 @@
             ((q.foot_skate_m ?? fg.foot_skate_m ?? 0) * 100).toFixed(1) +
             " cm",
         );
-      } else if ((m.source?.kind || "").match(/^(mp4|mov|webm|mkv|avi)$/)) {
+      } else if ((motion.source?.kind || "").match(/^(mp4|mov|webm|mkv|avi)$/)) {
         lines.push(
           "Fuß-Boden-IK: nicht angewendet — Bibliothek mit motionlib reprocess-feet nachziehen.",
         );
@@ -1712,29 +2127,30 @@
           (q.below_floor?.length ?? 0) +
           " Frames",
       );
-      if (m.source.metrics)
+      if (motion.source.metrics)
         lines.push(
           "2D-Rückprojektion (Median) " +
-            m.source.metrics.median_reprojection_px.toFixed(1) +
+            motion.source.metrics.median_reprojection_px.toFixed(1) +
             " px",
         );
-      const qel = $("quality");
-      qel.textContent = lines.join("\n");
-      qel.classList.remove("warn", "okish");
+      return { lines, qstat };
+    }
+    function paintQualityBlock(el, motion) {
+      const { lines, qstat } = buildQualityLines(motion);
+      el.textContent = lines.join("\n");
+      el.classList.remove("warn", "okish");
+      const q = motion.quality || {};
       if (
         qstat === "contact_review" ||
         (q.max_contact_float_m ?? q.max_foot_float_m ?? 0) > 0.05
       )
-        qel.classList.add("warn");
-      else if (m.source?.foot_ground_ik) qel.classList.add("okish");
-      const src = Object.keys(m.files).find((k) => k.startsWith("source."));
-      $("source").hidden = !src;
-      vid.removeAttribute("src");
-      if (src) vid.src = url(src);
-      source(!!src);
-      $("files").replaceChildren();
-      const fileKeys = new Set(Object.keys(m.files || {}));
-      const srcKey = Object.keys(m.files || {}).find((k) =>
+        el.classList.add("warn");
+      else if (motion.source?.foot_ground_ik) el.classList.add("okish");
+    }
+    function renderMotionFiles(host, motion) {
+      host.replaceChildren();
+      const fileKeys = new Set(Object.keys(motion.files || {}));
+      const srcKey = Object.keys(motion.files || {}).find((k) =>
         k.startsWith("source."),
       );
       const order = [
@@ -1757,6 +2173,7 @@
         ...order.filter((k) => fileKeys.has(k)),
         ...[...fileKeys].filter((k) => !order.includes(k)).sort(),
       ];
+      const fileUrl = (k) => "/items/" + motion.id + "/" + k;
       for (const k of names) {
         if (seen.has(k)) continue;
         seen.add(k);
@@ -1768,8 +2185,8 @@
         const dl = document.createElement("a");
         dl.className = "file-dl";
         dl.textContent = "Download";
-        dl.href = url(k);
-        dl.download = m.id + "-" + k;
+        dl.href = fileUrl(k);
+        dl.download = motion.id + "-" + k;
         chip.append(label, dl);
         if (k.endsWith(".json")) {
           const det = document.createElement("details");
@@ -1781,7 +2198,7 @@
           det.addEventListener("toggle", async () => {
             if (!det.open || det.dataset.loaded) return;
             try {
-              const raw = await fetch(url(k)).then((r) => {
+              const raw = await fetch(fileUrl(k)).then((r) => {
                 if (!r.ok) throw new Error("HTTP " + r.status);
                 return r.text();
               });
@@ -1793,19 +2210,129 @@
           });
           chip.append(det);
         }
-        $("files").append(chip);
+        host.append(chip);
       }
       if (!names.length) {
         const zip = document.createElement("div");
         zip.className = "file-chip";
         zip.innerHTML =
           '<span class="file-name">package.zip</span><a class="file-dl" href="' +
-          url("package.zip") +
+          fileUrl("package.zip") +
           '" download="' +
-          m.id +
+          motion.id +
           '-package.zip">Download</a>';
-        $("files").append(zip);
+        host.append(zip);
       }
+    }
+    function fillModalChrome() {
+      $("modal-name").textContent = m.display_title || m.title;
+      $("modal-meta").textContent =
+        [
+          m.motion_kind,
+          m.source.kind,
+          m.fps.toFixed(2) + " FPS",
+          m.id,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      paintQualityBlock($("modal-quality"), m);
+      $("modal-tags").replaceChildren();
+      for (const t of (m.library_tags || []).slice(0, 14)) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "tag-chip" + (t.kind ? " kind-" + t.kind : "");
+        chip.textContent = t.label;
+        chip.onclick = (e) => {
+          e.preventDefault();
+          closeEntryModal();
+          filterByTag(t.label);
+        };
+        $("modal-tags").append(chip);
+      }
+      renderMotionFiles($("modal-files"), m);
+    }
+    function closeEntryModal() {
+      $("entry-modal").hidden = true;
+      play(false);
+      if (stageMode === "modal") stageMode = "panel";
+    }
+    function closeFilterModal() {
+      $("filter-modal").hidden = true;
+    }
+    async function openEntryModal(item) {
+      closeFilterModal();
+      $("entry-modal").hidden = false;
+      stageMode = "modal";
+      await select(item, { modalOnly: true });
+    }
+    async function select(item, opts = {}) {
+      const modalOnly = !!opts.modalOnly;
+      const n = ++seq;
+      play(false);
+      try {
+        m = await api("/items/" + item.id);
+      } catch (_) {
+        m = item;
+      }
+      if (n !== seq) return;
+      if (!modalOnly) $("rights").checked = false;
+      list();
+      pts = null;
+      const a = await api("/items/" + item.id + "/points");
+      if (n !== seq) return;
+      pts = a.points;
+      let ymin = 0,
+        ymax = 1.95,
+        radius = 1.1;
+      for (let pose of pts)
+        for (let [x, y, z] of pose) {
+          ymin = Math.min(ymin, y);
+          ymax = Math.max(ymax, y);
+          radius = Math.max(radius, Math.hypot(x, z));
+        }
+      center = (ymin + ymax) / 2;
+      zoom = Math.min(415 / radius, 690 / (ymax - ymin + 0.26 * radius));
+      parents = a.parents;
+      frame = 0;
+      angle = 0;
+      activeStage().seek.max = pts.length - 1;
+      if (modalOnly) {
+        $("panel").hidden = true;
+        syncLibraryViewer();
+        stageMode = "modal";
+      } else {
+        $("panel").hidden = false;
+        syncLibraryViewer();
+        stageMode = "panel";
+        $("name").textContent = m.display_title || m.title;
+        $("title").value = m.title;
+        $("tags").value = m.tags.join(", ");
+        $("meta").textContent =
+          m.source.kind + " / " + m.fps.toFixed(2) + " FPS / " + m.id;
+      }
+      contactIntervals = [];
+      try {
+        const cr = await fetch(url("contacts.json"));
+        if (cr.ok) contactIntervals = await cr.json();
+      } catch (_) {}
+      paintQualityBlock($("quality"), m);
+      renderMotionFiles($("files"), m);
+      const src = Object.keys(m.files).find((k) => k.startsWith("source."));
+      const st = activeStage();
+      $("source").hidden = !src;
+      $("modal-source").hidden = !src;
+      vid.removeAttribute("src");
+      modalVid.removeAttribute("src");
+      if (src) {
+        const s = url(src);
+        vid.src = s;
+        modalVid.src = s;
+      }
+      stageMode = modalOnly ? "modal" : "panel";
+      source(!!src);
+      if (modalOnly) fillModalChrome();
+      $("seek").max = pts.length - 1;
+      $("modal-seek").max = pts.length - 1;
       draw();
     }
     function clearLibrarySelection() {
@@ -1815,14 +2342,16 @@
       pts = null;
       list();
     }
-    async function refresh(id) {
+    async function refresh(id, opts = {}) {
       try {
         items = await api("/items" + itemsQuery());
         list();
         if (id) {
           const hit = items.find((i) => i.id === id);
-          if (hit) await select(hit);
-          else clearLibrarySelection();
+          if (hit) {
+            if (opts.modal) await openEntryModal(hit);
+            else await select(hit);
+          } else clearLibrarySelection();
         } else clearLibrarySelection();
       } finally {
         if ($("tab-library").getAttribute("aria-selected") === "true")
@@ -1845,7 +2374,7 @@
             msg("Lokal gespeichert");
             $("search").value = "";
             setStudioTab("library");
-            await refresh(j.item?.id);
+            await refresh(j.item?.id, { modal: true });
             break;
           }
         }
@@ -1927,24 +2456,82 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       };
     }
-    async function loadSearchFields() {
+    async function loadFilterOptions() {
       try {
-        const fields = await api("/items/search-fields");
-        const sel = $("search-field");
-        const cur = sel.value;
-        sel.replaceChildren();
-        for (const f of fields) {
-          const o = document.createElement("option");
-          o.value = f.id;
-          o.textContent = f.label;
-          sel.append(o);
+        const o = await api("/items/filter-options");
+        const reg = $("filter-region");
+        reg.replaceChildren(document.createElement("option"));
+        reg.firstChild.value = "";
+        reg.firstChild.textContent = "Alle";
+        for (const r of o.body_regions || []) {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          reg.append(opt);
         }
-        if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+        const qual = $("filter-quality");
+        qual.replaceChildren(document.createElement("option"));
+        qual.firstChild.value = "";
+        qual.firstChild.textContent = "Alle";
+        for (const q of o.quality_statuses || []) {
+          const opt = document.createElement("option");
+          opt.value = q;
+          opt.textContent = q;
+          qual.append(opt);
+        }
+        const pool = $("filter-tag-pool");
+        pool.replaceChildren();
+        for (const t of o.tags || []) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = t;
+          b.setAttribute("aria-pressed", "false");
+          b.onclick = () => {
+            const on = b.getAttribute("aria-pressed") !== "true";
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          };
+          pool.append(b);
+        }
       } catch {
-        /* defaults in HTML */
+        /* keep static filter fields */
       }
     }
-    loadSearchFields();
+    $("filter-open").onclick = () => {
+      syncFilterUiFromState();
+      $("filter-modal").hidden = false;
+    };
+    $("filter-close").onclick = closeFilterModal;
+    $("filter-modal").onclick = (e) => {
+      if (e.target === $("filter-modal")) closeFilterModal();
+    };
+    $("filter-reset").onclick = () => {
+      resetLibraryFilters();
+      refresh();
+    };
+    $("filter-apply").onclick = () => {
+      readFiltersFromUi();
+      closeFilterModal();
+      refresh();
+    };
+    $("view-toggle").onclick = () =>
+      setLibraryView(libraryView === "cards" ? "list" : "cards");
+    $("entry-close").onclick = closeEntryModal;
+    $("entry-modal").onclick = (e) => {
+      if (e.target === $("entry-modal")) closeEntryModal();
+    };
+    $("entry-edit").onclick = () => {
+      const cur = m;
+      closeEntryModal();
+      if (cur) select(cur);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!$("entry-modal").hidden) closeEntryModal();
+      else if (!$("filter-modal").hidden) closeFilterModal();
+    });
+    loadFilterOptions();
+    setLibraryView(libraryView);
+    updateFilterBadge();
     refresh();
   </script>
 </html>

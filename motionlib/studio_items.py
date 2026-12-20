@@ -29,6 +29,120 @@ _CRYPTO_STEM = re.compile(
 )
 _HEX_ID = re.compile(r"^[a-f0-9]{12}$")
 _FILELIKE = re.compile(r"^[\w.-]{1,48}$")
+_CMU_TITLE = re.compile(r"cmu\s*:\s*\d+_\d+", re.I)
+_CLIP_ID_TITLE = re.compile(r"^\s*[\w-]+\s*:\s*\d+_\d+\s*/\s*\d+_\d+\s*$", re.I)
+
+MOTION_KINDS: tuple[str, ...] = ("Alltag", "Kampf", "Sport", "Sonstiges")
+
+_META_TAGS = frozenset(
+    {
+        "humanoid",
+        "cmu",
+        "cmu-mocap",
+        "meshy",
+        "mixamo",
+        "accad",
+        "quaternius",
+        "catalog",
+        "demo",
+    }
+)
+
+_ACTION_CLASS_DE: dict[str, str] = {
+    "walk": "geht",
+    "walking": "geht",
+    "run": "rennt",
+    "running": "rennt",
+    "jog": "joggt",
+    "jogging": "joggt",
+    "sprint": "sprintet",
+    "sprinting": "sprintet",
+    "jump": "springt",
+    "jumping": "springt",
+    "wave": "winkt",
+    "waving": "winkt",
+    "beckon": "winkt herbei",
+    "beckoning": "winkt herbei",
+    "sit": "sitzt",
+    "sitting": "sitzt",
+    "stand": "steht",
+    "standing": "steht",
+    "idle": "steht wartend",
+    "dance": "tanzt",
+    "dancing": "tanzt",
+    "punch": "schlägt zu",
+    "punching": "schlägt zu",
+    "kick": "tritt",
+    "kicking": "tritt",
+    "fight": "kämpft",
+    "fighting": "kämpft",
+    "throw": "wirft",
+    "throwing": "wirft",
+    "lift": "hebt etwas",
+    "lifting": "hebt etwas",
+    "locomotion": "bewegt sich",
+    "turn": "dreht sich",
+    "turning": "dreht sich",
+}
+
+_KIND_HINTS: dict[str, frozenset[str]] = {
+    "Kampf": frozenset(
+        {
+            "kampf",
+            "fight",
+            "fighting",
+            "punch",
+            "kick",
+            "strike",
+            "combat",
+            "martial",
+            "schlag",
+            "schlagen",
+            "boxen",
+            "karate",
+            "sword",
+            "weapon",
+        }
+    ),
+    "Sport": frozenset(
+        {
+            "sport",
+            "run",
+            "running",
+            "sprint",
+            "jog",
+            "athletic",
+            "exercise",
+            "gym",
+            "jump",
+            "tennis",
+            "basketball",
+            "soccer",
+            "football",
+            "dance",
+            "dancing",
+        }
+    ),
+    "Alltag": frozenset(
+        {
+            "walk",
+            "walking",
+            "gehen",
+            "alltag",
+            "wave",
+            "waving",
+            "winken",
+            "idle",
+            "stand",
+            "sit",
+            "greet",
+            "beckon",
+            "beinarbeit",
+            "seitwärts",
+            "statisch",
+        }
+    ),
+}
 
 SEARCH_FIELDS: list[dict[str, str]] = [
     {"id": "all", "label": "Alle Felder"},
@@ -50,9 +164,127 @@ def is_cryptic_title(title: str) -> bool:
         return True
     if _CRYPTO_STEM.match(t):
         return True
+    if _CMU_TITLE.search(t) or _CLIP_ID_TITLE.match(t):
+        return True
+    if re.match(r"^[\w.-]+:\d+_\d+\s*/\s*\d+_\d+\s*$", t):
+        return True
     if " " not in t and _FILELIKE.match(t) and ("_" in t or "-" in t or t.islower()):
         return True
+    if not re.search(r"[äöüÄÖÜß]", t) and t.count(" ") < 2 and "/" in t:
+        return True
     return False
+
+
+def _motion_tag_set(tags: list[str]) -> set[str]:
+    return {
+        str(t).casefold()
+        for t in tags
+        if str(t).casefold() not in _META_TAGS
+    }
+
+
+def motion_kind_for_row(row: dict[str, Any]) -> str:
+    """Coarse DE buckets: Alltag / Kampf / Sport / Sonstiges."""
+    bits: list[str] = []
+    for t in row.get("tags") or []:
+        bits.append(str(t).casefold())
+    if row.get("action_class"):
+        bits.append(str(row["action_class"]).casefold())
+    if row.get("category"):
+        bits.append(str(row["category"]).casefold())
+    sem = row.get("semantic") or {}
+    if sem.get("action_class"):
+        bits.append(str(sem["action_class"]).casefold())
+    for t in sem.get("tags") or []:
+        bits.append(str(t).casefold())
+    blob = " ".join(bits)
+    scores = {k: 0 for k in MOTION_KINDS}
+    for kind, hints in _KIND_HINTS.items():
+        for h in hints:
+            if h in blob:
+                scores[kind] += 1
+    best = max(scores, key=lambda k: scores[k])
+    if scores[best] > 0:
+        return best
+    hands = any("hand oben" in b for b in bits)
+    if hands:
+        return "Alltag"
+    if "beinarbeit" in blob or "seitwärts" in blob:
+        return "Alltag"
+    return "Sonstiges"
+
+
+def _hand_phrase(tags: list[str]) -> str:
+    left = any(t.startswith("Hand oben") and "links" in t for t in tags)
+    right = any(t.startswith("Hand oben") and "rechts" in t for t in tags)
+    if left and right:
+        return "mit beiden Händen"
+    if left:
+        return "mit der linken Hand"
+    if right:
+        return "mit der rechten Hand"
+    if any(t.startswith("Hand oben") for t in tags):
+        return "mit der Hand"
+    return ""
+
+
+def german_motion_sentence(
+    tags: list[str],
+    *,
+    action_class: str | None = None,
+    semantic_description: str | None = None,
+    duration_s: float = 0.0,
+    source_kind: str = "",
+) -> str:
+    """One-line German description for Studio list titles."""
+    desc = (semantic_description or "").strip()
+    if desc and not is_cryptic_title(desc):
+        first = desc.split(".")[0].strip()
+        if first and not is_cryptic_title(first):
+            if not first.lower().startswith(("person ", "eine person", "der ", "die ")):
+                first = f"Person {first[0].lower()}{first[1:]}" if first else "Person bewegt sich"
+            return first[:120]
+
+    ac = (action_class or "").strip().casefold()
+    if ac:
+        verb = _ACTION_CLASS_DE.get(ac)
+        if verb:
+            hand = _hand_phrase(tags)
+            if hand and verb in ("winkt", "hebt etwas"):
+                return f"Person {verb} {hand}."[:120].rstrip(".")
+            return f"Person {verb}."[:120].rstrip(".")
+
+    tagset = _motion_tag_set(tags)
+    hands = _hand_phrase(tags)
+    if hands:
+        if "beinarbeit" in tagset or "seitwärts" in tagset:
+            extra = "geht seitwärts" if "seitwärts" in tagset else "bewegt die Beine"
+            return f"Person {extra} und winkt {hands}."[:120].rstrip(".")
+        return f"Person winkt {hands}."[:120].rstrip(".")
+
+    if "seitwärts" in tagset and "beinarbeit" in tagset:
+        return "Person geht seitwärts."
+    if "seitwärts" in tagset:
+        return "Person bewegt sich seitwärts."
+    if "beinarbeit" in tagset:
+        return "Person geht oder läuft."
+    if "höhenwechsel" in tagset:
+        return "Person wechselt die Körperhaltung."
+    if "statisch" in tagset:
+        return "Person steht weitgehend still."
+
+    leftovers = [
+        t
+        for t in tags
+        if t.casefold() not in _META_TAGS and not t.startswith("Hand oben")
+    ]
+    if leftovers:
+        return f"Person: {', '.join(leftovers[:2])}."[:120].rstrip(".")
+
+    kind = source_kind if source_kind not in ("unknown", "", "bvh", "catalog") else "Bewegung"
+    if duration_s >= 0.5:
+        return f"Person bei {kind} ({duration_s:.1f} s)."
+    return f"Person bei {kind}."
 
 
 def library_tags_for_row(row: dict[str, Any]) -> list[dict[str, str]]:
@@ -92,6 +324,8 @@ def library_tags_for_row(row: dict[str, Any]) -> list[dict[str, str]]:
         add("quality", str(row["quality_status"]))
     if row.get("category"):
         add("category", str(row["category"]))
+    if row.get("motion_kind"):
+        add("category", str(row["motion_kind"]))
     sem = row.get("semantic") or {}
     if sem.get("locomotion"):
         add("locomotion", str(sem["locomotion"]))
@@ -152,23 +386,6 @@ def body_regions(tags: list[str]) -> list[str]:
     return list(dict.fromkeys(regions))
 
 
-def suggest_title_from_tags(tags: list[str], *, duration_s: float, source_kind: str) -> str:
-    motion = [t for t in tags if t not in ("humanoid",) and not t.startswith("Hand oben")]
-    hands = [t for t in tags if t.startswith("Hand oben")]
-    bits: list[str] = []
-    if motion:
-        bits.extend(motion[:2])
-    elif hands:
-        bits.append(hands[0])
-    if not bits:
-        kind = source_kind if source_kind not in ("unknown", "") else "Bewegung"
-        return f"{kind} · {duration_s:.1f} s"
-    label = " · ".join(bits)
-    if duration_s >= 0.5:
-        label += f" ({duration_s:.1f} s)"
-    return label[:100]
-
-
 def display_title(m: dict[str, Any]) -> str:
     title = (m.get("title") or "").strip()
     sem = m.get("semantic") or {}
@@ -177,16 +394,27 @@ def display_title(m: dict[str, Any]) -> str:
     duration_s = frames / max(fps, 1e-6)
     source = m.get("source") or {}
     source_kind = str(source.get("kind") or source.get("engine") or "Aufnahme")
+    tags = list(m.get("tags") or [])
+    action_class = sem.get("action_class") or m.get("action_class")
+    sem_desc = sem.get("description") or m.get("semantic_description")
 
-    if sem.get("action_class") and is_cryptic_title(title):
-        return str(sem["action_class"]).strip()[:100]
-    desc = (sem.get("description") or "").strip()
-    if desc and is_cryptic_title(title):
-        short = desc.split(".")[0].strip() or desc
-        return short[:100]
     if not is_cryptic_title(title):
-        return title[:100]
-    return suggest_title_from_tags(list(m.get("tags") or []), duration_s=duration_s, source_kind=source_kind)
+        if title.lower().startswith("person "):
+            return title[:120]
+        if re.search(r"[.!?]$", title):
+            return title[:120]
+        return title[:120]
+
+    sentence = german_motion_sentence(
+        tags,
+        action_class=str(action_class) if action_class else None,
+        semantic_description=str(sem_desc) if sem_desc else None,
+        duration_s=duration_s,
+        source_kind=source_kind,
+    )
+    if not sentence.endswith((".", "!", "?")):
+        sentence += "."
+    return sentence[:120]
 
 
 def duplicate_key(m: dict[str, Any], *, display: str | None = None) -> str:
@@ -248,8 +476,88 @@ def enrich_manifest(manifest_path: Path) -> dict[str, Any]:
     )
     row["thumb_poster"] = thumbs["thumb_poster"]
     row["thumb_video"] = thumbs["thumb_video"]
+    row["motion_kind"] = motion_kind_for_row(row)
     row["library_tags"] = library_tags_for_row(row)
     return row
+
+
+def _parse_iso_date(s: str) -> datetime | None:
+    raw = (s or "").strip()
+    if not raw:
+        return None
+    try:
+        if len(raw) <= 10:
+            return datetime.fromisoformat(raw + "T00:00:00+00:00")
+        d = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            return d.replace(tzinfo=timezone.utc)
+        return d
+    except ValueError:
+        return None
+
+
+def filter_rows(
+    rows: list[dict[str, Any]],
+    *,
+    filter_tags: list[str] | None = None,
+    motion_kind: str = "",
+    imported_since: str = "",
+    imported_until: str = "",
+    quality_status: str = "",
+    body_region: str = "",
+) -> list[dict[str, Any]]:
+    want_tags = [t.strip().casefold() for t in (filter_tags or []) if t.strip()]
+    kind = (motion_kind or "").strip()
+    qstat = (quality_status or "").strip().casefold()
+    region = (body_region or "").strip().casefold()
+    since = _parse_iso_date(imported_since)
+    until = _parse_iso_date(imported_until)
+    if until:
+        until = until.replace(hour=23, minute=59, second=59)
+
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        if kind and kind != "Alle" and row.get("motion_kind") != kind:
+            continue
+        if qstat and str(row.get("quality_status") or "").casefold() != qstat:
+            continue
+        if region:
+            regions = " ".join(str(r).casefold() for r in (row.get("body_regions") or []))
+            if region not in regions:
+                continue
+        if want_tags:
+            hay = set()
+            for t in row.get("tags") or []:
+                hay.add(str(t).casefold())
+            for t in row.get("library_tags") or []:
+                if isinstance(t, dict) and t.get("label"):
+                    hay.add(str(t["label"]).casefold())
+            if not all(any(w in h or h in w for h in hay) for w in want_tags):
+                continue
+        if since or until:
+            imp = _parse_iso_date(str(row.get("imported_at") or ""))
+            if imp is None:
+                if since or until:
+                    continue
+            else:
+                if since and imp < since:
+                    continue
+                if until and imp > until:
+                    continue
+        out.append(row)
+    return out
+
+
+def dedupe_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        k = row.get("duplicate_key") or row.get("id")
+        if k in seen:
+            continue
+        seen.add(str(k))
+        out.append(row)
+    return out
 
 
 def slim_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -276,6 +584,7 @@ def slim_row(row: dict[str, Any]) -> dict[str, Any]:
         "library_tags",
         "thumb_poster",
         "thumb_video",
+        "motion_kind",
         "_search_score",
     )
     out = {k: row[k] for k in keep if k in row}
@@ -343,6 +652,7 @@ def _catalog_index_rows() -> list[dict[str, Any]]:
         row["thumb_poster"] = thumbs["thumb_poster"]
         row["thumb_video"] = thumbs["thumb_video"]
         row["library_tags"] = library_tags_for_row(row)
+        row["motion_kind"] = motion_kind_for_row(row)
         rows.append(row)
     return rows
 
@@ -370,7 +680,18 @@ def get_item_row(motion_id: str, *, full: bool = True) -> dict[str, Any]:
     return row if full else slim_row(row)
 
 
-def list_items(query: str = "", field: str = "all", *, limit: int = 5000) -> list[dict[str, Any]]:
+def list_items(
+    query: str = "",
+    field: str = "all",
+    *,
+    limit: int = 5000,
+    filter_tags: list[str] | None = None,
+    motion_kind: str = "",
+    imported_since: str = "",
+    imported_until: str = "",
+    quality_status: str = "",
+    body_region: str = "",
+) -> list[dict[str, Any]]:
     field = (field or "all").strip().lower()
     if field not in {f["id"] for f in SEARCH_FIELDS}:
         field = "all"
@@ -390,6 +711,51 @@ def list_items(query: str = "", field: str = "all", *, limit: int = 5000) -> lis
     local_rows = _local_only_rows(catalog_ids)
     rows = catalog_rows + local_rows
 
+    rows = filter_rows(
+        rows,
+        filter_tags=filter_tags,
+        motion_kind=motion_kind,
+        imported_since=imported_since,
+        imported_until=imported_until,
+        quality_status=quality_status,
+        body_region=body_region,
+    )
     rows = rank_rows(rows, query, field)
+    rows = dedupe_rows(rows)
     rows = [slim_row(r) for r in rows[:limit]]
     return rows
+
+
+def filter_options() -> dict[str, Any]:
+    """Distinct filter values for Studio modal (from current library snapshot)."""
+    rows = _catalog_index_rows()
+    catalog_ids = {r["id"] for r in rows}
+    rows = rows + _local_only_rows(catalog_ids)
+    tag_counts: dict[str, int] = {}
+    for row in rows:
+        for t in row.get("tags") or []:
+            if str(t).casefold() in _META_TAGS:
+                continue
+            tag_counts[str(t)] = tag_counts.get(str(t), 0) + 1
+        for lt in row.get("library_tags") or []:
+            if not isinstance(lt, dict) or lt.get("kind") not in ("motion", "semantic", "action"):
+                continue
+            label = str(lt.get("label") or "")
+            if label.casefold() in _META_TAGS:
+                continue
+            tag_counts[label] = tag_counts.get(label, 0) + 1
+    tags = sorted(tag_counts.keys(), key=lambda x: (-tag_counts[x], x.casefold()))
+    regions = sorted(
+        {r for row in rows for r in (row.get("body_regions") or []) if r},
+        key=str.casefold,
+    )
+    qualities = sorted(
+        {str(row.get("quality_status") or "") for row in rows if row.get("quality_status")},
+        key=str.casefold,
+    )
+    return {
+        "motion_kinds": ["Alle", *MOTION_KINDS],
+        "tags": tags[:120],
+        "body_regions": regions,
+        "quality_statuses": qualities,
+    }

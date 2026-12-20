@@ -234,7 +234,9 @@ class TestStudioItems(unittest.TestCase):
             "fps": 30,
             "source": {"kind": "video"},
         }
-        self.assertIn("Beinarbeit", display_title(m))
+        disp = display_title(m)
+        self.assertTrue(disp.lower().startswith("person "))
+        self.assertIn("Bein", disp.lower())
         k1 = duplicate_key(m, display=display_title(m))
         m2 = {**m, "id": "bbbbbbbbbbbb"}
         self.assertEqual(k1, duplicate_key(m2, display=display_title(m2)))

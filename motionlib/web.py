@@ -78,10 +78,31 @@ def index():
 
 
 @app.get("/items")
-def items(q: str = "", field: str = "all", limit: int = 5000):
+def items(
+    q: str = "",
+    field: str = "all",
+    limit: int = 5000,
+    tags: str = "",
+    motion_kind: str = "",
+    imported_since: str = "",
+    imported_until: str = "",
+    quality_status: str = "",
+    body_region: str = "",
+):
     from .studio_items import list_items
 
-    return list_items(q, field, limit=min(max(limit, 1), 10000))
+    tag_list = [t.strip() for t in tags.split(",") if t.strip()] if tags else None
+    return list_items(
+        q,
+        field,
+        limit=min(max(limit, 1), 10000),
+        filter_tags=tag_list,
+        motion_kind=motion_kind,
+        imported_since=imported_since,
+        imported_until=imported_until,
+        quality_status=quality_status,
+        body_region=body_region,
+    )
 
 
 @app.get("/items/{key}")
@@ -96,6 +117,13 @@ def items_search_fields():
     from .studio_items import SEARCH_FIELDS
 
     return SEARCH_FIELDS
+
+
+@app.get("/items/filter-options")
+def items_filter_options():
+    from .studio_items import filter_options
+
+    return filter_options()
 
 
 def job(func):
