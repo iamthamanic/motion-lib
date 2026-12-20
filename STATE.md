@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:33:12Z |
+| Updated (UTC) | 2026-12-20T00:33:35Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-midens40 rejected; ensft70 FULL
+ensft70 rejected; bone112 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -46,7 +46,7 @@ reprocess-feet: ~/.motionlib/library 1450/1601 updated (151 BVH/skipped); librar
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.20 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.196 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:33:35Z | midens 53.196 best FAIL vs ≤50; bone 1.12; foot IK off; multi 21.27 |
 | 2026-12-20T00:33:12Z | studio: library browse centered card layout (86a41ed1); verified :8877 |
 | 2026-12-20T00:29:22Z | midens 53.196 best; FT 0.70/0.52; foot IK off |
 | 2026-12-20T00:27:26Z | studio: library #viewer hidden until motion selected; hero empty removed (0657de0e) |

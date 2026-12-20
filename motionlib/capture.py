@@ -520,10 +520,10 @@ def analyze(src, features, progress):
                             has_ft = any("motionbert_ft_h36m" in n for n in used_names)
                             # Per-cam ens (offline 2026-12-19 softikcam): proxy ~55.14.
                             _cam_ens = (
-                                (0.04, 0.70, 0.05),  # mp, ft, mix_f
+                                (0.04, 0.68, 0.05),  # mp, ft, mix_f
                                 (0.15, 0.10, 0.08),
                                 (0.22, 0.10, 0.25),
-                                (0.15, 0.52, 0.05),
+                                (0.15, 0.50, 0.05),
                             )
                             _def_mp = (
                                 0.18 if has_ft else (0.30 if has_vp else 0.35)
@@ -967,7 +967,7 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (1.10, 0.45, 0.75, 1.10)
+                    _bone = (1.12, 0.45, 0.75, 1.12)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
