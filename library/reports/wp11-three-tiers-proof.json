@@ -1,0 +1,32 @@
+{
+  "schema": "motionlib.wp11_three_tiers_proof/1",
+  "generated_at": "2026-12-19T13:00:31Z",
+  "git": {
+    "head": "74427e9c097a79fad21508069843fb69940438b3",
+    "branch": "goal/wp11-three-tiers"
+  },
+  "audit_counts_by_status": {
+    "FAIL": 80,
+    "SERIES_CANDIDATE": 310,
+    "TECHNICALLY_VALIDATED": 3
+  },
+  "usage_tiers": {
+    "TECHNICALLY_VALIDATED": 3,
+    "SERIES_CANDIDATE": 310,
+    "PRODUCTION_READY": 0
+  },
+  "series_search": {
+    "unfiltered_count": 310,
+    "sample_ids": [
+      "00ab27b3838c",
+      "019d268dbe81",
+      "02ad7d36780f",
+      "02d6270287d1",
+      "0427217ed236",
+      "05a3eb5e5d13",
+      "064abd09bb34",
+      "0991d1adb845"
+    ]
+  },
+  "production_search_count": 0
+}

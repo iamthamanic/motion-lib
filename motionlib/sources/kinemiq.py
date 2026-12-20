@@ -6,17 +6,39 @@ from pathlib import Path
 from typing import Iterator
 
 from .base import SourceConnector, SourceItem
+from .remote import itch_download_blocked_reason
 
 OVERLAP_HINTS = ("mixamo", "cmu", "quaternius", "accad", "retarget")
+ITCH_KINEMIQ = "https://kinemiq.itch.io/free-game-animations"
 
 
 class KinemIQSource(SourceConnector):
     name = "kinemiq"
     license_id = "KinemIQ-Free"
 
-    def __init__(self, local_root: Path | None = None, max_files: int | None = None):
+    def __init__(
+        self,
+        local_root: Path | None = None,
+        max_files: int | None = None,
+        *,
+        auto_download: bool = True,
+    ):
         self.local_root = Path(local_root) if local_root else None
         self.max_files = max_files
+        self.auto_download = auto_download
+
+    def prepare_cache(self, cache_dir: Path) -> list[str]:
+        if self.local_root and self.local_root.is_dir():
+            return [f"using local_root {self.local_root}"]
+        root = Path(cache_dir) / self.name
+        if any(root.rglob("*.fbx")):
+            return ["kinemiq cache already populated"]
+        if not self.auto_download:
+            return []
+        return [
+            f"SKIPPED auto-download: {itch_download_blocked_reason()}",
+            f"Place lawful packs under {root} (primary {ITCH_KINEMIQ})",
+        ]
 
     def discover(self, cache_dir: Path) -> Iterator[SourceItem]:
         root = self.local_root or (Path(cache_dir) / self.name)

@@ -1,0 +1,59 @@
+{
+  "schema": "motionlib.wp13_remote_proof/1",
+  "generated_at": "2026-12-19T23:11:00Z",
+  "git": {
+    "head": "2cf350207595666c559fba653d2eeb78707c00a3",
+    "branch": "main",
+    "remote_ref": "main"
+  },
+  "remote": {
+    "repo": "iamthamanic/motion-lib",
+    "index_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/index.json",
+    "fetch_transport": "urllib \u2192 raw.githubusercontent.com (no git clone)",
+    "local_mirror": false
+  },
+  "catalog": {
+    "schema": "motionlib.library.index/2",
+    "count": 3716,
+    "proof_row": {
+      "id": "ac148e3890b3",
+      "title": null,
+      "usage_tier": null,
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "schema_version": "0.1"
+    }
+  },
+  "motions": [
+    {
+      "motion_id": "ac148e3890b3",
+      "first_fetch": {
+        "motion_id": "ac148e3890b3",
+        "path": "/var/folders/d4/knyx2ytd6696b7zpdn09kgxh0000gn/T/wp13-remote-wxi5avrp/cache/assets/ac148e3890b3",
+        "idempotent": false,
+        "files": [
+          "contacts.json",
+          "manifest.json",
+          "motion.bvh",
+          "motion.glb",
+          "motion.json",
+          "preview.mp4",
+          "storypipe-hook.json",
+          "validation.json"
+        ],
+        "motion_sha256": "485aa828318f1ffcefd83d94926f2630094a8bacc81f6bb859aa1cff9dc93d37",
+        "version": "0.1",
+        "quality_status": "SERIES_CANDIDATE"
+      },
+      "second_fetch_idempotent": true,
+      "remote_manifest_url": "https://raw.githubusercontent.com/iamthamanic/motion-lib/main/library/assets/ac148e3890b3/manifest.json"
+    }
+  ],
+  "checksum_ok": true,
+  "limitations": [
+    "main branch may have fewer assets until RC merge; proof ref is the publish branch",
+    "Branch protection on main blocks direct agent push \u2014 use goal/wp13-remote-fetch or PR",
+    "No source.* video fetched; manifest file list only",
+    "raw.githubusercontent.com CDN cache may lag ~1\u20135 min after push",
+    "WP11 SERIES_CANDIDATE merged on branch; full RC integration pending merge to release-candidate-99"
+  ]
+}

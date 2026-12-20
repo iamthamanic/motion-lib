@@ -12,6 +12,8 @@ Raw videos are **never** committed. Processing uses temp download + artifacts.
 | `publish-motion.yml` | `workflow_dispatch` | Copy validated artifact → `library/assets/<id>`, refresh `library/index.json`, tag `motion-<id>` |
 | `import-source.yml` | `workflow_dispatch` / callable | Multi-source batch import (CMU/100STYLE/Quaternius/ACCAD/KinemIQ/Meshy/Mixamo); report artifact; no raw commits |
 | `update-library-index.yml` | push on manifests / dispatch | Rebuild `library/index.json` + dedup report |
+| `wp13-github-e2e.yml` | PR / `goal/wp13-github` / dispatch | WP13 fetch + StoryPipe retrieve proof (no raw video) |
+| `source-import-pipeline.yml` | dispatch | Callable E2E import → finalize (CMU subset proof) |
 
 Library bootstrap details: [LIBRARY_BOOTSTRAP.md](LIBRARY_BOOTSTRAP.md). Secrets: `MESHY_API_KEY`, `MESHY_BUDGET_CREDITS`, `OLLAMA_API_KEY` (optional semantic).
 

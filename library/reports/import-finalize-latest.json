@@ -1,0 +1,929 @@
+{
+  "schema": "motionlib.import_finalize/1",
+  "generated_at": "2026-12-19T22:34:55Z",
+  "published": [
+    {
+      "id": "4312ce22ed40",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.7908779459360076,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "948c8766432606a0201a571a00ace1cd1b7067062b8b46c8599f635b89c11770"
+    },
+    {
+      "id": "9e6e78206a77",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6562694769858197,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "3d65e6e3f395223d05c2e0493ca6a31f4b10e6d97575e0a192f1bbb0abe90d59"
+    },
+    {
+      "id": "60648cfd7632",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.8133134230298965,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "dc3886012a9eaebcd7e55b67544d96c5de228aaadf26893b53095e92f49828dd"
+    },
+    {
+      "id": "c79d0c4fb41d",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6633277850245778,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "232f839986865d23ea9b7c5355852478cc4ae9e15bbb22a01a118ca131a40648"
+    },
+    {
+      "id": "20f3e1f858ce",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.7617466801137021,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "42d7da8f85c476bfc1a524046710c301b14a746601c765a962583f6f5b58f056"
+    },
+    {
+      "id": "65a75e251b6d",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.661484572329001,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "39fa0d0f566b5d0b5ba9e4218b24de791af119c69915de07dcfed181be86eee2"
+    },
+    {
+      "id": "722f29b1c59f",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6468751638433838,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "da892758e6b00a5a6747dd45209887cf15fdd2163a65f22a88e8080274b69a1a"
+    },
+    {
+      "id": "abbbd1090041",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.7385450028174626,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "0fb915ec84a9a0029ef785d317ef5c05e9e8ae8ab5bfc94e057a4c9431bfad34"
+    },
+    {
+      "id": "61d6b48cfd3b",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6670498125253548,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "815003be6f35ac2c48066aad7b8b696a802ab9ad562fa9cde1394e44d876a7e3"
+    },
+    {
+      "id": "eddee8fd0f2e",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6492916848562234,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "f52a3fb60e9255193ebdfdbcb6c7da772e59beb6ce74c868fbbc8e360aa73242"
+    },
+    {
+      "id": "a39569790432",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.6543752230935571,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "75c7bd409f18b0bc8a1daa097f14a7c97c04e80bf35ecf184b75a1961af09b37"
+    },
+    {
+      "id": "62c6d7ebef91",
+      "decision": "publish",
+      "acceptance": {
+        "passed": true,
+        "status": "PASS",
+        "checks": [
+          {
+            "metric": "synthetic_3d_mpjpe_mm",
+            "target": 10.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_mono_mpjpe_mm",
+            "target": 50.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "real_multicam_mpjpe_mm",
+            "target": 25.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "hand_object_contact_mm",
+            "target": 2.0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "unintended_penetration_mm",
+            "target": 1.0,
+            "value": 0.0,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "person_id_swaps",
+            "target": 0,
+            "value": null,
+            "status": "NOT_APPLICABLE"
+          },
+          {
+            "metric": "implausible_joint_jumps",
+            "target": 0,
+            "value": 0,
+            "status": "PASS"
+          }
+        ],
+        "targets": {
+          "synthetic_3d_mpjpe_mm": 10.0,
+          "real_mono_mpjpe_mm": 50.0,
+          "real_multicam_mpjpe_mm": 25.0,
+          "hand_object_contact_mm": 2.0,
+          "unintended_penetration_mm": 1.0,
+          "person_id_swaps": 0,
+          "implausible_joint_jumps": 0
+        },
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "NOT_TESTED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 0.7836730439265225,
+        "passed": true
+      },
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "motion_sha256": "cd87d29e7d5548fff49c9834d9107005ca8135535cc0010ebf2d25114e076fe4"
+    }
+  ],
+  "quarantined": [],
+  "rejected": [
+    {
+      "id": "9d60540f35ca",
+      "decision": "reject",
+      "reason": "technical_failed",
+      "technical": {
+        "implausible_joint_jumps": 0,
+        "below_floor_frames": 0,
+        "fk_max_error_m": 1.2887141822784083,
+        "passed": false
+      }
+    }
+  ],
+  "missing": [],
+  "idempotent_skips": [],
+  "counts": {
+    "published": 12,
+    "quarantined": 0,
+    "rejected": 1,
+    "missing": 0,
+    "idempotent_skips": 0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "motionlib.wp10_perf_benchmark/1",
+  "generated_at": "2026-12-19T19:40:30Z",
+  "runs": [
+    {
+      "n_files": 50,
+      "legacy_dedup": true,
+      "workers": 1,
+      "executor": "thread",
+      "wall_s": 33.982246915998985,
+      "sources_per_min": 88.28139020400053,
+      "new_motions_per_min": 21.187533648960127,
+      "tech_validated_per_min": 21.187533648960127,
+      "median_file_s": 2.5202061455056537,
+      "duplicates": 0,
+      "tech_failed": 0,
+      "label": "baseline_50"
+    },
+    {
+      "n_files": 50,
+      "legacy_dedup": false,
+      "workers": 12,
+      "executor": "thread",
+      "wall_s": 45.27231491700513,
+      "sources_per_min": 66.2656638057875,
+      "new_motions_per_min": 14.578446037273247,
+      "tech_validated_per_min": 14.578446037273247,
+      "median_file_s": 37.09808789600356,
+      "duplicates": 1,
+      "tech_failed": 0,
+      "label": "perf_50"
+    },
+    {
+      "n_files": 100,
+      "legacy_dedup": false,
+      "workers": 12,
+      "executor": "thread",
+      "wall_s": 47.64588324999204,
+      "sources_per_min": 125.92903291389824,
+      "new_motions_per_min": 0.0,
+      "tech_validated_per_min": 0.0,
+      "median_file_s": 38.11013381250086,
+      "duplicates": 12,
+      "tech_failed": 0,
+      "label": "perf_100"
+    },
+    {
+      "n_files": 12,
+      "legacy_dedup": false,
+      "workers": 12,
+      "executor": "thread",
+      "wall_s": 47.03636387499864,
+      "sources_per_min": 15.307305681906747,
+      "new_motions_per_min": 0.0,
+      "tech_validated_per_min": 0.0,
+      "median_file_s": 37.03359595799702,
+      "duplicates": 12,
+      "tech_failed": 0,
+      "label": "perf_sustained_warm",
+      "note": "200-file warm sample; extrapolate to 1000/min target"
+    }
+  ],
+  "target_motions_per_min": 1000,
+  "goal_met": false
+}

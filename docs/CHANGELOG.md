@@ -1,7 +1,21 @@
 # Changelog
 
+## Release candidate 99 — library integration (2026-12-19)
+
+- **WP09–WP14** integrated on `goal/release-candidate-99` → [PR #18](https://github.com/iamthamanic/motion-lib/pull/18).
+- **WP10** complete catalog **3716** unique motions ([PR #20](https://github.com/iamthamanic/motion-lib/pull/20)): CMU **2233**, 100STYLE **1187**, ACCAD **245**, Quaternius **48**, unknown **3**.
+- **WP10-PERF:** SQLite dedupe, lean interchange; ~**21 motions/min** ingest (1000/min stretch target **not** met).
+- CI @ RC tip `ac06582d`: MotionLib, **validate-motion**, wp13, wp14 **PASS**.
+- **WP08** video recognition remains **PARTIAL** (real mono **53.80 mm** FAIL; threshold **50 mm** unchanged).
+- **Katulu** technical render PASS; visual sign-off **PENDING_VISUAL_APPROVAL**.
+- `PRODUCTION_READY` count **0** by design. Mixamo / Meshy / UAL2 / KinemIQ **SKIPPED** (policy).
+- Audit: [`docs/FINAL_RELEASE_AUDIT.md`](FINAL_RELEASE_AUDIT.md).
+
 ## Unreleased — DoD closure (2026-12-18)
 
+- **WP06** GitHub source-import pipeline: `import-finalize`, staging/quarantine, resume ingest-state, publish-motion alignment.
+- **WP05** native StoryPipe adapter (`motionlib/storypipe_adapter.py`) with render proof.
+- **WP07** StoryPipe starter catalog + regression harness.
 - Ankle Z amplify pass-2 (per-cam -0.05/-0.05/0.10/-0.05): real mono **53.62 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-az2.json`.
 - Soft-IK iters=16 on softtip stack: real mono **53.70 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-sik16.json`.
 - Soft-IK tip_w cam0/1 (8/6) on magank: real mono **53.70 mm** FAIL; multicam **21.27 mm** PASS. Evidence: `real-benchmark-2026-12-19-softtip.json`.

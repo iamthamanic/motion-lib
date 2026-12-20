@@ -100,6 +100,10 @@ class SourceConnector:
     name: str = "base"
     license_id: str = "unknown"
 
+    def prepare_cache(self, cache_dir: Path) -> list[str]:
+        """Optional: download/extract lawful archives into cache_dir before discover."""
+        return []
+
     def discover(self, cache_dir: Path) -> Iterator[SourceItem]:
         raise NotImplementedError
 
@@ -109,7 +113,8 @@ class SourceConnector:
             return item
         if not item.url:
             raise ValueError(f"{item.original_id}: no url and no local_path")
-        dest = cache_dir / self.name / Path(item.url).name
+        rel = item.meta.get("rel") or Path(item.url).name
+        dest = cache_dir / self.name / rel
         if dest.is_file():
             item.local_path = dest
             return item

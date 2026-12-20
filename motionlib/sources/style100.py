@@ -7,18 +7,44 @@ from pathlib import Path
 from typing import Iterator
 
 from .base import SourceConnector, SourceItem
+from .remote import fetch_zenodo_zip
+
+ZENODO_RECORD = "8127870"
+ZENODO_ZIP = "100STYLE.zip"
 
 
 class Style100Source(SourceConnector):
     name = "100style"
     license_id = "100STYLE"
 
-    def __init__(self, local_root: Path | None = None, max_files: int | None = None):
+    def __init__(
+        self,
+        local_root: Path | None = None,
+        max_files: int | None = None,
+        *,
+        auto_download: bool = True,
+    ):
         self.local_root = Path(local_root) if local_root else None
         self.max_files = max_files
+        self.auto_download = auto_download
+
+    def prepare_cache(self, cache_dir: Path) -> list[str]:
+        if self.local_root and self.local_root.is_dir():
+            return [f"using local_root {self.local_root}"]
+        if not self.auto_download:
+            return []
+        root = Path(cache_dir) / self.name
+        if any(root.rglob("*.bvh")):
+            return ["100style cache already populated"]
+        notes = ["fetching Zenodo 100STYLE.zip"]
+        fetch_zenodo_zip(ZENODO_RECORD, ZENODO_ZIP, root)
+        notes.append(f"extracted under {root}/extracted")
+        return notes
 
     def discover(self, cache_dir: Path) -> Iterator[SourceItem]:
         root = self.local_root or (Path(cache_dir) / self.name)
+        extracted = root / "extracted"
+        scan_root = extracted if extracted.is_dir() else root
         cuts = root / "frame_cuts.json"
         n = 0
         if cuts.is_file():
@@ -50,9 +76,9 @@ class Style100Source(SourceConnector):
                 if self.max_files and n >= self.max_files:
                     return
             return
-        if root.is_dir():
-            for path in sorted(root.rglob("*")):
-                if path.suffix.lower() in {".bvh", ".fbx", ".npy"}:
+        if scan_root.is_dir():
+            for path in sorted(scan_root.rglob("*")):
+                if path.suffix.lower() in {".bvh", ".fbx"}:
                     yield SourceItem(
                         source=self.name, original_id=f"100style:{path.stem}", url=None,
                         local_path=path, license=self.license_id, author="Ian Mason et al.",

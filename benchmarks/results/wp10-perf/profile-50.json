@@ -1,0 +1,78 @@
+{
+  "schema": "motionlib.wp10_perf_profile/1",
+  "n_files": 12,
+  "per_file_medians": {
+    "sha256_s": 0.0016011874977266416,
+    "extract_s": 2.655238625004131,
+    "points_to_motion_s": 0.04667247949691955
+  },
+  "dedup_scan_library_s": 15.118341916997451,
+  "dedup_sqlite_lookup_s": 5.183299072086811e-05,
+  "bottleneck_notes": [
+    "scan_library() scales with published catalog size (was per source file).",
+    "points_to_motion + write_motion FK/validation dominate per file.",
+    "Derived glb/bvh/mp4 exports removed when MOTIONLIB_LEAN_IMPORT=1."
+  ],
+  "samples": [
+    {
+      "file": "14_25.bvh",
+      "sha256_s": 0.0020706659997813404,
+      "extract_s": 5.36740249999275,
+      "points_to_motion_s": 0.5550169159978395
+    },
+    {
+      "file": "14_26.bvh",
+      "sha256_s": 0.0024034579982981086,
+      "extract_s": 5.748331208000309,
+      "points_to_motion_s": 0.45283933301107027
+    },
+    {
+      "file": "14_28.bvh",
+      "sha256_s": 0.0016157079953700304,
+      "extract_s": 2.5524143329967046,
+      "points_to_motion_s": 0.043789917006506585
+    },
+    {
+      "file": "14_29.bvh",
+      "sha256_s": 0.00197387499792967,
+      "extract_s": 3.0865953329921467,
+      "points_to_motion_s": 0.055080040998291224
+    },
+    {
+      "file": "14_30.bvh",
+      "sha256_s": 0.0015866670000832528,
+      "extract_s": 3.199207083991496,
+      "points_to_motion_s": 0.05945600000268314
+    },
+    {
+      "file": "14_31.bvh",
+      "sha256_s": 0.0017134170047938824,
+      "extract_s": 2.758062917011557,
+      "points_to_motion_s": 0.05280062499514315
+    },
+    {
+      "file": "14_32.bvh",
+      "sha256_s": 0.0015033750096336007,
+      "extract_s": 2.919639166997513,
+      "points_to_motion_s": 0.049555041987332515
+    },
+    {
+      "file": "14_33.bvh",
+      "sha256_s": 0.0014287500089267269,
+      "extract_s": 1.5199065419874387,
+      "points_to_motion_s": 0.027450374996988103
+    },
+    {
+      "file": "14_34.bvh",
+      "sha256_s": 0.001374125000438653,
+      "extract_s": 1.5675632909988053,
+      "points_to_motion_s": 0.03112604199850466
+    },
+    {
+      "file": "14_35.bvh",
+      "sha256_s": 0.0014091250050114468,
+      "extract_s": 2.0438462079910096,
+      "points_to_motion_s": 0.040464332996634766
+    }
+  ]
+}

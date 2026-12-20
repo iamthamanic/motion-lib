@@ -1,0 +1,1 @@
+{"jump_frames":[45,46,52,53,54,55,56,61,62,63,64,65,69,70,71,72,73,74,75,79,80],"below_floor":[],"wrist_torso_overlap":{"left":[],"right":[]},"cut_frames":[],"status":"FAIL","missing":[],"low_visibility":[],"peak_joint_step_m":0.38461171757836576,"coverage":1.0,"jump_count":21,"root_z_range_m":5.20192,"max_penetration_m":0.0,"n_contacts":0}

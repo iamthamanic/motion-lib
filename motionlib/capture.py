@@ -967,7 +967,7 @@ def analyze(src, features, progress):
 
                 bone_alpha = features.get("pose2sim_bone_scale_alpha")
                 if bone_alpha is None and cam_index is not None:
-                    _bone = (1.10, 0.45, 0.75, 1.10)
+                    _bone = (1.18, 0.45, 0.75, 1.18)
                     if 0 <= int(cam_index) < len(_bone):
                         bone_alpha = _bone[int(cam_index)]
                 if bone_alpha is None:
@@ -1123,7 +1123,7 @@ def analyze(src, features, progress):
                     else:
                         au = 0.2
                 au = float(au)
-                at = float(features.get("pose2sim_tip_thigh_alpha", 0.55))
+                at = float(features.get("pose2sim_tip_thigh_alpha", 0.3))
                 corrected = apply_tip_length_snap(
                     corrected,
                     forearm_alpha=af,
@@ -1342,7 +1342,7 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_elbow_z_amplify"] = True
-                        if features.get("pose2sim_knee_z_amplify", True):
+                        if features.get("pose2sim_knee_z_amplify", False):
                             from .pose2sim_residual import apply_knee_z_amplify
 
                             _kz = features.get("pose2sim_knee_z_amplify_cam")
@@ -1354,7 +1354,7 @@ def analyze(src, features, progress):
                                 cam_index=cam_index,
                             )
                             frames[0]["pose2sim_knee_z_amplify"] = True
-                        if features.get("pose2sim_shoulder_z_amplify", True):
+                        if features.get("pose2sim_shoulder_z_amplify", False):
                             from .pose2sim_residual import apply_shoulder_z_amplify
 
                             _sz = features.get("pose2sim_shoulder_z_amplify_cam")

@@ -86,6 +86,15 @@ REQUIRED_PACKAGE_FILES = frozenset(
     }
 )
 
+# WP10-PERF: lean rig imports — derived interchange generated on demand.
+LEAN_PACKAGE_FILES = frozenset(
+    {
+        "motion.json",
+        "validation.json",
+        "contacts.json",
+    }
+)
+
 
 def file_digests(path: Path, *, exclude: set[str] | frozenset[str] | None = None) -> dict[str, str]:
     """SHA-256 digests for package files. Never includes manifest.json."""
@@ -228,6 +237,7 @@ def write_motion(
     features=None,
     image_size=None,
     offsets=None,
+    import_meta=None,
 ):
     if len(root) < 2 or len(root) > 1801 or not 1 <= fps <= 240:
         raise ValueError("Zeitachse ungültig")
@@ -320,22 +330,20 @@ def write_motion(
         rotations=np.asarray(q).round(7).tolist(),
     )
     save(path / "motion.json", motion)
-    glb(path / "motion.glb", root, q, fps)
-    bvh(path / "motion.bvh", root, q, fps)
-    frames_video(path / "preview.mp4", pts, fps)
+    if not features.get("skip_derived_interchange"):
+        glb(path / "motion.glb", root, q, fps)
+        bvh(path / "motion.bvh", root, q, fps)
+        frames_video(path / "preview.mp4", pts, fps)
     jump_n = count_jumps(pts, fps)
     contact_stats = summarize_contacts(contacts)
     from .contacts import summarize_foot_ground
+    from .quality_status import map_validation_report_status
 
+    # Feature: foot-ground metrics for Studio / reprocess-feet; main: catalog quality map.
     foot_stats = summarize_foot_ground(pts, contacts, fps)
-    q_status = "needs_review"
-    if foot_stats.get("max_contact_float_m", foot_stats["max_foot_float_m"]) > 0.04 or jump_n > 0:
-        q_status = "contact_review"
-    if missing or low:
-        q_status = "needs_review"
+    anatomical = audit(pts, fps, tracks)
     report = dict(
-        **audit(pts, fps, tracks),
-        status=q_status,
+        **anatomical,
         missing=missing,
         low_visibility=low,
         peak_joint_step_m=float(np.linalg.norm(np.diff(pts, axis=0), axis=2).max()),
@@ -344,6 +352,29 @@ def write_motion(
         root_z_range_m=float(np.ptp(np.asarray(root)[:, 2])),
         **foot_stats,
         **{k: v for k, v in contact_stats.items() if v is not None},
+    )
+    if import_meta:
+        report["import"] = dict(import_meta)
+        if import_meta.get("fk_max_error_m") is not None:
+            report["fk_max_error_m"] = import_meta["fk_max_error_m"]
+        if import_meta.get("fk_mean_error_m") is not None:
+            report["fk_mean_error_m"] = import_meta["fk_mean_error_m"]
+    engine = (source or {}).get("engine")
+    if engine == "motionlib-importer" or (source or {}).get("kind") in ("bvh", "fbx", "rig", "c3d", "amc"):
+        report.setdefault(
+            "non_measurable",
+            [
+                "hand_object_contact_mm",
+                "unintended_penetration_mm",
+                "person_id_swaps",
+                "synthetic_3d_mpjpe_mm",
+                "real_mono_mpjpe_mm",
+                "real_multicam_mpjpe_mm",
+            ],
+        )
+    report["status"] = map_validation_report_status(
+        report,
+        source_engine=engine,
     )
     save(path / "validation.json", report)
     m = dict(
@@ -359,6 +390,8 @@ def write_motion(
         # manifest.json must never appear in files digests (circular checksum).
         files=file_digests(path),
     )
+    if features.get("skip_derived_interchange"):
+        m["package"] = {**(m.get("package") or {}), "profile": "lean"}
     if features.get("mode"):
         m["mode"] = features["mode"]
     save(path / "manifest.json", m)
@@ -371,7 +404,9 @@ def validate(path):
     if "manifest.json" in m.get("files", {}):
         raise ValueError("manifest.json darf keine eigene Prüfsumme enthalten")
     top_files = {k for k in m["files"] if "/" not in k}
-    if not REQUIRED_PACKAGE_FILES <= top_files:
+    profile = (m.get("package") or {}).get("profile") or "full"
+    required = LEAN_PACKAGE_FILES if profile == "lean" else REQUIRED_PACKAGE_FILES
+    if not required <= top_files:
         raise ValueError("Paket unvollständig")
     for k, h in m["files"].items():
         if k == "manifest.json":

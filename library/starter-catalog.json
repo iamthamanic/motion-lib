@@ -1,0 +1,184 @@
+{
+  "schema": "motionlib.library.starter/1",
+  "index_schema": "motionlib.library.index/2",
+  "library_count": 393,
+  "priority_roles": [
+    "dialogue_gesture",
+    "walk",
+    "sit",
+    "stand_up",
+    "point",
+    "wave",
+    "grasp"
+  ],
+  "regression_axes": [
+    "ik_fk",
+    "joint_limits",
+    "retargeting",
+    "ground_contacts",
+    "motion_transitions",
+    "collisions",
+    "hand_object"
+  ],
+  "axes_covered": [
+    "collisions",
+    "ground_contacts",
+    "hand_object",
+    "ik_fk",
+    "joint_limits",
+    "motion_transitions",
+    "retargeting"
+  ],
+  "count": 9,
+  "entries": [
+    {
+      "role": "dialogue_gesture",
+      "motion_id": "ac148e3890b3",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / Idle_Talking_Loop",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "retargeting",
+        "ground_contacts"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "walk",
+      "motion_id": "0f459a56783c",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / Walk_Formal_Loop",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "retargeting",
+        "ground_contacts",
+        "motion_transitions"
+      ],
+      "objects_contacts": [],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "sit",
+      "motion_id": "b8747ff0963c",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Idle_Loop",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "ground_contacts",
+        "motion_transitions"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "stand_up",
+      "motion_id": "3da67077ad0e",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / Sitting_Exit",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "ground_contacts",
+        "motion_transitions"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "point",
+      "motion_id": "2dc317d4e1f8",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / Interact",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "retargeting",
+        "ground_contacts"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "wave",
+      "motion_id": "00000000000a",
+      "description": "Winken",
+      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "retargeting",
+        "ground_contacts",
+        "motion_transitions"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": true,
+      "notes": "Pinned golden/demo asset for StoryPipe regression."
+    },
+    {
+      "role": "grasp",
+      "motion_id": "360702706404",
+      "description": "quaternius:AnimationLibrary_Godot_Standard / PickUp_Table",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "ik_fk",
+        "joint_limits",
+        "hand_object",
+        "ground_contacts"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": ""
+    },
+    {
+      "role": "regression_transition",
+      "motion_id": "23d0136d01f4",
+      "description": "accad:Female1_B02_WalkToStand / Female1_B02_WalkToStand",
+      "quality_status": "PENDING_VISUAL_APPROVAL",
+      "regression_axes": [
+        "motion_transitions",
+        "ik_fk",
+        "joint_limits"
+      ],
+      "objects_contacts": [],
+      "pinned": false,
+      "notes": "Best available match; not yet TECHNICALLY_VALIDATED — gate with require_quality in production."
+    },
+    {
+      "role": "regression_collision",
+      "motion_id": "0cef1dee9127",
+      "description": "cmu:02_07 / 02_07",
+      "quality_status": "TECHNICALLY_VALIDATED",
+      "regression_axes": [
+        "collisions",
+        "joint_limits",
+        "ik_fk"
+      ],
+      "objects_contacts": [
+        "estimated_ground"
+      ],
+      "pinned": false,
+      "notes": "Selected for wrist–torso overlap frames in validation.json."
+    }
+  ]
+}

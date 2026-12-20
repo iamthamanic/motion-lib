@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:44:32Z |
+| Updated (UTC) | 2026-12-20T11:45:34Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-G2 Katalog-Parität: merge origin/main catalog v2 + assets onto feature
+at55b REJECT; bone118 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Resolve merge conflicts; verify index v2/3716; tests; push
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:45:34Z | restore thigh 0.3; bone scale 1.18; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:44:32Z | G2 start: before=schema/1 count=126; main=eaf7f381 schema/2 count=3716 |
 | 2026-12-20T11:43:37Z | G1 research done → MOTIONLIB_READY_PLAN.md; next G2 catalog parity |
 | 2026-12-20T11:41:10Z | am restored; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
