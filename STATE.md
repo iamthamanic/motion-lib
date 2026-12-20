@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T10:16:04Z |
+| Updated (UTC) | 2026-12-20T10:20:18Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-az2p05 REJECT; kz32 FULL on wzamp08
+kz32 NEW BEST 53.144; climb knee Z 0.42
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -47,7 +47,7 @@ Studio filter modal: Bewegungsart/Region/Qualität 3-spaltig; Datum mit Mint-Kal
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.169 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.144 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T10:20:18Z | knee Zamp cam0 0.32; wzamp08 stack; FAIL ~3.14 left; multi 21.27 |
 | 2026-12-20T10:16:04Z | restore az2; knee Z cam0 0.32; best 53.169 FAIL; multi 21.27 |
 | 2026-12-20T10:11:43Z | restore ankle1 0.05; az2 cam0 +0.05; best 53.169 FAIL; multi 21.27 |
 | 2026-12-20T10:07:06Z | wrist Z 0.08 + ankle Z cam0 0.12; best 53.169 FAIL; multi 21.27 |
