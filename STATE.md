@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T02:01:02Z |
+| Updated (UTC) | 2026-12-20T05:38:08Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-mid555 REJECT; mid545 FULL on mid540
+mid545 hung ~3.5h killed; restart FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T05:38:08Z | best mid540 53.171 FAIL; soft mid 5.45 retry; multi 21.27 |
 | 2026-12-20T02:01:02Z | restore mid ~5.45 micro; best 53.171; multi 21.27 |
 | 2026-12-20T01:59:09Z | Studio: dedupe identity keys, letterbox posters, original_video API |
 | 2026-12-20T01:56:24Z | soft mid cam0 5.40; tipau48+tipaf105+mag29; FAIL ~3.17 left; multi 21.27 |
