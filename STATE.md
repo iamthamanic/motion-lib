@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:32:38Z |
+| Updated (UTC) | 2026-12-20T11:36:52Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ash100 REJECT; am40 FULL on kn80
+am40 REJECT; at55 FULL on kn80
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:36:52Z | restore ankle MAG; tip thigh 0.55; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:32:38Z | restore shank 0.8; ankle MAG 0.40/0.05; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:28:26Z | restore sh; tip shank alpha 1.0; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:22:57Z | restore sh; tip shank alpha 1.0; best 53.127 FAIL; multi 21.27 |
