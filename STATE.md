@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:47:17Z |
+| Updated (UTC) | 2026-12-20T01:51:48Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipau48 NEW BEST 53.17387; climb au 0.55
+tipau55 REJECT; mid540 FULL on tipau48
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:51:48Z | restore au 0.48/0.40; soft mid cam0 5.40; best 53.174 FAIL; multi 21.27 |
 | 2026-12-20T01:47:17Z | upperarm 0.48/0.40 kept climbing; FAIL ~3.17 left; multi 21.27; rtmw3d-x.onnx present |
 | 2026-12-20T01:44:59Z | STATE.md snapshot refreshed |
 | 2026-12-20T01:42:21Z | restore af 1.05; upperarm cam0 0.48 cam3 0.40; best 53.177; multi 21.27 |
