@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:57:55Z |
+| Updated (UTC) | 2026-12-20T13:02:26Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-wz07 NEW BEST 53.123; climb 0.055/0.18
+wz055 NEW BEST 53.121; climb 0.04/0.22
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -46,14 +46,14 @@ G6 closed: LIBRARY_READY_PASS (catalog/Studio/agent/honesty evidenced); mono FAI
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.123 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.121 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
 | Mixamo | SKIPPED | policy | — |
 | Meshy | SKIPPED | no free key | — |
 
-Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-wz07.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
+Evidence: hunt-best `benchmarks/results/real-benchmark-2026-12-20-wz055.json` (53.127); WP08 pin `real-benchmark-2026-12-19-wp08-verify.json` (53.80).
 
 ## Test results
 
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T13:02:26Z | wrist Z 0.055/0.18; FAIL ~3.12 left; multi 21.27 |
 | 2026-12-20T12:57:55Z | wrist Z 0.07/0.16 + mid542; FAIL ~3.12 left; multi 21.27 |
 | 2026-12-20T12:52:59Z | restore au 0.48; wrist Z 0.07/0.16; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:48:42Z | restore af 1.05; au 0.50/0.41; best 53.127 FAIL; multi 21.27 |
