@@ -19,7 +19,7 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:56:24Z |
+| Updated (UTC) | 2026-12-20T01:59:09Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:59:09Z | Studio: dedupe identity keys, letterbox posters, original_video API |
 | 2026-12-20T01:56:24Z | soft mid cam0 5.40; tipau48+tipaf105+mag29; FAIL ~3.17 left; multi 21.27 |
 | 2026-12-20T01:53:08Z | fix: /items/filter-options route order; verified :8877 German titles |
 | 2026-12-20T01:52:40Z | studio: library filter modal, German sentence titles, entry modal, list/card toggle; verified :8877 |

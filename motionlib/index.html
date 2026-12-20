@@ -478,7 +478,8 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center center;
       background: var(--bg-base);
     }
     #list .lib-thumb .lib-thumb-fallback {
@@ -702,6 +703,23 @@
     #list.view-cards .lib-tags {
       max-height: 52px;
       overflow: hidden;
+    }
+    .card-original-link,
+    .original-video-hint a {
+      font-size: 11px;
+      color: var(--text-subtle);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .card-original-link:hover,
+    .original-video-hint a:hover {
+      color: var(--mint);
+      border-bottom-color: rgba(158, 232, 200, 0.35);
+    }
+    .original-video-hint {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
     .studio-modal {
       position: fixed;
@@ -1569,6 +1587,7 @@
         </nav>
       </div>
       <p id="modal-quality"></p>
+      <p id="modal-original-video" class="original-video-hint" hidden></p>
       <div id="modal-tags" class="lib-tags"></div>
       <div class="row" id="modal-files"></div>
       <div class="modal-actions">
@@ -2111,6 +2130,23 @@
           tagRow.append(chip);
         }
         if (chips.length) body.append(tagRow);
+        if (i.original_video) {
+          const ov = document.createElement("a");
+          ov.className = "card-original-link";
+          ov.href = i.original_video;
+          ov.textContent = "Originalvideo";
+          ov.title = "Quellvideo öffnen";
+          ov.onclick = (e) => e.stopPropagation();
+          body.append(ov);
+        } else if (i.original_video_status === "motion_only") {
+          const hint = document.createElement("span");
+          hint.className = "card-original-link";
+          hint.style.pointerEvents = "none";
+          hint.style.opacity = "0.72";
+          hint.textContent = "Kein Originalvideo";
+          hint.title = "Nur Motion-Daten (z. B. BVH / CMU)";
+          body.append(hint);
+        }
         const s = document.createElement("small");
         s.textContent = [
           formatImported(i.imported_at),
@@ -2298,6 +2334,33 @@
         host.append(zip);
       }
     }
+    function paintOriginalVideoHint(el, motion) {
+      if (!el) return;
+      const url = motion.original_video;
+      const status = motion.original_video_status;
+      el.replaceChildren();
+      if (url) {
+        el.hidden = false;
+        const play = document.createElement("a");
+        play.href = url;
+        play.target = "_blank";
+        play.rel = "noopener";
+        play.textContent = "Originalvideo abspielen";
+        const sep = document.createTextNode(" · ");
+        const dl = document.createElement("a");
+        dl.href = url;
+        dl.download = motion.id + "-original";
+        dl.textContent = "Download";
+        el.append(play, sep, dl);
+        return;
+      }
+      if (status === "motion_only") {
+        el.hidden = false;
+        el.textContent = "Kein Originalvideo (nur Motion-Daten)";
+        return;
+      }
+      el.hidden = true;
+    }
     function fillModalChrome() {
       $("modal-name").textContent = m.display_title || m.title;
       $("modal-meta").textContent =
@@ -2310,6 +2373,7 @@
           .filter(Boolean)
           .join(" · ");
       paintQualityBlock($("modal-quality"), m);
+      paintOriginalVideoHint($("modal-original-video"), m);
       $("modal-tags").replaceChildren();
       for (const t of (m.library_tags || []).slice(0, 14)) {
         const chip = document.createElement("button");

@@ -7,11 +7,19 @@ Location: motionlib/studio_items.py
 
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
+
+POSTER_FIT_VERSION = 2
+_VIDEO_SOURCE_EXTS = frozenset({".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi"})
+_MOTION_ONLY_SOURCE_KINDS = frozenset({"bvh", "cmu", "mocap", "skeleton"})
 
 from .core import read
 from .library_paths import (
@@ -336,6 +344,86 @@ def library_tags_for_row(row: dict[str, Any]) -> list[dict[str, str]]:
     return out[:18]
 
 
+def _sha256_file(path: Path, *, max_bytes: int | None = None) -> str | None:
+    if not path.is_file():
+        return None
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        if max_bytes is None:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        else:
+            h.update(f.read(max_bytes))
+    return h.hexdigest()
+
+
+def motion_sig_for_dir(motion_dir: Path, manifest: dict[str, Any]) -> str | None:
+    stored = manifest.get("motion_signature") or manifest.get("motion_sig")
+    if stored:
+        return str(stored)
+    motion_path = motion_dir / "motion.json"
+    if not motion_path.is_file():
+        return None
+    try:
+        from .dedup import motion_signature
+
+        return motion_signature(read(motion_path))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def preview_fingerprint(motion_dir: Path | None, files: dict | None) -> str | None:
+    names = set((files or {}).keys())
+    if motion_dir is not None and motion_dir.is_dir():
+        for name in ("preview.mp4", "preview.jpg", "poster.jpg"):
+            p = motion_dir / name
+            if p.is_file():
+                return f"{name}:{_sha256_file(p, max_bytes=512 * 1024)}"
+        for name in names:
+            if name.startswith("preview."):
+                p = motion_dir / name
+                if p.is_file():
+                    return f"{name}:{_sha256_file(p, max_bytes=512 * 1024)}"
+    for name in ("preview.mp4", "preview.jpg", "poster.jpg"):
+        if name in names:
+            return f"manifest:{name}"
+    return None
+
+
+def original_video_for(
+    motion_id: str,
+    motion_dir: Path | None,
+    files: dict | None,
+    source: dict[str, Any] | None,
+) -> dict[str, str | None]:
+    """Public URL for ingested source video, if any."""
+    names = set((files or {}).keys())
+    candidates: list[str] = []
+    for prefer in ("source.mp4", "source.mov", "source.webm", "source.m4v"):
+        candidates.append(prefer)
+    for n in sorted(names):
+        if n.startswith("source.") and Path(n).suffix.lower() in _VIDEO_SOURCE_EXTS:
+            if n not in candidates:
+                candidates.append(n)
+    if motion_dir is not None and motion_dir.is_dir():
+        for p in sorted(motion_dir.glob("source.*")):
+            if p.suffix.lower() in _VIDEO_SOURCE_EXTS and p.name not in candidates:
+                candidates.append(p.name)
+    for name in candidates:
+        if name in names or (
+            motion_dir is not None and (motion_dir / name).is_file()
+        ):
+            return {"original_video": f"/items/{motion_id}/{name}", "original_video_status": "available"}
+    kind = str((source or {}).get("kind") or "").casefold()
+    if kind in _MOTION_ONLY_SOURCE_KINDS or (source or {}).get("dataset") == "cmu":
+        return {"original_video": None, "original_video_status": "motion_only"}
+    if names.intersection({"motion.bvh", "motion.json"}) and not any(
+        n.startswith("source.") for n in names
+    ):
+        return {"original_video": None, "original_video_status": "motion_only"}
+    return {"original_video": None, "original_video_status": "none"}
+
+
 def thumb_urls_for(motion_id: str, motion_dir: Path | None, files: dict | None) -> dict[str, str | None]:
     names = set((files or {}).keys())
     d = motion_dir
@@ -349,28 +437,72 @@ def thumb_urls_for(motion_id: str, motion_dir: Path | None, files: dict | None) 
     return {"thumb_poster": poster, "thumb_video": video}
 
 
+def _letterbox_bgr(frame, *, size: int = 480, pad: int = 32):
+    import numpy as np
+
+    import cv2
+
+    h, w = frame.shape[:2]
+    inner = max(size - 2 * pad, 64)
+    scale = min(inner / max(w, 1), inner / max(h, 1))
+    nw, nh = max(int(w * scale), 1), max(int(h * scale), 1)
+    resized = cv2.resize(frame, (nw, nh), interpolation=cv2.INTER_AREA)
+    canvas = np.full((size, size, 3), (37, 29, 25), np.uint8)
+    x0 = (size - nw) // 2
+    y0 = (size - nh) // 2
+    canvas[y0 : y0 + nh, x0 : x0 + nw] = resized
+    return canvas
+
+
+def _poster_fit_ok(motion_dir: Path) -> bool:
+    meta = motion_dir / "preview.poster.json"
+    if not meta.is_file():
+        return False
+    try:
+        data = json.loads(meta.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return int(data.get("fit_version") or 0) >= POSTER_FIT_VERSION
+
+
 def ensure_preview_poster(motion_dir: Path) -> Path:
-    """JPEG poster for list thumbs; extracted from preview.mp4 when missing."""
+    """JPEG poster for list thumbs; letterboxed from preview.mp4 when missing or stale."""
+    import cv2
+
     jpg = motion_dir / "preview.jpg"
-    if jpg.is_file():
+    mp4 = motion_dir / "preview.mp4"
+    if jpg.is_file() and _poster_fit_ok(motion_dir) and (
+        not mp4.is_file() or jpg.stat().st_mtime >= mp4.stat().st_mtime
+    ):
         return jpg
     for alt in ("poster.jpg", "preview.webp"):
         p = motion_dir / alt
-        if p.is_file():
+        if p.is_file() and not mp4.is_file():
             return p
-    mp4 = motion_dir / "preview.mp4"
     if not mp4.is_file():
+        if jpg.is_file():
+            return jpg
         raise FileNotFoundError("preview")
-    import cv2
-
     cap = cv2.VideoCapture(str(mp4))
     try:
+        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        idx = min(max(frame_count // 2, 0), max(frame_count - 1, 0))
+        if idx:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
         ok, frame = cap.read()
+        if not ok or frame is None:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            ok, frame = cap.read()
     finally:
         cap.release()
     if not ok or frame is None:
         raise ValueError("Vorschau konnte nicht gelesen werden")
-    cv2.imwrite(str(jpg), frame, [int(cv2.IMWRITE_JPEG_QUALITY), 84])
+    frame = _letterbox_bgr(frame)
+    cv2.imwrite(str(jpg), frame, [int(cv2.IMWRITE_JPEG_QUALITY), 86])
+    (motion_dir / "preview.poster.json").write_text(
+        json.dumps({"fit_version": POSTER_FIT_VERSION}, indent=0) + "\n",
+        encoding="utf8",
+    )
     return jpg
 
 
@@ -418,16 +550,51 @@ def display_title(m: dict[str, Any]) -> str:
 
 
 def duplicate_key(m: dict[str, Any], *, display: str | None = None) -> str:
-    stored = m.get("motion_signature") or m.get("motion_sig")
-    if stored:
-        return f"sig:{stored}"
+    """Primary collapse key (legacy); see ``dedupe_identity_keys`` for full rules."""
+    keys = dedupe_identity_keys(m, display=display)
+    return keys[0] if keys else f"id:{m.get('id')}"
+
+
+def dedupe_identity_keys(
+    m: dict[str, Any], *, display: str | None = None, polluted_shas: set[str] | None = None
+) -> list[str]:
+    keys: list[str] = []
+    oid = (m.get("source_original_id") or "").strip().casefold()
+    if oid:
+        keys.append(f"oid:{oid}")
+    sha = (m.get("source_sha256") or "").strip().lower()
+    if sha and (not polluted_shas or sha not in polluted_shas):
+        keys.append(f"file:{sha}")
+    sig = m.get("motion_sig") or m.get("motion_signature")
+    if sig:
+        keys.append(f"sig:{sig}")
+    mhash = m.get("motion_json_sha256")
+    if mhash:
+        keys.append(f"motionjson:{mhash}")
+    fp = m.get("preview_fp")
+    if fp:
+        keys.append(f"preview:{fp}")
+    if keys:
+        return keys
     fps = float(m.get("fps") or 24)
     dur = round(int(m.get("frames") or 0) / max(fps, 1e-6), 2)
     name = (display or display_title(m)).casefold().strip()
     tags = "|".join(
         sorted(t.casefold() for t in (m.get("tags") or []) if t != "humanoid")[:8]
     )
-    return f"heur:{name}|{dur:.2f}|{tags}"
+    sk = str(m.get("source_kind") or "unknown").casefold()
+    return [f"heur:{name}|{dur:.2f}|{sk}|{tags}"]
+
+
+def near_display_fingerprint(m: dict[str, Any], *, display: str | None = None) -> str | None:
+    fp = m.get("preview_fp")
+    if not fp:
+        return None
+    fps = float(m.get("fps") or 24)
+    dur = round(int(m.get("frames") or 0) / max(fps, 1e-6), 1)
+    name = (display or m.get("display_title") or display_title(m)).casefold().strip()
+    sk = str(m.get("source_kind") or "unknown").casefold()
+    return f"near:{name}|{dur:.1f}|{sk}|{fp}"
 
 
 def imported_at_iso(m: dict[str, Any], manifest_path: Path) -> str:
@@ -460,6 +627,18 @@ def enrich_manifest(manifest_path: Path) -> dict[str, Any]:
     row["action_class"] = sem.get("action_class")
     row["semantic_description"] = sem.get("description")
     row["imported_at"] = imported_at_iso(m, manifest_path)
+    motion_dir = manifest_path.parent
+    source = m.get("source") or {}
+    files = m.get("files") if isinstance(m.get("files"), dict) else None
+    row["source_original_id"] = source.get("original_id") or (m.get("provenance") or {}).get(
+        "original_id"
+    )
+    row["source_sha256"] = source.get("sha256") or (m.get("provenance") or {}).get("checksum")
+    row["motion_sig"] = motion_sig_for_dir(motion_dir, m)
+    motion_json = motion_dir / "motion.json"
+    row["motion_json_sha256"] = _sha256_file(motion_json) if motion_json.is_file() else None
+    row["preview_fp"] = preview_fingerprint(motion_dir, files)
+    row.update(original_video_for(str(row["id"]), motion_dir, files, source))
     row["duplicate_key"] = duplicate_key(m, display=disp)
     row["humanoid"] = "humanoid" in tags or (m.get("mode") or "").lower() in (
         "humanoid",
@@ -471,9 +650,7 @@ def enrich_manifest(manifest_path: Path) -> dict[str, Any]:
         if str(manifest_path).startswith(str(local_library()))
         else "catalog"
     )
-    thumbs = thumb_urls_for(
-        str(row["id"]), manifest_path.parent, row.get("files") if isinstance(row.get("files"), dict) else None
-    )
+    thumbs = thumb_urls_for(str(row["id"]), motion_dir, files)
     row["thumb_poster"] = thumbs["thumb_poster"]
     row["thumb_video"] = thumbs["thumb_video"]
     row["motion_kind"] = motion_kind_for_row(row)
@@ -548,16 +725,37 @@ def filter_rows(
     return out
 
 
-def dedupe_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def dedupe_rows(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Collapse identical clones; keep best-ranked survivor per identity key."""
+    sha_counts: dict[str, int] = {}
+    for row in rows:
+        sha = str(row.get("source_sha256") or "").strip().lower()
+        if sha:
+            sha_counts[sha] = sha_counts.get(sha, 0) + 1
+    polluted = {sha for sha, n in sha_counts.items() if n > 12}
+
     seen: set[str] = set()
     out: list[dict[str, Any]] = []
     for row in rows:
-        k = row.get("duplicate_key") or row.get("id")
-        if k in seen:
+        disp = row.get("display_title") or display_title(row)
+        keys = dedupe_identity_keys(row, display=disp, polluted_shas=polluted)
+        near = near_display_fingerprint(row, display=disp)
+        buckets = keys + ([near] if near else [])
+        if any(b in seen for b in buckets):
             continue
-        seen.add(str(k))
+        for b in buckets:
+            seen.add(b)
         out.append(row)
-    return out
+
+    collapsed = max(0, len(rows) - len(out))
+    if collapsed:
+        logger.info(
+            "MotionLib /items dedupe: %d Zeilen eingeklappt (%d → %d Karten)",
+            collapsed,
+            len(rows),
+            len(out),
+        )
+    return out, collapsed
 
 
 def slim_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -585,6 +783,8 @@ def slim_row(row: dict[str, Any]) -> dict[str, Any]:
         "thumb_poster",
         "thumb_video",
         "motion_kind",
+        "original_video",
+        "original_video_status",
         "_search_score",
     )
     out = {k: row[k] for k in keep if k in row}
@@ -721,7 +921,9 @@ def list_items(
         body_region=body_region,
     )
     rows = rank_rows(rows, query, field)
-    rows = dedupe_rows(rows)
+    rows, dedupe_collapsed = dedupe_rows(rows)
+    if dedupe_collapsed:
+        logger.info("/items: %d Duplikate ausgeblendet", dedupe_collapsed)
     rows = [slim_row(r) for r in rows[:limit]]
     return rows
 

@@ -170,9 +170,8 @@ def frames_video(path, points, fps, yaw=0):
     xy = np.stack([x, -points[:, :, 1]], axis=2)
     lo = xy.min((0, 1))
     hi = xy.max((0, 1))
-    screen = np.rint(240 + (xy - (lo + hi) / 2) * 416 / max(1.95, max(hi - lo))).astype(
-        int
-    )
+    fit = 352 / max(1.95, float(np.max(hi - lo)))
+    screen = np.rint(240 + (xy - (lo + hi) / 2) * fit).astype(int)
     try:
         for a in screen:
             im = np.full((480, 480, 3), (37, 29, 25), np.uint8)

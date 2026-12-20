@@ -241,6 +241,48 @@ class TestStudioItems(unittest.TestCase):
         m2 = {**m, "id": "bbbbbbbbbbbb"}
         self.assertEqual(k1, duplicate_key(m2, display=display_title(m2)))
 
+    def test_dedupe_collapses_source_sha_and_oid(self):
+        from motionlib.studio_items import dedupe_rows
+
+        base = {
+            "id": "aaaaaaaaaaaa",
+            "title": "cam01",
+            "tags": ["humanoid", "Beinarbeit"],
+            "frames": 90,
+            "fps": 30,
+            "source_kind": "bvh",
+            "display_title": "Person geht.",
+            "library_origin": "catalog",
+            "imported_at": "2026-01-01T00:00:00+00:00",
+        }
+        clone_oid = {
+            **base,
+            "id": "bbbbbbbbbbbb",
+            "source_original_id": "cmu:01_01::01_01",
+            "source_sha256": "aa" * 32,
+            "motion_sig": "sig111",
+        }
+        clone_sha = {
+            **base,
+            "id": "cccccccccccc",
+            "source_original_id": "cmu:01_01::01_01::part2",
+            "source_sha256": "aa" * 32,
+            "motion_sig": "sig222",
+        }
+        other = {
+            **base,
+            "id": "dddddddddddd",
+            "source_original_id": "cmu:02_02::02_02",
+            "source_sha256": "bb" * 32,
+            "motion_sig": "sig333",
+        }
+        out, collapsed = dedupe_rows([clone_oid, clone_sha, other])
+        ids = {r["id"] for r in out}
+        self.assertEqual(collapsed, 1)
+        self.assertIn(clone_oid["id"], ids)
+        self.assertNotIn(clone_sha["id"], ids)
+        self.assertIn(other["id"], ids)
+
 
 class TestBatchDryRun(unittest.TestCase):
     def test_empty_cache_reports_blocked(self):

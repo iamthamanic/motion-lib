@@ -92,7 +92,7 @@ def items(
     from .studio_items import list_items
 
     tag_list = [t.strip() for t in tags.split(",") if t.strip()] if tags else None
-    return list_items(
+    payload = list_items(
         q,
         field,
         limit=min(max(limit, 1), 10000),
@@ -102,6 +102,10 @@ def items(
         imported_until=imported_until,
         quality_status=quality_status,
         body_region=body_region,
+    )
+    return JSONResponse(
+        payload,
+        headers={"X-Motion-Dedupe-Visible": str(len(payload))},
     )
 
 
