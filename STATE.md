@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:42:20Z |
+| Updated (UTC) | 2026-12-20T01:44:59Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipaf110 REJECT; tipau48 FULL on tipaf105
+studio: library browse thumbs + tags
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ tipaf110 REJECT; tipau48 FULL on tipaf105
 
 ## Progress
 
-reprocess-feet: ~/.motionlib/library 1450/1601 updated (151 BVH/skipped); library/assets 2/126 updated (124 CMU skipped); reports library/reports/foot-reprocess-{home,repo}.json; studio :8877 unchanged
+Library browse: flat layout, thumb/hover, tag chips, GET preview.jpg
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:44:59Z | STATE.md snapshot refreshed |
 | 2026-12-20T01:42:21Z | restore af 1.05; upperarm cam0 0.48 cam3 0.40; best 53.177; multi 21.27 |
 | 2026-12-20T01:39:38Z | studio: catalog browse centered — no auto-select on refresh; verified :8877 (7776e9e4) |
 | 2026-12-20T01:37:42Z | af cam0 1.05 + mag 0.29; FAIL vs ≤50 (~3.18 left); multi 21.27 |
