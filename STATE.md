@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:24:43Z |
+| Updated (UTC) | 2026-12-20T01:29:02Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-ensft69 rejected; restore FT 0.68; magwri29 FULL
+magwri29 NEW BEST 53.17719; continue free mono
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -46,7 +46,7 @@ reprocess-feet: ~/.motionlib/library 1450/1601 updated (151 BVH/skipped); librar
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.178 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.177 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:29:02Z | mag wrist 0.29/0.085; tipaf100+sik36+ensft5+bone1.10; FAIL vs ≤50; multi 21.27 |
 | 2026-12-20T01:24:43Z | sik36 53.178 best FAIL; mag wrist 0.29; multi 21.27; foot IK off |
 | 2026-12-20T01:17:34Z | sik36 53.178 FAIL (new best); FT 0.69 micro |
 | 2026-12-20T01:12:27Z | sik28 53.178 FAIL (new best); probe iters 36 |
