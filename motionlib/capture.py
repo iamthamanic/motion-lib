@@ -1123,7 +1123,7 @@ def analyze(src, features, progress):
                     else:
                         au = 0.2
                 au = float(au)
-                at = float(features.get("pose2sim_tip_thigh_alpha", 0.3))
+                at = float(features.get("pose2sim_tip_thigh_alpha", 0.55))
                 corrected = apply_tip_length_snap(
                     corrected,
                     forearm_alpha=af,
@@ -1392,7 +1392,7 @@ def analyze(src, features, progress):
                             _src = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _am = features.get("pose2sim_ankle_mag_blend_cam")
                             if _am is None:
-                                _am = (0.40, 0.20, 0.10, 0.05)
+                                _am = (0.30, 0.20, 0.10, 0.0)
                             a = 0.0
                             if (
                                 cam_index is not None
