@@ -1114,7 +1114,7 @@ def analyze(src, features, progress):
                     else:
                         af = 0.5
                 af = float(af)
-                ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
+                ash = float(features.get("pose2sim_tip_shank_alpha", 1.0))
                 au = features.get("pose2sim_tip_upperarm_alpha")
                 if au is None:
                     _cam_au = (0.48, 0.20, 0.20, 0.40)
@@ -1213,7 +1213,7 @@ def analyze(src, features, progress):
                     mid_w = float(3.0 if mid_w is None else mid_w)
                     base_a = float(0.25 if base_a is None else base_a)
                     # Per-cam shoulder pull (offline 2026-12-19) → proxy ~54.93.
-                    _cam_sh = (3.5, 1.0, 2.0, 2.5)
+                    _cam_sh = (2.5, 1.0, 2.0, 2.0)
                     sh_w = features.get("pose2sim_soft_ik_sh_w")
                     if sh_w is None:
                         if (
