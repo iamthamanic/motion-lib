@@ -1347,7 +1347,7 @@ def analyze(src, features, progress):
 
                             _kz = features.get("pose2sim_knee_z_amplify_cam")
                             if _kz is None:
-                                _kz = (0.36, -0.20, 0.05, 0.12)
+                                _kz = (0.355, -0.20, 0.05, 0.125)
                             cur = apply_knee_z_amplify(
                                 cur,
                                 cam_alphas=tuple(_kz),
@@ -1417,7 +1417,7 @@ def analyze(src, features, progress):
                             _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _wm = features.get("pose2sim_wrist_mag_blend_cam")
                             if _wm is None:
-                                _wm = (0.308, 0.0, 0.0, 0.095)
+                                _wm = (0.302, 0.0, 0.0, 0.092)
                             aw = 0.0
                             if cam_index is not None and 0 <= int(cam_index) < len(_wm):
                                 aw = float(_wm[int(cam_index)])
