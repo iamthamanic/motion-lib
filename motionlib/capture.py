@@ -1117,7 +1117,7 @@ def analyze(src, features, progress):
                 ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
                 au = features.get("pose2sim_tip_upperarm_alpha")
                 if au is None:
-                    _cam_au = (0.52, 0.20, 0.20, 0.42)
+                    _cam_au = (0.48, 0.20, 0.20, 0.40)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_au):
                         au = _cam_au[int(cam_index)]
                     else:
@@ -1281,7 +1281,7 @@ def analyze(src, features, progress):
                         if features.get("pose2sim_wrist_z_amplify", True):
                             _zamp = features.get("pose2sim_wrist_z_amplify_cam")
                             if _zamp is None:
-                                _zamp = (0.0, 0.0, 0.15, 0.15)
+                                _zamp = (0.08, 0.0, 0.15, 0.15)
                             cur = apply_wrist_z_amplify(
                                 cur,
                                 alpha=float(
