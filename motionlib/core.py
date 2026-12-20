@@ -109,14 +109,25 @@ def file_digests(path: Path, *, exclude: set[str] | frozenset[str] | None = None
 def get(key):
     if not re.fullmatch("[a-f0-9]{12}", key):
         raise ValueError("Unbekannte Motion")
+    # Prefer core.LIB first so tests / sandbox uploads that patch LIB win over
+    # the published catalog under library/assets/.
+    local = LIB / key
+    if (local / "manifest.json").is_file():
+        return local
     return resolve_motion_dir(key)
 
 
 def search(query=""):
-    from .studio_items import list_items
-
-    for m in list_items(query, field="all"):
-        yield m
+    # LIB-scoped (same contract as main). Studio browse uses studio_items.list_items.
+    for file in sorted(
+        LIB.glob("*/manifest.json"), key=lambda p: p.stat().st_mtime, reverse=True
+    ):
+        m = read(file)
+        if all(
+            word in (m["title"] + " " + " ".join(m["tags"])).casefold()
+            for word in query.casefold().split()
+        ):
+            yield m
 
 
 def blender(src, dst):

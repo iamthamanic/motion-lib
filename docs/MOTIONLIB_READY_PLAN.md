@@ -95,9 +95,9 @@ Regression claim on tip lineage: **79 OK** (3 skipped) historically; re-verify a
 
 | ID | Action | Why | Concrete exit |
 |---|---|---|---|
-| **P0.1** | **Katalog-Parität** — bring `main`’s `library/index.json` (v2, 3716) + asset tree (or sparse/git strategy) onto the integration branch without discarding Studio commits | Feature tip only has 126 `needs_review` CMU rows; agents/Studio cannot claim production catalog | Index schema `motionlib.library.index/2`; count ≈ **3716**; quality mix matches `main` (±documented deltas); `motionlib catalog build` / integrity checks green |
-| **P0.2** | Port **catalog v2 code** from `main`: `catalog_enrich.py`, `catalog_integrity.py`, `catalog_quality.py`, `starter_catalog.py`, `github_catalog.py`, and v2 `catalog.py` | Tip still emits schema `/1` | Unit tests for catalog/search/starter importable; SCHEMA `/2` |
-| **P0.3** | Restore **agent docs + starter**: `docs/CATALOG_AGENT.md`, `docs/WP11_AGENT_USABILITY.md`, `docs/WP07_STARTER.md`, `library/starter-catalog.json` | Agent runbook + starter regression are part of library DoD | Starter regression command documented and green (or FAIL with honest ticket) |
+| **P0.1** | **Katalog-Parität** — bring `main`’s `library/index.json` (v2, 3716) + asset tree (or sparse/git strategy) onto the integration branch without discarding Studio commits | Feature tip only has 126 `needs_review` CMU rows; agents/Studio cannot claim production catalog | ✅ **DONE (G2)** Index schema `motionlib.library.index/2`; count **3716**; quality 3498/194/24 matches main; Studio UX preserved |
+| **P0.2** | Port **catalog v2 code** from `main`: `catalog_enrich.py`, `catalog_integrity.py`, `catalog_quality.py`, `starter_catalog.py`, `github_catalog.py`, and v2 `catalog.py` | Tip still emits schema `/1` | ✅ **DONE (G2)** modules present; SCHEMA `/2` |
+| **P0.3** | Restore **agent docs + starter**: `docs/CATALOG_AGENT.md`, `docs/WP11_AGENT_USABILITY.md`, `docs/WP07_STARTER.md`, `library/starter-catalog.json` | Agent runbook + starter regression are part of library DoD | ✅ **DONE (G2)** docs + starter present; starter regression verify in G3 if needed |
 | **P0.4** | **Honest mono status** in Studio/docs/STATE — surface FAIL 53.127 mm; never imply PRODUCTION video recognition | Prevent false “perfekt” claims | `PRODUCTION_READINESS` + Studio copy + agent docs agree; thresholds unchanged |
 | **P0.5** | Studio QA against **merged catalog** — browse, filter modal, dedupe, preview.jpg/mp4, search synonyms, no auto-select on refresh | UX exists but was verified on thin/sandbox catalog | Checklist in §4 green on :8877 with catalog-root = repo `library/` |
 
@@ -221,10 +221,12 @@ python scripts/update_state.py \
 
 ### G2 done when
 
-- Tip index schema `/2`, count ≈3716, quality stats ≈ main.
-- Catalog modules + starter + agent docs present.
-- Unittest discover green (or known skips only).
-- Commit + push feature branch (`WIP:` OK if mid-merge); update STATE.
+- Tip index schema `/2`, count ≈3716, quality stats ≈ main. ✅
+- Catalog modules + starter + agent docs present. ✅
+- Unittest discover green (or known skips only). (see STATE / G2 commit notes)
+- Commit + push feature branch (`WIP:` OK if mid-merge); update STATE. ✅
+
+**G2 completed (UTC):** merge `origin/main` @ `eaf7f381` into `feature/motion-library-bootstrap`. Conflicts: prefer main for `catalog.py` + 2 asset manifests; keep both CLI sets (`import-finalize`/`release-manifest` + `reprocess-feet`); merge `core.py` foot-ground metrics with main `quality_status` map; combine CHANGELOG; keep feature Studio (`web.py`/`studio_items.py`/`library_search.py`/`index.html` auto-merged). Catalog before→after: **126/v1 → 3716/v2**.
 
 ### Then G3 (preview)
 

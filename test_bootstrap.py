@@ -236,7 +236,7 @@ class TestStudioItems(unittest.TestCase):
         }
         disp = display_title(m)
         self.assertTrue(disp.lower().startswith("person "))
-        self.assertIn("Bein", disp.lower())
+        self.assertIn("bein", disp.lower())
         k1 = duplicate_key(m, display=display_title(m))
         m2 = {**m, "id": "bbbbbbbbbbbb"}
         self.assertEqual(k1, duplicate_key(m2, display=display_title(m2)))

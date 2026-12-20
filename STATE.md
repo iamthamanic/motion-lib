@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T11:50:07Z |
+| Updated (UTC) | 2026-12-20T11:53:00Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G1 plan done; catalog gap 126 vs main 3716 |
 
 ## Current task
 
-bone118 REJECT; wz220 FULL on kn80
+G2 Katalog-Parität DONE — main catalog v2/3716 on feature; Studio UX kept
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -40,7 +40,7 @@ bone118 REJECT; wz220 FULL on kn80
 
 ## Progress
 
-G2 in progress: fetching/merging origin/main
+G2 complete: P0.1–P0.3 closed; P0.4–P0.5 → G3
 ## Quality matrix
 
 | Metric | Status | Value | Target |
@@ -66,14 +66,15 @@ Evidence: `benchmarks/results/real-benchmark-2026-12-19-wp08-verify.json` (also 
 None blocking G1. Feature tip behind main on library catalog; ahead on Studio UX + mono hunt.
 ## Blockers
 
-Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; merge conflicts expected on catalog vs Studio
+Mono 53.127 FAIL unchanged; Mixamo/Meshy SKIPPED; Studio may need ./studio restart after catalog merge
 ## Next step
 
-Resolve merge conflicts; verify index v2/3716; tests; push
+G3 Studio QA checklist on full catalog + honest mono banner (P0.4–P0.5)
 ## Push / sync log
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T11:53:00Z | G2: merged origin/main eaf7f381; catalog 126/v1 → 3716/v2 (3498 VALIDATED / 194 PENDING / 24 FAIL); unittest 139 OK 3 skip; Studio :8877 restart recommended (./studio) |
 | 2026-12-20T11:50:07Z | restore bone 1.10; wrist Zamp2 0.20/0.12; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:45:34Z | restore thigh 0.3; bone scale 1.18; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T11:44:32Z | G2 start: before=schema/1 count=126; main=eaf7f381 schema/2 count=3716 |

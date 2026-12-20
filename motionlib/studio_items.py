@@ -275,7 +275,7 @@ def german_motion_sentence(
     if "seitwärts" in tagset:
         return "Person bewegt sich seitwärts."
     if "beinarbeit" in tagset:
-        return "Person geht oder läuft."
+        return "Person bewegt die Beine."
     if "höhenwechsel" in tagset:
         return "Person wechselt die Körperhaltung."
     if "statisch" in tagset:
