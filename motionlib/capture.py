@@ -520,10 +520,10 @@ def analyze(src, features, progress):
                             has_ft = any("motionbert_ft_h36m" in n for n in used_names)
                             # Per-cam ens (offline 2026-12-19 softikcam): proxy ~55.14.
                             _cam_ens = (
-                                (0.04, 0.66, 0.05),  # mp, ft, mix_f
+                                (0.04, 0.68, 0.05),  # mp, ft, mix_f
                                 (0.15, 0.10, 0.08),
                                 (0.22, 0.10, 0.25),
-                                (0.15, 0.48, 0.05),
+                                (0.15, 0.50, 0.05),
                             )
                             _def_mp = (
                                 0.18 if has_ft else (0.30 if has_vp else 0.35)
@@ -1417,7 +1417,7 @@ def analyze(src, features, progress):
                             _srcw = lift_mag20 if lift_mag20 is not None else lift_mb20
                             _wm = features.get("pose2sim_wrist_mag_blend_cam")
                             if _wm is None:
-                                _wm = (0.29, 0.0, 0.0, 0.085)
+                                _wm = (0.275, 0.0, 0.0, 0.08)
                             aw = 0.0
                             if cam_index is not None and 0 <= int(cam_index) < len(_wm):
                                 aw = float(_wm[int(cam_index)])
