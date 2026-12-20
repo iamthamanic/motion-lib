@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T10:52:54Z |
+| Updated (UTC) | 2026-12-20T10:59:32Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-kz3614 REJECT; sz30 FULL on kz36
+sz30 REJECT; ez18 FULL on kz36
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T10:59:33Z | restore shoulder; elbow Z cam0 -0.18 cam3 0.05; best 53.128 FAIL; multi 21.27 |
 | 2026-12-20T10:52:54Z | restore knee 0.36/0.12; shoulder Z 0.30/0.10; best 53.128 FAIL; multi 21.27 |
 | 2026-12-20T10:46:23Z | knee Z 0.36/0.14; best kz36 53.128 FAIL; multi 21.27 |
 | 2026-12-20T10:38:36Z | knee Z 0.38/0.13 micro; best 53.128 FAIL; multi 21.27 |
