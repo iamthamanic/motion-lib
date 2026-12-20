@@ -1166,6 +1166,7 @@
       drag = null,
       items = [],
       seq = 0,
+      searchTimer = null,
       contactIntervals = [];
     const canvas = $("canvas"),
       ctx = canvas.getContext("2d"),
@@ -1445,14 +1446,35 @@
         $("list").append(b);
       }
     }
-    $("search").oninput = list;
-    $("search-field").onchange = list;
+    function itemsQuery() {
+      const p = new URLSearchParams();
+      const q = $("search").value.trim();
+      const field = $("search-field").value || "all";
+      if (q) p.set("q", q);
+      if (field && field !== "all") p.set("field", field);
+      const s = p.toString();
+      return s ? "?" + s : "";
+    }
+    function scheduleListReload() {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => refresh(m?.id), 280);
+    }
+    $("search").oninput = () => {
+      list();
+      scheduleListReload();
+    };
+    $("search-field").onchange = () => refresh(m?.id);
     $("show-dup").onchange = list;
     const url = (k) => "/items/" + m.id + "/" + k;
     async function select(item) {
       const n = ++seq;
       play(false);
-      m = item;
+      try {
+        m = await api("/items/" + item.id);
+      } catch (_) {
+        m = item;
+      }
+      if (n !== seq) return;
       $("rights").checked = false;
       list();
       pts = null;
@@ -1630,7 +1652,7 @@
     }
     async function refresh(id) {
       try {
-        items = await api("/items");
+        items = await api("/items" + itemsQuery());
         list();
         if (items.length)
           await select(items.find((i) => i.id === id) || items[0]);

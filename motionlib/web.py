@@ -78,10 +78,17 @@ def index():
 
 
 @app.get("/items")
-def items(q: str = "", field: str = "all"):
-    from .studio_items import SEARCH_FIELDS, list_items
+def items(q: str = "", field: str = "all", limit: int = 5000):
+    from .studio_items import list_items
 
-    return list_items(q, field)
+    return list_items(q, field, limit=min(max(limit, 1), 10000))
+
+
+@app.get("/items/{key}")
+def item_detail(key: str):
+    from .studio_items import get_item_row
+
+    return get_item_row(key, full=True)
 
 
 @app.get("/items/search-fields")

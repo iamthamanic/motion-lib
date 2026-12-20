@@ -84,17 +84,26 @@ def write_index(library_root: Path, out: Path | None = None) -> dict[str, Any]:
 
 
 def search_index(index: dict[str, Any], query: str = "") -> list[dict[str, Any]]:
-    words = query.casefold().split()
-    out = []
-    for a in index.get("assets") or []:
-        blob = " ".join(
-            [
-                a.get("description") or "",
-                a.get("category") or "",
-                " ".join(a.get("tags") or []),
-                a.get("id") or "",
-            ]
-        ).casefold()
-        if all(w in blob for w in words):
-            out.append(a)
-    return out
+    from .library_search import rank_rows
+
+    assets = list(index.get("assets") or [])
+    rows = []
+    for a in assets:
+        rows.append(
+            {
+                "id": a.get("id"),
+                "title": a.get("description") or "",
+                "display_title": a.get("description") or "",
+                "tags": a.get("tags") or [],
+                "category": a.get("category"),
+                "quality_status": a.get("quality_status"),
+                "duration_s": a.get("duration_s"),
+                "action_class": None,
+                "semantic_description": None,
+                "body_regions": [],
+                "source_kind": (a.get("model_versions") or {}).get("engine"),
+            }
+        )
+    ranked = rank_rows(rows, query, "all")
+    by_id = {a["id"]: a for a in assets}
+    return [by_id[r["id"]] for r in ranked if r.get("id") in by_id]

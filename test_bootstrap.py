@@ -169,6 +169,40 @@ class TestSourcesRegistry(unittest.TestCase):
             self.assertIn(s, names)
 
 
+class TestLibrarySearch(unittest.TestCase):
+    def test_winken_matches_wave_title(self):
+        from motionlib.library_search import rank_rows
+
+        rows = [
+            {
+                "id": "a",
+                "title": "wave-input",
+                "display_title": "wave-input",
+                "tags": ["humanoid", "Hand oben links"],
+            },
+            {
+                "id": "b",
+                "title": "run-fast",
+                "display_title": "run-fast",
+                "tags": ["humanoid", "Beinarbeit"],
+            },
+        ]
+        hits = rank_rows(rows, "winken", "all")
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]["id"], "a")
+
+    def test_catalog_list_prefers_index(self):
+        from motionlib.library_paths import catalog_index_path
+        from motionlib.studio_items import list_items
+
+        if not catalog_index_path().is_file():
+            self.skipTest("no library/index.json")
+        items = list_items()
+        self.assertGreater(len(items), 0)
+        origins = {i.get("library_origin") for i in items}
+        self.assertIn("catalog", origins)
+
+
 class TestStudioItems(unittest.TestCase):
     def test_cryptic_title_enrichment(self):
         from motionlib.studio_items import display_title, duplicate_key, is_cryptic_title

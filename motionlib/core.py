@@ -13,9 +13,11 @@ import cv2
 import numpy as np
 
 from .capture import HOME, analyze
+from .library_paths import local_library, resolve_motion_dir
 from .rig import OFFSETS, N, P, bvh, fk, glb, solve
 
-LIB = HOME / "library"
+# Upload sandbox (~/.motionlib/library). Published catalog: repo library/assets/.
+LIB = local_library()
 VIDEO = {".mp4", ".mov", ".webm", ".mkv", ".avi"}
 FORMATS = VIDEO | {".glb", ".fbx", ".bvh"}
 
@@ -96,24 +98,16 @@ def file_digests(path: Path, *, exclude: set[str] | frozenset[str] | None = None
 
 
 def get(key):
-    if (
-        not re.fullmatch("[a-f0-9]{12}", key)
-        or not (LIB / key / "manifest.json").exists()
-    ):
+    if not re.fullmatch("[a-f0-9]{12}", key):
         raise ValueError("Unbekannte Motion")
-    return LIB / key
+    return resolve_motion_dir(key)
 
 
 def search(query=""):
-    for file in sorted(
-        LIB.glob("*/manifest.json"), key=lambda p: p.stat().st_mtime, reverse=True
-    ):
-        m = read(file)
-        if all(
-            word in (m["title"] + " " + " ".join(m["tags"])).casefold()
-            for word in query.casefold().split()
-        ):
-            yield m
+    from .studio_items import list_items
+
+    for m in list_items(query, field="all"):
+        yield m
 
 
 def blender(src, dst):

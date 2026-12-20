@@ -1,17 +1,27 @@
 """Enriched library rows for MotionLib Studio (`GET /items`).
 
 Purpose: human-readable titles, filter dimensions, duplicate keys, import timestamps.
+Catalog primary: repo ``library/index.json`` + ``library/assets/``; local sandbox optional.
 Location: motionlib/studio_items.py
 """
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .core import LIB, read
+from .core import read
+from .library_paths import (
+    catalog_assets_dir,
+    catalog_index_path,
+    local_library,
+    manifest_paths_newest_first,
+    resolve_motion_dir,
+)
+from .library_search import rank_rows
 
 _CRYPTO_STEM = re.compile(
     r"^(cam\d+|capture\d*|video\d*|clip\d*|test\d*|motion\d*|take\d*)$",
@@ -143,77 +153,164 @@ def enrich_manifest(manifest_path: Path) -> dict[str, Any]:
         "body",
         "full",
     )
+    row["library_origin"] = (
+        "local"
+        if str(manifest_path).startswith(str(local_library()))
+        else "catalog"
+    )
     return row
 
 
-def _field_blob(row: dict[str, Any], field: str) -> str:
-    if field == "title":
-        return f"{row.get('title', '')} {row.get('display_title', '')}"
-    if field == "tags":
-        return " ".join(row.get("tags") or [])
-    if field == "body_region":
-        return " ".join(row.get("body_regions") or [])
-    if field == "quality_status":
-        return str(row.get("quality_status") or "")
-    if field == "source":
-        src = row.get("source") or {}
-        return " ".join(
-            str(x)
-            for x in (
-                row.get("source_kind"),
-                src.get("engine"),
-                src.get("estimator"),
-                src.get("mode"),
-            )
-            if x
-        )
-    if field == "duration":
-        return f"{row.get('duration_s', '')} {row.get('frames', '')} fps {row.get('fps', '')}"
-    if field == "typ":
-        mode = str(row.get("mode") or "")
-        return "humanoid " + mode + " " + " ".join(row.get("tags") or [])
-    return " ".join(
-        str(x)
-        for x in (
-            row.get("title"),
-            row.get("display_title"),
-            " ".join(row.get("tags") or []),
-            row.get("semantic_description"),
-            row.get("action_class"),
-            row.get("quality_status"),
-            row.get("source_kind"),
-            " ".join(row.get("body_regions") or []),
-            row.get("duration_s"),
-            row.get("mode"),
-            row.get("id"),
-        )
-        if x
+def slim_row(row: dict[str, Any]) -> dict[str, Any]:
+    """List payload without heavy nested blobs."""
+    keep = (
+        "id",
+        "title",
+        "display_title",
+        "tags",
+        "fps",
+        "frames",
+        "mode",
+        "duration_s",
+        "quality_status",
+        "source_kind",
+        "body_regions",
+        "action_class",
+        "semantic_description",
+        "imported_at",
+        "duplicate_key",
+        "humanoid",
+        "library_origin",
+        "category",
+        "_search_score",
     )
+    out = {k: row[k] for k in keep if k in row}
+    src = row.get("source")
+    if isinstance(src, dict):
+        out["source"] = {
+            k: src[k]
+            for k in ("kind", "engine", "estimator", "mode", "foot_ground_ik")
+            if k in src
+        }
+    q = row.get("quality")
+    if isinstance(q, dict):
+        out["quality"] = {
+            k: q[k]
+            for k in (
+                "status",
+                "missing",
+                "low_visibility",
+                "peak_joint_step_m",
+                "jump_frames",
+                "below_floor",
+                "max_contact_float_m",
+                "max_foot_float_m",
+                "foot_skate_m",
+                "mono_mpjpe_mm",
+            )
+            if k in q
+        }
+    files = row.get("files")
+    if isinstance(files, dict):
+        out["files"] = files
+    return out
 
 
-def list_items(query: str = "", field: str = "all") -> list[dict[str, Any]]:
-    if not LIB.is_dir():
+def _catalog_index_rows() -> list[dict[str, Any]]:
+    idx_path = catalog_index_path()
+    if not idx_path.is_file():
         return []
+    try:
+        idx = json.loads(idx_path.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    assets_dir = catalog_assets_dir()
+    rows: list[dict[str, Any]] = []
+    for a in idx.get("assets") or []:
+        mid = a.get("id")
+        if not mid:
+            continue
+        mpath = assets_dir / mid / "manifest.json"
+        if mpath.is_file():
+            try:
+                rows.append(enrich_manifest(mpath))
+                continue
+            except (OSError, ValueError, KeyError):
+                pass
+        fps = float(a.get("fps") or 24)
+        frames = int(a.get("frames") or 0)
+        tags = list(a.get("tags") or [])
+        title = (a.get("description") or mid)[:100]
+        pseudo = {
+            "id": mid,
+            "title": title,
+            "tags": tags,
+            "fps": fps,
+            "frames": frames,
+            "quality": {"status": a.get("quality_status")},
+            "source": {"kind": (a.get("model_versions") or {}).get("engine") or "catalog"},
+            "mode": (a.get("model_versions") or {}).get("mode"),
+            "category": a.get("category"),
+        }
+        row = dict(pseudo)
+        row["display_title"] = display_title(pseudo)
+        row["body_regions"] = body_regions(tags)
+        row["quality_status"] = a.get("quality_status") or "needs_review"
+        row["source_kind"] = str((a.get("model_versions") or {}).get("engine") or "catalog")
+        row["duration_s"] = a.get("duration_s") or round(frames / max(fps, 1e-6), 3)
+        row["action_class"] = None
+        row["semantic_description"] = None
+        row["imported_at"] = ""
+        row["duplicate_key"] = duplicate_key(pseudo, display=row["display_title"])
+        row["humanoid"] = "humanoid" in tags
+        row["library_origin"] = "catalog"
+        rows.append(row)
+    return rows
+
+
+def _local_only_rows(catalog_ids: set[str]) -> list[dict[str, Any]]:
+    lib = local_library()
+    if not lib.is_dir():
+        return []
+    out: list[dict[str, Any]] = []
+    for fp in sorted(
+        lib.glob("*/manifest.json"), key=lambda p: p.stat().st_mtime, reverse=True
+    ):
+        if fp.parent.name in catalog_ids:
+            continue
+        try:
+            out.append(enrich_manifest(fp))
+        except (OSError, ValueError, KeyError):
+            continue
+    return out
+
+
+def get_item_row(motion_id: str, *, full: bool = True) -> dict[str, Any]:
+    path = resolve_motion_dir(motion_id) / "manifest.json"
+    row = enrich_manifest(path)
+    return row if full else slim_row(row)
+
+
+def list_items(query: str = "", field: str = "all", *, limit: int = 5000) -> list[dict[str, Any]]:
     field = (field or "all").strip().lower()
     if field not in {f["id"] for f in SEARCH_FIELDS}:
         field = "all"
 
-    rows: list[dict[str, Any]] = []
-    for fp in sorted(
-        LIB.glob("*/manifest.json"), key=lambda p: p.stat().st_mtime, reverse=True
-    ):
-        try:
-            rows.append(enrich_manifest(fp))
-        except (OSError, ValueError, KeyError):
-            continue
+    catalog_rows = _catalog_index_rows()
+    catalog_ids = {r["id"] for r in catalog_rows}
+    if not catalog_rows:
+        for fp in manifest_paths_newest_first():
+            if fp.parent.name.startswith("_"):
+                continue
+            try:
+                catalog_rows.append(enrich_manifest(fp))
+            except (OSError, ValueError, KeyError):
+                continue
+        catalog_ids = {r["id"] for r in catalog_rows if r.get("library_origin") == "catalog"}
 
-    words = query.casefold().split()
-    if not words:
-        return rows
+    local_rows = _local_only_rows(catalog_ids)
+    rows = catalog_rows + local_rows
 
-    out: list[dict[str, Any]] = []
-    for row in rows:
-        blob = _field_blob(row, field).casefold()
-        if all(w in blob for w in words):
-            out.append(row)
-    return out
+    rows = rank_rows(rows, query, field)
+    rows = [slim_row(r) for r in rows[:limit]]
+    return rows
