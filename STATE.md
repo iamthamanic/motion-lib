@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:04:29Z |
+| Updated (UTC) | 2026-12-20T01:08:23Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipaf115 rejected; tipaf100+au55 FULL
+tipafau rejected; tipaf100+sik28 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -46,7 +46,7 @@ reprocess-feet: ~/.motionlib/library 1450/1601 updated (151 BVH/skipped); librar
 | Metric | Status | Value | Target |
 |---|---|---:|---:|
 | Synth spatial MPJPE | PASS | 6.60 mm (prior; ensemble gated on planar) | ≤10 |
-| Real mono MPJPE | FAIL | **53.196 mm** | ≤50 |
+| Real mono MPJPE | FAIL | **53.178 mm** | ≤50 |
 | Real multicam MPJPE | PASS | 21.27 mm | ≤25 |
 | Katulu technical render | PASS | `render_candidate.mp4` | — |
 | Katulu visual sign-off | PENDING_VISUAL_APPROVAL | human approval | — |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:08:23Z | tipaf100 53.178 best FAIL; soft_ik_iters 28; foot IK off; multi 21.27 |
 | 2026-12-20T01:04:29Z | tipaf100 53.178 best; au 0.55/0.48 |
 | 2026-12-20T01:00:12Z | tipaf100 53.178 FAIL (new best); forearm 1.15/1.0 |
 | 2026-12-20T00:58:11Z | catalog=library/index.json; sandbox=~/.motionlib; studio :8877 |

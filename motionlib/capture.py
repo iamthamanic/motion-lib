@@ -1117,7 +1117,7 @@ def analyze(src, features, progress):
                 ash = float(features.get("pose2sim_tip_shank_alpha", 0.8))
                 au = features.get("pose2sim_tip_upperarm_alpha")
                 if au is None:
-                    _cam_au = (0.55, 0.20, 0.20, 0.48)
+                    _cam_au = (0.40, 0.20, 0.20, 0.35)
                     if cam_index is not None and 0 <= int(cam_index) < len(_cam_au):
                         au = _cam_au[int(cam_index)]
                     else:
