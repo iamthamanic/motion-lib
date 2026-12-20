@@ -19,7 +19,7 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T00:29:22Z |
+| Updated (UTC) | 2026-12-20T00:33:12Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
@@ -75,6 +75,7 @@ Manual visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T00:33:12Z | studio: library browse centered card layout (86a41ed1); verified :8877 |
 | 2026-12-20T00:29:22Z | midens 53.196 best; FT 0.70/0.52; foot IK off |
 | 2026-12-20T00:27:26Z | studio: library #viewer hidden until motion selected; hero empty removed (0657de0e) |
 | 2026-12-20T00:24:53Z | foot_ground_ik pinned False; midens 53.196 best; probe mid 5.40 |
