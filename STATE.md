@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T09:26:33Z |
+| Updated (UTC) | 2026-12-20T09:31:24Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-base018 REJECT; tipaf107 FULL on mid540
+tipaf107 REJECT; tipau52 FULL on mid540
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T09:31:24Z | restore af 1.05; au 0.52/0.42; best 53.171 FAIL; multi 21.27 |
 | 2026-12-20T09:26:33Z | restore base 0.15; forearm 1.07/0.91; best 53.171 FAIL; multi 21.27 |
 | 2026-12-20T09:16:49Z | restore base 0.15; forearm 1.07/0.91; best 53.171 FAIL; multi 21.27 |
 | 2026-12-20T09:06:25Z | tip_w>6.67 saturates base*tip; raise base_a cam0 0.18; best mid540 53.171; multi 21.27 |
