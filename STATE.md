@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T12:48:42Z |
+| Updated (UTC) | 2026-12-20T12:52:59Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | G6 Abschluss-Audit **LIBRARY_READY_PASS**; [`docs/MOTIONLIB_READY_AUDIT.md`](docs/MOTIONLIB_READY_AUDIT.md); mono hunt may continue separately |
 
 ## Current task
 
-af106 REJECT; tipau50 FULL on mid542
+au50 REJECT; wz07 FULL on mid542
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -74,6 +74,7 @@ Parent UpdateGoal for library-ready; recognition remains separate PARTIAL track
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T12:52:59Z | restore au 0.48; wrist Z 0.07/0.16; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:48:42Z | restore af 1.05; au 0.50/0.41; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:44:24Z | disable postzamp; forearm 1.06; best 53.127 FAIL; multi 21.27 |
 | 2026-12-20T12:40:07Z | disable wrist FT; postzamp limb_dir on; best 53.127 FAIL; multi 21.27 |
