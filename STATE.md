@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:33:22Z |
+| Updated (UTC) | 2026-12-20T01:37:42Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-magwri30 REJECT; tipaf105 FULL on magwri29
+tipaf105b NEW BEST 53.17682; climb forearm
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:37:42Z | af cam0 1.05 + mag 0.29; FAIL vs ≤50 (~3.18 left); multi 21.27 |
 | 2026-12-20T01:33:22Z | restore mag 0.29; forearm cam0 1.05; best 53.177 FAIL; multi 21.27 |
 | 2026-12-20T01:29:02Z | mag wrist 0.29/0.085; tipaf100+sik36+ensft5+bone1.10; FAIL vs ≤50; multi 21.27 |
 | 2026-12-20T01:24:43Z | sik36 53.178 best FAIL; mag wrist 0.29; multi 21.27; foot IK off |
