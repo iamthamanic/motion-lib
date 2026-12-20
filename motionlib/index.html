@@ -1650,17 +1650,22 @@
       }
       draw();
     }
+    function clearLibrarySelection() {
+      $("panel").hidden = true;
+      play(false);
+      m = null;
+      pts = null;
+      list();
+    }
     async function refresh(id) {
       try {
         items = await api("/items" + itemsQuery());
         list();
-        if (items.length)
-          await select(items.find((i) => i.id === id) || items[0]);
-        else {
-          $("panel").hidden = true;
-          play(false);
-          m = null;
-        }
+        if (id) {
+          const hit = items.find((i) => i.id === id);
+          if (hit) await select(hit);
+          else clearLibrarySelection();
+        } else clearLibrarySelection();
       } finally {
         if ($("tab-library").getAttribute("aria-selected") === "true")
           syncLibraryViewer();
