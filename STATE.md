@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T10:07:06Z |
+| Updated (UTC) | 2026-12-20T10:11:43Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-restore wzamp08; az12b FULL (prior run was noop)
+az12b REJECT; az2p05 FULL on wzamp08
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -76,6 +76,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T10:11:43Z | restore ankle1 0.05; az2 cam0 +0.05; best 53.169 FAIL; multi 21.27 |
 | 2026-12-20T10:07:06Z | wrist Z 0.08 + ankle Z cam0 0.12; best 53.169 FAIL; multi 21.27 |
 | 2026-12-20T10:02:45Z | restore wrist Z 0.08; ankle Z cam0 0.12; best 53.169 FAIL; multi 21.27 |
 | 2026-12-20T09:57:05Z | restore ~0.10 micro; best 53.169 FAIL; multi 21.27 |
