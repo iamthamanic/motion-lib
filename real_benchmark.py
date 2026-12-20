@@ -161,7 +161,7 @@ if __name__ == "__main__":
                 "pose2sim_wrist_mag243_blend": False,
                 "pose2sim_wrist_ft_blend": False,
                 "pose2sim_wrist_stc_blend": False,
-                "pose2sim_wrist_mix_blend": False,
+                "pose2sim_wrist_mix_blend": True,
                 "pose2sim_postzamp_limb_dir": False,
                 "pose2sim_soft_ik_iters": 36,
                 "rtmpose_x": False,
