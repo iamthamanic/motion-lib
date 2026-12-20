@@ -204,6 +204,25 @@ class TestLibrarySearch(unittest.TestCase):
 
 
 class TestStudioItems(unittest.TestCase):
+    def test_library_tags_taxonomy(self):
+        from motionlib.studio_items import library_tags_for_row
+
+        row = {
+            "tags": ["humanoid", "Beinarbeit"],
+            "body_regions": ["Beine"],
+            "action_class": "walking",
+            "source_kind": "cmu",
+            "quality_status": "approved",
+            "semantic": {"locomotion": "forward", "tags": ["outdoor"]},
+        }
+        tags = library_tags_for_row(row)
+        labels = {t["label"] for t in tags}
+        kinds = {t["kind"] for t in tags}
+        self.assertIn("Beinarbeit", labels)
+        self.assertIn("walking", labels)
+        self.assertIn("cmu", labels)
+        self.assertIn("locomotion", kinds)
+
     def test_cryptic_title_enrichment(self):
         from motionlib.studio_items import display_title, duplicate_key, is_cryptic_title
 

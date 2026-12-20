@@ -95,7 +95,10 @@ def _field_tokens(row: dict[str, Any], field: str) -> list[str]:
     if field == "title":
         blob = f"{row.get('title', '')} {row.get('display_title', '')}"
     elif field == "tags":
-        blob = " ".join(tags)
+        lib_tags = " ".join(
+            t.get("label", "") for t in (row.get("library_tags") or []) if isinstance(t, dict)
+        )
+        blob = lib_tags + " " + " ".join(tags)
     elif field == "body_region":
         blob = " ".join(row.get("body_regions") or [])
     elif field == "quality_status":
@@ -123,6 +126,11 @@ def _field_tokens(row: dict[str, Any], field: str) -> list[str]:
                 row.get("title"),
                 row.get("display_title"),
                 " ".join(tags),
+                " ".join(
+                    t.get("label", "")
+                    for t in (row.get("library_tags") or [])
+                    if isinstance(t, dict)
+                ),
                 row.get("semantic_description"),
                 row.get("action_class"),
                 row.get("quality_status"),
@@ -198,6 +206,14 @@ def score_row(row: dict[str, Any], query: str, field: str = "all") -> float:
     total = 0.0
     weight_sum = 0.0
     blobs: dict[str, list[str]] = {}
+    lib_tag_blob = _tokenize(
+        " ".join(
+            t.get("label", "")
+            for t in (row.get("library_tags") or [])
+            if isinstance(t, dict)
+        )
+    )
+
     for name in (
         "title",
         "display_title",
@@ -216,6 +232,9 @@ def score_row(row: dict[str, Any], query: str, field: str = "all") -> float:
             )
         else:
             blobs[name] = _tokenize(str(row.get(name) or row.get(key) or ""))
+    if lib_tag_blob:
+        blobs.setdefault("tags", [])
+        blobs["tags"] = list(dict.fromkeys(blobs["tags"] + lib_tag_blob))
 
     for g in groups:
         best = 0.0

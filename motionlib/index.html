@@ -290,63 +290,55 @@
     }
     main.studio-library-browse {
       grid-template-columns: 1fr;
-      max-width: min(760px, 100%);
+      max-width: min(960px, 100%);
       min-height: calc(100vh - var(--header-h));
     }
     main.studio-library-browse aside {
       border-right: none;
       min-height: calc(100vh - var(--header-h));
-      padding: clamp(28px, 5vw, 52px) clamp(20px, 4vw, 36px) 56px;
+      padding: clamp(20px, 3.5vw, 36px) clamp(18px, 4vw, 32px) 32px;
       background: transparent;
+      display: flex;
+      flex-direction: column;
     }
     main.studio-library-browse #aside-library {
-      padding: clamp(22px, 3.5vw, 32px);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-xl);
-      background: linear-gradient(
-        165deg,
-        rgba(26, 33, 40, 0.92) 0%,
-        rgba(14, 17, 20, 0.88) 55%,
-        rgba(8, 10, 12, 0.75) 100%
-      );
-      box-shadow:
-        0 28px 56px rgba(0, 0, 0, 0.42),
-        0 0 0 1px rgba(0, 0, 0, 0.25) inset,
-        0 1px 0 rgba(255, 255, 255, 0.05) inset;
-      position: relative;
-    }
-    main.studio-library-browse #aside-library::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 14%;
-      right: 14%;
-      height: 1px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--mint-glow),
-        transparent
-      );
-      opacity: 0.55;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
     main.studio-library-browse .library-browse-lead {
-      display: block;
-      margin: 0 0 18px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
+      display: none;
     }
     main.studio-library-browse #search-field {
-      max-width: 9rem;
+      max-width: none;
+      width: 7.25rem;
     }
     main.studio-library-browse #list {
-      max-height: min(52vh, calc(100vh - var(--header-h) - 300px));
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+    }
+    main.studio-library-browse .library-browse-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    main.studio-library-browse .library-browse-head h2 {
+      margin: 0;
     }
     main.studio-library-browse #demos {
-      margin-top: 8px;
+      flex-shrink: 0;
+      margin-top: 0;
       border-color: rgba(158, 232, 200, 0.28);
       color: var(--text);
     }
@@ -467,10 +459,12 @@
       scrollbar-color: var(--line-strong) transparent;
     }
     #list button {
-      display: block;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       width: 100%;
-      margin: 0 0 4px;
-      padding: 11px 12px 11px 14px;
+      margin: 0 0 6px;
+      padding: 10px 12px;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
@@ -478,6 +472,71 @@
       overflow-wrap: anywhere;
       font-weight: 500;
       position: relative;
+    }
+    #list .lib-thumb {
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      position: relative;
+    }
+    #list .lib-thumb video,
+    #list .lib-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--bg-base);
+    }
+    #list .lib-thumb .lib-thumb-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-subtle);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    #list .lib-body {
+      flex: 1;
+      min-width: 0;
+    }
+    #list .lib-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    #list .tag-chip {
+      width: auto;
+      margin: 0;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.35;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(14, 17, 20, 0.65);
+      color: var(--text-muted);
+    }
+    #list .tag-chip:hover {
+      border-color: rgba(158, 232, 200, 0.45);
+      color: var(--mint);
+      background: var(--mint-dim);
+    }
+    #list .tag-chip.kind-action {
+      border-color: rgba(158, 232, 200, 0.22);
+    }
+    #list .tag-chip.kind-source {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 9px;
     }
     #list button::before {
       content: "";
@@ -879,11 +938,8 @@
         padding: 16px;
         min-height: 0;
       }
-      main.studio-library-browse #aside-library {
-        padding: 18px 16px 22px;
-      }
       main.studio-library-browse #list {
-        max-height: min(42vh, 320px);
+        max-height: min(50vh, 420px);
       }
       .upload-options {
         grid-template-columns: 1fr;
@@ -1011,7 +1067,9 @@
           >
         </div>
       </div>
-      <h2>Bibliothek <small id="count"></small></h2>
+      <div class="library-browse-head">
+        <h2>Bibliothek <small id="count"></small></h2>
+      </div>
       <div id="list"></div>
       <button id="demos">10 Testbewegungen laden</button>
       </div>
@@ -1167,7 +1225,9 @@
       items = [],
       seq = 0,
       searchTimer = null,
-      contactIntervals = [];
+      contactIntervals = [],
+      listThumbObserver = null,
+      hoverPreviewVideo = null;
     const canvas = $("canvas"),
       ctx = canvas.getContext("2d"),
       vid = $("video");
@@ -1326,7 +1386,12 @@
       const src = i.source || {};
       if (field === "title")
         return (i.title || "") + " " + (i.display_title || i.title || "");
-      if (field === "tags") return (i.tags || []).join(" ");
+      if (field === "tags")
+        return (
+          (i.library_tags || []).map((t) => t.label).join(" ") +
+          " " +
+          (i.tags || []).join(" ")
+        );
       if (field === "body_region") return (i.body_regions || []).join(" ");
       if (field === "quality_status") return i.quality_status || "";
       if (field === "source")
@@ -1357,6 +1422,7 @@
         i.title,
         i.display_title,
         (i.tags || []).join(" "),
+        (i.library_tags || []).map((t) => t.label).join(" "),
         i.semantic_description,
         i.action_class,
         i.quality_status,
@@ -1381,6 +1447,77 @@
         return words.every((w) => blob.includes(w));
       });
     }
+    function filterByTag(label) {
+      $("search-field").value = "tags";
+      const q = (label || "").trim();
+      $("search").value = q;
+      list();
+      scheduleListReload();
+    }
+    function ensureListThumbObserver() {
+      if (listThumbObserver) return listThumbObserver;
+      listThumbObserver = new IntersectionObserver(
+        (entries) => {
+          for (const ent of entries) {
+            if (!ent.isIntersecting) continue;
+            const el = ent.target;
+            listThumbObserver.unobserve(el);
+            const poster = el.dataset.poster;
+            const src = el.dataset.src;
+            if (el.tagName === "IMG" && poster && !el.src) el.src = poster;
+            if (el.tagName === "VIDEO") {
+              if (poster && !el.poster) el.poster = poster;
+              if (src && !el.src) el.src = src;
+            }
+          }
+        },
+        { root: $("list"), rootMargin: "120px 0px", threshold: 0.01 },
+      );
+      return listThumbObserver;
+    }
+    function stopHoverPreview(v) {
+      if (!v) return;
+      v.pause();
+      try {
+        v.currentTime = 0;
+      } catch (_) {}
+      if (hoverPreviewVideo === v) hoverPreviewVideo = null;
+    }
+    function playHoverPreview(v) {
+      if (!v || !v.dataset.src) return;
+      if (hoverPreviewVideo && hoverPreviewVideo !== v)
+        stopHoverPreview(hoverPreviewVideo);
+      if (!v.src) v.src = v.dataset.src;
+      hoverPreviewVideo = v;
+      v.play().catch(() => {});
+    }
+    function attachListThumb(parent, i) {
+      const thumb = document.createElement("span");
+      thumb.className = "lib-thumb";
+      const poster = i.thumb_poster || "";
+      const videoUrl = i.thumb_video || "";
+      if (videoUrl || poster) {
+        const media = document.createElement("video");
+        media.muted = true;
+        media.playsInline = true;
+        media.loop = true;
+        media.preload = "none";
+        if (poster) media.dataset.poster = poster;
+        if (videoUrl) media.dataset.src = videoUrl;
+        media.onmouseenter = () => playHoverPreview(media);
+        media.onmouseleave = () => stopHoverPreview(media);
+        media.onfocus = () => playHoverPreview(media);
+        media.onblur = () => stopHoverPreview(media);
+        thumb.append(media);
+        ensureListThumbObserver().observe(media);
+      } else {
+        const fb = document.createElement("span");
+        fb.className = "lib-thumb-fallback";
+        fb.textContent = "ohne Vorschau";
+        thumb.append(fb);
+      }
+      parent.append(thumb);
+    }
     function list() {
       const all = filteredItems();
       const showDup = $("show-dup").checked;
@@ -1404,19 +1541,26 @@
       $("count").textContent =
         shown +
         (all.length !== shown ? " · " + all.length + " mit Duplikaten" : "");
+      if (hoverPreviewVideo) {
+        stopHoverPreview(hoverPreviewVideo);
+      }
       $("list").replaceChildren();
+      const obs = ensureListThumbObserver();
       for (const { item: i, dupCount } of visible) {
         const b = document.createElement("button");
+        const body = document.createElement("span");
+        body.className = "lib-body";
+        attachListThumb(b, i);
         const titleEl = document.createElement("span");
         titleEl.className = "list-title";
         titleEl.textContent = i.display_title || i.title;
-        b.append(titleEl);
+        body.append(titleEl);
         if (dupCount > 0 && !showDup) {
           const badge = document.createElement("span");
           badge.className = "dup-badge";
           badge.textContent =
             dupCount === 1 ? "+1 Duplikat" : "+" + dupCount + " Duplikate";
-          b.append(badge);
+          body.append(badge);
         }
         if (
           i.display_title &&
@@ -1427,20 +1571,34 @@
           const sub = document.createElement("span");
           sub.className = "list-sub";
           sub.textContent = i.title;
-          b.append(sub);
+          body.append(sub);
         }
-        const motionTags = (i.tags || []).filter((t) => t !== "humanoid");
+        const tagRow = document.createElement("span");
+        tagRow.className = "lib-tags";
+        const chips = (i.library_tags || []).slice(0, 8);
+        for (const t of chips) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "tag-chip" + (t.kind ? " kind-" + t.kind : "");
+          chip.textContent = t.label;
+          chip.title = "Nach Tag filtern";
+          chip.onclick = (e) => {
+            e.stopPropagation();
+            filterByTag(t.label);
+          };
+          tagRow.append(chip);
+        }
+        if (chips.length) body.append(tagRow);
         const s = document.createElement("small");
         s.textContent = [
           formatImported(i.imported_at),
           (i.duration_s ?? i.frames / i.fps).toFixed(1) + " s",
           i.quality_status,
-          i.source_kind !== "unknown" ? i.source_kind : "",
-          motionTags.slice(0, 4).join(" · "),
         ]
           .filter(Boolean)
           .join(" · ");
-        b.append(s);
+        body.append(s);
+        b.append(body);
         b.onclick = () => select(i);
         b.classList.toggle("active", i.id === m?.id);
         $("list").append(b);

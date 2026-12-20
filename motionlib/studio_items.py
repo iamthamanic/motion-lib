@@ -55,6 +55,91 @@ def is_cryptic_title(title: str) -> bool:
     return False
 
 
+def library_tags_for_row(row: dict[str, Any]) -> list[dict[str, str]]:
+    """Normalized tag chips for Studio list (motion, region, source, action, …)."""
+    out: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(kind: str, label: str) -> None:
+        text = (label or "").strip()[:60]
+        if not text:
+            return
+        key = (kind, text.casefold())
+        if key in seen:
+            return
+        seen.add(key)
+        out.append(
+            {
+                "kind": kind,
+                "label": text,
+                "id": re.sub(r"[^a-z0-9äöüß]+", "-", text.casefold()).strip("-")[:48]
+                or kind,
+            }
+        )
+
+    for t in row.get("tags") or []:
+        if t == "humanoid":
+            add("body", "Humanoid")
+        else:
+            add("motion", str(t))
+    for r in row.get("body_regions") or []:
+        add("region", str(r))
+    if row.get("action_class"):
+        add("action", str(row["action_class"]))
+    if row.get("source_kind") and str(row["source_kind"]).lower() not in ("unknown", ""):
+        add("source", str(row["source_kind"]))
+    if row.get("quality_status"):
+        add("quality", str(row["quality_status"]))
+    if row.get("category"):
+        add("category", str(row["category"]))
+    sem = row.get("semantic") or {}
+    if sem.get("locomotion"):
+        add("locomotion", str(sem["locomotion"]))
+    for t in sem.get("tags") or []:
+        add("semantic", str(t))
+    if row.get("humanoid") and not any(x["label"] == "Humanoid" for x in out):
+        add("body", "Humanoid")
+    return out[:18]
+
+
+def thumb_urls_for(motion_id: str, motion_dir: Path | None, files: dict | None) -> dict[str, str | None]:
+    names = set((files or {}).keys())
+    d = motion_dir
+    has_mp4 = "preview.mp4" in names or (d is not None and (d / "preview.mp4").is_file())
+    has_img = any(
+        n in names or (d is not None and (d / n).is_file())
+        for n in ("preview.jpg", "poster.jpg", "preview.webp")
+    )
+    poster = f"/items/{motion_id}/preview.jpg" if (has_mp4 or has_img) else None
+    video = f"/items/{motion_id}/preview.mp4" if has_mp4 else None
+    return {"thumb_poster": poster, "thumb_video": video}
+
+
+def ensure_preview_poster(motion_dir: Path) -> Path:
+    """JPEG poster for list thumbs; extracted from preview.mp4 when missing."""
+    jpg = motion_dir / "preview.jpg"
+    if jpg.is_file():
+        return jpg
+    for alt in ("poster.jpg", "preview.webp"):
+        p = motion_dir / alt
+        if p.is_file():
+            return p
+    mp4 = motion_dir / "preview.mp4"
+    if not mp4.is_file():
+        raise FileNotFoundError("preview")
+    import cv2
+
+    cap = cv2.VideoCapture(str(mp4))
+    try:
+        ok, frame = cap.read()
+    finally:
+        cap.release()
+    if not ok or frame is None:
+        raise ValueError("Vorschau konnte nicht gelesen werden")
+    cv2.imwrite(str(jpg), frame, [int(cv2.IMWRITE_JPEG_QUALITY), 84])
+    return jpg
+
+
 def body_regions(tags: list[str]) -> list[str]:
     regions: list[str] = []
     for tag in tags:
@@ -158,6 +243,12 @@ def enrich_manifest(manifest_path: Path) -> dict[str, Any]:
         if str(manifest_path).startswith(str(local_library()))
         else "catalog"
     )
+    thumbs = thumb_urls_for(
+        str(row["id"]), manifest_path.parent, row.get("files") if isinstance(row.get("files"), dict) else None
+    )
+    row["thumb_poster"] = thumbs["thumb_poster"]
+    row["thumb_video"] = thumbs["thumb_video"]
+    row["library_tags"] = library_tags_for_row(row)
     return row
 
 
@@ -182,6 +273,9 @@ def slim_row(row: dict[str, Any]) -> dict[str, Any]:
         "humanoid",
         "library_origin",
         "category",
+        "library_tags",
+        "thumb_poster",
+        "thumb_video",
         "_search_score",
     )
     out = {k: row[k] for k in keep if k in row}
@@ -240,6 +334,15 @@ def _catalog_index_rows() -> list[dict[str, Any]]:
         row["duplicate_key"] = duplicate_key(pseudo, display=row["display_title"])
         row["humanoid"] = "humanoid" in tags
         row["library_origin"] = "catalog"
+        mpath_full = assets_dir / mid
+        thumbs = thumb_urls_for(
+            mid,
+            mpath_full if mpath_full.is_dir() else None,
+            read(mpath).get("files") if mpath.is_file() else None,
+        )
+        row["thumb_poster"] = thumbs["thumb_poster"]
+        row["thumb_video"] = thumbs["thumb_video"]
+        row["library_tags"] = library_tags_for_row(row)
         rows.append(row)
     return rows
 

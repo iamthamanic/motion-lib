@@ -168,6 +168,22 @@ def upload(file: UploadFile, options: str = Form("{}")):
 @app.get("/items/{key}/{name}")
 def file(key: str, name: str):
     path = get(key)
+    if name in ("preview.jpg", "poster.jpg"):
+        from .studio_items import ensure_preview_poster
+
+        return FileResponse(
+            ensure_preview_poster(path),
+            media_type="image/jpeg",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    if name == "preview.mp4":
+        mp4 = path / "preview.mp4"
+        if mp4.is_file():
+            return FileResponse(
+                mp4,
+                media_type="video/mp4",
+                headers={"Cache-Control": "public, max-age=86400"},
+            )
     if name == "points":
         from .rig import P, fk, np
 
