@@ -19,14 +19,14 @@
 
 | Field | Value |
 |---|---|
-| Updated (UTC) | 2026-12-20T01:08:23Z |
+| Updated (UTC) | 2026-12-20T01:12:27Z |
 | Branch | `feature/motion-library-bootstrap` |
 | PR | [#9](https://github.com/iamthamanic/motion-lib/pull/9) |
 | Working tree | az2 53.62 new best |
 
 ## Current task
 
-tipafau rejected; tipaf100+sik28 FULL
+sik28 NEW BEST 53.178; sik36 FULL
 ## WP08 (video recognition)
 
 | Item | Value |
@@ -75,6 +75,7 @@ visual QA
 
 | UTC | Event |
 |---|---|
+| 2026-12-20T01:12:27Z | sik28 53.178 FAIL (new best); probe iters 36 |
 | 2026-12-20T01:08:23Z | tipaf100 53.178 best FAIL; soft_ik_iters 28; foot IK off; multi 21.27 |
 | 2026-12-20T01:04:29Z | tipaf100 53.178 best; au 0.55/0.48 |
 | 2026-12-20T01:00:12Z | tipaf100 53.178 FAIL (new best); forearm 1.15/1.0 |
